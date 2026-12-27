@@ -7,7 +7,6 @@ export async function stampDescTimestamp(source, options = {}) {
     addressText = "",
     coordsText = "",
     verifyCode = "",
-    mapImage = null,
     quality = 0.9,
   } = options;
 
@@ -21,8 +20,26 @@ export async function stampDescTimestamp(source, options = {}) {
   const ctx = canvas.getContext("2d");
   ctx.drawImage(source, 0, 0, w, h);
 
-  // كمل الرسم ديال الطابع (badge, service, coordsText, verifyCode...) هنا
-  return new Promise((resolve) => {
-    canvas.toBlob((blob) => resolve(blob), "image/jpeg", quality);
-  });
+  const barH = Math.max(90, Math.round(h * 0.14));
+  ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
+  ctx.fillRect(0, h - barH, w, barH);
+
+  ctx.fillStyle = "#f8fafc";
+  ctx.font = `bold ${Math.max(20, Math.round(barH * 0.24))}px sans-serif`;
+  ctx.fillText(`${badge} — ${service}`, 20, h - barH + 30);
+
+  ctx.fillStyle = "#fde047";
+  ctx.font = `${Math.max(16, Math.round(barH * 0.18))}px sans-serif`;
+  ctx.fillText(`${new Date().toLocaleString("fr-MA")} | ${coordsText || "GPS N/A"}`, 20, h - barH + 60);
+
+  const details = [stage && `Stage: ${stage}`, pairId && `Pair: ${pairId}`, addressText, verifyCode && `Code: ${verifyCode}`]
+    .filter(Boolean)
+    .join(" | ");
+
+  if (details) {
+    ctx.fillStyle = "#cbd5e1";
+    ctx.fillText(details, 20, h - barH + 86);
+  }
+
+  return new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), "image/jpeg", quality));
 }
