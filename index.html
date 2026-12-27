@@ -155,16 +155,16 @@
 
     /* Excel-like black-bordered table + A4 Landscape print */
     .excel-table-wrap { width: 100%; overflow-x: auto; border: 2px solid #000; border-radius: 8px; background: #fff; }
-    .excel-table { width: 100%; border-collapse: collapse; font-size: 11px; color: #0f172a; }
-    .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; }
+    .excel-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; color: #0f172a; }
+    .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; word-break: break-word; }
     .excel-table thead th { background: #14532d; color: #fff; font-weight: 800; text-align: center; }
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
-    .excel-table img { width: 58px; height: 46px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
+    .excel-table img { width: 82px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
 
     /* PDF / Slides A4 Portrait (8 photos/page, full height, centered cover) */
-    @page { size: A4 portrait; margin: 5mm; }
+    @page { size: A4 portrait; margin: 8mm; }
     .pdf-page {
-      width: 100%; max-width: 200mm; margin: 0 auto 10px;
+      width: 100%; max-width: 194mm; margin: 0 auto 10px;
       background: #fff; color: #0f172a;
       border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
@@ -175,7 +175,7 @@
       background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%);
       color: #ffffff; border: 3px solid #86efac; border-radius: 14px;
       min-height: 255mm; padding: 20px 18px;
-      justify-content: space-between; align-items: center; gap: 16px;
+      justify-content: center; align-items: center; gap: 16px;
       box-shadow: inset 0 0 0 3px rgba(255,255,255,.22);
     }
     .cover-hero {
@@ -238,37 +238,44 @@
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 
     @media print {
-      html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
+      html, body { width: 194mm !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
       body * { visibility: hidden; }
 
       body:not(.print-excel-landscape) #drawerPdfReport,
       body:not(.print-excel-landscape) #drawerPdfReport * { visibility: visible; }
-      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; }
-      body:not(.print-excel-landscape) #drawerPdfReport .sheet { max-height: none !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; border-radius: 0 !important; }
+      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; width: 100% !important; }
+      body:not(.print-excel-landscape) #drawerPdfReport .sheet { max-width: 194mm !important; width: 194mm !important; max-height: none !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; border-radius: 0 !important; }
       body:not(.print-excel-landscape) .no-print { display: none !important; }
-      body:not(.print-excel-landscape) #pdfPagesContainer { display: block !important; }
+      body:not(.print-excel-landscape) #pdfPagesContainer { display: block !important; width: 194mm !important; margin: 0 auto !important; }
       body:not(.print-excel-landscape) .pdf-page {
-        width: 200mm !important; max-width: 200mm !important; height: 286mm !important; min-height: 286mm !important; max-height: 286mm !important;
-        margin: 0 auto !important; padding: 4mm 5mm !important; border: 1.5px solid var(--green) !important;
-        border-radius: 6px !important; box-shadow: none !important; overflow: hidden !important;
+        box-sizing: border-box !important;
+        width: 194mm !important; max-width: 194mm !important; height: 280mm !important; min-height: 280mm !important; max-height: 280mm !important;
+        margin: 0 auto !important; padding: 5mm 6mm !important; border: 1.5px solid var(--green) !important;
+        border-radius: 8px !important; box-shadow: none !important; overflow: hidden !important;
+        display: flex !important; flex-direction: column !important; justify-content: space-between !important;
         page-break-after: always; break-after: page;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
-      body:not(.print-excel-landscape) .pdf-page--cover { height: 286mm !important; min-height: 286mm !important; padding: 12mm 10mm !important; }
+      body:not(.print-excel-landscape) .pdf-page--cover { justify-content: center !important; align-items: center !important; gap: 14px !important; padding: 10mm 9mm !important; }
       body:not(.print-excel-landscape) .pdf-page:last-child { page-break-after: auto; break-after: auto; }
-      body:not(.print-excel-landscape) .pdf-grid-8 { gap: 5px; }
+      body:not(.print-excel-landscape) .pdf-grid-8 { gap: 6px; }
       body:not(.print-excel-landscape) .pdf-photo-frame,
       body:not(.print-excel-landscape) .pdf-empty-frame { min-height: 0; }
       body:not(.print-excel-landscape) .pdf-info-card { margin: 3px 4px; padding: 3px 6px; }
 
-      @page landscape { size: A4 landscape; margin: 6mm; }
-      body.print-excel-landscape { page: landscape; }
+      @page landscape { size: A4 landscape; margin: 8mm; }
+      body.print-excel-landscape { page: landscape; width: auto !important; margin: 0 !important; padding: 0 !important; }
       body.print-excel-landscape #drawerReport,
       body.print-excel-landscape #drawerReport * { visibility: visible; }
-      body.print-excel-landscape #drawerReport { position: static !important; display: block !important; background: #fff !important; }
-      body.print-excel-landscape #drawerReport .sheet { max-height: none !important; overflow: visible !important; box-shadow: none !important; padding: 0 !important; }
-      body.print-excel-landscape .excel-table-wrap { overflow: visible !important; border: 2px solid #000 !important; }
-      body.print-excel-landscape .excel-table { font-size: 9.5px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body.print-excel-landscape #drawerReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
+      body.print-excel-landscape #drawerReport .sheet { max-width: 100% !important; width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
+      body.print-excel-landscape .excel-table-wrap { width: 100% !important; overflow: visible !important; border: 2px solid #000 !important; border-radius: 0 !important; }
+      body.print-excel-landscape .excel-table { width: 100% !important; table-layout: fixed !important; font-size: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body.print-excel-landscape .excel-table thead { display: table-header-group; }
+      body.print-excel-landscape .excel-table tr { break-inside: avoid; page-break-inside: avoid; }
+      body.print-excel-landscape .excel-table th,
+      body.print-excel-landscape .excel-table td { padding: 6px 7px; }
+      body.print-excel-landscape .excel-table img { width: 135px; height: 82px; border-radius: 3px; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -984,9 +991,11 @@
       releaseTrackedUrls(); const rows = (await dbAll()).sort((a, b) => a.timestamp - b.timestamp), cfg = getReportCfg(), stats = computeLiveReportStats(rows);
       $("reportSummaryView").innerHTML = `<div class="report-banner">${cfg.title}</div><table class="summary-table"><tr><td>Préparé par</td><td><strong>${cfg.preparedBy}</strong></td></tr><tr><td>Période</td><td>${stats.periodText}</td></tr><tr><td>Rapport généré</td><td>${stats.generatedAt}</td></tr><tr><td>Total</td><td><strong>${stats.totalPhotos} photos</strong> • <strong>${stats.placesCount} lieux</strong></td></tr>${stats.byTopic.map(([t, n]) => `<tr><td>${t}</td><td>${n} photos</td><td>-</td></tr>`).join("")}</table>`;
       const activeCols = cfg.columns.filter((c) => c.enabled);
+      const colWidths = { photo: "18%", date: "11%", time: "10%", address: "25%", lat: "9%", lon: "9%", actionFr: "11%", tags: "17%" };
       $("reportPhotosView").innerHTML = `
         <div class="excel-table-wrap">
           <table class="excel-table">
+            <colgroup>${activeCols.map((c) => `<col style="width:${colWidths[c.key] || "12%"};" />`).join("")}</colgroup>
             <thead><tr>${activeCols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead>
             <tbody>
               ${rows.map((r) => `
