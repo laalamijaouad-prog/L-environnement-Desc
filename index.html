@@ -102,7 +102,7 @@
     .map-box {
       width: 124px; height: 98px; border-radius: 8px; overflow: hidden;
       border: 2px solid rgba(255,255,255,.96); background: #1e293b; position: relative;
-      box-shadow: 0 6px 18px rgba(0,0,0,.48);
+      box-shadow: 0 6px 18px rgba(0,0,0,.48); pointer-events: auto; cursor: pointer;
     }
     .map-tiles { position: absolute; inset: 0; width: 100%; height: 100%; }
     .map-tiles img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -303,13 +303,13 @@
             <div class="date-sub" id="stampDate">-- --- ----<br/>---</div>
           </div>
           <div class="meta-lines">
-            <div id="stampAddr">Alwfak 30, Casablanca 20250</div>
+            <div id="stampAddr">Casablanca 20250</div>
             <div id="stampCoords">Coordonnée: 33.596610°N, 7.538031°W</div>
             <div id="stampService">Service de l'environnement</div>
             <div class="action-tag" id="stampAction"></div>
           </div>
         </div>
-        <div class="map-box" id="mapBox">
+        <div class="map-box" id="mapBox" title="Cliquer pour choisir le point sur la carte">
           <div class="map-tiles" id="mapTilesGrid"></div>
           <div class="map-vignette"></div>
           <div class="map-roads-tag" id="mapZoneLabel">Casablanca</div>
@@ -346,7 +346,7 @@
         <button class="icon-btn" id="btnRetakePhoto" type="button">Retake</button>
       </div>
       <div style="background:#050505;border-radius:12px;overflow:hidden;border:1px solid var(--line);">
-        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:32dvh;object-fit:contain;display:block;" />
+        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:30dvh;object-fit:contain;display:block;" />
       </div>
       <label style="font-size:12px;font-weight:700;">Anomalie / Titre détecté
         <select id="reviewTopicSelect">
@@ -373,8 +373,8 @@
         </select>
       </label>
       <input id="reviewActionInput" placeholder="Personnaliser l'instruction (optionnel)" />
-      <label style="font-size:12px;font-weight:700;">Adresse / Localisation (modifiable)
-        <input id="reviewAddressInput" placeholder="Ex: Bd Al Wahda, Hay Mohammadi" />
+      <label style="font-size:12px;font-weight:700;">Adresse / Boulevard exact (modifiable)
+        <input id="reviewAddressInput" placeholder="Ex: Bd Chaux de ciment" />
       </label>
       <div id="quickAddrPrefixes" style="display:flex;flex-wrap:wrap;gap:6px;">
         <button type="button" class="icon-btn" data-addr-prefix="Bd ">+ Bd</button>
@@ -383,21 +383,22 @@
         <button type="button" class="icon-btn" data-addr-prefix="En face ">+ En face</button>
       </div>
       <div id="nearbyPlacesBox" style="display:none;gap:6px;flex-direction:column;">
-        <small style="font-weight:700;color:#475569;">Suggestions proches (≤50m)</small>
+        <small style="font-weight:700;color:#475569;">Suggestions proches (≤5m)</small>
         <div id="nearbyPlacesChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
       </div>
 
       <div id="gpsExactBox" style="display:grid;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
           <strong style="font-size:12px;">GPS (Y / X)</strong>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="icon-btn" id="btnOpenNearbyDrawer">📍 Adresses ≤50m</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="icon-btn" id="btnOpenMapPicker">🗺️ Carte</button>
+            <button type="button" class="icon-btn" id="btnOpenNearbyDrawer">📍 ≤5m</button>
             <button type="button" class="icon-btn" id="btnRefreshExactGps">↻ GPS</button>
           </div>
         </div>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <input id="reviewLatInput" placeholder="Latitude (Y) ex: 33.598339" />
-          <input id="reviewLonInput" placeholder="Longitude (X) ex: -7.535302" />
+          <input id="reviewLatInput" placeholder="Latitude (Y) ex: 33.598320" />
+          <input id="reviewLonInput" placeholder="Longitude (X) ex: -7.535311" />
         </div>
         <small id="gpsAccuracyLabel" style="color:var(--muted);font-size:11px;">Précision: --</small>
       </div>
@@ -422,11 +423,48 @@
     </div>
   </div>
 
+  <div class="drawer" id="drawerMapPicker">
+    <div class="sheet" style="max-height:92dvh;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong>Point exact sur la carte</strong>
+          <div id="pickerCoordsText" style="font-size:11px;color:var(--muted);">--</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="icon-btn" id="btnPickerToGps" type="button">◎ GPS</button>
+          <button class="icon-btn" id="closeDrawerMapPicker" type="button">✕</button>
+        </div>
+      </div>
+
+      <div id="pickerCanvasWrap" style="position:relative;width:100%;height:270px;border-radius:14px;overflow:hidden;border:2px solid var(--green);background:#0f172a;touch-action:none;cursor:crosshair;">
+        <img id="pickerMapImg" alt="Carte satellite" style="width:100%;height:100%;object-fit:cover;display:block;" />
+        <div id="pickerPin" style="position:absolute;left:50%;top:48%;width:22px;height:22px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.35),0 3px 10px rgba(0,0,0,.65);transform:translate(-50%,-50%);pointer-events:none;"></div>
+      </div>
+
+      <input id="pickerAddressInput" placeholder="Adresse exacte du point..." />
+
+      <div id="pickerControlsBox" style="display:grid;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <label class="icon-btn"><input type="checkbox" id="chkSyncDateTime" checked style="width:auto;" /> Date &amp; Heure</label>
+          <label class="icon-btn"><input type="checkbox" id="chkSyncCoords" checked style="width:auto;" /> X, Y GPS</label>
+          <label class="icon-btn"><input type="checkbox" id="chkSyncAddress" checked style="width:auto;" /> Adresse</label>
+          <label class="icon-btn"><input type="checkbox" id="chkSyncMapPin" checked style="width:auto;" /> Pin Carte</label>
+        </div>
+        <div id="pickerLiveMeta" style="font-size:11.5px;color:var(--ink);font-weight:700;"></div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-dark" id="btnPickerFetchAddr" type="button">↻ Adresse exacte</button>
+        <button class="btn-green" id="btnApplyMapPicker" type="button">Valider X, Y &amp; Adresse</button>
+      </div>
+    </div>
+  </div>
+
   <div class="drawer" id="drawerNearbyAddress">
     <div class="sheet" style="max-height:85dvh;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <div>
-          <strong>Adresse (≤ 50m)</strong>
+          <strong>Adresse (≤ 5m)</strong>
           <div id="nearbyAccText" style="font-size:11px;color:var(--muted);">Précis jusqu'à --</div>
         </div>
         <div style="display:flex;gap:6px;">
@@ -540,7 +578,7 @@
   <script type="module">
     const DB_NAME = "desc_environnement_db", DB_VERSION = 1, STORE_NAME = "inspections";
     const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1";
-    const NEARBY_RADIUS_M = 50;
+    const NEARBY_RADIUS_M = 5;
 
     const DEFAULT_COLUMNS = [
       { key: "photo", label: "Photo", enabled: true }, { key: "date", label: "Date", enabled: true },
@@ -564,7 +602,7 @@
     const defaults = {
       badge: "DESC", tpl: "classic", topic: "Désherbage", stage: "",
       service: "Service de l'environnement", actionFr: TOPIC_TO_ACTION["Désherbage"],
-      address: "Alwfak 30, Casablanca 20250", coords: "33.596610°N, 7.538031°W",
+      address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W",
       autoSave: true, mapDataUrl: localStorage.getItem("desc_map_dataurl") || "",
     };
 
@@ -575,7 +613,13 @@
     };
 
     let camStream = null;
+    let geoWatchId = null;
+    let lastMapFetchKey = "";
+    let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let cachedNearbyItems = [];
+    let pickerCenter = { lat: 33.598320, lon: -7.535311 };
+    const pickerZoom = 18;
+
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
 
@@ -641,6 +685,12 @@
       return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
 
+    function cleanStreetName(raw) {
+      const s = (raw || "").trim();
+      if (!s || /arrondissement|préfecture|commune/i.test(s)) return "";
+      return s;
+    }
+
     function updateClock() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
@@ -701,17 +751,23 @@
       return c.toDataURL("image/jpeg", 0.9);
     }
 
-    function cleanStreetName(raw) {
-      const s = (raw || "").trim();
-      if (!s || /arrondissement|préfecture|commune/i.test(s)) return "";
-      return s;
+    async function reverseGeocodeExact(lat, lon) {
+      try {
+        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=19&addressdetails=1`, { headers: { Accept: "application/json" } });
+        if (!r.ok) return "";
+        const d = await r.json(), a = d.address || {};
+        const road = cleanStreetName(a.road || a.pedestrian || a.residential || a.footway);
+        const house = (a.house_number || "").trim();
+        const area = cleanStreetName(a.neighbourhood || a.suburb || a.city);
+        return [house && road ? `${road} ${house}` : road, area].filter(Boolean).join(", ") || (d.display_name || "").split(",").slice(0, 2).join(",").trim();
+      } catch { return ""; }
     }
 
-    async function fetchNearby50m(lat, lon) {
+    async function fetchNearby5m(lat, lon) {
       if (lat == null || lon == null) return [];
       const out = [], seen = new Set();
       try {
-        const query = `[out:json][timeout:7];(node(around:${NEARBY_RADIUS_M},${lat},${lon})["name"];way(around:${NEARBY_RADIUS_M},${lat},${lon})["name"]["highway"];);out center 25;`;
+        const query = `[out:json][timeout:6];(node(around:${NEARBY_RADIUS_M},${lat},${lon})["name"];way(around:${NEARBY_RADIUS_M},${lat},${lon})["name"]["highway"];);out center 15;`;
         const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: query });
         if (res.ok) {
           const data = await res.json();
@@ -722,7 +778,7 @@
             if (typeof pLat !== "number" || typeof pLon !== "number") continue;
             const dist = distanceMeters(lat, lon, pLat, pLon);
             if (dist > NEARBY_RADIUS_M) continue;
-            const sub = tags.amenity || tags.shop || tags.healthcare || (tags.highway ? "Rue" : "Casablanca");
+            const sub = tags.amenity || tags.shop || (tags.highway ? "Rue" : "Casablanca");
             const key = `${name.toLowerCase()}|${sub}`;
             if (seen.has(key)) continue;
             seen.add(key);
@@ -731,7 +787,7 @@
         }
       } catch {}
       out.sort((a, b) => a.dist - b.dist);
-      return out.slice(0, 15);
+      return out.slice(0, 12);
     }
 
     async function fetchLiveGeo() {
@@ -740,23 +796,48 @@
         navigator.geolocation.getCurrentPosition(async (pos) => {
           const { latitude: lat, longitude: lon, accuracy } = pos.coords;
           const coords = formatCoordsLabel(lat, lon);
-          let address = state.address;
-          try {
-            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`, { headers: { Accept: "application/json" } });
-            if (r.ok) {
-              const d = await r.json(), a = d.address || {};
-              const road = cleanStreetName(a.road || a.pedestrian || a.residential);
-              const area = cleanStreetName(a.neighbourhood || a.suburb || a.city);
-              const line = [road, area].filter(Boolean).join(", ");
-              if (line) address = line;
-            }
-          } catch {}
-          const suggestions = await fetchNearby50m(lat, lon);
+          const address = (await reverseGeocodeExact(lat, lon)) || state.address;
+          const suggestions = await fetchNearby5m(lat, lon);
           cachedNearbyItems = suggestions;
+          liveGeoCache = { lat, lon, accuracy, address, coords };
           $("mapZoneLabel").textContent = (address.split(",")[0] || "Casablanca").trim();
           resolve({ coords, address, lat, lon, accuracy, suggestions });
         }, () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, accuracy: null, suggestions: [] }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
       });
+    }
+
+    function startLiveGeoWatcher() {
+      if (!("geolocation" in navigator)) return;
+      if (geoWatchId !== null) navigator.geolocation.clearWatch(geoWatchId);
+      geoWatchId = navigator.geolocation.watchPosition(
+        async (pos) => {
+          const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+          const coords = formatCoordsLabel(lat, lon);
+          liveGeoCache.lat = lat; liveGeoCache.lon = lon; liveGeoCache.accuracy = accuracy; liveGeoCache.coords = coords;
+          state.coords = coords; state.lastGeoAccuracy = accuracy;
+          $("stampCoords").textContent = `Coordonnée: ${coords}`;
+
+          const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+          if (key !== lastMapFetchKey) {
+            lastMapFetchKey = key;
+            const addr = await reverseGeocodeExact(lat, lon);
+            if (addr) {
+              state.address = addr; liveGeoCache.address = addr;
+              $("stampAddr").textContent = addr;
+              $("mapZoneLabel").textContent = (addr.split(",")[0] || "Casablanca").trim();
+            }
+            const mapUrl = await buildSatelliteComposite(lat, lon, pickerZoom);
+            if (mapUrl) {
+              state.mapDataUrl = mapUrl;
+              localStorage.setItem("desc_map_dataurl", mapUrl);
+              $("mapTilesGrid").innerHTML = `<img src="${mapUrl}" alt="Satellite" />`;
+            }
+            persistPrefs();
+          }
+        },
+        () => {},
+        { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 }
+      );
     }
 
     async function extractExifGps(file) {
@@ -828,14 +909,6 @@
       let out = text; while (out.length > 1 && ctx.measureText(`${out}…`).width > maxWidth) out = out.slice(0, -1); return `${out}…`;
     }
     function drawRoundedRect(ctx, x, y, w, h, r) { const rad = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); }
-    function formatStreetAddress(raw) {
-      const clean = (raw || "").trim();
-      if (!clean) return "";
-      if (/^(bd|boulevard|rue|av|avenue|quartier|hay|angle|en face|café)\b/i.test(clean)) return clean;
-      const parts = clean.split(",").map((s) => s.trim()).filter(Boolean), first = parts[0] || clean, second = parts[1] || "";
-      if (/^(bd|boulevard|rue|av|avenue|quartier|hay)\b/i.test(first)) return second && !/casablanca/i.test(second) ? `${first} — ${second}` : first;
-      return second && !/casablanca/i.test(second) ? `Rue ${first} — ${second}` : `Rue ${first}`;
-    }
     function formatPdfPlaceLabel(rawAddress) {
       const clean = (rawAddress || "").trim();
       if (!clean) return "Adresse non spécifiée";
@@ -890,7 +963,7 @@
       const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = "";
       if (suggestions && suggestions.length) {
         box.style.display = "flex";
-        suggestions.slice(0, 6).forEach((item) => {
+        suggestions.slice(0, 5).forEach((item) => {
           const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`;
           btn.onclick = () => { $("reviewAddressInput").value = item.value; $("reviewAddressInput").focus(); };
           chips.appendChild(btn);
@@ -904,29 +977,122 @@
       const rawCanvas = document.createElement("canvas"); rawCanvas.width = vw; rawCanvas.height = vh; rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
       const rawDataUrl = rawCanvas.toDataURL("image/jpeg", 0.95), frameImg = new Image(); frameImg.src = rawDataUrl; await frameImg.decode();
       playShutterSound(); if (navigator.vibrate) navigator.vibrate(25);
+
       const detectedTopic = analyzePhotoTopic(frameImg), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
       state.topic = detectedTopic; $("reviewTopicSelect").value = detectedTopic; syncActionControls(autoAction);
-      const geo = await fetchLiveGeo();
-      state.coords = geo.coords; state.address = geo.address; state.lastGeoAccuracy = geo.accuracy;
-      const formattedAddr = formatStreetAddress(geo.address) || geo.address;
-      $("reviewAddressInput").value = formattedAddr;
-      renderNearbyChips(geo.suggestions);
 
-      const parsed = toSignedCoords(state.coords, geo.lat, geo.lon);
-      $("reviewLatInput").value = parsed.lat != null ? parsed.lat.toFixed(6) : "";
-      $("reviewLonInput").value = parsed.lon != null ? parsed.lon.toFixed(6) : "";
-      $("gpsAccuracyLabel").textContent = geo.accuracy ? `Précis jusqu'à ${Math.round(geo.accuracy)}m · ${state.coords}` : `Coordonnée: ${state.coords}`;
+      const cached = liveGeoCache;
+      const lat = cached.lat, lon = cached.lon, acc = cached.accuracy;
+      const coords = cached.coords || state.coords;
+      const addr = cached.address || state.address;
+      state.coords = coords; state.address = addr; state.lastGeoAccuracy = acc;
+
+      $("reviewAddressInput").value = addr;
+      $("reviewLatInput").value = lat != null ? lat.toFixed(6) : "";
+      $("reviewLonInput").value = lon != null ? lon.toFixed(6) : "";
+      $("gpsAccuracyLabel").textContent = acc ? `Précis jusqu'à ${Math.round(acc)}m · ${coords}` : `Coordonnée: ${coords}`;
       document.querySelectorAll(".extra-chk").forEach((c) => { c.checked = false; });
       $("reviewExtraNoteInput").value = "";
 
-      const liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
+      const liveMapUrl = state.mapDataUrl || (lat != null && lon != null ? await buildSatelliteComposite(lat, lon, pickerZoom) : "");
       if (liveMapUrl) { state.mapDataUrl = liveMapUrl; localStorage.setItem("desc_map_dataurl", liveMapUrl); }
       persistPrefs(); syncStampUI();
-      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, formattedAddr, state.coords);
+
+      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, addr, coords);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords, lat: geo.lat, lon: geo.lon, extras: "", photoBlob: stamped };
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "", photoBlob: stamped };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
+
+      fetchLiveGeo().then((geo) => {
+        if (!state.pendingCapture) return;
+        renderNearbyChips(geo.suggestions);
+        if (geo.lat != null && geo.lon != null) {
+          state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords;
+          $("reviewLatInput").value = geo.lat.toFixed(6); $("reviewLonInput").value = geo.lon.toFixed(6);
+          if (geo.address) { state.pendingCapture.address = geo.address; $("reviewAddressInput").value = geo.address; }
+        }
+      });
     }
+
+    // Map Picker (click on map)
+    function pixelOffsetToLatLon(lat, lon, z, dxPx, dyPx) {
+      const tilePx = 256, scale = tilePx * Math.pow(2, z);
+      const worldX = ((lon + 180) / 360) * scale;
+      const sinLat = Math.sin((lat * Math.PI) / 180);
+      const worldY = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * scale;
+      const newX = worldX + dxPx, newY = worldY + dyPx;
+      const newLon = (newX / scale) * 360 - 180;
+      const n = Math.PI - (2 * Math.PI * newY) / scale;
+      const newLat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
+      return { lat: newLat, lon: newLon };
+    }
+
+    function updatePickerLiveMeta(lat, lon, addr) {
+      const now = new Date();
+      $("pickerCoordsText").textContent = formatCoordsLabel(lat, lon);
+      $("pickerLiveMeta").textContent = `${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · ${addr || state.address}`;
+    }
+
+    async function refreshPickerMap(lat, lon) {
+      pickerCenter = { lat, lon };
+      $("pickerPin").style.left = "50%"; $("pickerPin").style.top = "48%";
+      const addr = (await reverseGeocodeExact(lat, lon)) || $("pickerAddressInput").value || state.address;
+      if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
+      updatePickerLiveMeta(lat, lon, addr);
+      const url = await buildSatelliteComposite(lat, lon, pickerZoom, 560, 420);
+      if (url) $("pickerMapImg").src = url;
+    }
+
+    async function openMapPickerFromCurrent() {
+      const latNum = Number($("reviewLatInput").value), lonNum = Number($("reviewLonInput").value);
+      const fb = toSignedCoords(state.coords, liveGeoCache.lat, liveGeoCache.lon);
+      const lat = Number.isFinite(latNum) && $("reviewLatInput").value.trim() !== "" ? latNum : (fb.lat ?? 33.598320);
+      const lon = Number.isFinite(lonNum) && $("reviewLonInput").value.trim() !== "" ? lonNum : (fb.lon ?? -7.535311);
+      $("pickerAddressInput").value = $("reviewAddressInput").value || state.address;
+      $("drawerMapPicker").classList.add("open");
+      await refreshPickerMap(lat, lon);
+    }
+
+    $("btnOpenMapPicker").addEventListener("click", openMapPickerFromCurrent);
+    $("mapBox").addEventListener("click", openMapPickerFromCurrent);
+
+    $("pickerCanvasWrap").addEventListener("click", async (e) => {
+      const rect = $("pickerCanvasWrap").getBoundingClientRect();
+      const clickX = e.clientX - rect.left, clickY = e.clientY - rect.top;
+      const next = pixelOffsetToLatLon(pickerCenter.lat, pickerCenter.lon, pickerZoom, clickX - rect.width * 0.5, clickY - rect.height * 0.48);
+      pickerCenter = next;
+      if ($("chkSyncMapPin").checked) { $("pickerPin").style.left = `${clickX}px`; $("pickerPin").style.top = `${clickY}px`; }
+      const addr = (await reverseGeocodeExact(next.lat, next.lon)) || $("pickerAddressInput").value || state.address;
+      if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
+      if ($("chkSyncCoords").checked) { $("reviewLatInput").value = next.lat.toFixed(6); $("reviewLonInput").value = next.lon.toFixed(6); }
+      updatePickerLiveMeta(next.lat, next.lon, addr);
+    });
+
+    $("btnPickerFetchAddr").addEventListener("click", async () => {
+      const addr = await reverseGeocodeExact(pickerCenter.lat, pickerCenter.lon);
+      if (addr) { $("pickerAddressInput").value = addr; updatePickerLiveMeta(pickerCenter.lat, pickerCenter.lon, addr); toast("تم تحديث العنوان"); }
+    });
+
+    $("btnPickerToGps").addEventListener("click", async () => {
+      const geo = await fetchLiveGeo();
+      if (geo.lat != null && geo.lon != null) { await refreshPickerMap(geo.lat, geo.lon); if (geo.address) $("pickerAddressInput").value = geo.address; }
+    });
+
+    $("btnApplyMapPicker").addEventListener("click", async () => {
+      const { lat, lon } = pickerCenter, label = formatCoordsLabel(lat, lon), addr = ($("pickerAddressInput").value || state.address).trim();
+      if ($("chkSyncCoords").checked) { $("reviewLatInput").value = lat.toFixed(6); $("reviewLonInput").value = lon.toFixed(6); state.coords = label; $("stampCoords").textContent = `Coordonnée: ${label}`; }
+      if ($("chkSyncAddress").checked) { $("reviewAddressInput").value = addr; state.address = addr; $("stampAddr").textContent = addr; }
+      const newMapUrl = await buildSatelliteComposite(lat, lon, pickerZoom);
+      if (newMapUrl) { state.mapDataUrl = newMapUrl; localStorage.setItem("desc_map_dataurl", newMapUrl); $("mapTilesGrid").innerHTML = `<img src="${newMapUrl}" alt="Satellite" />`; }
+      if (state.pendingCapture) {
+        if ($("chkSyncDateTime").checked) state.pendingCapture.timestamp = Date.now();
+        if ($("chkSyncCoords").checked) { state.pendingCapture.lat = lat; state.pendingCapture.lon = lon; state.pendingCapture.coords = label; }
+        if ($("chkSyncAddress").checked) state.pendingCapture.address = addr;
+        state.pendingCapture.liveMapUrl = newMapUrl;
+      }
+      persistPrefs(); $("drawerMapPicker").classList.remove("open"); toast("تم تثبيت X, Y والعنوان");
+    });
+    $("closeDrawerMapPicker").addEventListener("click", () => $("drawerMapPicker").classList.remove("open"));
 
     $("reviewActionSelect").addEventListener("change", () => { $("reviewActionInput").value = $("reviewActionSelect").value; });
     $("reviewTopicSelect").addEventListener("change", () => { syncActionControls(TOPIC_TO_ACTION[$("reviewTopicSelect").value] ?? ""); });
@@ -936,14 +1102,14 @@
       $("gpsAccuracyLabel").textContent = "Recherche GPS...";
       const geo = await fetchLiveGeo();
       if (geo.lat != null && geo.lon != null) {
-        $("reviewLatInput").value = geo.lat.toFixed(6);
-        $("reviewLonInput").value = geo.lon.toFixed(6);
+        $("reviewLatInput").value = geo.lat.toFixed(6); $("reviewLonInput").value = geo.lon.toFixed(6);
+        if (geo.address) $("reviewAddressInput").value = geo.address;
         state.coords = geo.coords; state.lastGeoAccuracy = geo.accuracy;
         $("gpsAccuracyLabel").textContent = geo.accuracy ? `Précis jusqu'à ${Math.round(geo.accuracy)}m · ${geo.coords}` : geo.coords;
         renderNearbyChips(geo.suggestions);
         if (state.pendingCapture) {
           state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords;
-          state.pendingCapture.liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
+          state.pendingCapture.liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, pickerZoom);
         }
       } else { $("gpsAccuracyLabel").textContent = "GPS indisponible — saisie manuelle Y/X"; }
     });
@@ -951,7 +1117,7 @@
     function renderNearbyPlacesList(filterText = "") {
       const q = filterText.trim().toLowerCase(), listEl = $("nearbyPlacesList");
       const filtered = q ? cachedNearbyItems.filter((x) => x.title.toLowerCase().includes(q) || x.subtitle.toLowerCase().includes(q)) : cachedNearbyItems;
-      if (!filtered.length) return (listEl.innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12px;">ما كاين حتى اقتراح في 50m.</div>`);
+      if (!filtered.length) return (listEl.innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12px;">Aucun repère à 5m — point exact GPS.</div>`);
       listEl.innerHTML = filtered.map((item, idx) => `<button type="button" class="col-row" data-nearby-idx="${idx}" style="text-align:left;width:100%;"><span><strong>${item.title}</strong><br/><small style="color:var(--muted);">${item.subtitle}</small></span><span style="font-size:11px;font-weight:800;color:var(--green);">Choisir</span></button>`).join("");
       listEl.querySelectorAll("[data-nearby-idx]").forEach((btn) => btn.addEventListener("click", () => {
         const chosen = filtered[Number(btn.dataset.nearbyIdx)]; if (!chosen) return;
@@ -961,10 +1127,10 @@
     }
 
     async function loadNearbyPlacesModal(lat, lon, accuracy) {
-      $("nearbyAccText").textContent = accuracy ? `Précis jusqu'à ${Math.round(accuracy)}m · ≤50m` : "≤50m";
+      $("nearbyAccText").textContent = accuracy ? `Précis jusqu'à ${Math.round(accuracy)}m · ≤5m` : "≤5m";
       if (lat == null || lon == null) return ($("nearbyPlacesList").innerHTML = `<div style="padding:10px;color:#b91c1c;font-size:12px;">GPS غير متوفر.</div>`);
-      $("nearbyPlacesList").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12px;">Recherche ≤50m...</div>`;
-      cachedNearbyItems = await fetchNearby50m(lat, lon);
+      $("nearbyPlacesList").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12px;">Recherche ≤5m...</div>`;
+      cachedNearbyItems = await fetchNearby5m(lat, lon);
       renderNearbyPlacesList($("nearbySearchInput").value);
     }
 
@@ -1017,11 +1183,11 @@
         if (lat != null && lon != null) coords = formatCoordsLabel(lat, lon);
         const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
         const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
-        const formattedAddr = formatStreetAddress(state.address) || state.address;
-        const mapUrl = (lat != null && lon != null) ? await buildSatelliteComposite(lat, lon, 18) : state.mapDataUrl;
-        const stamped = await stampPhoto(imgEl, capturedAt, mapUrl, autoAction, formattedAddr, coords);
+        const addr = (lat != null && lon != null ? await reverseGeocodeExact(lat, lon) : "") || state.address;
+        const mapUrl = (lat != null && lon != null) ? await buildSatelliteComposite(lat, lon, pickerZoom) : state.mapDataUrl;
+        const stamped = await stampPhoto(imgEl, capturedAt, mapUrl, autoAction, addr, coords);
         URL.revokeObjectURL(imgUrl);
-        await dbAdd({ timestamp: capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
+        await dbAdd({ timestamp: capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
         await refreshCount(); toast("تمت إضافة الصورة من الغالوري للرابور");
         if ($("drawerPdfReport").classList.contains("open")) renderPdfReport();
       } catch { toast("تعذر قراءة الصورة من الغالوري"); }
@@ -1264,6 +1430,7 @@
     syncStampUI();
     refreshCount();
     startLiveCamera();
+    startLiveGeoWatcher();
   </script>
 </body>
 </html>
