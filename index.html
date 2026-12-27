@@ -6,6 +6,8 @@
   <title>DESC — Caméra &amp; Rapport Terrain</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#14532d" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
@@ -142,6 +144,12 @@
     .btn-dark { background: #0f172a; color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-blue { background: var(--blue); color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+
+    .map-ctl-btn {
+      background: rgba(255,255,255,.94); color: #0f172a; border: 1px solid #cbd5e1;
+      border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+    }
+    .map-ctl-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
 
     .date-group-title { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 12.5px; padding: 8px 0 4px; border-bottom: 1px solid var(--line); }
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
@@ -430,20 +438,31 @@
 
   <div class="drawer" id="drawerMapPicker">
     <div class="sheet" style="max-height:92dvh;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
         <div>
           <strong>Point exact sur la carte</strong>
           <div id="pickerCoordsText" style="font-size:11px;color:var(--muted);">--</div>
         </div>
         <div style="display:flex;gap:6px;">
           <button class="icon-btn" id="btnPickerToGps" type="button">◎ GPS</button>
+          <button class="icon-btn" id="btnPickerOpenExternal" type="button">Maps ↗</button>
           <button class="icon-btn" id="closeDrawerMapPicker" type="button">✕</button>
         </div>
       </div>
 
-      <div id="pickerCanvasWrap" style="position:relative;width:100%;height:270px;border-radius:14px;overflow:hidden;border:2px solid var(--green);background:#0f172a;touch-action:none;cursor:crosshair;">
-        <img id="pickerMapImg" alt="Carte satellite" style="width:100%;height:100%;object-fit:cover;display:block;" />
-        <div id="pickerPin" style="position:absolute;left:50%;top:48%;width:22px;height:22px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.35),0 3px 10px rgba(0,0,0,.65);transform:translate(-50%,-50%);pointer-events:none;"></div>
+      <div style="display:flex;gap:6px;">
+        <input id="pickerSearchInput" placeholder="Rechercher rue, quartier, Casablanca..." style="flex:1;" />
+        <button class="icon-btn" id="btnPickerSearch" type="button">🔍</button>
+      </div>
+
+      <div style="position:relative;width:100%;height:290px;border-radius:14px;overflow:hidden;border:2px solid var(--green);background:#0f172a;">
+        <div id="leafletPickerMap" style="width:100%;height:100%;"></div>
+        <div style="position:absolute;top:10px;right:10px;z-index:500;display:flex;flex-direction:column;gap:5px;">
+          <button type="button" class="map-ctl-btn" id="btnPickerZoomIn">+</button>
+          <button type="button" class="map-ctl-btn" id="btnPickerZoomOut">−</button>
+          <button type="button" class="map-ctl-btn active" id="btnLayerSat">Sat</button>
+          <button type="button" class="map-ctl-btn" id="btnLayerPlan">Plan</button>
+        </div>
       </div>
 
       <input id="pickerAddressInput" placeholder="Adresse exacte du point..." />
@@ -625,6 +644,7 @@
     let cachedNearbyItems = [];
     let pickerCenter = { lat: 33.598320, lon: -7.535311 };
     const pickerZoom = 18;
+    let leafletMap = null, leafletMarker = null, satLayer = null, planLayer = null;
 
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
@@ -1020,7 +1040,6 @@
       });
     }
 
-    // WhatsApp SOS + Google Maps link
     function buildGoogleMapsUrl(lat, lon, addressText, coordsText) {
       if (typeof lat === "number" && Number.isFinite(lat) && typeof lon === "number" && Number.isFinite(lon)) {
         return `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
@@ -1121,33 +1140,57 @@
       await shareRecordToWhatsApp(chosen[0]);
     });
 
-    // Map Picker (click on map)
-    function pixelOffsetToLatLon(lat, lon, z, dxPx, dyPx) {
-      const tilePx = 256, scale = tilePx * Math.pow(2, z);
-      const worldX = ((lon + 180) / 360) * scale;
-      const sinLat = Math.sin((lat * Math.PI) / 180);
-      const worldY = (0.5 - Math.log((1 + sinLat) / (1 - sinLat)) / (4 * Math.PI)) * scale;
-      const newX = worldX + dxPx, newY = worldY + dyPx;
-      const newLon = (newX / scale) * 360 - 180;
-      const n = Math.PI - (2 * Math.PI * newY) / scale;
-      const newLat = (180 / Math.PI) * Math.atan(0.5 * (Math.exp(n) - Math.exp(-n)));
-      return { lat: newLat, lon: newLon };
-    }
-
     function updatePickerLiveMeta(lat, lon, addr) {
       const now = new Date();
       $("pickerCoordsText").textContent = formatCoordsLabel(lat, lon);
       $("pickerLiveMeta").textContent = `${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · ${addr || state.address}`;
     }
 
+    function initLeafletPicker(lat, lon) {
+      if (typeof L === "undefined") return false;
+      if (!leafletMap) {
+        leafletMap = L.map("leafletPickerMap", { zoomControl: false, attributionControl: false }).setView([lat, lon], pickerZoom);
+        satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20 });
+        planLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
+        satLayer.addTo(leafletMap);
+
+        const pinIcon = L.divIcon({
+          className: "",
+          html: `<div style="width:22px;height:22px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.35),0 3px 10px rgba(0,0,0,.65);transform:translate(-50%,-50%);"></div>`,
+          iconSize: [0, 0]
+        });
+        leafletMarker = L.marker([lat, lon], { draggable: true, icon: pinIcon }).addTo(leafletMap);
+
+        const syncFromLatLng = async (ll) => {
+          pickerCenter = { lat: ll.lat, lon: ll.lng };
+          const addr = (await reverseGeocodeExact(ll.lat, ll.lng)) || $("pickerAddressInput").value || state.address;
+          if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
+          if ($("chkSyncCoords").checked) {
+            $("reviewLatInput").value = ll.lat.toFixed(6);
+            $("reviewLonInput").value = ll.lng.toFixed(6);
+          }
+          updatePickerLiveMeta(ll.lat, ll.lng, addr);
+        };
+
+        leafletMap.on("click", async (e) => {
+          if ($("chkSyncMapPin").checked) leafletMarker.setLatLng(e.latlng);
+          await syncFromLatLng(e.latlng);
+        });
+        leafletMarker.on("dragend", async () => syncFromLatLng(leafletMarker.getLatLng()));
+      } else {
+        leafletMap.setView([lat, lon], pickerZoom);
+        leafletMarker.setLatLng([lat, lon]);
+      }
+      setTimeout(() => leafletMap.invalidateSize(), 120);
+      return true;
+    }
+
     async function refreshPickerMap(lat, lon) {
       pickerCenter = { lat, lon };
-      $("pickerPin").style.left = "50%"; $("pickerPin").style.top = "48%";
       const addr = (await reverseGeocodeExact(lat, lon)) || $("pickerAddressInput").value || state.address;
       if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
       updatePickerLiveMeta(lat, lon, addr);
-      const url = await buildSatelliteComposite(lat, lon, pickerZoom, 560, 420);
-      if (url) $("pickerMapImg").src = url;
+      initLeafletPicker(lat, lon);
     }
 
     async function openMapPickerFromCurrent() {
@@ -1163,17 +1206,37 @@
     $("btnOpenMapPicker").addEventListener("click", openMapPickerFromCurrent);
     $("mapBox").addEventListener("click", openMapPickerFromCurrent);
 
-    $("pickerCanvasWrap").addEventListener("click", async (e) => {
-      const rect = $("pickerCanvasWrap").getBoundingClientRect();
-      const clickX = e.clientX - rect.left, clickY = e.clientY - rect.top;
-      const next = pixelOffsetToLatLon(pickerCenter.lat, pickerCenter.lon, pickerZoom, clickX - rect.width * 0.5, clickY - rect.height * 0.48);
-      pickerCenter = next;
-      if ($("chkSyncMapPin").checked) { $("pickerPin").style.left = `${clickX}px`; $("pickerPin").style.top = `${clickY}px`; }
-      const addr = (await reverseGeocodeExact(next.lat, next.lon)) || $("pickerAddressInput").value || state.address;
-      if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
-      if ($("chkSyncCoords").checked) { $("reviewLatInput").value = next.lat.toFixed(6); $("reviewLonInput").value = next.lon.toFixed(6); }
-      updatePickerLiveMeta(next.lat, next.lon, addr);
+    $("btnPickerZoomIn").addEventListener("click", () => leafletMap?.zoomIn());
+    $("btnPickerZoomOut").addEventListener("click", () => leafletMap?.zoomOut());
+    $("btnLayerSat").addEventListener("click", () => {
+      if (!leafletMap) return;
+      leafletMap.removeLayer(planLayer); satLayer.addTo(leafletMap);
+      $("btnLayerSat").classList.add("active"); $("btnLayerPlan").classList.remove("active");
     });
+    $("btnLayerPlan").addEventListener("click", () => {
+      if (!leafletMap) return;
+      leafletMap.removeLayer(satLayer); planLayer.addTo(leafletMap);
+      $("btnLayerPlan").classList.add("active"); $("btnLayerSat").classList.remove("active");
+    });
+    $("btnPickerOpenExternal").addEventListener("click", () => {
+      const url = buildGoogleMapsUrl(pickerCenter.lat, pickerCenter.lon, $("pickerAddressInput").value, "");
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    async function runPickerSearch() {
+      const q = ($("pickerSearchInput").value || "").trim();
+      if (!q) return;
+      try {
+        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q + " Casablanca")}`);
+        const list = await res.json();
+        if (!list?.length) return toast("ما تلقى حتى مكان");
+        const lat = Number(list[0].lat), lon = Number(list[0].lon);
+        await refreshPickerMap(lat, lon);
+        if ($("chkSyncAddress").checked) $("pickerAddressInput").value = list[0].display_name.split(",").slice(0, 2).join(", ");
+      } catch { toast("تعذر البحث"); }
+    }
+    $("btnPickerSearch").addEventListener("click", runPickerSearch);
+    $("pickerSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runPickerSearch(); });
 
     $("btnPickerFetchAddr").addEventListener("click", async () => {
       const addr = await reverseGeocodeExact(pickerCenter.lat, pickerCenter.lon);
@@ -1353,7 +1416,7 @@
 
     async function renderPdfReport() {
       const cfg = getReportCfg();
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => a.timestamp - b.timestamp);
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => a.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       const container = $("pdfPagesContainer"); container.innerHTML = "";
 
