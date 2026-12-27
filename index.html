@@ -103,9 +103,7 @@
       border: 2px solid rgba(255,255,255,.96); background: #1e293b; position: relative;
       box-shadow: 0 6px 18px rgba(0,0,0,.48);
     }
-    .map-tiles {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-    }
+    .map-tiles { position: absolute; inset: 0; width: 100%; height: 100%; }
     .map-tiles img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .map-vignette {
       position: absolute; inset: 0;
@@ -200,37 +198,72 @@
     .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: #f8fafc; cursor: pointer; }
     .col-row.active-tpl { border-color: var(--green); background: var(--green-soft); }
 
-    @page { size: A4 portrait; margin: 10mm; }
+    @page { size: A4 portrait; margin: 8mm; }
     .pdf-page {
-      width: 100%; min-height: 270mm; background: #fff; color: #0f172a;
-      border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px;
-      display: flex; flex-direction: column; justify-content: space-between;
+      width: 100%; background: #fff; color: #0f172a;
+      border: 2px solid var(--green); border-radius: 12px; padding: 12px; margin-bottom: 10px;
+      display: flex; flex-direction: column; gap: 8px;
+      break-inside: avoid; page-break-inside: avoid;
     }
-    .pdf-page--cover { background: var(--green); color: #fff; border-color: var(--green); justify-content: space-evenly; }
+    .pdf-page--cover { background: var(--green); color: #fff; border-color: var(--green); justify-content: space-evenly; min-height: 245mm; }
     .cover-table { background: #fff; color: #0f172a; border-radius: 10px; overflow: hidden; }
     .cover-table td { vertical-align: top; overflow-wrap: anywhere; }
     .cover-summary { background: rgba(255,255,255,.14); border-radius: 10px; padding: 12px; font-size: 12px; }
-    .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
-    .pdf-topic { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; }
+    .pdf-topic { display: flex; align-items: center; gap: 8px; font-size: 17px; font-weight: 800; }
     .pdf-topic-dot {
       width: 22px; height: 22px; border-radius: 50%; background: #16a34a; color: #fff;
       font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
     }
-    .pdf-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .pdf-card { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; }
+    .pdf-grid-4 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: stretch; }
+    .pdf-card {
+      border-radius: 10px; overflow: hidden; border: 1.5px solid var(--green);
+      background: #ffffff; display: flex; flex-direction: column;
+      box-shadow: 0 4px 12px rgba(20, 83, 45, .08);
+      break-inside: avoid; page-break-inside: avoid;
+    }
+    .pdf-photo-frame {
+      position: relative; width: 100%; height: 195px; background: #0f172a;
+      overflow: hidden; border-bottom: 2px solid #16a34a;
+    }
+    .pdf-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pdf-info-card {
+      margin: 6px; padding: 7px 9px; border-radius: 8px;
+      background: #f0fdf4; border: 1px solid #86efac; border-left: 4px solid var(--green);
+      font-size: 10.5px; line-height: 1.35;
+    }
+    .pdf-info-addr {
+      font-weight: 800; color: var(--green); overflow-wrap: anywhere;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .pdf-info-action { color: #b45309; font-weight: 700; margin-top: 3px; }
     .pdf-stage {
       position: absolute; top: 6px; left: 6px; background: #d97706; color: #fff;
       font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
     }
+    .pdf-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
 
     @media print {
-      html, body { height: auto !important; overflow: visible !important; background: #fff !important; }
+      html, body { height: auto !important; min-height: 0 !important; overflow: visible !important; background: #fff !important; }
       body * { visibility: hidden; }
       #drawerPdfReport, #drawerPdfReport * { visibility: visible; }
       #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; }
-      #drawerPdfReport .sheet { max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; }
+      #drawerPdfReport .sheet { max-height: none !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; box-shadow: none !important; border-radius: 0 !important; }
       .no-print { display: none !important; }
-      .pdf-page { min-height: auto; height: 272mm; border: 0; margin: 0; padding: 8mm; page-break-after: always; break-after: page; }
+      #pdfPagesContainer { display: block !important; }
+      .pdf-page {
+        width: 100% !important; height: auto !important; min-height: 0 !important;
+        margin: 0 !important; padding: 4mm !important; border: 1.5px solid var(--green) !important;
+        border-radius: 8px !important; box-shadow: none !important;
+        page-break-after: always; break-after: page;
+      }
+      .pdf-page--cover { min-height: 268mm !important; }
+      .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+      .pdf-photo-frame { height: 185px; }
     }
 
     .toast {
@@ -323,7 +356,7 @@
         <button class="icon-btn" id="btnRetakePhoto" type="button">Retake</button>
       </div>
       <div style="background:#050505;border-radius:12px;overflow:hidden;border:1px solid var(--line);">
-        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:46dvh;object-fit:contain;display:block;" />
+        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:40dvh;object-fit:contain;display:block;" />
       </div>
       <label style="font-size:12px;font-weight:700;">Anomalie / Titre détecté
         <select id="reviewTopicSelect">
@@ -337,14 +370,56 @@
         </select>
       </label>
       <label style="font-size:12px;font-weight:700;">Instruction / Action requise (FR)
-        <input id="reviewActionInput" placeholder="Ex: Bac débordé à couvrir" />
+        <select id="reviewActionSelect">
+          <option value="">Aucune instruction</option>
+          <optgroup label="Collecte &amp; Bacs">
+            <option value="Bac débordé à couvrir">Bac débordé à couvrir</option>
+            <option value="Bac à vider d'urgence">Bac à vider d'urgence</option>
+            <option value="Bac endommagé / couvercle cassé à remplacer">Bac endommagé / couvercle cassé</option>
+            <option value="Bac déplacé à remettre en place">Bac déplacé à remettre en place</option>
+            <option value="Dépôt sauvage à évacuer">Dépôt sauvage à évacuer</option>
+            <option value="Sac poubelle au sol à ramasser">Sac poubelle au sol à ramasser</option>
+            <option value="Points de collecte non nettoyés">Points de collecte non nettoyés</option>
+          </optgroup>
+          <optgroup label="Balayage &amp; Voirie">
+            <option value="Manque de balayage — à balayer">Manque de balayage — à balayer</option>
+            <option value="Besoin de balayage mécanique">Besoin de balayage mécanique</option>
+            <option value="Caniveau bouché à curer">Caniveau bouché à curer</option>
+            <option value="Sable / boue sur chaussée à évacuer">Sable / boue sur chaussée</option>
+            <option value="Feuilles mortes à ramasser">Feuilles mortes à ramasser</option>
+            <option value="Trottoir encombré à dégager">Trottoir encombré à dégager</option>
+          </optgroup>
+          <optgroup label="Lavage &amp; Hygiène">
+            <option value="Besoin de lavage">Besoin de lavage</option>
+            <option value="Lavage haute pression requis">Lavage haute pression requis</option>
+            <option value="Désinfection / désodorisation requise">Désinfection / désodorisation</option>
+            <option value="Traces de lixiviat / graisse à nettoyer">Traces de lixiviat / graisse</option>
+            <option value="Nuisibles / stagnation d'eau à traiter">Nuisibles / stagnation d'eau</option>
+          </optgroup>
+          <optgroup label="Espaces verts &amp; Déchets">
+            <option value="À désherber / coupe d'herbes requise">À désherber / coupe d'herbes</option>
+            <option value="Déchets verts à ramasser et évacuer">Déchets verts à évacuer</option>
+            <option value="Élagage / branches tombées à dégager">Branches tombées à dégager</option>
+            <option value="Gravats à évacuer — dépôt sauvage">Gravats à évacuer</option>
+            <option value="Encombrants à enlever">Encombrants à enlever</option>
+            <option value="Déchets divers à collecter">Déchets divers à collecter</option>
+          </optgroup>
+          <optgroup label="Contrôle &amp; Suivi">
+            <option value="À vérifier sur site">À vérifier sur site</option>
+            <option value="Intervention non conforme — à reprendre">Intervention non conforme</option>
+            <option value="Situation corrigée — RAS">Situation corrigée — RAS</option>
+          </optgroup>
+        </select>
       </label>
-      <div id="quickActionsBar" style="display:flex;flex-wrap:wrap;gap:6px;">
-        <button type="button" class="icon-btn" data-act="Manque de balayage">Manque balayage</button>
-        <button type="button" class="icon-btn" data-act="Besoin de lavage">Besoin lavage</button>
-        <button type="button" class="icon-btn" data-act="Bac débordé à couvrir">Bac débordé</button>
-        <button type="button" class="icon-btn" data-act="À évacuer d'urgence">À évacuer</button>
-        <button type="button" class="icon-btn" data-act="À désherber">À désherber</button>
+      <input id="reviewActionInput" placeholder="Personnaliser l'instruction (optionnel)" />
+      <label style="font-size:12px;font-weight:700;">Adresse / Localisation (modifiable)
+        <input id="reviewAddressInput" placeholder="Ex: Bd Al Wahda, Hay Mohammadi" />
+      </label>
+      <div id="quickAddrPrefixes" style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" class="icon-btn" data-addr-prefix="Bd ">+ Bd</button>
+        <button type="button" class="icon-btn" data-addr-prefix="Rue ">+ Rue</button>
+        <button type="button" class="icon-btn" data-addr-prefix="Quartier ">+ Quartier</button>
+        <button type="button" class="icon-btn" data-addr-prefix="Hay ">+ Hay</button>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button class="btn-dark" id="btnDiscardPhoto" type="button">إلغاء / إعادة</button>
@@ -501,7 +576,7 @@
     const DB_NAME = "desc_environnement_db";
     const DB_VERSION = 1;
     const STORE_NAME = "inspections";
-    const PREFS_KEY = "desc_prefs_v7";
+    const PREFS_KEY = "desc_prefs_v8";
     const REPORT_CFG_KEY = "desc_report_cfg_v1";
 
     const DEFAULT_COLUMNS = [
@@ -515,14 +590,14 @@
       { key: "tags", label: "Tags", enabled: true },
     ];
 
-    const ANOMALY_ACTIONS = {
+    const TOPIC_TO_ACTION = {
+      "": "",
       "Désherbage": "À désherber / coupe d'herbes requise",
       "Balayage": "Manque de balayage — à balayer",
       "Balayage mécanique": "Besoin de balayage mécanique",
       "Déchets verts": "Déchets verts à ramasser et évacuer",
       "Déchets divers": "Déchets divers à collecter",
       "Gravats": "Gravats à évacuer — dépôt sauvage",
-      "": "Bac débordé à couvrir / contrôle requis",
     };
 
     const TPL_COLORS = {
@@ -538,7 +613,7 @@
       topic: "Désherbage",
       stage: "",
       service: "Service de l'environnement",
-      actionFr: ANOMALY_ACTIONS["Désherbage"],
+      actionFr: TOPIC_TO_ACTION["Désherbage"],
       address: "Alwfak 30, Casablanca 20250",
       coords: "33.596610°N, 7.538031°W",
       autoSave: true,
@@ -646,7 +721,6 @@
 
     function syncStampUI() {
       const accent = TPL_COLORS[state.tpl] || "#14532d";
-      $("selBadge") && ($("selBadge").value = state.badge);
       $("inpBadgeCustom").value = state.badge || "";
       $("selTopic").value = state.topic || "";
       $("selStage").value = state.stage || "";
@@ -730,7 +804,6 @@
       const canvas = document.createElement("canvas");
       canvas.width = outW; canvas.height = outH;
       const ctx = canvas.getContext("2d");
-
       if (lat == null || lon == null) {
         if (state.mapDataUrl) {
           const fb = new Image(); fb.src = state.mapDataUrl;
@@ -739,7 +812,6 @@
         }
         return canvas.toDataURL("image/jpeg", 0.9);
       }
-
       const fx = lon2tileFloat(lon, z), fy = lat2tileFloat(lat, z);
       const cx = Math.floor(fx), cy = Math.floor(fy), tilePx = 256;
       const jobs = [];
@@ -750,12 +822,10 @@
         }
       }
       const tiles = await Promise.all(jobs);
-      const offsetX = outW / 2 - (fx - cx) * tilePx;
-      const offsetY = outH * 0.48 - (fy - cy) * tilePx;
+      const offsetX = outW / 2 - (fx - cx) * tilePx, offsetY = outH * 0.48 - (fy - cy) * tilePx;
       let loadedAny = false;
       for (const { dx, dy, img } of tiles) {
-        if (!img) continue;
-        loadedAny = true;
+        if (!img) continue; loadedAny = true;
         ctx.drawImage(img, offsetX + (dx + 1) * tilePx - tilePx, offsetY + (dy + 1) * tilePx - tilePx, tilePx, tilePx);
         URL.revokeObjectURL(img.src);
       }
@@ -844,7 +914,31 @@
       ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
     }
 
-    async function stampPhoto(imgEl, capturedAt, mapUrl, actionText) {
+    function formatStreetAddress(raw) {
+      const clean = (raw || "").trim();
+      if (!clean) return "";
+      const parts = clean.split(",").map((s) => s.trim()).filter(Boolean);
+      const first = parts[0] || clean, second = parts[1] || "";
+      if (/^(bd|boulevard|rue|av|avenue|quartier|hay)\b/i.test(first)) {
+        return second && !/casablanca/i.test(second) ? `${first} — ${second}` : first;
+      }
+      return second && !/casablanca/i.test(second) ? `Rue ${first} — ${second}` : `Rue ${first}`;
+    }
+
+    function formatPdfPlaceLabel(rawAddress) {
+      const clean = (rawAddress || "").trim();
+      if (!clean) return "Adresse non spécifiée";
+      const parts = clean.split(/,|—|-/).map((s) => s.trim()).filter((s) => s && !/^\d{4,5}$/.test(s) && !/^casablanca$/i.test(s));
+      const main = parts[0] || clean, zone = parts[1] || "";
+      const normalizedMain = main.replace(/^route\s+des\s+/i, "Axe / Route ").replace(/^bd\.?\s+/i, "Bd ").replace(/^boulevard\s+/i, "Bd ").replace(/^av\.?\s+/i, "Av. ");
+      const hasPrefix = /^(bd|axe|rue|av\.?|avenue|quartier|hay|lot\.?|impasse)\b/i.test(normalizedMain);
+      const streetPart = hasPrefix ? normalizedMain : `Rue ${normalizedMain}`;
+      if (!zone) return streetPart;
+      const zonePart = /^(quartier|hay|secteur|arrondissement)\b/i.test(zone) ? zone : `Quartier ${zone}`;
+      return `${streetPart} • ${zonePart}`;
+    }
+
+    async function stampPhoto(imgEl, capturedAt, mapUrl, actionText, addressText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720;
       const canvas = document.createElement("canvas");
       canvas.width = w; canvas.height = h;
@@ -854,10 +948,8 @@
       const accent = TPL_COLORS[state.tpl] || "#14532d";
       const pad = Math.round(w * 0.032), gap = Math.round(w * 0.04);
       const mw = Math.max(150, Math.min(Math.round(w * 0.23), 270)), mh = Math.round(mw * 0.80);
-      const lineH = Math.max(25, Math.round(h * 0.031));
-      const badgeH = Math.max(38, Math.round(h * 0.042));
-      const timeSize = Math.max(38, Math.round(h * 0.056));
-      const dSize = Math.max(15, Math.round(h * 0.020));
+      const lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
+      const timeSize = Math.max(38, Math.round(h * 0.056)), dSize = Math.max(15, Math.round(h * 0.020));
       const bottomMargin = Math.max(pad, Math.round(h * 0.045));
       const mx = w - mw - pad, my = h - bottomMargin - mh;
       const textMaxW = Math.max(140, mx - pad - gap);
@@ -872,7 +964,6 @@
 
       ctx.save();
       ctx.beginPath(); ctx.rect(pad - 2, stampTopY - 2, textMaxW + 4, h - stampTopY + 4); ctx.clip();
-
       if (state.tpl === "feuille") {
         drawRoundedRect(ctx, pad - 6, stampTopY - 4, textMaxW + 10, h - bottomMargin - stampTopY + 8, 12);
         ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.fill();
@@ -903,8 +994,7 @@
       const isLight = state.tpl === "feuille";
 
       ctx.save();
-      ctx.textBaseline = "top";
-      ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+      ctx.textBaseline = "top"; ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
       ctx.font = `800 ${timeSize}px system-ui, -apple-system, sans-serif`;
       ctx.fillText(timeStr, pad, curY);
       const divX = pad + ctx.measureText(timeStr).width + Math.round(w * 0.02);
@@ -922,9 +1012,9 @@
       curY += timeSize + 10;
 
       ctx.textBaseline = "middle";
-      const addrText = fitLineText(ctx, state.address, textMaxW, Math.round(h * 0.020), 13, "600");
+      const addrLine = addressText || state.address;
       ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
-      ctx.fillText(addrText, pad, curY + lineH / 2);
+      ctx.fillText(fitLineText(ctx, addrLine, textMaxW, Math.round(h * 0.020), 13, "600"), pad, curY + lineH / 2);
       curY += lineH + 4;
 
       const coordText = fitLineText(ctx, `Coordonnée: ${state.coords}`, textMaxW - 16, Math.round(h * 0.018), 12, "600");
@@ -989,6 +1079,14 @@
       if ($("reviewPhotoImg").src.startsWith("blob:")) { URL.revokeObjectURL($("reviewPhotoImg").src); $("reviewPhotoImg").src = ""; }
     }
 
+    function syncActionControls(val) {
+      const clean = (val || "").trim();
+      const sel = $("reviewActionSelect"), inp = $("reviewActionInput");
+      const exists = [...sel.options].some((o) => o.value === clean);
+      sel.value = exists ? clean : "";
+      inp.value = clean;
+    }
+
     async function captureFromLiveCamera() {
       const video = $("liveCam");
       if (!video.srcObject || !video.videoWidth) await startLiveCamera();
@@ -999,52 +1097,71 @@
       const rawCanvas = document.createElement("canvas");
       rawCanvas.width = vw; rawCanvas.height = vh;
       rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
+      const rawDataUrl = rawCanvas.toDataURL("image/jpeg", 0.95);
       const frameImg = new Image();
-      frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95);
+      frameImg.src = rawDataUrl;
       await frameImg.decode();
 
       playShutterSound();
       if (navigator.vibrate) navigator.vibrate(25);
 
       const detectedTopic = analyzePhotoTopic(frameImg);
-      const autoAction = ANOMALY_ACTIONS[detectedTopic] || state.actionFr || "Bac débordé à couvrir";
+      const autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
       state.topic = detectedTopic;
       $("reviewTopicSelect").value = detectedTopic;
-      $("reviewActionInput").value = autoAction;
+      syncActionControls(autoAction);
 
       const geo = await fetchLiveGeo();
       state.coords = geo.coords; state.address = geo.address;
+      const formattedAddr = formatStreetAddress(geo.address) || geo.address;
+      $("reviewAddressInput").value = formattedAddr;
+
       const liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
       if (liveMapUrl) { state.mapDataUrl = liveMapUrl; localStorage.setItem("desc_map_dataurl", liveMapUrl); }
       persistPrefs(); syncStampUI();
 
-      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction);
+      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, formattedAddr);
       state.lastStampedBlob = stamped;
       state.pendingCapture = {
-        timestamp: capturedAt.getTime(), kind: "photo", badge: state.badge,
-        topic: state.topic, stage: state.stage || "", service: state.service,
-        actionFr: autoAction, address: state.address, coords: state.coords,
+        timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl,
+        kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "",
+        service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords,
         lat: geo.lat, lon: geo.lon, photoBlob: stamped, audioBlob: state.audioBlob,
       };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped);
       $("drawerReviewPhoto").classList.add("open");
     }
 
-    $("reviewTopicSelect").addEventListener("change", () => {
-      const t = $("reviewTopicSelect").value;
-      $("reviewActionInput").value = ANOMALY_ACTIONS[t] || "Bac débordé à couvrir";
-    });
-    document.querySelectorAll("#quickActionsBar [data-act]").forEach((btn) => {
-      btn.addEventListener("click", () => { $("reviewActionInput").value = btn.dataset.act; });
+    $("reviewActionSelect").addEventListener("change", () => { $("reviewActionInput").value = $("reviewActionSelect").value; });
+    $("reviewTopicSelect").addEventListener("change", () => { syncActionControls(TOPIC_TO_ACTION[$("reviewTopicSelect").value] ?? ""); });
+    document.querySelectorAll("#quickAddrPrefixes [data-addr-prefix]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const inp = $("reviewAddressInput"), p = btn.dataset.addrPrefix, cur = inp.value.trim();
+        inp.value = cur.startsWith(p) ? cur : `${p}${cur}`; inp.focus();
+      });
     });
 
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
       const chosenTopic = $("reviewTopicSelect").value;
       const chosenAction = ($("reviewActionInput").value || "").trim();
-      state.topic = chosenTopic; state.actionFr = chosenAction || state.actionFr;
+      const chosenAddr = ($("reviewAddressInput").value || state.pendingCapture.address || "").trim();
+
+      let finalBlob = state.pendingCapture.photoBlob;
+      if (state.pendingCapture.rawDataUrl) {
+        const rawImg = new Image(); rawImg.src = state.pendingCapture.rawDataUrl;
+        await rawImg.decode().catch(() => {});
+        if (rawImg.naturalWidth) {
+          finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), state.pendingCapture.liveMapUrl, chosenAction, chosenAddr);
+        }
+      }
+
+      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr;
+      state.lastStampedBlob = finalBlob;
       persistPrefs(); syncStampUI();
-      const item = { ...state.pendingCapture, topic: chosenTopic, actionFr: chosenAction };
+
+      const { rawDataUrl, liveMapUrl, ...cleanCapture } = state.pendingCapture;
+      const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, photoBlob: finalBlob };
       await dbAdd(item);
       state.pendingCapture = null; state.audioBlob = null;
       $("btnAudio").textContent = "🎙️";
@@ -1101,8 +1218,7 @@
     });
     $("btnApplyMeta").addEventListener("click", () => {
       state.badge = ($("inpBadgeCustom").value || "").trim() || "DESC";
-      state.topic = $("selTopic").value;
-      state.stage = $("selStage").value;
+      state.topic = $("selTopic").value; state.stage = $("selStage").value;
       state.service = $("inpService").value.trim() || defaults.service;
       state.actionFr = $("inpActionFr").value.trim();
       persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
@@ -1181,27 +1297,32 @@
       const pagesHtml = d.pages.length ? d.pages.map((p, idx) => `
         <section class="pdf-page">
           <div>
-            <div class="pdf-header"><span>DESC</span><span>Page ${idx + 1} sur ${totalPages}</span></div>
+            <div class="pdf-header"><span>DESC</span><span></span></div>
             <div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span class="slide-topic-edit" data-page-idx="${idx}" ${state.slidesEditMode ? 'contenteditable="true" style="outline:2px dashed #2563eb;padding:2px 6px;border-radius:6px;"' : ""}>${p.topic}</span></div>
             <div class="pdf-grid-4">
-              ${p.items.map((r) => {
-                const parts = (r.address || "").split(",").map((s) => s.trim()).filter(Boolean);
-                const rue = parts[0] || "Voie / Rue";
-                const quartier = parts[1] || "";
-                const lieu = quartier ? `${rue} — ${quartier}` : rue;
+              ${p.items.map((r, iIdx) => {
+                const lieu = formatPdfPlaceLabel(r.address);
                 return `
                   <div class="pdf-card">
-                    <div style="position:relative;aspect-ratio:4/3;background:#0f172a;">
-                      <img src="${trackUrl(r.photoBlob)}" alt="${p.topic}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                    <div class="pdf-photo-frame">
+                      <img src="${trackUrl(r.photoBlob)}" alt="${p.topic}" />
                       ${r.stage ? `<span class="pdf-stage">${r.stage}</span>` : ""}
                     </div>
-                    <div style="padding:6px 8px;margin:4px;border:1px solid #cbd5e1;border-left:3px solid var(--green);border-radius:6px;background:#f8fafc;font-size:10.5px;line-height:1.3;">
-                      <div style="font-weight:800;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📍 ${lieu}</div>
-                      ${r.actionFr ? `<div style="color:#b45309;font-weight:700;margin-top:2px;">${r.actionFr}</div>` : ""}
+                    <div class="pdf-info-card">
+                      <div class="pdf-info-addr slide-addr-edit"
+                           data-page-idx="${idx}" data-item-idx="${iIdx}"
+                           ${state.slidesEditMode ? 'contenteditable="true" style="outline:1.5px dashed #14532d;border-radius:4px;padding:1px 4px;"' : ""}>
+                        📍 ${lieu}
+                      </div>
+                      ${r.actionFr ? `<div class="pdf-info-action">${r.actionFr}</div>` : ""}
                     </div>
                   </div>`;
               }).join("")}
             </div>
+          </div>
+          <div class="pdf-footer">
+            <span>${d.title || "Rapport de contrôle"}</span>
+            <span>Page ${idx + 1} sur ${totalPages}</span>
           </div>
         </section>`).join("") : `<div class="pdf-page">لا توجد صور لتوليد التقرير.</div>`;
 
@@ -1209,6 +1330,10 @@
       document.querySelectorAll(".slide-topic-edit").forEach((el) => el.addEventListener("input", () => {
         const idx = Number(el.dataset.pageIdx);
         if (state.slideDraft?.pages?.[idx]) state.slideDraft.pages[idx].topic = el.textContent.trim() || "Sans titre";
+      }));
+      document.querySelectorAll(".slide-addr-edit").forEach((el) => el.addEventListener("input", () => {
+        const item = state.slideDraft?.pages?.[Number(el.dataset.pageIdx)]?.items?.[Number(el.dataset.itemIdx)];
+        if (item) item.address = el.textContent.replace(/^📍\s*/, "").trim();
       }));
     }
 
