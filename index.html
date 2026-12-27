@@ -346,7 +346,7 @@
         <button class="icon-btn" id="btnRetakePhoto" type="button">Retake</button>
       </div>
       <div style="background:#050505;border-radius:12px;overflow:hidden;border:1px solid var(--line);">
-        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:36dvh;object-fit:contain;display:block;" />
+        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:32dvh;object-fit:contain;display:block;" />
       </div>
       <label style="font-size:12px;font-weight:700;">Anomalie / Titre détecté
         <select id="reviewTopicSelect">
@@ -383,13 +383,59 @@
         <button type="button" class="icon-btn" data-addr-prefix="En face ">+ En face</button>
       </div>
       <div id="nearbyPlacesBox" style="display:none;gap:6px;flex-direction:column;">
-        <small style="font-weight:700;color:#475569;">Suggestions proches (≈10–50m)</small>
+        <small style="font-weight:700;color:#475569;">Suggestions proches (≤50m)</small>
         <div id="nearbyPlacesChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
       </div>
+
+      <div id="gpsExactBox" style="display:grid;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong style="font-size:12px;">GPS (Y / X)</strong>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="icon-btn" id="btnOpenNearbyDrawer">📍 Adresses ≤50m</button>
+            <button type="button" class="icon-btn" id="btnRefreshExactGps">↻ GPS</button>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <input id="reviewLatInput" placeholder="Latitude (Y) ex: 33.598339" />
+          <input id="reviewLonInput" placeholder="Longitude (X) ex: -7.535302" />
+        </div>
+        <small id="gpsAccuracyLabel" style="color:var(--muted);font-size:11px;">Précision: --</small>
+      </div>
+
+      <div id="reportExtrasBox" style="display:grid;gap:6px;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:8px;">
+        <strong style="font-size:12px;color:var(--green);">Ajouts rapport (choix multiples)</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <label class="icon-btn"><input type="checkbox" value="Point noir récurrent" class="extra-chk" style="width:auto;" /> Point noir</label>
+          <label class="icon-btn"><input type="checkbox" value="Passage camion requis" class="extra-chk" style="width:auto;" /> Camion</label>
+          <label class="icon-btn"><input type="checkbox" value="Intervention urgente" class="extra-chk" style="width:auto;" /> Urgent</label>
+          <label class="icon-btn"><input type="checkbox" value="À contrôler après 48h" class="extra-chk" style="width:auto;" /> Suivi 48h</label>
+          <label class="icon-btn"><input type="checkbox" value="Gêne circulation" class="extra-chk" style="width:auto;" /> Circulation</label>
+          <label class="icon-btn"><input type="checkbox" value="Photo avant/après" class="extra-chk" style="width:auto;" /> Avant/Après</label>
+        </div>
+        <input id="reviewExtraNoteInput" placeholder="Note supplémentaire pour le rapport (optionnel)" />
+      </div>
+
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button class="btn-dark" id="btnDiscardPhoto" type="button">إلغاء / إعادة</button>
         <button class="btn-green" id="btnConfirmSavePhoto" type="button">Save</button>
       </div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawerNearbyAddress">
+    <div class="sheet" style="max-height:85dvh;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <strong>Adresse (≤ 50m)</strong>
+          <div id="nearbyAccText" style="font-size:11px;color:var(--muted);">Précis jusqu'à --</div>
+        </div>
+        <div style="display:flex;gap:6px;">
+          <button class="icon-btn" id="btnRefreshNearbyList" type="button">↻</button>
+          <button class="icon-btn" id="closeDrawerNearby" type="button">✕</button>
+        </div>
+      </div>
+      <input id="nearbySearchInput" placeholder="Recherche à proximité..." />
+      <div id="nearbyPlacesList" style="display:grid;gap:6px;max-height:52dvh;overflow:auto;"></div>
     </div>
   </div>
 
@@ -429,7 +475,6 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
         <span id="selectedCountLabel">0 photo sélectionnée</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="icon-btn" id="btnToggleSelectAll" type="button">Tout sélectionner</button>
           <button class="icon-btn" id="btnDeleteSelected" type="button" style="border-color:#fca5a5;color:#b91c1c;background:#fef2f2;">Supprimer</button>
           <button class="icon-btn" id="btnClearAllPhotos" type="button" style="border-color:#ef4444;color:#fff;background:#b91c1c;">Tout vider</button>
         </div>
@@ -447,12 +492,8 @@
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Partager sur</strong><button class="icon-btn" id="closeDrawerShare" type="button">✕</button></div>
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;">
-        <button class="side-action" data-target="whatsapp" type="button"><span class="apercu-box" style="background:#25D366;">WA</span><span>WhatsApp</span></button>
-        <button class="side-action" data-target="wabusiness" type="button"><span class="apercu-box" style="background:#16a34a;">WAB</span><span>WA Business</span></button>
-        <button class="side-action" data-target="telegram" type="button"><span class="apercu-box" style="background:#0284c7;">TG</span><span>Telegram</span></button>
-        <button class="side-action" data-target="email" type="button"><span class="apercu-box" style="background:#2563eb;">@</span><span>E-mail</span></button>
         <button class="side-action" data-target="csv" type="button"><span class="apercu-box" style="background:#0f766e;">XLS</span><span>Excel XLSX</span></button>
-        <button class="side-action" data-target="system" type="button"><span class="apercu-box" style="background:#0f172a;">•••</span><span>Plus</span></button>
+        <button class="side-action" id="btnSharePdfQuick" type="button"><span class="apercu-box" style="background:#14532d;">PDF</span><span>Rapport PDF</span></button>
       </div>
     </div>
   </div>
@@ -499,12 +540,13 @@
   <script type="module">
     const DB_NAME = "desc_environnement_db", DB_VERSION = 1, STORE_NAME = "inspections";
     const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1";
+    const NEARBY_RADIUS_M = 50;
 
     const DEFAULT_COLUMNS = [
       { key: "photo", label: "Photo", enabled: true }, { key: "date", label: "Date", enabled: true },
       { key: "time", label: "Heure", enabled: true }, { key: "address", label: "Emplacement", enabled: true },
       { key: "lat", label: "Latitude (Y)", enabled: true }, { key: "lon", label: "Longitude (X)", enabled: true },
-      { key: "actionFr", label: "Action / Instruction", enabled: true }, { key: "tags", label: "Tags", enabled: true },
+      { key: "actionFr", label: "Action / Instruction", enabled: true }, { key: "extras", label: "Ajouts / Tags", enabled: true },
     ];
 
     const TOPIC_TO_ACTION = {
@@ -528,15 +570,14 @@
 
     const state = {
       mode: "photo", zoom: 1, ...defaults, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"),
-      lastStampedBlob: null, pendingCapture: null, audioBlob: null,
-      selectedIds: new Set(), reportTab: "summary", activeUrls: [],
+      lastStampedBlob: null, pendingCapture: null, lastGeoAccuracy: null,
+      selectedIds: new Set(), reportTab: "summary",
     };
 
     let camStream = null;
+    let cachedNearbyItems = [];
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
-    function trackUrl(blob) { const u = URL.createObjectURL(blob); state.activeUrls.push(u); return u; }
-    function releaseTrackedUrls() { state.activeUrls.forEach((u) => URL.revokeObjectURL(u)); state.activeUrls = []; }
 
     function blobToDataUrl(blob) {
       return new Promise((resolve, reject) => {
@@ -582,6 +623,23 @@
 
     function formatYmd(ts) { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function formatHms(ts) { const d = new Date(ts); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`; }
+    function formatCoordsLabel(lat, lon) { return `${Math.abs(lat).toFixed(6)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(6)}°${lon >= 0 ? "E" : "W"}`; }
+    function toSignedCoords(coordsStr, latVal, lonVal) {
+      if (typeof latVal === "number" && typeof lonVal === "number") return { lat: latVal, lon: lonVal };
+      const m = (coordsStr || "").match(/([\d.]+)\s*°?\s*([NS])\s*,\s*([\d.]+)\s*°?\s*([EW])/i);
+      if (!m) return { lat: null, lon: null };
+      return {
+        lat: Number(m[1]) * (m[2].toUpperCase() === "S" ? -1 : 1),
+        lon: Number(m[3]) * (m[4].toUpperCase() === "W" ? -1 : 1)
+      };
+    }
+
+    function distanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000, toRad = (d) => (d * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
 
     function updateClock() {
       const now = new Date();
@@ -649,50 +707,39 @@
       return s;
     }
 
-    async function fetchNearbySuggestions(lat, lon) {
+    async function fetchNearby50m(lat, lon) {
       if (lat == null || lon == null) return [];
       const out = [], seen = new Set();
-      const pushItem = (label) => {
-        const clean = (label || "").trim();
-        if (!clean || seen.has(clean.toLowerCase())) return;
-        seen.add(clean.toLowerCase());
-        out.push(clean);
-      };
       try {
-        const query = `[out:json][timeout:6];(node(around:45,${lat},${lon})["name"]["amenity"~"cafe|restaurant|bank|pharmacy|fuel|school|place_of_worship"];node(around:45,${lat},${lon})["name"]["shop"];way(around:35,${lat},${lon})["highway"]["name"];);out center 12;`;
+        const query = `[out:json][timeout:7];(node(around:${NEARBY_RADIUS_M},${lat},${lon})["name"];way(around:${NEARBY_RADIUS_M},${lat},${lon})["name"]["highway"];);out center 25;`;
         const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: query });
         if (res.ok) {
-          const data = await res.json(), roads = [];
+          const data = await res.json();
           for (const el of (data.elements || [])) {
             const tags = el.tags || {}, name = (tags.name || "").trim();
             if (!name) continue;
-            if (tags.highway) { if (!roads.includes(name)) roads.push(name); pushItem(name); }
-            else pushItem(tags.amenity === "cafe" ? `En face Café ${name}` : `En face ${name}`);
+            const pLat = el.lat ?? el.center?.lat, pLon = el.lon ?? el.center?.lon;
+            if (typeof pLat !== "number" || typeof pLon !== "number") continue;
+            const dist = distanceMeters(lat, lon, pLat, pLon);
+            if (dist > NEARBY_RADIUS_M) continue;
+            const sub = tags.amenity || tags.shop || tags.healthcare || (tags.highway ? "Rue" : "Casablanca");
+            const key = `${name.toLowerCase()}|${sub}`;
+            if (seen.has(key)) continue;
+            seen.add(key);
+            out.push({ title: name, subtitle: `${dist}m · ${sub}`, dist, value: tags.highway ? name : `En face ${name}` });
           }
-          if (roads.length >= 2) pushItem(`Angle ${roads[0]} & ${roads[1]}`);
         }
       } catch {}
-      try {
-        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`, { headers: { Accept: "application/json" } });
-        if (r.ok) {
-          const d = await r.json(), a = d.address || {};
-          const road = cleanStreetName(a.road || a.pedestrian || a.residential);
-          const poi = cleanStreetName(a.amenity || a.shop || a.building);
-          const sub = cleanStreetName(a.neighbourhood || a.suburb);
-          if (poi) pushItem(`En face ${poi}`);
-          if (road) pushItem(road);
-          if (road && sub) pushItem(`${road} — ${sub}`);
-        }
-      } catch {}
-      return out.slice(0, 6);
+      out.sort((a, b) => a.dist - b.dist);
+      return out.slice(0, 15);
     }
 
     async function fetchLiveGeo() {
       return new Promise((resolve) => {
-        if (!("geolocation" in navigator)) return resolve({ coords: state.coords, address: state.address, lat: null, lon: null, suggestions: [] });
+        if (!("geolocation" in navigator)) return resolve({ coords: state.coords, address: state.address, lat: null, lon: null, accuracy: null, suggestions: [] });
         navigator.geolocation.getCurrentPosition(async (pos) => {
-          const { latitude: lat, longitude: lon } = pos.coords;
-          const coords = `${Math.abs(lat).toFixed(6)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(6)}°${lon >= 0 ? "E" : "W"}`;
+          const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+          const coords = formatCoordsLabel(lat, lon);
           let address = state.address;
           try {
             const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`, { headers: { Accept: "application/json" } });
@@ -704,11 +751,53 @@
               if (line) address = line;
             }
           } catch {}
-          const suggestions = await fetchNearbySuggestions(lat, lon);
+          const suggestions = await fetchNearby50m(lat, lon);
+          cachedNearbyItems = suggestions;
           $("mapZoneLabel").textContent = (address.split(",")[0] || "Casablanca").trim();
-          resolve({ coords, address, lat, lon, suggestions });
-        }, () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, suggestions: [] }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
+          resolve({ coords, address, lat, lon, accuracy, suggestions });
+        }, () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, accuracy: null, suggestions: [] }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
       });
+    }
+
+    async function extractExifGps(file) {
+      try {
+        const buf = await file.slice(0, 131072).arrayBuffer(), view = new DataView(buf);
+        if (view.getUint16(0, false) !== 0xFFD8) return null;
+        let offset = 2;
+        while (offset < view.byteLength - 4) {
+          const marker = view.getUint16(offset, false), size = view.getUint16(offset + 2, false);
+          if (marker === 0xFFE1) {
+            const tag = String.fromCharCode(view.getUint8(offset + 4), view.getUint8(offset + 5), view.getUint8(offset + 6), view.getUint8(offset + 7));
+            if (tag === "Exif") {
+              const tiffStart = offset + 10, little = view.getUint16(tiffStart, false) === 0x4949;
+              const getU16 = (p) => view.getUint16(p, little), getU32 = (p) => view.getUint32(p, little);
+              const ifd0 = tiffStart + getU32(tiffStart + 4), entries = getU16(ifd0);
+              let gpsIfd = 0;
+              for (let i = 0; i < entries; i++) { const e = ifd0 + 2 + i * 12; if (getU16(e) === 0x8825) gpsIfd = tiffStart + getU32(e + 8); }
+              if (!gpsIfd) return null;
+              const gpsEntries = getU16(gpsIfd);
+              let latRef = "N", lonRef = "W", latRat = null, lonRat = null;
+              const readRat = (ptr) => [0, 1, 2].map((k) => getU32(ptr + k * 8) / (getU32(ptr + k * 8 + 4) || 1));
+              for (let i = 0; i < gpsEntries; i++) {
+                const e = gpsIfd + 2 + i * 12, t = getU16(e), c = getU32(e + 4), vOff = tiffStart + getU32(e + 8);
+                if (t === 1) latRef = String.fromCharCode(view.getUint8(e + 8));
+                if (t === 2 && c === 3) latRat = readRat(vOff);
+                if (t === 3) lonRef = String.fromCharCode(view.getUint8(e + 8));
+                if (t === 4 && c === 3) lonRat = readRat(vOff);
+              }
+              if (latRat && lonRat) {
+                let lat = latRat[0] + latRat[1] / 60 + latRat[2] / 3600;
+                let lon = lonRat[0] + lonRat[1] / 60 + lonRat[2] / 3600;
+                if (latRef === "S") lat = -lat;
+                if (lonRef === "W") lon = -lon;
+                return { lat, lon };
+              }
+            }
+          }
+          offset += 2 + size;
+        }
+      } catch {}
+      return null;
     }
 
     function analyzePhotoTopic(imgEl) {
@@ -752,11 +841,10 @@
       if (!clean) return "Adresse non spécifiée";
       if (/^(angle|en face|café|bd|rue|av\.?|avenue|quartier|hay)\b/i.test(clean)) return clean;
       const parts = clean.split(/,|—|-/).map((s) => s.trim()).filter((s) => s && !/^\d{4,5}$/.test(s) && !/^casablanca$/i.test(s));
-      const main = (parts[0] || clean).replace(/^route\s+des\s+/i, "Axe / Route ");
-      return `Rue ${main}`;
+      return `Rue ${(parts[0] || clean).replace(/^route\s+des\s+/i, "Axe / Route ")}`;
     }
 
-    async function stampPhoto(imgEl, capturedAt, mapUrl, actionText, addressText) {
+    async function stampPhoto(imgEl, capturedAt, mapUrl, actionText, addressText, coordsText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
       const accent = TPL_COLORS[state.tpl] || "#14532d", pad = Math.round(w * 0.032), gap = Math.round(w * 0.04);
       const mw = Math.max(150, Math.min(Math.round(w * 0.23), 270)), mh = Math.round(mw * 0.80), lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
@@ -779,7 +867,7 @@
       if (divX + 40 < pad + textMaxW) { ctx.fillStyle = isLight ? accent : "#ffffff"; ctx.fillRect(divX, curY + 4, 3, Math.round(timeSize * 0.85)); const dX = divX + 12, dMax = Math.max(40, pad + textMaxW - dX); ctx.fillStyle = isLight ? "#0f172a" : "#ffffff"; ctx.font = `700 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateTop, dMax, dSize, 12, "700"), dX, curY + 3); ctx.font = `600 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateBottom, dMax, dSize, 12, "600"), dX, curY + dSize + 7); }
       ctx.restore(); curY += timeSize + 10;
       ctx.textBaseline = "middle"; ctx.fillStyle = isLight ? "#0f172a" : "#ffffff"; ctx.fillText(fitLineText(ctx, addressText || state.address, textMaxW, Math.round(h * 0.020), 13, "600"), pad, curY + lineH / 2); curY += lineH + 4;
-      const coordText = fitLineText(ctx, `Coordonnée: ${state.coords}`, textMaxW - 16, Math.round(h * 0.018), 12, "600"), cW = Math.min(textMaxW, Math.round(ctx.measureText(coordText).width + 16));
+      const coordText = fitLineText(ctx, `Coordonnée: ${coordsText || state.coords}`, textMaxW - 16, Math.round(h * 0.018), 12, "600"), cW = Math.min(textMaxW, Math.round(ctx.measureText(coordText).width + 16));
       drawRoundedRect(ctx, pad, curY, cW, lineH, 5); ctx.fillStyle = isLight ? "#e2e8f0" : "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc"; ctx.fillText(coordText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
       if (state.tpl !== "service_top") { const servText = fitLineText(ctx, state.service, textMaxW - 16, Math.round(h * 0.018), 12, "500"), sW = Math.min(textMaxW, Math.round(ctx.measureText(servText).width + 16)); drawRoundedRect(ctx, pad, curY, sW, lineH, 5); ctx.fillStyle = isLight ? "#e2e8f0" : "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = isLight ? "#0f172a" : "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4; }
       if (actionText) { ctx.font = `800 ${Math.round(h * 0.018)}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = isLight ? accent : "#fde68a"; ctx.fillText(fitLineText(ctx, `• ${actionText}`, textMaxW, Math.round(h * 0.018), 12, "800"), pad, curY + lineH / 2); }
@@ -798,6 +886,18 @@
     function closeReviewModal() { $("drawerReviewPhoto").classList.remove("open"); if ($("reviewPhotoImg").src.startsWith("blob:")) { URL.revokeObjectURL($("reviewPhotoImg").src); $("reviewPhotoImg").src = ""; } }
     function syncActionControls(val) { const clean = (val || "").trim(), sel = $("reviewActionSelect"), inp = $("reviewActionInput"); sel.value = [...sel.options].some((o) => o.value === clean) ? clean : ""; inp.value = clean; }
 
+    function renderNearbyChips(suggestions) {
+      const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = "";
+      if (suggestions && suggestions.length) {
+        box.style.display = "flex";
+        suggestions.slice(0, 6).forEach((item) => {
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`;
+          btn.onclick = () => { $("reviewAddressInput").value = item.value; $("reviewAddressInput").focus(); };
+          chips.appendChild(btn);
+        });
+      } else { box.style.display = "none"; }
+    }
+
     async function captureFromLiveCamera() {
       const video = $("liveCam"); if (!video.srcObject || !video.videoWidth) await startLiveCamera();
       const capturedAt = new Date(), vw = video.videoWidth || 1280, vh = video.videoHeight || 720, cropW = vw / state.zoom, cropH = vh / state.zoom;
@@ -806,25 +906,25 @@
       playShutterSound(); if (navigator.vibrate) navigator.vibrate(25);
       const detectedTopic = analyzePhotoTopic(frameImg), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
       state.topic = detectedTopic; $("reviewTopicSelect").value = detectedTopic; syncActionControls(autoAction);
-      const geo = await fetchLiveGeo(); state.coords = geo.coords; state.address = geo.address;
-      const formattedAddr = formatStreetAddress(geo.address) || geo.address; $("reviewAddressInput").value = formattedAddr;
+      const geo = await fetchLiveGeo();
+      state.coords = geo.coords; state.address = geo.address; state.lastGeoAccuracy = geo.accuracy;
+      const formattedAddr = formatStreetAddress(geo.address) || geo.address;
+      $("reviewAddressInput").value = formattedAddr;
+      renderNearbyChips(geo.suggestions);
 
-      const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = "";
-      if (geo.suggestions && geo.suggestions.length) {
-        box.style.display = "flex";
-        geo.suggestions.forEach((label) => {
-          const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = label;
-          btn.onclick = () => { $("reviewAddressInput").value = label; $("reviewAddressInput").focus(); };
-          chips.appendChild(btn);
-        });
-      } else { box.style.display = "none"; }
+      const parsed = toSignedCoords(state.coords, geo.lat, geo.lon);
+      $("reviewLatInput").value = parsed.lat != null ? parsed.lat.toFixed(6) : "";
+      $("reviewLonInput").value = parsed.lon != null ? parsed.lon.toFixed(6) : "";
+      $("gpsAccuracyLabel").textContent = geo.accuracy ? `Précis jusqu'à ${Math.round(geo.accuracy)}m · ${state.coords}` : `Coordonnée: ${state.coords}`;
+      document.querySelectorAll(".extra-chk").forEach((c) => { c.checked = false; });
+      $("reviewExtraNoteInput").value = "";
 
       const liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
       if (liveMapUrl) { state.mapDataUrl = liveMapUrl; localStorage.setItem("desc_map_dataurl", liveMapUrl); }
       persistPrefs(); syncStampUI();
-      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, formattedAddr);
+      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, formattedAddr, state.coords);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords, lat: geo.lat, lon: geo.lon, photoBlob: stamped, audioBlob: state.audioBlob };
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords, lat: geo.lat, lon: geo.lon, extras: "", photoBlob: stamped };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
     }
 
@@ -832,15 +932,75 @@
     $("reviewTopicSelect").addEventListener("change", () => { syncActionControls(TOPIC_TO_ACTION[$("reviewTopicSelect").value] ?? ""); });
     document.querySelectorAll("#quickAddrPrefixes [data-addr-prefix]").forEach((btn) => btn.addEventListener("click", () => { const inp = $("reviewAddressInput"), p = btn.dataset.addrPrefix, cur = inp.value.trim(); inp.value = cur.startsWith(p) ? cur : `${p}${cur}`; inp.focus(); }));
 
+    $("btnRefreshExactGps").addEventListener("click", async () => {
+      $("gpsAccuracyLabel").textContent = "Recherche GPS...";
+      const geo = await fetchLiveGeo();
+      if (geo.lat != null && geo.lon != null) {
+        $("reviewLatInput").value = geo.lat.toFixed(6);
+        $("reviewLonInput").value = geo.lon.toFixed(6);
+        state.coords = geo.coords; state.lastGeoAccuracy = geo.accuracy;
+        $("gpsAccuracyLabel").textContent = geo.accuracy ? `Précis jusqu'à ${Math.round(geo.accuracy)}m · ${geo.coords}` : geo.coords;
+        renderNearbyChips(geo.suggestions);
+        if (state.pendingCapture) {
+          state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords;
+          state.pendingCapture.liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
+        }
+      } else { $("gpsAccuracyLabel").textContent = "GPS indisponible — saisie manuelle Y/X"; }
+    });
+
+    function renderNearbyPlacesList(filterText = "") {
+      const q = filterText.trim().toLowerCase(), listEl = $("nearbyPlacesList");
+      const filtered = q ? cachedNearbyItems.filter((x) => x.title.toLowerCase().includes(q) || x.subtitle.toLowerCase().includes(q)) : cachedNearbyItems;
+      if (!filtered.length) return (listEl.innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12px;">ما كاين حتى اقتراح في 50m.</div>`);
+      listEl.innerHTML = filtered.map((item, idx) => `<button type="button" class="col-row" data-nearby-idx="${idx}" style="text-align:left;width:100%;"><span><strong>${item.title}</strong><br/><small style="color:var(--muted);">${item.subtitle}</small></span><span style="font-size:11px;font-weight:800;color:var(--green);">Choisir</span></button>`).join("");
+      listEl.querySelectorAll("[data-nearby-idx]").forEach((btn) => btn.addEventListener("click", () => {
+        const chosen = filtered[Number(btn.dataset.nearbyIdx)]; if (!chosen) return;
+        $("reviewAddressInput").value = chosen.value; state.address = chosen.value; persistPrefs(); syncStampUI();
+        $("drawerNearbyAddress").classList.remove("open"); toast(`تم اختيار: ${chosen.title}`);
+      }));
+    }
+
+    async function loadNearbyPlacesModal(lat, lon, accuracy) {
+      $("nearbyAccText").textContent = accuracy ? `Précis jusqu'à ${Math.round(accuracy)}m · ≤50m` : "≤50m";
+      if (lat == null || lon == null) return ($("nearbyPlacesList").innerHTML = `<div style="padding:10px;color:#b91c1c;font-size:12px;">GPS غير متوفر.</div>`);
+      $("nearbyPlacesList").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12px;">Recherche ≤50m...</div>`;
+      cachedNearbyItems = await fetchNearby50m(lat, lon);
+      renderNearbyPlacesList($("nearbySearchInput").value);
+    }
+
+    $("btnOpenNearbyDrawer").addEventListener("click", async () => {
+      $("drawerNearbyAddress").classList.add("open");
+      const lat = Number($("reviewLatInput").value), lon = Number($("reviewLonInput").value);
+      if (Number.isFinite(lat) && Number.isFinite(lon) && $("reviewLatInput").value.trim() !== "") await loadNearbyPlacesModal(lat, lon, state.lastGeoAccuracy);
+      else { const geo = await fetchLiveGeo(); await loadNearbyPlacesModal(geo.lat, geo.lon, geo.accuracy); }
+    });
+    $("btnRefreshNearbyList").addEventListener("click", async () => {
+      const geo = await fetchLiveGeo();
+      if (geo.lat != null && geo.lon != null) { $("reviewLatInput").value = geo.lat.toFixed(6); $("reviewLonInput").value = geo.lon.toFixed(6); state.coords = geo.coords; state.lastGeoAccuracy = geo.accuracy; }
+      await loadNearbyPlacesModal(geo.lat, geo.lon, geo.accuracy);
+    });
+    $("nearbySearchInput").addEventListener("input", (e) => renderNearbyPlacesList(e.target.value));
+    $("closeDrawerNearby").addEventListener("click", () => $("drawerNearbyAddress").classList.remove("open"));
+
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
       const chosenTopic = $("reviewTopicSelect").value, chosenAction = ($("reviewActionInput").value || "").trim(), chosenAddr = ($("reviewAddressInput").value || state.pendingCapture.address || "").trim();
+      const manualLat = Number($("reviewLatInput").value), manualLon = Number($("reviewLonInput").value);
+      const hasManual = Number.isFinite(manualLat) && Number.isFinite(manualLon) && $("reviewLatInput").value.trim() !== "" && $("reviewLonInput").value.trim() !== "";
+      const finalLat = hasManual ? manualLat : state.pendingCapture.lat, finalLon = hasManual ? manualLon : state.pendingCapture.lon;
+      const finalCoords = (finalLat != null && finalLon != null) ? formatCoordsLabel(finalLat, finalLon) : state.coords;
+      const extrasLabel = [...[...document.querySelectorAll(".extra-chk:checked")].map((c) => c.value), ($("reviewExtraNoteInput").value || "").trim()].filter(Boolean).join(" | ");
+
       let finalBlob = state.pendingCapture.photoBlob;
-      if (state.pendingCapture.rawDataUrl) { const rawImg = new Image(); rawImg.src = state.pendingCapture.rawDataUrl; await rawImg.decode().catch(() => {}); if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), state.pendingCapture.liveMapUrl, chosenAction, chosenAddr); }
-      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr; state.lastStampedBlob = finalBlob; persistPrefs(); syncStampUI();
+      if (state.pendingCapture.rawDataUrl) {
+        const rawImg = new Image(); rawImg.src = state.pendingCapture.rawDataUrl; await rawImg.decode().catch(() => {});
+        if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), state.pendingCapture.liveMapUrl, chosenAction, chosenAddr, finalCoords);
+      }
+      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr; state.coords = finalCoords; state.lastStampedBlob = finalBlob;
+      persistPrefs(); syncStampUI();
       const { rawDataUrl, liveMapUrl, ...cleanCapture } = state.pendingCapture;
-      const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, photoBlob: finalBlob };
-      await dbAdd(item); state.pendingCapture = null; state.audioBlob = null; $("btnAudio").textContent = "🎙️";
+      const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, coords: finalCoords, lat: finalLat, lon: finalLon, extras: extrasLabel, photoBlob: finalBlob };
+      await dbAdd(item); state.pendingCapture = null;
       $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`; closeReviewModal(); await refreshCount(); toast("تم حفظ الصورة في IndexedDB");
     });
 
@@ -852,27 +1012,29 @@
     $("gallerySlotInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0]; e.target.value = ""; if (!file) return;
       try {
+        const exif = await extractExifGps(file);
+        let lat = exif?.lat ?? null, lon = exif?.lon ?? null, coords = state.coords;
+        if (lat != null && lon != null) coords = formatCoordsLabel(lat, lon);
         const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
         const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
         const formattedAddr = formatStreetAddress(state.address) || state.address;
-        const stamped = await stampPhoto(imgEl, capturedAt, state.mapDataUrl, autoAction, formattedAddr);
+        const mapUrl = (lat != null && lon != null) ? await buildSatelliteComposite(lat, lon, 18) : state.mapDataUrl;
+        const stamped = await stampPhoto(imgEl, capturedAt, mapUrl, autoAction, formattedAddr, coords);
         URL.revokeObjectURL(imgUrl);
-        await dbAdd({ timestamp: capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords, lat: null, lon: null, photoBlob: stamped, audioBlob: null });
+        await dbAdd({ timestamp: capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
         await refreshCount(); toast("تمت إضافة الصورة من الغالوري للرابور");
         if ($("drawerPdfReport").classList.contains("open")) renderPdfReport();
       } catch { toast("تعذر قراءة الصورة من الغالوري"); }
     });
 
     async function renderExportDrawer() {
-      releaseTrackedUrls();
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const groups = new Map();
       all.forEach((r) => { const k = formatYmd(r.timestamp); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
       const wrap = $("exportGroups"); wrap.innerHTML = "";
       for (const [day, items] of groups.entries()) {
         const sec = document.createElement("div");
-        const ids = items.map((x) => x.id), allChecked = ids.every((id) => state.selectedIds.has(id));
-        sec.innerHTML = `<div class="date-group-title"><span>${day} (${items.length})</span><label style="display:flex;align-items:center;gap:4px;font-size:11.5px;"><input type="checkbox" ${allChecked ? "checked" : ""} data-day="${day}" /> Jour</label></div>`;
+        sec.innerHTML = `<div class="date-group-title"><span>${day} (${items.length})</span></div>`;
         const grid = document.createElement("div"); grid.className = "photo-grid";
         for (const r of items) {
           const src = await blobToDataUrl(r.photoBlob);
@@ -906,7 +1068,7 @@
           if (c.key === "lat") return `<td>${r.lat ?? ""}</td>`;
           if (c.key === "lon") return `<td>${r.lon ?? ""}</td>`;
           if (c.key === "actionFr") return `<td>${r.actionFr || ""}</td>`;
-          return `<td>${[r.badge, r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
+          return `<td>${[r.extras, r.badge, r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
         }).join("")}</tr>`;
       }));
       $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
@@ -951,6 +1113,7 @@
           const item = slice[idx];
           if (!item) return `<div class="pdf-card pdf-card--empty" title="Ajouter depuis la galerie"><div class="pdf-empty-frame">+ Emplacement libre</div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
           const photoSrc = await blobToDataUrl(item.photoBlob);
+          const subLine = [item.actionFr || item.topic, item.extras].filter(Boolean).join(" • ");
           return `
             <div class="pdf-card">
               <div class="pdf-photo-frame">
@@ -959,7 +1122,7 @@
               </div>
               <div class="pdf-info-card">
                 <div class="pdf-info-addr">${formatPdfPlaceLabel(item.address)}</div>
-                <div class="pdf-info-action">${item.actionFr || item.topic || ""}</div>
+                <div class="pdf-info-action">${subLine}</div>
               </div>
             </div>
           `;
@@ -981,7 +1144,7 @@
       if (!all.length) return toast("ما كاينة حتى صورة للتصدير");
 
       if (typeof ExcelJS === "undefined") {
-        const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction"], ...all.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || ""])];
+        const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction", "Ajouts"], ...all.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || "", r.extras || ""])];
         const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
         downloadBlob(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }), "Rapport_Environnement.csv");
         return;
@@ -998,7 +1161,7 @@
         { header: "Coordonnées", key: "coords", width: 26 },
         { header: "Catégorie", key: "topic", width: 18 },
         { header: "Instruction / Action", key: "action", width: 34 },
-        { header: "Étape", key: "stage", width: 11 }
+        { header: "Ajouts / Tags", key: "extras", width: 28 }
       ];
       const headerRow = ws.getRow(1);
       headerRow.height = 28;
@@ -1010,7 +1173,7 @@
       });
       for (let i = 0; i < all.length; i++) {
         const r = all[i], rowIndex = i + 2;
-        const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: r.coords || "", topic: r.topic || "", action: r.actionFr || "", stage: r.stage || "" });
+        const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: r.coords || "", topic: r.topic || "", action: r.actionFr || "", extras: r.extras || "" });
         row.height = 95;
         row.eachCell((cell) => {
           cell.font = { size: 10, color: { argb: "FF0F172A" } };
@@ -1053,6 +1216,7 @@
     $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
     $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
     document.querySelectorAll("#drawerShareTargets [data-target='csv']").forEach((b) => b.addEventListener("click", exportExcelWithImages));
+    $("btnSharePdfQuick").addEventListener("click", async () => { $("drawerShareTargets").classList.remove("open"); await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenPdfFromExport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenReportFromExport").addEventListener("click", async () => { await renderReportDrawer(); $("drawerReport").classList.add("open"); });
 
