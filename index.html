@@ -416,8 +416,9 @@
         <input id="reviewExtraNoteInput" placeholder="Note supplémentaire pour le rapport (optionnel)" />
       </div>
 
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn-dark" id="btnDiscardPhoto" type="button">إلغاء / إعادة</button>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
+        <button class="btn-dark" id="btnDiscardPhoto" type="button">إلغاء</button>
+        <button class="btn-green" id="btnShareWhatsappCapture" type="button" style="background:#16a34a;">WhatsApp SOS</button>
         <button class="btn-green" id="btnConfirmSavePhoto" type="button">Save</button>
       </div>
     </div>
@@ -529,7 +530,8 @@
   <div class="drawer" id="drawerShareTargets">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Partager sur</strong><button class="icon-btn" id="closeDrawerShare" type="button">✕</button></div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;">
+        <button class="side-action" id="btnShareWhatsAppSos" type="button"><span class="apercu-box" style="background:#16a34a;">WA</span><span>WhatsApp + Map</span></button>
         <button class="side-action" data-target="csv" type="button"><span class="apercu-box" style="background:#0f766e;">XLS</span><span>Excel XLSX</span></button>
         <button class="side-action" id="btnSharePdfQuick" type="button"><span class="apercu-box" style="background:#14532d;">PDF</span><span>Rapport PDF</span></button>
       </div>
@@ -1013,6 +1015,83 @@
         }
       });
     }
+
+    // WhatsApp SOS + Google Maps link
+    function buildGoogleMapsUrl(lat, lon, addressText, coordsText) {
+      if (typeof lat === "number" && Number.isFinite(lat) && typeof lon === "number" && Number.isFinite(lon)) {
+        return `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
+      }
+      const parsed = toSignedCoords(coordsText, null, null);
+      if (parsed.lat != null && parsed.lon != null) {
+        return `https://www.google.com/maps?q=${parsed.lat.toFixed(6)},${parsed.lon.toFixed(6)}`;
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressText || "Casablanca")}`;
+    }
+
+    function buildSosWhatsAppText(item) {
+      const mapsUrl = buildGoogleMapsUrl(item.lat, item.lon, item.address, item.coords);
+      return [
+        `🚨 *SOS Propreté — ${item.badge || "DESC"}*`,
+        item.topic ? `📌 Catégorie: ${item.topic}${item.stage ? ` (${item.stage})` : ""}` : "",
+        item.address ? `📍 Adresse: ${item.address}` : "",
+        item.coords ? `🧭 X, Y: ${item.coords}` : "",
+        item.actionFr ? `🛠️ Action: ${item.actionFr}` : "",
+        item.extras ? `🏷️ Ajouts: ${item.extras}` : "",
+        `🗺️ Google Maps: ${mapsUrl}`
+      ].filter(Boolean).join("\n");
+    }
+
+    async function shareRecordToWhatsApp(item) {
+      if (!item || !item.photoBlob) return toast("ما كاينة حتى صورة للمشاركة");
+      const text = buildSosWhatsAppText(item);
+      const mapsUrl = buildGoogleMapsUrl(item.lat, item.lon, item.address, item.coords);
+      const file = new File([item.photoBlob], `DESC_${formatYmd(item.timestamp || Date.now())}.jpg`, { type: "image/jpeg" });
+
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try {
+          await navigator.share({ title: "SOS Propreté", text, files: [file] });
+          toast("تمت المشاركة");
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+
+      downloadBlob(item.photoBlob, file.name);
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      toast(`تم تحميل الصورة وفتح WhatsApp (${mapsUrl})`);
+    }
+
+    function getCurrentReviewItem() {
+      const latNum = Number($("reviewLatInput").value), lonNum = Number($("reviewLonInput").value);
+      const hasXY = Number.isFinite(latNum) && Number.isFinite(lonNum) && $("reviewLatInput").value.trim() !== "" && $("reviewLonInput").value.trim() !== "";
+      const lat = hasXY ? latNum : state.pendingCapture?.lat ?? liveGeoCache.lat;
+      const lon = hasXY ? lonNum : state.pendingCapture?.lon ?? liveGeoCache.lon;
+      const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
+      const extras = [...[...document.querySelectorAll(".extra-chk:checked")].map((c) => c.value), ($("reviewExtraNoteInput").value || "").trim()].filter(Boolean).join(" | ");
+      return {
+        timestamp: state.pendingCapture?.timestamp || Date.now(),
+        badge: state.badge,
+        topic: $("reviewTopicSelect").value || state.topic,
+        stage: state.stage,
+        address: ($("reviewAddressInput").value || state.address).trim(),
+        coords, lat, lon,
+        actionFr: ($("reviewActionInput").value || state.actionFr).trim(),
+        extras,
+        photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob
+      };
+    }
+
+    $("btnShareWhatsappCapture").addEventListener("click", async () => {
+      await shareRecordToWhatsApp(getCurrentReviewItem());
+    });
+
+    $("btnShareWhatsAppSos").addEventListener("click", async () => {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all.slice(0, 1);
+      if (!chosen.length) return toast("ما كاينة حتى صورة");
+      await shareRecordToWhatsApp(chosen[0]);
+    });
 
     // Map Picker (click on map)
     function pixelOffsetToLatLon(lat, lon, z, dxPx, dyPx) {
