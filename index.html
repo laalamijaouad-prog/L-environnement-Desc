@@ -6,6 +6,7 @@
   <title>DESC — Caméra &amp; Rapport Terrain</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#14532d" />
+  <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
       --bg: #f1f5f9;
@@ -158,7 +159,7 @@
     .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; word-break: break-word; }
     .excel-table thead th { background: #14532d; color: #fff; font-weight: 800; text-align: center; }
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
-    .excel-table img { width: 82px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
+    .excel-table img { width: 96px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
 
     @page { size: A4 portrait; margin: 8mm; }
     .pdf-page {
@@ -203,7 +204,6 @@
     }
     .cover-summary-title { font-weight: 900; font-size: 12.5px; letter-spacing: .8px; text-align: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.25); }
     .cover-summary ul { margin: 0 auto; padding-left: 20px; max-width: 140mm; line-height: 1.65; }
-    .cover-footer-note { text-align: center; font-size: 10.5px; opacity: .88; letter-spacing: .4px; }
 
     .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; }
     .pdf-topic-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -240,8 +240,8 @@
       body * { visibility: hidden; }
       body:not(.print-excel-landscape) #drawerPdfReport,
       body:not(.print-excel-landscape) #drawerPdfReport * { visibility: visible; }
-      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; width: 100% !important; }
-      body:not(.print-excel-landscape) #drawerPdfReport .sheet { max-width: 194mm !important; width: 194mm !important; max-height: none !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; border-radius: 0 !important; }
+      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; }
+      body:not(.print-excel-landscape) #drawerPdfReport .sheet { max-width: 194mm !important; width: 194mm !important; max-height: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; border-radius: 0 !important; }
       body:not(.print-excel-landscape) .no-print { display: none !important; }
       body:not(.print-excel-landscape) #pdfPagesContainer { display: block !important; width: 194mm !important; margin: 0 auto !important; }
       body:not(.print-excel-landscape) .pdf-page {
@@ -255,15 +255,18 @@
       }
       body:not(.print-excel-landscape) .pdf-page--cover { justify-content: center !important; align-items: center !important; gap: 14px !important; padding: 10mm 9mm !important; }
       body:not(.print-excel-landscape) .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+
       @page landscape { size: A4 landscape; margin: 8mm; }
       body.print-excel-landscape { page: landscape; width: auto !important; margin: 0 !important; padding: 0 !important; }
       body.print-excel-landscape #drawerReport,
       body.print-excel-landscape #drawerReport * { visibility: visible; }
-      body.print-excel-landscape #drawerReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
-      body.print-excel-landscape #drawerReport .sheet { max-width: 100% !important; width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
+      body.print-excel-landscape #drawerReport { position: static !important; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; background: #fff !important; }
+      body.print-excel-landscape #drawerReport .sheet { max-width: 100% !important; width: 100% !important; max-height: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
       body.print-excel-landscape .excel-table-wrap { width: 100% !important; overflow: visible !important; border: 2px solid #000 !important; border-radius: 0 !important; }
       body.print-excel-landscape .excel-table { width: 100% !important; table-layout: fixed !important; font-size: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      body.print-excel-landscape .excel-table img { width: 135px; height: 82px; border-radius: 3px; }
+      body.print-excel-landscape .excel-table thead { display: table-header-group; }
+      body.print-excel-landscape .excel-table tr { break-inside: avoid; page-break-inside: avoid; }
+      body.print-excel-landscape .excel-table img { width: 135px; height: 82px; max-width: 100%; object-fit: cover; border-radius: 3px; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -343,7 +346,7 @@
         <button class="icon-btn" id="btnRetakePhoto" type="button">Retake</button>
       </div>
       <div style="background:#050505;border-radius:12px;overflow:hidden;border:1px solid var(--line);">
-        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:40dvh;object-fit:contain;display:block;" />
+        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:36dvh;object-fit:contain;display:block;" />
       </div>
       <label style="font-size:12px;font-weight:700;">Anomalie / Titre détecté
         <select id="reviewTopicSelect">
@@ -376,8 +379,12 @@
       <div id="quickAddrPrefixes" style="display:flex;flex-wrap:wrap;gap:6px;">
         <button type="button" class="icon-btn" data-addr-prefix="Bd ">+ Bd</button>
         <button type="button" class="icon-btn" data-addr-prefix="Rue ">+ Rue</button>
-        <button type="button" class="icon-btn" data-addr-prefix="Quartier ">+ Quartier</button>
-        <button type="button" class="icon-btn" data-addr-prefix="Hay ">+ Hay</button>
+        <button type="button" class="icon-btn" data-addr-prefix="Angle ">+ Angle</button>
+        <button type="button" class="icon-btn" data-addr-prefix="En face ">+ En face</button>
+      </div>
+      <div id="nearbyPlacesBox" style="display:none;gap:6px;flex-direction:column;">
+        <small style="font-weight:700;color:#475569;">Suggestions proches (≈10–50m)</small>
+        <div id="nearbyPlacesChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
       </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button class="btn-dark" id="btnDiscardPhoto" type="button">إلغاء / إعادة</button>
@@ -444,7 +451,7 @@
         <button class="side-action" data-target="wabusiness" type="button"><span class="apercu-box" style="background:#16a34a;">WAB</span><span>WA Business</span></button>
         <button class="side-action" data-target="telegram" type="button"><span class="apercu-box" style="background:#0284c7;">TG</span><span>Telegram</span></button>
         <button class="side-action" data-target="email" type="button"><span class="apercu-box" style="background:#2563eb;">@</span><span>E-mail</span></button>
-        <button class="side-action" data-target="csv" type="button"><span class="apercu-box" style="background:#0f766e;">XLS</span><span>Excel CSV</span></button>
+        <button class="side-action" data-target="csv" type="button"><span class="apercu-box" style="background:#0f766e;">XLS</span><span>Excel XLSX</span></button>
         <button class="side-action" data-target="system" type="button"><span class="apercu-box" style="background:#0f172a;">•••</span><span>Plus</span></button>
       </div>
     </div>
@@ -481,20 +488,9 @@
       <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong id="pdfReportTitle">report-DESC</strong>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
-          <button class="icon-btn" id="btnToggleSlidesEdit" type="button">✎ Éditer slides</button>
           <button class="btn-green" id="btnPrintPdf" type="button">PDF / Imprimer</button>
           <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
         </div>
-      </div>
-      <div id="slidesEditorPanel" class="no-print" style="display:none;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:10px;gap:8px;">
-        <label>Titre (Page de garde) <input id="slideGuardTitle" /></label>
-        <label>Préparé par <input id="slideGuardAuthor" /></label>
-        <label>Résumé exécutif <input id="slideGuardSummary" /></label>
-        <div style="border-top:1px solid var(--line);padding-top:8px;display:grid;gap:6px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;"><strong style="font-size:12px;">Champs de la page de garde</strong><button class="icon-btn" id="btnAddGuardField" type="button">+ Ajouter champ</button></div>
-          <div id="guardFieldsEditor" style="display:grid;gap:6px;"></div>
-        </div>
-        <div style="display:flex;gap:8px;"><button class="btn-blue" id="btnApplySlidesEdit" type="button" style="flex:1;">Appliquer aux slides</button><button class="btn-green" id="btnApplyAndPrintPdf" type="button">Appliquer + PDF</button></div>
       </div>
       <div id="pdfPagesContainer"></div>
     </div>
@@ -532,8 +528,8 @@
 
     const state = {
       mode: "photo", zoom: 1, ...defaults, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"),
-      lastStampedBlob: null, pendingCapture: null, audioBlob: null, mediaRecorder: null, audioChunks: [],
-      selectedIds: new Set(), reportTab: "summary", slidesEditMode: false, slideDraft: null, activeUrls: [],
+      lastStampedBlob: null, pendingCapture: null, audioBlob: null,
+      selectedIds: new Set(), reportTab: "summary", activeUrls: [],
     };
 
     let camStream = null;
@@ -541,6 +537,15 @@
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
     function trackUrl(blob) { const u = URL.createObjectURL(blob); state.activeUrls.push(u); return u; }
     function releaseTrackedUrls() { state.activeUrls.forEach((u) => URL.revokeObjectURL(u)); state.activeUrls = []; }
+
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(blob);
+      });
+    }
 
     function persistPrefs() {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
@@ -638,17 +643,71 @@
       return c.toDataURL("image/jpeg", 0.9);
     }
 
+    function cleanStreetName(raw) {
+      const s = (raw || "").trim();
+      if (!s || /arrondissement|préfecture|commune/i.test(s)) return "";
+      return s;
+    }
+
+    async function fetchNearbySuggestions(lat, lon) {
+      if (lat == null || lon == null) return [];
+      const out = [], seen = new Set();
+      const pushItem = (label) => {
+        const clean = (label || "").trim();
+        if (!clean || seen.has(clean.toLowerCase())) return;
+        seen.add(clean.toLowerCase());
+        out.push(clean);
+      };
+      try {
+        const query = `[out:json][timeout:6];(node(around:45,${lat},${lon})["name"]["amenity"~"cafe|restaurant|bank|pharmacy|fuel|school|place_of_worship"];node(around:45,${lat},${lon})["name"]["shop"];way(around:35,${lat},${lon})["highway"]["name"];);out center 12;`;
+        const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: query });
+        if (res.ok) {
+          const data = await res.json(), roads = [];
+          for (const el of (data.elements || [])) {
+            const tags = el.tags || {}, name = (tags.name || "").trim();
+            if (!name) continue;
+            if (tags.highway) { if (!roads.includes(name)) roads.push(name); pushItem(name); }
+            else pushItem(tags.amenity === "cafe" ? `En face Café ${name}` : `En face ${name}`);
+          }
+          if (roads.length >= 2) pushItem(`Angle ${roads[0]} & ${roads[1]}`);
+        }
+      } catch {}
+      try {
+        const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`, { headers: { Accept: "application/json" } });
+        if (r.ok) {
+          const d = await r.json(), a = d.address || {};
+          const road = cleanStreetName(a.road || a.pedestrian || a.residential);
+          const poi = cleanStreetName(a.amenity || a.shop || a.building);
+          const sub = cleanStreetName(a.neighbourhood || a.suburb);
+          if (poi) pushItem(`En face ${poi}`);
+          if (road) pushItem(road);
+          if (road && sub) pushItem(`${road} — ${sub}`);
+        }
+      } catch {}
+      return out.slice(0, 6);
+    }
+
     async function fetchLiveGeo() {
       return new Promise((resolve) => {
-        if (!("geolocation" in navigator)) return resolve({ coords: state.coords, address: state.address, lat: null, lon: null });
+        if (!("geolocation" in navigator)) return resolve({ coords: state.coords, address: state.address, lat: null, lon: null, suggestions: [] });
         navigator.geolocation.getCurrentPosition(async (pos) => {
           const { latitude: lat, longitude: lon } = pos.coords;
           const coords = `${Math.abs(lat).toFixed(6)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(6)}°${lon >= 0 ? "E" : "W"}`;
           let address = state.address;
-          try { const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`, { headers: { Accept: "application/json" } }); if (r.ok) { const d = await r.json(), a = d.address || {}; const line = [a.road || a.suburb || a.neighbourhood, a.city || a.town || a.village, a.postcode].filter(Boolean).join(", "); if (line) address = line; } } catch {}
+          try {
+            const r = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`, { headers: { Accept: "application/json" } });
+            if (r.ok) {
+              const d = await r.json(), a = d.address || {};
+              const road = cleanStreetName(a.road || a.pedestrian || a.residential);
+              const area = cleanStreetName(a.neighbourhood || a.suburb || a.city);
+              const line = [road, area].filter(Boolean).join(", ");
+              if (line) address = line;
+            }
+          } catch {}
+          const suggestions = await fetchNearbySuggestions(lat, lon);
           $("mapZoneLabel").textContent = (address.split(",")[0] || "Casablanca").trim();
-          resolve({ coords, address, lat, lon });
-        }, () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
+          resolve({ coords, address, lat, lon, suggestions });
+        }, () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, suggestions: [] }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
       });
     }
 
@@ -680,8 +739,22 @@
       let out = text; while (out.length > 1 && ctx.measureText(`${out}…`).width > maxWidth) out = out.slice(0, -1); return `${out}…`;
     }
     function drawRoundedRect(ctx, x, y, w, h, r) { const rad = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); }
-    function formatStreetAddress(raw) { const clean = (raw || "").trim(); if (!clean) return ""; const parts = clean.split(",").map((s) => s.trim()).filter(Boolean), first = parts[0] || clean, second = parts[1] || ""; if (/^(bd|boulevard|rue|av|avenue|quartier|hay)\b/i.test(first)) return second && !/casablanca/i.test(second) ? `${first} — ${second}` : first; return second && !/casablanca/i.test(second) ? `Rue ${first} — ${second}` : `Rue ${first}`; }
-    function formatPdfPlaceLabel(rawAddress) { const clean = (rawAddress || "").trim(); if (!clean) return "Adresse non spécifiée"; const parts = clean.split(/,|—|-/).map((s) => s.trim()).filter((s) => s && !/^\d{4,5}$/.test(s) && !/^casablanca$/i.test(s)); const main = (parts[0] || clean).replace(/^route\s+des\s+/i, "Axe / Route ").replace(/^bd\.?\s+/i, "Bd ").replace(/^boulevard\s+/i, "Bd ").replace(/^av\.?\s+/i, "Av. "); const zone = parts[1] || ""; const streetPart = /^(bd|axe|rue|av\.?|avenue|quartier|hay|lot\.?|impasse)\b/i.test(main) ? main : `Rue ${main}`; if (!zone) return streetPart; return `${streetPart} • ${/^(quartier|hay|secteur|arrondissement)\b/i.test(zone) ? zone : `Quartier ${zone}`}`; }
+    function formatStreetAddress(raw) {
+      const clean = (raw || "").trim();
+      if (!clean) return "";
+      if (/^(bd|boulevard|rue|av|avenue|quartier|hay|angle|en face|café)\b/i.test(clean)) return clean;
+      const parts = clean.split(",").map((s) => s.trim()).filter(Boolean), first = parts[0] || clean, second = parts[1] || "";
+      if (/^(bd|boulevard|rue|av|avenue|quartier|hay)\b/i.test(first)) return second && !/casablanca/i.test(second) ? `${first} — ${second}` : first;
+      return second && !/casablanca/i.test(second) ? `Rue ${first} — ${second}` : `Rue ${first}`;
+    }
+    function formatPdfPlaceLabel(rawAddress) {
+      const clean = (rawAddress || "").trim();
+      if (!clean) return "Adresse non spécifiée";
+      if (/^(angle|en face|café|bd|rue|av\.?|avenue|quartier|hay)\b/i.test(clean)) return clean;
+      const parts = clean.split(/,|—|-/).map((s) => s.trim()).filter((s) => s && !/^\d{4,5}$/.test(s) && !/^casablanca$/i.test(s));
+      const main = (parts[0] || clean).replace(/^route\s+des\s+/i, "Axe / Route ");
+      return `Rue ${main}`;
+    }
 
     async function stampPhoto(imgEl, capturedAt, mapUrl, actionText, addressText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
@@ -735,6 +808,17 @@
       state.topic = detectedTopic; $("reviewTopicSelect").value = detectedTopic; syncActionControls(autoAction);
       const geo = await fetchLiveGeo(); state.coords = geo.coords; state.address = geo.address;
       const formattedAddr = formatStreetAddress(geo.address) || geo.address; $("reviewAddressInput").value = formattedAddr;
+
+      const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = "";
+      if (geo.suggestions && geo.suggestions.length) {
+        box.style.display = "flex";
+        geo.suggestions.forEach((label) => {
+          const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = label;
+          btn.onclick = () => { $("reviewAddressInput").value = label; $("reviewAddressInput").focus(); };
+          chips.appendChild(btn);
+        });
+      } else { box.style.display = "none"; }
+
       const liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
       if (liveMapUrl) { state.mapDataUrl = liveMapUrl; localStorage.setItem("desc_map_dataurl", liveMapUrl); }
       persistPrefs(); syncStampUI();
@@ -757,59 +841,26 @@
       const { rawDataUrl, liveMapUrl, ...cleanCapture } = state.pendingCapture;
       const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, photoBlob: finalBlob };
       await dbAdd(item); state.pendingCapture = null; state.audioBlob = null; $("btnAudio").textContent = "🎙️";
-      $("apercuBox").innerHTML = `<img src="${trackUrl(item.photoBlob)}" alt="Aperçu" />`; closeReviewModal(); await refreshCount(); toast("تم حفظ الصورة في IndexedDB");
+      $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`; closeReviewModal(); await refreshCount(); toast("تم حفظ الصورة في IndexedDB");
     });
 
     const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); toast("تم إلغاء الصورة"); };
     $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
-    // Gallery upload directly into Emplacement libre slots inside PDF/Slides report
-    document.addEventListener("click", (e) => {
-      const emptyCard = e.target.closest(".pdf-card--empty");
-      if (!emptyCard) return;
-      $("gallerySlotInput").click();
-    });
-
+    document.addEventListener("click", (e) => { if (e.target.closest(".pdf-card--empty")) $("gallerySlotInput").click(); });
     $("gallerySlotInput").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0];
-      e.target.value = "";
-      if (!file) return;
+      const file = e.target.files && e.target.files[0]; e.target.value = ""; if (!file) return;
       try {
-        const imgUrl = URL.createObjectURL(file);
-        const imgEl = new Image();
-        imgEl.src = imgUrl;
-        await imgEl.decode();
-
-        const capturedAt = new Date();
-        const detectedTopic = analyzePhotoTopic(imgEl);
-        const autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
+        const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
+        const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
         const formattedAddr = formatStreetAddress(state.address) || state.address;
         const stamped = await stampPhoto(imgEl, capturedAt, state.mapDataUrl, autoAction, formattedAddr);
         URL.revokeObjectURL(imgUrl);
-
-        const item = {
-          timestamp: capturedAt.getTime(),
-          kind: "photo",
-          badge: state.badge,
-          topic: state.topic || detectedTopic,
-          stage: state.stage || "",
-          service: state.service,
-          actionFr: autoAction,
-          address: formattedAddr,
-          coords: state.coords,
-          lat: null,
-          lon: null,
-          photoBlob: stamped,
-          audioBlob: null
-        };
-        await dbAdd(item);
-        await refreshCount();
-        toast("تمت إضافة الصورة من الغالوري للرابور");
+        await dbAdd({ timestamp: capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords, lat: null, lon: null, photoBlob: stamped, audioBlob: null });
+        await refreshCount(); toast("تمت إضافة الصورة من الغالوري للرابور");
         if ($("drawerPdfReport").classList.contains("open")) renderPdfReport();
-      } catch {
-        toast("تعذر قراءة الصورة من الغالوري");
-      }
+      } catch { toast("تعذر قراءة الصورة من الغالوري"); }
     });
 
     async function renderExportDrawer() {
@@ -818,23 +869,23 @@
       const groups = new Map();
       all.forEach((r) => { const k = formatYmd(r.timestamp); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
       const wrap = $("exportGroups"); wrap.innerHTML = "";
-      groups.forEach((items, day) => {
+      for (const [day, items] of groups.entries()) {
         const sec = document.createElement("div");
         const ids = items.map((x) => x.id), allChecked = ids.every((id) => state.selectedIds.has(id));
         sec.innerHTML = `<div class="date-group-title"><span>${day} (${items.length})</span><label style="display:flex;align-items:center;gap:4px;font-size:11.5px;"><input type="checkbox" ${allChecked ? "checked" : ""} data-day="${day}" /> Jour</label></div>`;
         const grid = document.createElement("div"); grid.className = "photo-grid";
-        items.forEach((r) => {
+        for (const r of items) {
+          const src = await blobToDataUrl(r.photoBlob);
           const tile = document.createElement("label"); tile.className = "photo-tile";
-          tile.innerHTML = `<img src="${trackUrl(r.photoBlob)}" alt="Photo" /><input type="checkbox" ${state.selectedIds.has(r.id) ? "checked" : ""} data-id="${r.id}" />`;
+          tile.innerHTML = `<img src="${src}" alt="Photo" /><input type="checkbox" ${state.selectedIds.has(r.id) ? "checked" : ""} data-id="${r.id}" />`;
           grid.appendChild(tile);
-        });
+        }
         sec.appendChild(grid); wrap.appendChild(sec);
-      });
+      }
       $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`;
     }
 
     async function renderReportDrawer() {
-      releaseTrackedUrls();
       const cfg = getReportCfg();
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
@@ -845,16 +896,20 @@
         <table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table>
       `;
       const cols = (cfg.columns || DEFAULT_COLUMNS).filter((c) => c.enabled);
-      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${chosen.map((r) => `<tr>${cols.map((c) => {
-        if (c.key === "photo") return `<td><img src="${trackUrl(r.photoBlob)}" alt="Photo" /></td>`;
-        if (c.key === "date") return `<td>${formatYmd(r.timestamp)}</td>`;
-        if (c.key === "time") return `<td>${formatHms(r.timestamp)}</td>`;
-        if (c.key === "address") return `<td>${r.address || ""}</td>`;
-        if (c.key === "lat") return `<td>${r.lat ?? ""}</td>`;
-        if (c.key === "lon") return `<td>${r.lon ?? ""}</td>`;
-        if (c.key === "actionFr") return `<td>${r.actionFr || ""}</td>`;
-        return `<td>${[r.badge, r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
-      }).join("")}</tr>`).join("")}</tbody></table></div>`;
+      const rowsHtml = await Promise.all(chosen.map(async (r) => {
+        const photoSrc = r.photoBlob ? await blobToDataUrl(r.photoBlob) : "";
+        return `<tr>${cols.map((c) => {
+          if (c.key === "photo") return `<td>${photoSrc ? `<img src="${photoSrc}" alt="Photo" />` : ""}</td>`;
+          if (c.key === "date") return `<td>${formatYmd(r.timestamp)}</td>`;
+          if (c.key === "time") return `<td>${formatHms(r.timestamp)}</td>`;
+          if (c.key === "address") return `<td>${r.address || ""}</td>`;
+          if (c.key === "lat") return `<td>${r.lat ?? ""}</td>`;
+          if (c.key === "lon") return `<td>${r.lon ?? ""}</td>`;
+          if (c.key === "actionFr") return `<td>${r.actionFr || ""}</td>`;
+          return `<td>${[r.badge, r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
+        }).join("")}</tr>`;
+      }));
+      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
       const isSum = state.reportTab === "summary";
       $("reportSummaryView").style.display = isSum ? "block" : "none";
       $("reportPhotosView").style.display = isSum ? "none" : "block";
@@ -862,7 +917,6 @@
     }
 
     async function renderPdfReport() {
-      releaseTrackedUrls();
       const cfg = getReportCfg();
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => a.timestamp - b.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
@@ -888,21 +942,19 @@
       `;
       container.appendChild(cover);
 
-      const perPage = 8;
-      const pages = Math.max(1, Math.ceil(chosen.length / perPage));
+      const perPage = 8, pages = Math.max(1, Math.ceil(chosen.length / perPage));
       for (let p = 0; p < pages; p++) {
         const slice = chosen.slice(p * perPage, (p + 1) * perPage);
         const pageEl = document.createElement("section");
         pageEl.className = "pdf-page";
-        const cardsHtml = Array.from({ length: perPage }, (_, idx) => {
+        const cardsArr = await Promise.all(Array.from({ length: perPage }, async (_, idx) => {
           const item = slice[idx];
-          if (!item) {
-            return `<div class="pdf-card pdf-card--empty" title="Ajouter depuis la galerie"><div class="pdf-empty-frame">+ Emplacement libre</div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
-          }
+          if (!item) return `<div class="pdf-card pdf-card--empty" title="Ajouter depuis la galerie"><div class="pdf-empty-frame">+ Emplacement libre</div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
+          const photoSrc = await blobToDataUrl(item.photoBlob);
           return `
             <div class="pdf-card">
               <div class="pdf-photo-frame">
-                <img src="${trackUrl(item.photoBlob)}" alt="Case ${idx + 1}" />
+                <img src="${photoSrc}" alt="Case ${idx + 1}" />
                 ${item.stage ? `<span class="pdf-stage">${item.stage}</span>` : ""}
               </div>
               <div class="pdf-info-card">
@@ -911,17 +963,68 @@
               </div>
             </div>
           `;
-        }).join("");
+        }));
         pageEl.innerHTML = `
           <div class="pdf-page-body">
             <div class="pdf-header"><span>${state.service}</span><span>Page ${p + 1} / ${pages}</span></div>
             <div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${state.topic || "Désherbage"}</span></div><span class="pdf-count-pill">${slice.length} / ${perPage}</span></div>
-            <div class="pdf-grid-8">${cardsHtml}</div>
+            <div class="pdf-grid-8">${cardsArr.join("")}</div>
           </div>
           <div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>${cfg.legend || ""}</span></div>
         `;
         container.appendChild(pageEl);
       }
+    }
+
+    async function exportExcelWithImages() {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => a.timestamp - b.timestamp);
+      if (!all.length) return toast("ما كاينة حتى صورة للتصدير");
+
+      if (typeof ExcelJS === "undefined") {
+        const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction"], ...all.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || ""])];
+        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+        downloadBlob(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }), "Rapport_Environnement.csv");
+        return;
+      }
+
+      toast("جاري تجهيز ملف Excel مع الصور...");
+      const wb = new ExcelJS.Workbook();
+      const ws = wb.addWorksheet("Rapport_Environnement", { views: [{ state: "frozen", ySplit: 1 }] });
+      ws.columns = [
+        { header: "Photo", key: "photo", width: 22 },
+        { header: "Date", key: "date", width: 13 },
+        { header: "Heure", key: "time", width: 11 },
+        { header: "Emplacement", key: "address", width: 32 },
+        { header: "Coordonnées", key: "coords", width: 26 },
+        { header: "Catégorie", key: "topic", width: 18 },
+        { header: "Instruction / Action", key: "action", width: 34 },
+        { header: "Étape", key: "stage", width: 11 }
+      ];
+      const headerRow = ws.getRow(1);
+      headerRow.height = 28;
+      headerRow.eachCell((cell) => {
+        cell.font = { bold: true, color: { argb: "FFFFFFFF" }, size: 11 };
+        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF14532D" } };
+        cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
+        cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } };
+      });
+      for (let i = 0; i < all.length; i++) {
+        const r = all[i], rowIndex = i + 2;
+        const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: r.coords || "", topic: r.topic || "", action: r.actionFr || "", stage: r.stage || "" });
+        row.height = 95;
+        row.eachCell((cell) => {
+          cell.font = { size: 10, color: { argb: "FF0F172A" } };
+          if (i % 2 === 1) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7F5" } };
+          cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
+          cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } };
+        });
+        const buffer = await r.photoBlob.arrayBuffer();
+        const imageId = wb.addImage({ buffer, extension: "jpeg" });
+        ws.addImage(imageId, { tl: { col: 0.08, row: rowIndex - 1 + 0.08 }, ext: { width: 140, height: 112 } });
+      }
+      const outBuffer = await wb.xlsx.writeBuffer();
+      downloadBlob(new Blob([outBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_Environnement_${formatYmd(Date.now())}.xlsx`);
+      toast("تم تحميل ملف Excel بالصور!");
     }
 
     // Events
@@ -934,11 +1037,8 @@
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
     document.querySelectorAll("#templateCards [data-tpl]").forEach((b) => b.addEventListener("click", () => { state.tpl = b.dataset.tpl; persistPrefs(); syncStampUI(); }));
     $("btnApplyMeta").addEventListener("click", () => {
-      state.badge = $("inpBadgeCustom").value.trim() || "DESC";
-      state.topic = $("selTopic").value;
-      state.stage = $("selStage").value;
-      state.service = $("inpService").value.trim() || "Service de l'environnement";
-      state.actionFr = $("inpActionFr").value.trim();
+      state.badge = $("inpBadgeCustom").value.trim() || "DESC"; state.topic = $("selTopic").value; state.stage = $("selStage").value;
+      state.service = $("inpService").value.trim() || "Service de l'environnement"; state.actionFr = $("inpActionFr").value.trim();
       persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
     });
 
@@ -952,35 +1052,33 @@
     $("btnClearAllPhotos").addEventListener("click", async () => { if (!confirm("مسح جميع الصور؟")) return; await dbClearAll(); state.selectedIds.clear(); await refreshCount(); await renderExportDrawer(); });
     $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
     $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
+    document.querySelectorAll("#drawerShareTargets [data-target='csv']").forEach((b) => b.addEventListener("click", exportExcelWithImages));
     $("btnOpenPdfFromExport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenReportFromExport").addEventListener("click", async () => { await renderReportDrawer(); $("drawerReport").classList.add("open"); });
 
     $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
     $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
     $("btnOpenPdfFromReport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
+    $("btnShareReportExcel").addEventListener("click", exportExcelWithImages);
     $("btnPrintReportLandscape").addEventListener("click", async () => {
       state.reportTab = "photos"; await renderReportDrawer();
       document.body.classList.add("print-excel-landscape");
-      window.print();
-      setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        window.print();
+        setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500);
+      }));
     });
 
     $("btnOpenEditReport").addEventListener("click", () => {
       const cfg = getReportCfg();
-      $("cfgSummaryPage").checked = !!cfg.summaryPage;
-      $("cfgTitle").value = cfg.title || "";
-      $("cfgPreparedBy").value = cfg.preparedBy || "";
-      $("cfgLegend").value = cfg.legend || "";
+      $("cfgSummaryPage").checked = !!cfg.summaryPage; $("cfgTitle").value = cfg.title || ""; $("cfgPreparedBy").value = cfg.preparedBy || ""; $("cfgLegend").value = cfg.legend || "";
       $("cfgColumnsList").innerHTML = (cfg.columns || DEFAULT_COLUMNS).map((c, i) => `<label class="col-row"><input type="checkbox" data-col-idx="${i}" ${c.enabled ? "checked" : ""} style="width:auto;" /><span>${c.label}</span></label>`).join("");
       $("drawerEditReport").classList.add("open");
     });
     $("closeDrawerEditReport").addEventListener("click", () => $("drawerEditReport").classList.remove("open"));
     $("btnSaveReportConfig").addEventListener("click", async () => {
       const cfg = getReportCfg();
-      cfg.summaryPage = $("cfgSummaryPage").checked;
-      cfg.title = $("cfgTitle").value.trim();
-      cfg.preparedBy = $("cfgPreparedBy").value.trim();
-      cfg.legend = $("cfgLegend").value.trim();
+      cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim(); cfg.preparedBy = $("cfgPreparedBy").value.trim(); cfg.legend = $("cfgLegend").value.trim();
       document.querySelectorAll("#cfgColumnsList [data-col-idx]").forEach((cb) => { cfg.columns[Number(cb.dataset.colIdx)].enabled = cb.checked; });
       saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer();
     });
@@ -992,13 +1090,6 @@
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("tabPhoto").addEventListener("click", () => startLiveCamera());
     $("tabVideo").addEventListener("click", () => $("videoInput").click());
-
-    $("btnShareReportExcel").addEventListener("click", async () => {
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob);
-      const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction"], ...all.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || ""])];
-      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
-      downloadBlob(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }), "Rapport_Environnement.csv");
-    });
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
