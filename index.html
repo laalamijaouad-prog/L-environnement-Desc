@@ -153,7 +153,6 @@
     .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: #f8fafc; cursor: pointer; }
     .col-row.active-tpl { border-color: var(--green); background: var(--green-soft); }
 
-    /* Excel-like black-bordered table + A4 Landscape print */
     .excel-table-wrap { width: 100%; overflow-x: auto; border: 2px solid #000; border-radius: 8px; background: #fff; }
     .excel-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; color: #0f172a; }
     .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; word-break: break-word; }
@@ -161,7 +160,6 @@
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
     .excel-table img { width: 82px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
 
-    /* PDF / Slides A4 Portrait (8 photos/page, full height, centered cover) */
     @page { size: A4 portrait; margin: 8mm; }
     .pdf-page {
       width: 100%; max-width: 194mm; margin: 0 auto 10px;
@@ -231,7 +229,7 @@
     .pdf-info-action { color: #b45309; font-weight: 700; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pdf-stage { position: absolute; top: 5px; left: 5px; background: #d97706; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
 
-    .pdf-card--empty { border-style: dashed; border-color: #86efac; background: #f8fafc; justify-content: center; align-items: center; }
+    .pdf-card--empty { border-style: dashed; border-color: #86efac; background: #f8fafc; justify-content: center; align-items: center; cursor: pointer; }
     .pdf-empty-frame { flex: 1; min-height: 112px; width: calc(100% - 12px); margin: 6px 6px 0; border-radius: 6px; border: 1.5px dashed #cbd5e1; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); font-size: 10px; font-weight: 700; }
     .pdf-empty-slot-label { margin: 4px 6px 6px; padding: 4px 6px; width: calc(100% - 12px); border-radius: 6px; background: #f1f5f9; color: var(--muted); font-size: 8.5px; font-weight: 700; text-align: center; }
 
@@ -240,7 +238,6 @@
     @media print {
       html, body { width: 194mm !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
       body * { visibility: hidden; }
-
       body:not(.print-excel-landscape) #drawerPdfReport,
       body:not(.print-excel-landscape) #drawerPdfReport * { visibility: visible; }
       body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; width: 100% !important; }
@@ -258,11 +255,6 @@
       }
       body:not(.print-excel-landscape) .pdf-page--cover { justify-content: center !important; align-items: center !important; gap: 14px !important; padding: 10mm 9mm !important; }
       body:not(.print-excel-landscape) .pdf-page:last-child { page-break-after: auto; break-after: auto; }
-      body:not(.print-excel-landscape) .pdf-grid-8 { gap: 6px; }
-      body:not(.print-excel-landscape) .pdf-photo-frame,
-      body:not(.print-excel-landscape) .pdf-empty-frame { min-height: 0; }
-      body:not(.print-excel-landscape) .pdf-info-card { margin: 3px 4px; padding: 3px 6px; }
-
       @page landscape { size: A4 landscape; margin: 8mm; }
       body.print-excel-landscape { page: landscape; width: auto !important; margin: 0 !important; padding: 0 !important; }
       body.print-excel-landscape #drawerReport,
@@ -271,10 +263,6 @@
       body.print-excel-landscape #drawerReport .sheet { max-width: 100% !important; width: 100% !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
       body.print-excel-landscape .excel-table-wrap { width: 100% !important; overflow: visible !important; border: 2px solid #000 !important; border-radius: 0 !important; }
       body.print-excel-landscape .excel-table { width: 100% !important; table-layout: fixed !important; font-size: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      body.print-excel-landscape .excel-table thead { display: table-header-group; }
-      body.print-excel-landscape .excel-table tr { break-inside: avoid; page-break-inside: avoid; }
-      body.print-excel-landscape .excel-table th,
-      body.print-excel-landscape .excel-table td { padding: 6px 7px; }
       body.print-excel-landscape .excel-table img { width: 135px; height: 82px; border-radius: 3px; }
     }
 
@@ -346,6 +334,7 @@
 
   <div class="toast" id="toast"></div>
   <input id="videoInput" type="file" accept="video/*" capture="environment" hidden />
+  <input id="gallerySlotInput" type="file" accept="image/*" hidden />
 
   <div class="drawer" id="drawerReviewPhoto">
     <div class="sheet" style="max-height:94dvh;">
@@ -370,43 +359,14 @@
       <label style="font-size:12px;font-weight:700;">Instruction / Action requise (FR)
         <select id="reviewActionSelect">
           <option value="">Aucune instruction</option>
-          <optgroup label="Collecte &amp; Bacs">
-            <option value="Bac débordé à couvrir">Bac débordé à couvrir</option>
-            <option value="Bac à vider d'urgence">Bac à vider d'urgence</option>
-            <option value="Bac endommagé / couvercle cassé à remplacer">Bac endommagé / couvercle cassé</option>
-            <option value="Bac déplacé à remettre en place">Bac déplacé à remettre en place</option>
-            <option value="Dépôt sauvage à évacuer">Dépôt sauvage à évacuer</option>
-            <option value="Sac poubelle au sol à ramasser">Sac poubelle au sol à ramasser</option>
-            <option value="Points de collecte non nettoyés">Points de collecte non nettoyés</option>
-          </optgroup>
-          <optgroup label="Balayage &amp; Voirie">
-            <option value="Manque de balayage — à balayer">Manque de balayage — à balayer</option>
-            <option value="Besoin de balayage mécanique">Besoin de balayage mécanique</option>
-            <option value="Caniveau bouché à curer">Caniveau bouché à curer</option>
-            <option value="Sable / boue sur chaussée à évacuer">Sable / boue sur chaussée</option>
-            <option value="Feuilles mortes à ramasser">Feuilles mortes à ramasser</option>
-            <option value="Trottoir encombré à dégager">Trottoir encombré à dégager</option>
-          </optgroup>
-          <optgroup label="Lavage &amp; Hygiène">
-            <option value="Besoin de lavage">Besoin de lavage</option>
-            <option value="Lavage haute pression requis">Lavage haute pression requis</option>
-            <option value="Désinfection / désodorisation requise">Désinfection / désodorisation</option>
-            <option value="Traces de lixiviat / graisse à nettoyer">Traces de lixiviat / graisse</option>
-            <option value="Nuisibles / stagnation d'eau à traiter">Nuisibles / stagnation d'eau</option>
-          </optgroup>
-          <optgroup label="Espaces verts &amp; Déchets">
-            <option value="À désherber / coupe d'herbes requise">À désherber / coupe d'herbes</option>
-            <option value="Déchets verts à ramasser et évacuer">Déchets verts à évacuer</option>
-            <option value="Élagage / branches tombées à dégager">Branches tombées à dégager</option>
-            <option value="Gravats à évacuer — dépôt sauvage">Gravats à évacuer</option>
-            <option value="Encombrants à enlever">Encombrants à enlever</option>
-            <option value="Déchets divers à collecter">Déchets divers à collecter</option>
-          </optgroup>
-          <optgroup label="Contrôle &amp; Suivi">
-            <option value="À vérifier sur site">À vérifier sur site</option>
-            <option value="Intervention non conforme — à reprendre">Intervention non conforme</option>
-            <option value="Situation corrigée — RAS">Situation corrigée — RAS</option>
-          </optgroup>
+          <option value="À désherber / coupe d'herbes requise">À désherber / coupe d'herbes requise</option>
+          <option value="Manque de balayage — à balayer">Manque de balayage — à balayer</option>
+          <option value="Besoin de balayage mécanique">Besoin de balayage mécanique</option>
+          <option value="Déchets verts à ramasser et évacuer">Déchets verts à ramasser et évacuer</option>
+          <option value="Déchets divers à collecter">Déchets divers à collecter</option>
+          <option value="Gravats à évacuer — dépôt sauvage">Gravats à évacuer — dépôt sauvage</option>
+          <option value="Bac débordé à couvrir">Bac débordé à couvrir</option>
+          <option value="Situation corrigée — RAS">Situation corrigée — RAS</option>
         </select>
       </label>
       <input id="reviewActionInput" placeholder="Personnaliser l'instruction (optionnel)" />
@@ -429,16 +389,13 @@
   <div class="drawer" id="drawerMeta">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Paramètres &amp; Modèles</strong><button class="icon-btn" id="closeDrawerMeta" type="button">✕</button></div>
-      <div style="display:grid;gap:6px;">
-        <strong style="font-size:12px;">Modèles visuels (Tampon)</strong>
-        <div id="templateCards" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <button type="button" class="col-row active-tpl" data-tpl="classic" style="border-left:5px solid #14532d;"><span><strong>Classic</strong><br/><small style="color:var(--muted);">DESC • Heure • X/Y</small></span></button>
-          <button type="button" class="col-row" data-tpl="service_top" style="border-left:5px solid #1d4ed8;"><span><strong>Service Top</strong><br/><small style="color:var(--muted);">Service en haut</small></span></button>
-          <button type="button" class="col-row" data-tpl="feuille" style="border-left:5px solid #0f766e;"><span><strong>Feuille</strong><br/><small style="color:var(--muted);">Bloc clair</small></span></button>
-          <button type="button" class="col-row" data-tpl="bandeau" style="border-left:5px solid #b45309;"><span><strong>Bandeau</strong><br/><small style="color:var(--muted);">Barre sombre</small></span></button>
-        </div>
+      <div id="templateCards" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <button type="button" class="col-row active-tpl" data-tpl="classic" style="border-left:5px solid #14532d;"><span><strong>Classic</strong><br/><small style="color:var(--muted);">DESC • Heure • X/Y</small></span></button>
+        <button type="button" class="col-row" data-tpl="service_top" style="border-left:5px solid #1d4ed8;"><span><strong>Service Top</strong><br/><small style="color:var(--muted);">Service en haut</small></span></button>
+        <button type="button" class="col-row" data-tpl="feuille" style="border-left:5px solid #0f766e;"><span><strong>Feuille</strong><br/><small style="color:var(--muted);">Bloc clair</small></span></button>
+        <button type="button" class="col-row" data-tpl="bandeau" style="border-left:5px solid #b45309;"><span><strong>Bandeau</strong><br/><small style="color:var(--muted);">Barre sombre</small></span></button>
       </div>
-      <label>En-tête / Badge (modifiable, sans DESC)<input id="inpBadgeCustom" placeholder="Ex: PROPRETÉ, CONTRÔLE, SOS..." /></label>
+      <label>En-tête / Badge <input id="inpBadgeCustom" /></label>
       <label>Catégorie / Titre du rapport
         <select id="selTopic">
           <option value="">Aucun</option>
@@ -804,258 +761,254 @@
     });
 
     const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); toast("تم إلغاء الصورة"); };
-    $("btnDiscardPhoto").addEventListener("click", discardPendingCapture); $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
-    $("btnShutter").addEventListener("click", async () => { if (state.mode === "video") { $("videoInput").value = ""; $("videoInput").click(); return; } await captureFromLiveCamera(); });
-    $("videoInput").addEventListener("change", async (e) => { const file = e.target.files?.[0]; if (!file) return; $("liveCam").style.display = "none"; $("mainVideo").src = trackUrl(file); $("mainVideo").style.display = "block"; if (state.autoSave) { await dbAdd({ timestamp: Date.now(), kind: "video", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: state.actionFr, address: state.address, coords: state.coords, videoBlob: file }); await refreshCount(); toast("فيديو مسجل"); } });
-    $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("صور شي صورة أولاً"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
-    $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); });
+    $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
+    $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
-    $("btnAudio").addEventListener("click", async () => {
-      if (state.mediaRecorder && state.mediaRecorder.state === "recording") { state.mediaRecorder.stop(); return; }
-      try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); state.audioChunks = []; const rec = new MediaRecorder(stream); rec.ondataavailable = (ev) => state.audioChunks.push(ev.data); rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); state.audioBlob = new Blob(state.audioChunks, { type: "audio/webm" }); $("btnAudio").textContent = "🎙️✓"; toast("Audio جاهز"); }; rec.start(); state.mediaRecorder = rec; $("btnAudio").textContent = "⏹"; } catch { toast("Micro indisponible"); }
+    // Gallery upload directly into Emplacement libre slots inside PDF/Slides report
+    document.addEventListener("click", (e) => {
+      const emptyCard = e.target.closest(".pdf-card--empty");
+      if (!emptyCard) return;
+      $("gallerySlotInput").click();
     });
 
-    $("btnZoom").addEventListener("click", () => { state.zoom = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1; $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`; $("liveCam").style.transform = `scale(${state.zoom})`; });
+    $("gallerySlotInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const imgUrl = URL.createObjectURL(file);
+        const imgEl = new Image();
+        imgEl.src = imgUrl;
+        await imgEl.decode();
 
-    const openMeta = () => { syncStampUI(); $("drawerMeta").classList.add("open"); };
-    $("btnModels").addEventListener("click", openMeta); $("btnModelsTop").addEventListener("click", openMeta); $("btnEditMeta").addEventListener("click", openMeta);
-    $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
-    document.querySelectorAll("#templateCards [data-tpl]").forEach((btn) => btn.addEventListener("click", () => { state.tpl = btn.dataset.tpl; persistPrefs(); syncStampUI(); }));
-    $("btnApplyMeta").addEventListener("click", () => { state.badge = ($("inpBadgeCustom").value || "").trim() || "DESC"; state.topic = $("selTopic").value; state.stage = $("selStage").value; state.service = $("inpService").value.trim() || defaults.service; state.actionFr = $("inpActionFr").value.trim(); persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ"); });
+        const capturedAt = new Date();
+        const detectedTopic = analyzePhotoTopic(imgEl);
+        const autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
+        const formattedAddr = formatStreetAddress(state.address) || state.address;
+        const stamped = await stampPhoto(imgEl, capturedAt, state.mapDataUrl, autoAction, formattedAddr);
+        URL.revokeObjectURL(imgUrl);
 
-    function computeLiveReportStats(rows) {
-      const photos = rows.filter((r) => r.photoBlob || r.kind === "photo"), sorted = [...photos].sort((a, b) => a.timestamp - b.timestamp);
-      const minDate = sorted.length ? formatYmd(sorted[0].timestamp) : "-", maxDate = sorted.length ? formatYmd(sorted[sorted.length - 1].timestamp) : "-";
-      const byTopic = new Map(), places = new Set(), zones = new Set();
-      for (const r of photos) { const topic = (r.topic || "").trim() || "Aucun"; byTopic.set(topic, (byTopic.get(topic) || 0) + 1); if (r.address) { places.add(r.address.trim()); const first = r.address.split(",")[0].trim(); if (first) zones.add(first); } }
-      return { totalPhotos: photos.length, placesCount: places.size, zonesText: [...zones].slice(0, 4).join("، ") || state.address, periodText: sorted.length ? `${minDate} — ${maxDate}` : "-", generatedAt: new Date().toLocaleString("fr-FR"), byTopic: [...byTopic.entries()].sort((a, b) => b[1] - a[1]) };
-    }
-
-    function chunkArray(arr, size = 8) { const out = []; for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size)); return out; }
-
-    function buildSlideDraft(rows) {
-      const cfg = getReportCfg(), stats = computeLiveReportStats(rows), byTopic = new Map();
-      for (const r of rows) { const topic = (r.topic || "").trim() || "Aucun"; if (!byTopic.has(topic)) byTopic.set(topic, []); byTopic.get(topic).push(r); }
-      const pages = []; for (const [topic, items] of byTopic.entries()) for (const group of chunkArray(items, 8)) pages.push({ topic, items: group });
-      return {
-        title: cfg.title || "Rapport de contrôle", preparedBy: cfg.preparedBy || "Jaouad El Alami", totalPhotos: stats.totalPhotos,
-        summaryText: stats.byTopic.map(([t, n]) => `${t} : ${n} photos`).join(" • "), byTopic: stats.byTopic, pages,
-        guardFields: [
-          { id: "period", label: "Période de constat", value: stats.periodText },
-          { id: "zones", label: "Zones concernées", value: stats.zonesText },
-          { id: "count", label: "Nombre de photos", value: `${stats.totalPhotos} images documentées` },
-          { id: "generated", label: "Rapport généré", value: stats.generatedAt },
-        ],
-      };
-    }
-
-    function renderGuardFieldsEditor() {
-      const d = state.slideDraft; if (!d) return; const box = $("guardFieldsEditor");
-      box.innerHTML = (d.guardFields || []).map((f, i) => `<div style="display:grid;grid-template-columns:1fr 1.3fr auto;gap:6px;align-items:center;"><input data-gf-label="${i}" value="${f.label.replace(/"/g, "&quot;")}" placeholder="Libellé" /><input data-gf-val="${i}" value="${f.value.replace(/"/g, "&quot;")}" placeholder="Valeur" /><button class="icon-btn" type="button" data-gf-del="${i}">✕</button></div>`).join("");
-      box.querySelectorAll("[data-gf-label]").forEach((inp) => inp.addEventListener("input", () => { state.slideDraft.guardFields[Number(inp.dataset.gfLabel)].label = inp.value; }));
-      box.querySelectorAll("[data-gf-val]").forEach((inp) => inp.addEventListener("input", () => { state.slideDraft.guardFields[Number(inp.dataset.gfVal)].value = inp.value; }));
-      box.querySelectorAll("[data-gf-del]").forEach((btn) => btn.addEventListener("click", () => { state.slideDraft.guardFields.splice(Number(btn.dataset.gfDel), 1); renderGuardFieldsEditor(); }));
-    }
-
-    function syncSlidesEditorInputs() { const d = state.slideDraft; if (!d) return; $("slideGuardTitle").value = d.title; $("slideGuardAuthor").value = d.preparedBy; $("slideGuardSummary").value = d.summaryText; renderGuardFieldsEditor(); }
-    $("btnAddGuardField").addEventListener("click", () => { if (!state.slideDraft) return; state.slideDraft.guardFields.push({ id: `custom_${Date.now()}`, label: "Nouveau champ", value: "" }); renderGuardFieldsEditor(); });
-
-    function renderSlidesFromDraft() {
-      const d = state.slideDraft; if (!d) return;
-      const cfg = getReportCfg(), totalPages = Math.max(1, d.pages.length);
-      const breakdownHtml = d.byTopic.length ? d.byTopic.map(([t, n]) => `<li><strong>${t}</strong> : ${n} photos</li>`).join("") : `<li>${d.summaryText || "-"}</li>`;
-      const guardRowsHtml = (d.guardFields || []).filter((f) => f.label || f.value).map((f) => `<tr><td><strong>${f.label}</strong></td><td>${f.value}</td></tr>`).join("");
-      const guardHtml = cfg.summaryPage ? `
-        <section class="pdf-page pdf-page--cover">
-          <div class="cover-hero">
-            <div class="cover-badge">DESC • CONTRÔLE TERRAIN</div>
-            <div class="cover-title">RAPPORT PHOTOGRAPHIQUE</div>
-            <div class="cover-subtitle">${d.title} — ${d.preparedBy}</div>
-          </div>
-          <table class="summary-table cover-table">${guardRowsHtml}</table>
-          <div class="cover-summary">
-            <div class="cover-summary-title">RÉSUMÉ EXÉCUTIF</div>
-            <ul>${breakdownHtml}</ul>
-            ${d.summaryText ? `<div style="margin-top:8px;text-align:center;opacity:.95;">${d.summaryText}</div>` : ""}
-          </div>
-          <div class="cover-footer-note">Service de l'environnement • Document de suivi opérationnel</div>
-        </section>` : "";
-
-      const pagesHtml = d.pages.length ? d.pages.map((p, idx) => {
-        const filled = p.items.map((r, iIdx) => `
-          <div class="pdf-card">
-            <div class="pdf-photo-frame"><img src="${trackUrl(r.photoBlob)}" alt="${p.topic}" />${r.stage ? `<span class="pdf-stage">${r.stage}</span>` : ""}</div>
-            <div class="pdf-info-card">
-              <div class="pdf-info-addr slide-addr-edit" data-page-idx="${idx}" data-item-idx="${iIdx}" ${state.slidesEditMode ? 'contenteditable="true" style="outline:1.5px dashed #14532d;border-radius:4px;padding:1px 4px;"' : ""}>📍 ${formatPdfPlaceLabel(r.address)}</div>
-              ${r.actionFr ? `<div class="pdf-info-action">${r.actionFr}</div>` : ""}
-            </div>
-          </div>`);
-        const missing = Math.max(0, 8 - p.items.length);
-        const placeholders = Array.from({ length: missing }, (_, k) => `
-          <div class="pdf-card pdf-card--empty" aria-hidden="true">
-            <div class="pdf-empty-frame"><span>+</span><span>Emplacement libre</span></div>
-            <div class="pdf-empty-slot-label">${p.topic} • Case ${p.items.length + k + 1}/8</div>
-          </div>`);
-        return `
-          <section class="pdf-page">
-            <div class="pdf-page-body">
-              <div class="pdf-header"><span>DESC</span><span></span></div>
-              <div class="pdf-topic-row">
-                <div class="pdf-topic" style="margin:0;"><span class="pdf-topic-dot">✓</span><span class="slide-topic-edit" data-page-idx="${idx}" ${state.slidesEditMode ? 'contenteditable="true" style="outline:2px dashed #2563eb;padding:2px 6px;border-radius:6px;"' : ""}>${p.topic}</span></div>
-                <span class="pdf-count-pill">${p.items.length} / 8 photo${p.items.length > 1 ? "s" : ""}</span>
-              </div>
-              <div class="pdf-grid-8">${[...filled, ...placeholders].join("")}</div>
-            </div>
-            <div class="pdf-footer"><span>${d.title || "Rapport de contrôle"}</span><span>Page ${idx + 1} sur ${totalPages}</span></div>
-          </section>`;
-      }).join("") : `<div class="pdf-page">لا توجد صور لتوليد التقرير.</div>`;
-
-      $("pdfPagesContainer").innerHTML = guardHtml + pagesHtml;
-      document.querySelectorAll(".slide-topic-edit").forEach((el) => el.addEventListener("input", () => { const idx = Number(el.dataset.pageIdx); if (state.slideDraft?.pages?.[idx]) state.slideDraft.pages[idx].topic = el.textContent.trim() || "Sans titre"; }));
-      document.querySelectorAll(".slide-addr-edit").forEach((el) => el.addEventListener("input", () => { const item = state.slideDraft?.pages?.[Number(el.dataset.pageIdx)]?.items?.[Number(el.dataset.itemIdx)]; if (item) item.address = el.textContent.replace(/^📍\s*/, "").trim(); }));
-    }
-
-    function applyGuardInputsToDraft() { if (!state.slideDraft) return; state.slideDraft.title = $("slideGuardTitle").value.trim() || "Rapport de contrôle"; state.slideDraft.preparedBy = $("slideGuardAuthor").value.trim() || "Jaouad El Alami"; state.slideDraft.summaryText = $("slideGuardSummary").value.trim(); state.slideDraft.byTopic = []; renderSlidesFromDraft(); }
-
-    async function openGroupedPdfReport(selectedOnly = true) {
-      releaseTrackedUrls();
-      const all = (await dbAll()).filter((r) => r.photoBlob).sort((a, b) => a.timestamp - b.timestamp);
-      const rows = selectedOnly && state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      state.slideDraft = buildSlideDraft(rows); state.slidesEditMode = false;
-      $("slidesEditorPanel").style.display = "none"; $("btnToggleSlidesEdit").textContent = "✎ Éditer slides";
-      $("pdfReportTitle").textContent = `report-${formatYmd(Date.now())}`;
-      syncSlidesEditorInputs(); renderSlidesFromDraft(); $("drawerPdfReport").classList.add("open");
-    }
-
-    $("btnToggleSlidesEdit").addEventListener("click", () => { state.slidesEditMode = !state.slidesEditMode; $("slidesEditorPanel").style.display = state.slidesEditMode ? "grid" : "none"; $("btnToggleSlidesEdit").textContent = state.slidesEditMode ? "✓ Mode lecture" : "✎ Éditer slides"; renderSlidesFromDraft(); });
-    $("btnApplySlidesEdit").addEventListener("click", () => { applyGuardInputsToDraft(); toast("تم تحديث الشرائح"); });
-    $("btnApplyAndPrintPdf").addEventListener("click", () => { applyGuardInputsToDraft(); document.body.classList.remove("print-excel-landscape"); window.print(); });
-    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); window.print(); });
-    $("closeDrawerPdf").addEventListener("click", () => { releaseTrackedUrls(); $("drawerPdfReport").classList.remove("open"); });
-
-    async function getSelectedRows() { const all = await dbAll(); return state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; }
-
-    async function buildCsvFile(rows) {
-      const cfg = getReportCfg(), stats = computeLiveReportStats(rows), activeCols = cfg.columns.filter((c) => c.enabled), lines = [];
-      if (cfg.summaryPage) {
-        lines.push(["RAPPORT PHOTOGRAPHIQUE", cfg.title], ["Préparé par", cfg.preparedBy], ["Période de constat", stats.periodText], ["Zones concernées", stats.zonesText], ["Nombre de photos", String(stats.totalPhotos)], ["Rapport généré", stats.generatedAt], []);
-        lines.push(["Catégorie / Titre", "Nombre de photos"]); for (const [topic, count] of stats.byTopic) lines.push([topic, String(count)]); lines.push([]);
+        const item = {
+          timestamp: capturedAt.getTime(),
+          kind: "photo",
+          badge: state.badge,
+          topic: state.topic || detectedTopic,
+          stage: state.stage || "",
+          service: state.service,
+          actionFr: autoAction,
+          address: formattedAddr,
+          coords: state.coords,
+          lat: null,
+          lon: null,
+          photoBlob: stamped,
+          audioBlob: null
+        };
+        await dbAdd(item);
+        await refreshCount();
+        toast("تمت إضافة الصورة من الغالوري للرابور");
+        if ($("drawerPdfReport").classList.contains("open")) renderPdfReport();
+      } catch {
+        toast("تعذر قراءة الصورة من الغالوري");
       }
-      lines.push(activeCols.map((c) => c.label));
-      rows.forEach((r, idx) => lines.push(activeCols.map((c) => c.key === "photo" ? (r.photoBlob ? `DESC_${idx + 1}.jpg` : "") : c.key === "date" ? formatYmd(r.timestamp) : c.key === "time" ? formatHms(r.timestamp) : c.key === "address" ? (r.address || "") : c.key === "lat" ? (typeof r.lat === "number" ? r.lat.toFixed(6) : "") : c.key === "lon" ? (typeof r.lon === "number" ? r.lon.toFixed(6) : "") : c.key === "actionFr" ? (r.actionFr || "") : c.key === "tags" ? [r.topic, r.stage, r.badge].filter(Boolean).join(" | ") : (r[c.key] || ""))));
-      const csv = "\uFEFF" + lines.map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
-      return new File([csv], `Rapport_DESC_${formatYmd(Date.now())}.csv`, { type: "text/csv;charset=utf-8;" });
-    }
+    });
 
-    async function renderExportGroups() {
+    async function renderExportDrawer() {
       releaseTrackedUrls();
-      const rows = (await dbAll()).filter((r) => r.photoBlob).sort((a, b) => b.timestamp - a.timestamp), groups = new Map();
-      for (const r of rows) { const d = formatYmd(r.timestamp); if (!groups.has(d)) groups.set(d, []); groups.get(d).push(r); }
-      $("exportGroups").innerHTML = [...groups.entries()].map(([day, items]) => `<div><div class="date-group-title"><span>${day} (${items.length})</span></div><div class="photo-grid">${items.map((r) => `<label class="photo-tile"><img src="${trackUrl(r.photoBlob)}" alt="DESC" /><input type="checkbox" class="sel-chk" data-id="${r.id}" ${state.selectedIds.has(r.id) ? "checked" : ""} /></label>`).join("")}</div></div>`).join("") || "<p>لا توجد صور بعد</p>";
-      document.querySelectorAll(".sel-chk").forEach((chk) => chk.addEventListener("change", () => { const id = Number(chk.dataset.id); if (chk.checked) state.selectedIds.add(id); else state.selectedIds.delete(id); $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`; }));
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      const groups = new Map();
+      all.forEach((r) => { const k = formatYmd(r.timestamp); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+      const wrap = $("exportGroups"); wrap.innerHTML = "";
+      groups.forEach((items, day) => {
+        const sec = document.createElement("div");
+        const ids = items.map((x) => x.id), allChecked = ids.every((id) => state.selectedIds.has(id));
+        sec.innerHTML = `<div class="date-group-title"><span>${day} (${items.length})</span><label style="display:flex;align-items:center;gap:4px;font-size:11.5px;"><input type="checkbox" ${allChecked ? "checked" : ""} data-day="${day}" /> Jour</label></div>`;
+        const grid = document.createElement("div"); grid.className = "photo-grid";
+        items.forEach((r) => {
+          const tile = document.createElement("label"); tile.className = "photo-tile";
+          tile.innerHTML = `<img src="${trackUrl(r.photoBlob)}" alt="Photo" /><input type="checkbox" ${state.selectedIds.has(r.id) ? "checked" : ""} data-id="${r.id}" />`;
+          grid.appendChild(tile);
+        });
+        sec.appendChild(grid); wrap.appendChild(sec);
+      });
       $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`;
     }
 
-    $("btnOpenShareExport").addEventListener("click", async () => { await renderExportGroups(); $("drawerExport").classList.add("open"); });
-    $("closeDrawerExport").addEventListener("click", () => { releaseTrackedUrls(); $("drawerExport").classList.remove("open"); });
-    $("btnToggleSelectAll").addEventListener("click", async () => { const rows = (await dbAll()).filter((r) => r.photoBlob); if (state.selectedIds.size === rows.length) state.selectedIds.clear(); else rows.forEach((r) => state.selectedIds.add(r.id)); await renderExportGroups(); });
-
-    $("btnDeleteSelected").addEventListener("click", async () => {
-      const ids = [...state.selectedIds]; if (!ids.length) return toast("اختر صورة أو أكثر أولاً");
-      if (!confirm(`Supprimer ${ids.length} photo(s) ?`)) return;
-      await dbDeleteMany(ids); ids.forEach((id) => state.selectedIds.delete(id));
-      await renderExportGroups(); await refreshCount(); toast("تم حذف الصور المحددة");
-    });
-
-    $("btnClearAllPhotos").addEventListener("click", async () => {
-      const all = await dbAll().catch(() => []); if (!all.length) return toast("قاعدة البيانات فارغة أصلاً");
-      if (!confirm(`Supprimer toutes les ${all.length} photos ?`)) return;
-      await dbClearAll(); state.selectedIds.clear(); state.lastStampedBlob = null; $("apercuBox").innerHTML = "DESC";
-      await renderExportGroups(); await refreshCount(); toast("تم مسح جميع الصور");
-    });
-
-    $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
-    $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
-    document.querySelectorAll("#drawerShareTargets [data-target]").forEach((btn) => btn.addEventListener("click", async () => {
-      const target = btn.dataset.target, rows = await getSelectedRows(); $("drawerShareTargets").classList.remove("open");
-      if (target === "csv") { const csvFile = await buildCsvFile(rows); if (navigator.canShare && navigator.canShare({ files: [csvFile] })) await navigator.share({ title: getReportCfg().title, files: [csvFile] }); else downloadBlob(csvFile, csvFile.name); return; }
-      const files = rows.filter((r) => r.photoBlob).map((r, i) => new File([r.photoBlob], `DESC_${i + 1}.jpg`, { type: "image/jpeg" })), text = `Rapport DESC (${rows.length} photo(s))`;
-      if (navigator.share && files.length && (!navigator.canShare || navigator.canShare({ files }))) { try { await navigator.share({ title: "DESC", text, files }); return; } catch (e) { if (e?.name === "AbortError") return; } }
-      if (target === "whatsapp" || target === "wabusiness") window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-      else if (target === "telegram") window.open(`https://t.me/share/url?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-      else if (target === "email") window.location.href = `mailto:?subject=${encodeURIComponent("Rapport DESC")}&body=${encodeURIComponent(text)}`;
-      else files.forEach((f) => downloadBlob(f, f.name));
-    }));
-
-    async function renderReport() {
-      releaseTrackedUrls(); const rows = (await dbAll()).sort((a, b) => a.timestamp - b.timestamp), cfg = getReportCfg(), stats = computeLiveReportStats(rows);
-      $("reportSummaryView").innerHTML = `<div class="report-banner">${cfg.title}</div><table class="summary-table"><tr><td>Préparé par</td><td><strong>${cfg.preparedBy}</strong></td></tr><tr><td>Période</td><td>${stats.periodText}</td></tr><tr><td>Rapport généré</td><td>${stats.generatedAt}</td></tr><tr><td>Total</td><td><strong>${stats.totalPhotos} photos</strong> • <strong>${stats.placesCount} lieux</strong></td></tr>${stats.byTopic.map(([t, n]) => `<tr><td>${t}</td><td>${n} photos</td><td>-</td></tr>`).join("")}</table>`;
-      const activeCols = cfg.columns.filter((c) => c.enabled);
-      const colWidths = { photo: "18%", date: "11%", time: "10%", address: "25%", lat: "9%", lon: "9%", actionFr: "11%", tags: "17%" };
-      $("reportPhotosView").innerHTML = `
-        <div class="excel-table-wrap">
-          <table class="excel-table">
-            <colgroup>${activeCols.map((c) => `<col style="width:${colWidths[c.key] || "12%"};" />`).join("")}</colgroup>
-            <thead><tr>${activeCols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead>
-            <tbody>
-              ${rows.map((r) => `
-                <tr>
-                  ${activeCols.map((c) => {
-                    if (c.key === "photo") return `<td>${r.photoBlob ? `<img src="${trackUrl(r.photoBlob)}" alt="DESC" />` : "-"}</td>`;
-                    if (c.key === "date") return `<td style="text-align:center;white-space:nowrap;">${formatYmd(r.timestamp)}</td>`;
-                    if (c.key === "time") return `<td style="text-align:center;white-space:nowrap;">${formatHms(r.timestamp)}</td>`;
-                    if (c.key === "address") return `<td>${formatPdfPlaceLabel(r.address)}</td>`;
-                    if (c.key === "lat") return `<td style="text-align:right;white-space:nowrap;">${typeof r.lat === "number" ? r.lat.toFixed(6) : "-"}</td>`;
-                    if (c.key === "lon") return `<td style="text-align:right;white-space:nowrap;">${typeof r.lon === "number" ? r.lon.toFixed(6) : "-"}</td>`;
-                    if (c.key === "actionFr") return `<td>${r.actionFr || "-"}</td>`;
-                    if (c.key === "tags") return `<td>${[r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
-                    return `<td>${r[c.key] || ""}</td>`;
-                  }).join("")}
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>
-        </div>
+    async function renderReportDrawer() {
+      releaseTrackedUrls();
+      const cfg = getReportCfg();
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const byTopic = new Map(); chosen.forEach((r) => { const t = r.topic || "Sans catégorie"; byTopic.set(t, (byTopic.get(t) || 0) + 1); });
+      $("reportSummaryView").innerHTML = `
+        <div class="report-banner">${cfg.title || "Rapport de contrôle"}</div>
+        <div style="font-size:12px;color:var(--muted);margin:6px 0;">Préparé par: <strong>${cfg.preparedBy || ""}</strong> • Total: <strong>${chosen.length}</strong></div>
+        <table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table>
       `;
+      const cols = (cfg.columns || DEFAULT_COLUMNS).filter((c) => c.enabled);
+      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${chosen.map((r) => `<tr>${cols.map((c) => {
+        if (c.key === "photo") return `<td><img src="${trackUrl(r.photoBlob)}" alt="Photo" /></td>`;
+        if (c.key === "date") return `<td>${formatYmd(r.timestamp)}</td>`;
+        if (c.key === "time") return `<td>${formatHms(r.timestamp)}</td>`;
+        if (c.key === "address") return `<td>${r.address || ""}</td>`;
+        if (c.key === "lat") return `<td>${r.lat ?? ""}</td>`;
+        if (c.key === "lon") return `<td>${r.lon ?? ""}</td>`;
+        if (c.key === "actionFr") return `<td>${r.actionFr || ""}</td>`;
+        return `<td>${[r.badge, r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
+      }).join("")}</tr>`).join("")}</tbody></table></div>`;
+      const isSum = state.reportTab === "summary";
+      $("reportSummaryView").style.display = isSum ? "block" : "none";
+      $("reportPhotosView").style.display = isSum ? "none" : "block";
+      $("btnSwitchReportTab").textContent = isSum ? "Photos" : "Résumé";
     }
 
-    async function openReport() { state.reportTab = "summary"; $("reportSummaryView").style.display = "block"; $("reportPhotosView").style.display = "none"; $("btnSwitchReportTab").textContent = "Photos"; await renderReport(); $("drawerReport").classList.add("open"); }
-    $("tabRapports").addEventListener("click", openReport); $("btnApercu").addEventListener("click", openReport); $("btnOpenReportFromExport").addEventListener("click", openReport);
-    $("closeDrawerReport").addEventListener("click", () => { releaseTrackedUrls(); $("drawerReport").classList.remove("open"); });
-    $("btnOpenPdfFromExport").addEventListener("click", () => openGroupedPdfReport(true)); $("btnOpenPdfFromReport").addEventListener("click", () => openGroupedPdfReport(false));
-    $("btnSwitchReportTab").addEventListener("click", () => { const toPhotos = state.reportTab === "summary"; state.reportTab = toPhotos ? "photos" : "summary"; $("reportSummaryView").style.display = toPhotos ? "none" : "block"; $("reportPhotosView").style.display = toPhotos ? "block" : "none"; $("btnSwitchReportTab").textContent = toPhotos ? "Résumé" : "Photos"; });
+    async function renderPdfReport() {
+      releaseTrackedUrls();
+      const cfg = getReportCfg();
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => a.timestamp - b.timestamp);
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const container = $("pdfPagesContainer"); container.innerHTML = "";
 
-    $("btnPrintReportLandscape").addEventListener("click", () => {
-      $("reportSummaryView").style.display = "none";
-      $("reportPhotosView").style.display = "block";
+      const cover = document.createElement("section");
+      cover.className = "pdf-page pdf-page--cover";
+      cover.innerHTML = `
+        <div class="cover-hero">
+          <div class="cover-badge">${state.badge || "DESC"}</div>
+          <div class="cover-title">${cfg.title || "Rapport de contrôle"}</div>
+          <div class="cover-subtitle">${state.service || "Service de l'environnement"}</div>
+        </div>
+        <table class="cover-table">
+          <tr><td>Préparé par</td><td>${cfg.preparedBy || "Jaouad El Alami"}</td></tr>
+          <tr><td>Nombre de photos</td><td>${chosen.length}</td></tr>
+          <tr><td>Date d'édition</td><td>${new Date().toLocaleDateString("fr-FR")}</td></tr>
+        </table>
+        <div class="cover-summary">
+          <div class="cover-summary-title">Synthèse</div>
+          <ul><li>Cliquez sur une case <strong>Emplacement libre</strong> pour importer une photo depuis la galerie.</li></ul>
+        </div>
+      `;
+      container.appendChild(cover);
+
+      const perPage = 8;
+      const pages = Math.max(1, Math.ceil(chosen.length / perPage));
+      for (let p = 0; p < pages; p++) {
+        const slice = chosen.slice(p * perPage, (p + 1) * perPage);
+        const pageEl = document.createElement("section");
+        pageEl.className = "pdf-page";
+        const cardsHtml = Array.from({ length: perPage }, (_, idx) => {
+          const item = slice[idx];
+          if (!item) {
+            return `<div class="pdf-card pdf-card--empty" title="Ajouter depuis la galerie"><div class="pdf-empty-frame">+ Emplacement libre</div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
+          }
+          return `
+            <div class="pdf-card">
+              <div class="pdf-photo-frame">
+                <img src="${trackUrl(item.photoBlob)}" alt="Case ${idx + 1}" />
+                ${item.stage ? `<span class="pdf-stage">${item.stage}</span>` : ""}
+              </div>
+              <div class="pdf-info-card">
+                <div class="pdf-info-addr">${formatPdfPlaceLabel(item.address)}</div>
+                <div class="pdf-info-action">${item.actionFr || item.topic || ""}</div>
+              </div>
+            </div>
+          `;
+        }).join("");
+        pageEl.innerHTML = `
+          <div class="pdf-page-body">
+            <div class="pdf-header"><span>${state.service}</span><span>Page ${p + 1} / ${pages}</span></div>
+            <div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${state.topic || "Désherbage"}</span></div><span class="pdf-count-pill">${slice.length} / ${perPage}</span></div>
+            <div class="pdf-grid-8">${cardsHtml}</div>
+          </div>
+          <div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>${cfg.legend || ""}</span></div>
+        `;
+        container.appendChild(pageEl);
+      }
+    }
+
+    // Events
+    $("btnShutter").addEventListener("click", captureFromLiveCamera);
+    $("btnZoom").addEventListener("click", () => { state.zoom = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1; $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`; });
+    $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); });
+    $("btnEditMeta").addEventListener("click", () => $("drawerMeta").classList.add("open"));
+    $("btnModelsTop").addEventListener("click", () => $("drawerMeta").classList.add("open"));
+    $("btnModels").addEventListener("click", () => $("drawerMeta").classList.add("open"));
+    $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
+    document.querySelectorAll("#templateCards [data-tpl]").forEach((b) => b.addEventListener("click", () => { state.tpl = b.dataset.tpl; persistPrefs(); syncStampUI(); }));
+    $("btnApplyMeta").addEventListener("click", () => {
+      state.badge = $("inpBadgeCustom").value.trim() || "DESC";
+      state.topic = $("selTopic").value;
+      state.stage = $("selStage").value;
+      state.service = $("inpService").value.trim() || "Service de l'environnement";
+      state.actionFr = $("inpActionFr").value.trim();
+      persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
+    });
+
+    $("btnOpenShareExport").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
+    $("closeDrawerExport").addEventListener("click", () => $("drawerExport").classList.remove("open"));
+    $("drawerExport").addEventListener("change", (e) => {
+      const id = Number(e.target.dataset.id);
+      if (id) { e.target.checked ? state.selectedIds.add(id) : state.selectedIds.delete(id); $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`; }
+    });
+    $("btnDeleteSelected").addEventListener("click", async () => { await dbDeleteMany([...state.selectedIds]); state.selectedIds.clear(); await refreshCount(); await renderExportDrawer(); });
+    $("btnClearAllPhotos").addEventListener("click", async () => { if (!confirm("مسح جميع الصور؟")) return; await dbClearAll(); state.selectedIds.clear(); await refreshCount(); await renderExportDrawer(); });
+    $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
+    $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
+    $("btnOpenPdfFromExport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
+    $("btnOpenReportFromExport").addEventListener("click", async () => { await renderReportDrawer(); $("drawerReport").classList.add("open"); });
+
+    $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
+    $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
+    $("btnOpenPdfFromReport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
+    $("btnPrintReportLandscape").addEventListener("click", async () => {
+      state.reportTab = "photos"; await renderReportDrawer();
       document.body.classList.add("print-excel-landscape");
       window.print();
       setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500);
     });
 
     $("btnOpenEditReport").addEventListener("click", () => {
-      const cfg = getReportCfg(); $("cfgSummaryPage").checked = cfg.summaryPage; $("cfgTitle").value = cfg.title; $("cfgPreparedBy").value = cfg.preparedBy; $("cfgLegend").value = cfg.legend || "";
-      $("cfgColumnsList").innerHTML = cfg.columns.map((c, idx) => `<div class="col-row"><label style="display:flex;align-items:center;gap:8px;margin:0;"><input type="checkbox" data-col-idx="${idx}" ${c.enabled ? "checked" : ""} style="width:auto;" /> ${c.label}</label><span style="display:flex;gap:4px;"><button class="icon-btn" type="button" data-move="${idx},-1">↑</button><button class="icon-btn" type="button" data-move="${idx},1">↓</button></span></div>`).join("");
-      document.querySelectorAll("[data-move]").forEach((b) => b.addEventListener("click", () => { const [i, d] = b.dataset.move.split(",").map(Number), j = i + d; if (j < 0 || j >= cfg.columns.length) return; const tmp = cfg.columns[i]; cfg.columns[i] = cfg.columns[j]; cfg.columns[j] = tmp; saveReportCfg(cfg); $("btnOpenEditReport").click(); }));
+      const cfg = getReportCfg();
+      $("cfgSummaryPage").checked = !!cfg.summaryPage;
+      $("cfgTitle").value = cfg.title || "";
+      $("cfgPreparedBy").value = cfg.preparedBy || "";
+      $("cfgLegend").value = cfg.legend || "";
+      $("cfgColumnsList").innerHTML = (cfg.columns || DEFAULT_COLUMNS).map((c, i) => `<label class="col-row"><input type="checkbox" data-col-idx="${i}" ${c.enabled ? "checked" : ""} style="width:auto;" /><span>${c.label}</span></label>`).join("");
       $("drawerEditReport").classList.add("open");
     });
     $("closeDrawerEditReport").addEventListener("click", () => $("drawerEditReport").classList.remove("open"));
-    $("btnSaveReportConfig").addEventListener("click", async () => { const cfg = getReportCfg(); cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim() || "Rapport de contrôle"; cfg.preparedBy = $("cfgPreparedBy").value.trim() || "Jaouad El Alami"; cfg.legend = $("cfgLegend").value.trim(); document.querySelectorAll("[data-col-idx]").forEach((chk) => { cfg.columns[Number(chk.dataset.colIdx)].enabled = chk.checked; }); saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReport(); toast("تم حفظ إعدادات Excel"); });
-    $("btnShareReportExcel").addEventListener("click", async () => { const file = await buildCsvFile(await getSelectedRows()); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ title: getReportCfg().title, files: [file] }); else downloadBlob(file, file.name); });
+    $("btnSaveReportConfig").addEventListener("click", async () => {
+      const cfg = getReportCfg();
+      cfg.summaryPage = $("cfgSummaryPage").checked;
+      cfg.title = $("cfgTitle").value.trim();
+      cfg.preparedBy = $("cfgPreparedBy").value.trim();
+      cfg.legend = $("cfgLegend").value.trim();
+      document.querySelectorAll("#cfgColumnsList [data-col-idx]").forEach((cb) => { cfg.columns[Number(cb.dataset.colIdx)].enabled = cb.checked; });
+      saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer();
+    });
 
-    document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", async () => {
-      document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active")); btn.classList.add("active");
-      const tab = btn.dataset.tab;
-      if (tab === "photo") { state.mode = "photo"; await startLiveCamera(); toast("Mode Photo"); }
-      else if (tab === "video") { state.mode = "video"; toast("Mode Vidéo"); }
-      else if (tab === "rapports") await openReport();
-    }));
+    $("closeDrawerPdf").addEventListener("click", () => $("drawerPdfReport").classList.remove("open"));
+    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); window.print(); });
+    $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة أخيرة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
+    $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
+    $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
+    $("tabPhoto").addEventListener("click", () => startLiveCamera());
+    $("tabVideo").addEventListener("click", () => $("videoInput").click());
 
-    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
-    window.addEventListener("pagehide", () => { if (camStream) camStream.getTracks().forEach((t) => t.stop()); releaseTrackedUrls(); });
+    $("btnShareReportExcel").addEventListener("click", async () => {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob);
+      const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction"], ...all.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || ""])];
+      const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
+      downloadBlob(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }), "Rapport_Environnement.csv");
+    });
 
-    updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera();
-    fetchLiveGeo().then(async (geo) => { state.coords = geo.coords; state.address = geo.address; const compUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18); if (compUrl) { state.mapDataUrl = compUrl; localStorage.setItem("desc_map_dataurl", compUrl); } persistPrefs(); syncStampUI(); });
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+
+    updateClock();
+    setInterval(updateClock, 15000);
+    syncStampUI();
+    refreshCount();
+    startLiveCamera();
   </script>
 </body>
 </html>
