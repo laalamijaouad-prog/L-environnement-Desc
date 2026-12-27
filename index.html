@@ -719,3 +719,394 @@
       let size = startSize; ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`;
       while (size > minSize && ctx.measureText(text).width > maxWidth) { size -= 1; ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`; }
       if (ctx.measureText(text).width <= maxWidth) return text;
+      let out = text; while (out.length > 1 && ctx.measureText(`${out}…`).width > maxWidth) out = out.slice(0, -1); return `${out}…`;
+    }
+    function drawRoundedRect(ctx, x, y, w, h, r) { const rad = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); }
+    function formatStreetAddress(raw) { const clean = (raw || "").trim(); if (!clean) return ""; const parts = clean.split(",").map((s) => s.trim()).filter(Boolean), first = parts[0] || clean, second = parts[1] || ""; if (/^(bd|boulevard|rue|av|avenue|quartier|hay)\b/i.test(first)) return second && !/casablanca/i.test(second) ? `${first} — ${second}` : first; return second && !/casablanca/i.test(second) ? `Rue ${first} — ${second}` : `Rue ${first}`; }
+    function formatPdfPlaceLabel(rawAddress) { const clean = (rawAddress || "").trim(); if (!clean) return "Adresse non spécifiée"; const parts = clean.split(/,|—|-/).map((s) => s.trim()).filter((s) => s && !/^\d{4,5}$/.test(s) && !/^casablanca$/i.test(s)); const main = (parts[0] || clean).replace(/^route\s+des\s+/i, "Axe / Route ").replace(/^bd\.?\s+/i, "Bd ").replace(/^boulevard\s+/i, "Bd ").replace(/^av\.?\s+/i, "Av. "); const zone = parts[1] || ""; const streetPart = /^(bd|axe|rue|av\.?|avenue|quartier|hay|lot\.?|impasse)\b/i.test(main) ? main : `Rue ${main}`; if (!zone) return streetPart; return `${streetPart} • ${/^(quartier|hay|secteur|arrondissement)\b/i.test(zone) ? zone : `Quartier ${zone}`}`; }
+
+    async function stampPhoto(imgEl, capturedAt, mapUrl, actionText, addressText) {
+      const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
+      const accent = TPL_COLORS[state.tpl] || "#14532d", pad = Math.round(w * 0.032), gap = Math.round(w * 0.04);
+      const mw = Math.max(150, Math.min(Math.round(w * 0.23), 270)), mh = Math.round(mw * 0.80), lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
+      const timeSize = Math.max(38, Math.round(h * 0.056)), dSize = Math.max(15, Math.round(h * 0.020)), bottomMargin = Math.max(pad, Math.round(h * 0.045));
+      const mx = w - mw - pad, my = h - bottomMargin - mh, textMaxW = Math.max(140, mx - pad - gap);
+      const extraRows = (state.tpl === "service_top" ? 1 : 0) + (actionText ? 1 : 0), stampTotalH = badgeH + lineH * (3 + extraRows) + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
+      if (state.tpl === "bandeau") { ctx.fillStyle = "rgba(15,23,42,0.78)"; ctx.fillRect(0, h - bottomMargin - Math.max(mh + 20, stampTotalH + 14), w, h); }
+      ctx.save(); ctx.beginPath(); ctx.rect(pad - 2, stampTopY - 2, textMaxW + 4, h - stampTopY + 4); ctx.clip();
+      if (state.tpl === "feuille") { drawRoundedRect(ctx, pad - 6, stampTopY - 4, textMaxW + 10, h - bottomMargin - stampTopY + 8, 12); ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.fill(); }
+      let curY = stampTopY; ctx.font = `900 ${Math.round(badgeH * 0.6)}px system-ui, -apple-system, sans-serif`;
+      const badgeW = Math.min(textMaxW, Math.max(104, Math.round(ctx.measureText(state.badge).width + 26)));
+      drawRoundedRect(ctx, pad, curY, badgeW, badgeH, 6); ctx.fillStyle = accent; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle"; ctx.fillText(fitLineText(ctx, state.badge, badgeW - 22, Math.round(badgeH * 0.6), 14, "900"), pad + 11, curY + badgeH / 2 + 1); curY += badgeH + 8;
+      if (state.tpl === "service_top") { ctx.font = `700 ${Math.round(h * 0.020)}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = state.tpl === "feuille" ? "#0f172a" : "#ffffff"; ctx.fillText(fitLineText(ctx, state.service, textMaxW, Math.round(h * 0.020), 13, "700"), pad, curY + lineH / 2); curY += lineH + 4; }
+      const now = capturedAt || new Date(), timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const dateTop = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }), dayRaw = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", ""), dateBottom = dayRaw.charAt(0).toUpperCase() + dayRaw.slice(1);
+      const isLight = state.tpl === "feuille";
+      ctx.save(); ctx.textBaseline = "top"; ctx.fillStyle = isLight ? "#0f172a" : "#ffffff"; ctx.font = `800 ${timeSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(timeStr, pad, curY);
+      const divX = pad + ctx.measureText(timeStr).width + Math.round(w * 0.02);
+      if (divX + 40 < pad + textMaxW) { ctx.fillStyle = isLight ? accent : "#ffffff"; ctx.fillRect(divX, curY + 4, 3, Math.round(timeSize * 0.85)); const dX = divX + 12, dMax = Math.max(40, pad + textMaxW - dX); ctx.fillStyle = isLight ? "#0f172a" : "#ffffff"; ctx.font = `700 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateTop, dMax, dSize, 12, "700"), dX, curY + 3); ctx.font = `600 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateBottom, dMax, dSize, 12, "600"), dX, curY + dSize + 7); }
+      ctx.restore(); curY += timeSize + 10;
+      ctx.textBaseline = "middle"; ctx.fillStyle = isLight ? "#0f172a" : "#ffffff"; ctx.fillText(fitLineText(ctx, addressText || state.address, textMaxW, Math.round(h * 0.020), 13, "600"), pad, curY + lineH / 2); curY += lineH + 4;
+      const coordText = fitLineText(ctx, `Coordonnée: ${state.coords}`, textMaxW - 16, Math.round(h * 0.018), 12, "600"), cW = Math.min(textMaxW, Math.round(ctx.measureText(coordText).width + 16));
+      drawRoundedRect(ctx, pad, curY, cW, lineH, 5); ctx.fillStyle = isLight ? "#e2e8f0" : "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc"; ctx.fillText(coordText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
+      if (state.tpl !== "service_top") { const servText = fitLineText(ctx, state.service, textMaxW - 16, Math.round(h * 0.018), 12, "500"), sW = Math.min(textMaxW, Math.round(ctx.measureText(servText).width + 16)); drawRoundedRect(ctx, pad, curY, sW, lineH, 5); ctx.fillStyle = isLight ? "#e2e8f0" : "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = isLight ? "#0f172a" : "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4; }
+      if (actionText) { ctx.font = `800 ${Math.round(h * 0.018)}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = isLight ? accent : "#fde68a"; ctx.fillText(fitLineText(ctx, `• ${actionText}`, textMaxW, Math.round(h * 0.018), 12, "800"), pad, curY + lineH / 2); }
+      ctx.restore();
+      const mapToDraw = mapUrl || state.mapDataUrl; ctx.save(); drawRoundedRect(ctx, mx, my, mw, mh, 8); ctx.fillStyle = "#1e293b"; ctx.fill(); ctx.clip();
+      if (mapToDraw) { const mImg = new Image(); mImg.src = mapToDraw; await mImg.decode().catch(() => {}); if (mImg.naturalWidth) ctx.drawImage(mImg, mx, my, mw, mh); }
+      const cx = mx + mw / 2, cy = my + mh * 0.48, pr = Math.max(10, Math.round(mw * 0.072));
+      ctx.beginPath(); ctx.arc(cx, cy, pr + 8, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,0.32)"; ctx.fill(); ctx.beginPath(); ctx.arc(cx, cy, pr, 0, Math.PI * 2); ctx.fillStyle = "#1a73e8"; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = "#ffffff"; ctx.stroke(); ctx.beginPath(); ctx.arc(cx, cy, Math.max(3, pr * 0.28), 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
+      const lblSize = Math.max(15, Math.round(mw * 0.12)); ctx.font = `700 ${lblSize}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = "#ffffff"; ctx.shadowColor = "rgba(0,0,0,0.95)"; ctx.shadowBlur = 4; ctx.fillText("Google", mx + 9, my + mh - 15); ctx.shadowBlur = 0; ctx.fillRect(mx + 9, my + mh - 10, Math.round(lblSize * 2.4), 2.5);
+      const tR = Math.max(8, Math.round(mw * 0.062)), tX = mx + mw - tR - 7, tY = my + mh - tR - 7; ctx.beginPath(); ctx.arc(tX, tY, tR, 0, Math.PI * 2); ctx.fillStyle = "rgba(15,23,42,0.6)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.stroke(); ctx.restore();
+      ctx.save(); drawRoundedRect(ctx, mx, my, mw, mh, 8); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.stroke(); ctx.restore();
+      return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
+    }
+
+    function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+    function closeReviewModal() { $("drawerReviewPhoto").classList.remove("open"); if ($("reviewPhotoImg").src.startsWith("blob:")) { URL.revokeObjectURL($("reviewPhotoImg").src); $("reviewPhotoImg").src = ""; } }
+    function syncActionControls(val) { const clean = (val || "").trim(), sel = $("reviewActionSelect"), inp = $("reviewActionInput"); sel.value = [...sel.options].some((o) => o.value === clean) ? clean : ""; inp.value = clean; }
+
+    async function captureFromLiveCamera() {
+      const video = $("liveCam"); if (!video.srcObject || !video.videoWidth) await startLiveCamera();
+      const capturedAt = new Date(), vw = video.videoWidth || 1280, vh = video.videoHeight || 720, cropW = vw / state.zoom, cropH = vh / state.zoom;
+      const rawCanvas = document.createElement("canvas"); rawCanvas.width = vw; rawCanvas.height = vh; rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
+      const rawDataUrl = rawCanvas.toDataURL("image/jpeg", 0.95), frameImg = new Image(); frameImg.src = rawDataUrl; await frameImg.decode();
+      playShutterSound(); if (navigator.vibrate) navigator.vibrate(25);
+      const detectedTopic = analyzePhotoTopic(frameImg), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
+      state.topic = detectedTopic; $("reviewTopicSelect").value = detectedTopic; syncActionControls(autoAction);
+      const geo = await fetchLiveGeo(); state.coords = geo.coords; state.address = geo.address;
+      const formattedAddr = formatStreetAddress(geo.address) || geo.address; $("reviewAddressInput").value = formattedAddr;
+      const liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
+      if (liveMapUrl) { state.mapDataUrl = liveMapUrl; localStorage.setItem("desc_map_dataurl", liveMapUrl); }
+      persistPrefs(); syncStampUI();
+      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, formattedAddr);
+      state.lastStampedBlob = stamped;
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords, lat: geo.lat, lon: geo.lon, photoBlob: stamped };
+      $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
+    }
+
+    $("reviewActionSelect").addEventListener("change", () => { $("reviewActionInput").value = $("reviewActionSelect").value; });
+    $("reviewTopicSelect").addEventListener("change", () => { syncActionControls(TOPIC_TO_ACTION[$("reviewTopicSelect").value] ?? ""); });
+    document.querySelectorAll("#quickAddrPrefixes [data-addr-prefix]").forEach((btn) => btn.addEventListener("click", () => { const inp = $("reviewAddressInput"), p = btn.dataset.addrPrefix, cur = inp.value.trim(); inp.value = cur.startsWith(p) ? cur : `${p}${cur}`; inp.focus(); }));
+
+    $("btnConfirmSavePhoto").addEventListener("click", async () => {
+      if (!state.pendingCapture) return;
+      const chosenTopic = $("reviewTopicSelect").value, chosenAction = ($("reviewActionInput").value || "").trim(), chosenAddr = ($("reviewAddressInput").value || state.pendingCapture.address || "").trim();
+      let finalBlob = state.pendingCapture.photoBlob;
+      if (state.pendingCapture.rawDataUrl) { const rawImg = new Image(); rawImg.src = state.pendingCapture.rawDataUrl; await rawImg.decode().catch(() => {}); if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), state.pendingCapture.liveMapUrl, chosenAction, chosenAddr); }
+      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr; state.lastStampedBlob = finalBlob; persistPrefs(); syncStampUI();
+      const { rawDataUrl, liveMapUrl, ...cleanCapture } = state.pendingCapture;
+      const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, photoBlob: finalBlob };
+      await dbAdd(item); state.pendingCapture = null;
+      $("apercuBox").innerHTML = `<img src="${trackUrl(item.photoBlob)}" alt="Aperçu" />`; closeReviewModal(); await refreshCount(); toast("تم حفظ الصورة في IndexedDB");
+    });
+
+    const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); toast("تم إلغاء الصورة"); };
+    $("btnDiscardPhoto").addEventListener("click", discardPendingCapture); $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
+    $("btnShutter").addEventListener("click", async () => { if (state.mode === "video") { $("videoInput").value = ""; $("videoInput").click(); return; } await captureFromLiveCamera(); });
+    $("videoInput").addEventListener("change", async (e) => { const file = e.target.files?.[0]; if (!file) return; $("liveCam").style.display = "none"; $("mainVideo").src = trackUrl(file); $("mainVideo").style.display = "block"; if (state.autoSave) { await dbAdd({ timestamp: Date.now(), kind: "video", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: state.actionFr, address: state.address, coords: state.coords, videoBlob: file }); await refreshCount(); toast("فيديو مسجل"); } });
+    $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("صور شي صورة أولاً"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
+    $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); });
+
+    $("btnZoom").addEventListener("click", () => { state.zoom = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1; $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`; $("liveCam").style.transform = `scale(${state.zoom})`; });
+
+    const openMeta = () => { syncStampUI(); $("drawerMeta").classList.add("open"); };
+    $("btnModels").addEventListener("click", openMeta); $("btnModelsTop").addEventListener("click", openMeta); $("btnEditMeta").addEventListener("click", openMeta);
+    $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
+    document.querySelectorAll("#templateCards [data-tpl]").forEach((btn) => btn.addEventListener("click", () => { state.tpl = btn.dataset.tpl; persistPrefs(); syncStampUI(); }));
+    $("btnApplyMeta").addEventListener("click", () => { state.badge = ($("inpBadgeCustom").value || "").trim() || "DESC"; state.topic = $("selTopic").value; state.stage = $("selStage").value; state.service = $("inpService").value.trim() || defaults.service; state.actionFr = $("inpActionFr").value.trim(); persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ"); });
+
+    function computeLiveReportStats(rows) {
+      const photos = rows.filter((r) => r.photoBlob || r.kind === "photo"), sorted = [...photos].sort((a, b) => a.timestamp - b.timestamp);
+      const minDate = sorted.length ? formatYmd(sorted[0].timestamp) : "-", maxDate = sorted.length ? formatYmd(sorted[sorted.length - 1].timestamp) : "-";
+      const byTopic = new Map(), places = new Set(), zones = new Set();
+      for (const r of photos) { const topic = (r.topic || "").trim() || "Aucun"; byTopic.set(topic, (byTopic.get(topic) || 0) + 1); if (r.address) { places.add(r.address.trim()); const first = r.address.split(",")[0].trim(); if (first) zones.add(first); } }
+      return { totalPhotos: photos.length, placesCount: places.size, zonesText: [...zones].slice(0, 4).join("، ") || state.address, periodText: sorted.length ? `${minDate} — ${maxDate}` : "-", generatedAt: new Date().toLocaleString("fr-FR"), byTopic: [...byTopic.entries()].sort((a, b) => b[1] - a[1]) };
+    }
+
+    function chunkArray(arr, size = 8) { const out = []; for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size)); return out; }
+
+    function buildSlideDraft(rows) {
+      const cfg = getReportCfg(), stats = computeLiveReportStats(rows), byTopic = new Map();
+      for (const r of rows) { const topic = (r.topic || "").trim() || "Aucun"; if (!byTopic.has(topic)) byTopic.set(topic, []); byTopic.get(topic).push(r); }
+      const pages = []; for (const [topic, items] of byTopic.entries()) for (const group of chunkArray(items, 8)) pages.push({ topic, items: group });
+      return {
+        title: cfg.title || "Rapport de contrôle", preparedBy: cfg.preparedBy || "Jaouad El Alami", totalPhotos: stats.totalPhotos,
+        summaryText: stats.byTopic.map(([t, n]) => `${t} : ${n} photos`).join(" • "), byTopic: stats.byTopic, pages,
+        guardFields: [
+          { id: "period", label: "Période de constat", value: stats.periodText },
+          { id: "zones", label: "Zones concernées", value: stats.zonesText },
+          { id: "count", label: "Nombre de photos", value: `${stats.totalPhotos} images documentées` },
+          { id: "generated", label: "Rapport généré", value: stats.generatedAt },
+        ],
+      };
+    }
+
+    function renderGuardFieldsEditor() {
+      const d = state.slideDraft; if (!d) return; const box = $("guardFieldsEditor");
+      box.innerHTML = (d.guardFields || []).map((f, i) => `<div style="display:grid;grid-template-columns:1fr 1.3fr auto;gap:6px;align-items:center;"><input data-gf-label="${i}" value="${f.label.replace(/"/g, "&quot;")}" placeholder="Libellé" /><input data-gf-val="${i}" value="${f.value.replace(/"/g, "&quot;")}" placeholder="Valeur" /><button class="icon-btn" type="button" data-gf-del="${i}">✕</button></div>`).join("");
+      box.querySelectorAll("[data-gf-label]").forEach((inp) => inp.addEventListener("input", () => { state.slideDraft.guardFields[Number(inp.dataset.gfLabel)].label = inp.value; }));
+      box.querySelectorAll("[data-gf-val]").forEach((inp) => inp.addEventListener("input", () => { state.slideDraft.guardFields[Number(inp.dataset.gfVal)].value = inp.value; }));
+      box.querySelectorAll("[data-gf-del]").forEach((btn) => btn.addEventListener("click", () => { state.slideDraft.guardFields.splice(Number(btn.dataset.gfDel), 1); renderGuardFieldsEditor(); }));
+    }
+
+    function syncSlidesEditorInputs() { const d = state.slideDraft; if (!d) return; $("slideGuardTitle").value = d.title; $("slideGuardAuthor").value = d.preparedBy; $("slideGuardSummary").value = d.summaryText; renderGuardFieldsEditor(); }
+    $("btnAddGuardField").addEventListener("click", () => { if (!state.slideDraft) return; state.slideDraft.guardFields.push({ id: `custom_${Date.now()}`, label: "Nouveau champ", value: "" }); renderGuardFieldsEditor(); });
+
+    function bindSlideSlotUploads() {
+      document.querySelectorAll(".slide-slot-upload").forEach((el) => {
+        const openPicker = () => {
+          activeSlotTarget = {
+            pageIdx: Number(el.dataset.pageIdx),
+            slotIdx: Number(el.dataset.slotIdx),
+            topic: state.slideDraft?.pages?.[Number(el.dataset.pageIdx)]?.topic || state.topic || "Désherbage",
+          };
+          $("slideSlotPhotoInput").value = "";
+          $("slideSlotPhotoInput").click();
+        };
+        el.addEventListener("click", openPicker);
+        el.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openPicker();
+          }
+        });
+      });
+    }
+
+    $("slideSlotPhotoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file || !activeSlotTarget || !state.slideDraft) return;
+      const page = state.slideDraft.pages[activeSlotTarget.pageIdx];
+      if (!page) return;
+
+      const newItem = {
+        timestamp: Date.now(),
+        kind: "photo",
+        badge: state.badge,
+        topic: page.topic === "Aucun" ? "" : page.topic,
+        stage: state.stage || "",
+        service: state.service,
+        actionFr: state.actionFr || "",
+        address: state.address,
+        coords: state.coords,
+        photoBlob: file,
+      };
+
+      page.items.splice(activeSlotTarget.slotIdx, 0, newItem);
+      state.slideDraft.totalPhotos = state.slideDraft.pages.reduce((sum, pg) => sum + pg.items.length, 0);
+
+      if (state.autoSave) {
+        await dbAdd(newItem).catch(() => {});
+        await refreshCount();
+      }
+
+      activeSlotTarget = null;
+      renderSlidesFromDraft();
+      toast("تمت إضافة الصورة إلى السلايد");
+    });
+
+    function renderSlidesFromDraft() {
+      const d = state.slideDraft; if (!d) return;
+      const cfg = getReportCfg(), totalPages = Math.max(1, d.pages.length);
+      const breakdownHtml = d.byTopic.length ? d.byTopic.map(([t, n]) => `<li><strong>${t}</strong> : ${n} photos</li>`).join("") : `<li>${d.summaryText || "-"}</li>`;
+      const guardRowsHtml = (d.guardFields || []).filter((f) => f.label || f.value).map((f) => `<tr><td><strong>${f.label}</strong></td><td>${f.value}</td></tr>`).join("");
+      const guardHtml = cfg.summaryPage ? `
+        <section class="pdf-page pdf-page--cover">
+          <div class="cover-hero">
+            <div class="cover-badge">DESC • CONTRÔLE TERRAIN</div>
+            <div class="cover-title">RAPPORT PHOTOGRAPHIQUE</div>
+            <div class="cover-subtitle">${d.title} — ${d.preparedBy}</div>
+          </div>
+          <table class="summary-table cover-table">${guardRowsHtml}</table>
+          <div class="cover-summary">
+            <div class="cover-summary-title">RÉSUMÉ EXÉCUTIF</div>
+            <ul>${breakdownHtml}</ul>
+            ${d.summaryText ? `<div style="margin-top:8px;text-align:center;opacity:.95;">${d.summaryText}</div>` : ""}
+          </div>
+          <div class="cover-footer-note">Service de l'environnement • Document de suivi opérationnel</div>
+        </section>` : "";
+
+      const pagesHtml = d.pages.length ? d.pages.map((p, idx) => {
+        const filled = p.items.map((r, iIdx) => `
+          <div class="pdf-card">
+            <div class="pdf-photo-frame"><img src="${trackUrl(r.photoBlob)}" alt="${p.topic}" />${r.stage ? `<span class="pdf-stage">${r.stage}</span>` : ""}</div>
+            <div class="pdf-info-card">
+              <div class="pdf-info-addr slide-addr-edit" data-page-idx="${idx}" data-item-idx="${iIdx}" ${state.slidesEditMode ? 'contenteditable="true" style="outline:1.5px dashed #14532d;border-radius:4px;padding:1px 4px;"' : ""}>📍 ${formatPdfPlaceLabel(r.address)}</div>
+              ${r.actionFr ? `<div class="pdf-info-action">${r.actionFr}</div>` : ""}
+            </div>
+          </div>`);
+        const missing = Math.max(0, 8 - p.items.length);
+        const placeholders = Array.from({ length: missing }, (_, k) => {
+          const slotIdx = p.items.length + k;
+          return `
+            <div class="pdf-card pdf-card--empty slide-slot-upload" role="button" tabindex="0" data-page-idx="${idx}" data-slot-idx="${slotIdx}" style="cursor:pointer;" title="Ajouter une photo depuis la galerie">
+              <div class="pdf-empty-frame"><span>+</span><span>Emplacement libre</span></div>
+              <div class="pdf-empty-slot-label">${p.topic} • Case ${slotIdx + 1}/8</div>
+            </div>`;
+        });
+        return `
+          <section class="pdf-page">
+            <div class="pdf-page-body">
+              <div class="pdf-header"><span>DESC</span><span></span></div>
+              <div class="pdf-topic-row">
+                <div class="pdf-topic" style="margin:0;"><span class="pdf-topic-dot">✓</span><span class="slide-topic-edit" data-page-idx="${idx}" ${state.slidesEditMode ? 'contenteditable="true" style="outline:2px dashed #2563eb;padding:2px 6px;border-radius:6px;"' : ""}>${p.topic}</span></div>
+                <span class="pdf-count-pill">${p.items.length} / 8 photo${p.items.length > 1 ? "s" : ""}</span>
+              </div>
+              <div class="pdf-grid-8">${[...filled, ...placeholders].join("")}</div>
+            </div>
+            <div class="pdf-footer"><span>${d.title || "Rapport de contrôle"}</span><span>Page ${idx + 1} sur ${totalPages}</span></div>
+          </section>`;
+      }).join("") : `<div class="pdf-page">لا توجد صور لتوليد التقرير.</div>`;
+
+      $("pdfPagesContainer").innerHTML = guardHtml + pagesHtml;
+      document.querySelectorAll(".slide-topic-edit").forEach((el) => el.addEventListener("input", () => { const idx = Number(el.dataset.pageIdx); if (state.slideDraft?.pages?.[idx]) state.slideDraft.pages[idx].topic = el.textContent.trim() || "Sans titre"; }));
+      document.querySelectorAll(".slide-addr-edit").forEach((el) => el.addEventListener("input", () => { const item = state.slideDraft?.pages?.[Number(el.dataset.pageIdx)]?.items?.[Number(el.dataset.itemIdx)]; if (item) item.address = el.textContent.replace(/^📍\s*/, "").trim(); }));
+      bindSlideSlotUploads();
+    }
+
+    function applyGuardInputsToDraft() { if (!state.slideDraft) return; state.slideDraft.title = $("slideGuardTitle").value.trim() || "Rapport de contrôle"; state.slideDraft.preparedBy = $("slideGuardAuthor").value.trim() || "Jaouad El Alami"; state.slideDraft.summaryText = $("slideGuardSummary").value.trim(); state.slideDraft.byTopic = []; renderSlidesFromDraft(); }
+
+    async function openGroupedPdfReport(selectedOnly = true) {
+      releaseTrackedUrls();
+      const all = (await dbAll()).filter((r) => r.photoBlob).sort((a, b) => a.timestamp - b.timestamp);
+      const rows = selectedOnly && state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      state.slideDraft = buildSlideDraft(rows); state.slidesEditMode = false;
+      $("slidesEditorPanel").style.display = "none"; $("btnToggleSlidesEdit").textContent = "✎ Éditer slides";
+      $("pdfReportTitle").textContent = `report-${formatYmd(Date.now())}`;
+      syncSlidesEditorInputs(); renderSlidesFromDraft(); $("drawerPdfReport").classList.add("open");
+    }
+
+    $("btnToggleSlidesEdit").addEventListener("click", () => { state.slidesEditMode = !state.slidesEditMode; $("slidesEditorPanel").style.display = state.slidesEditMode ? "grid" : "none"; $("btnToggleSlidesEdit").textContent = state.slidesEditMode ? "✓ Mode lecture" : "✎ Éditer slides"; renderSlidesFromDraft(); });
+    $("btnApplySlidesEdit").addEventListener("click", () => { applyGuardInputsToDraft(); toast("تم تحديث الشرائح"); });
+    $("btnApplyAndPrintPdf").addEventListener("click", () => { applyGuardInputsToDraft(); document.body.classList.remove("print-excel-landscape"); window.print(); });
+    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); window.print(); });
+    $("closeDrawerPdf").addEventListener("click", () => { releaseTrackedUrls(); $("drawerPdfReport").classList.remove("open"); });
+
+    async function getSelectedRows() { const all = await dbAll(); return state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; }
+
+    async function buildCsvFile(rows) {
+      const cfg = getReportCfg(), stats = computeLiveReportStats(rows), activeCols = cfg.columns.filter((c) => c.enabled), lines = [];
+      if (cfg.summaryPage) {
+        lines.push(["RAPPORT PHOTOGRAPHIQUE", cfg.title], ["Préparé par", cfg.preparedBy], ["Période de constat", stats.periodText], ["Zones concernées", stats.zonesText], ["Nombre de photos", String(stats.totalPhotos)], ["Rapport généré", stats.generatedAt], []);
+        lines.push(["Catégorie / Titre", "Nombre de photos"]); for (const [topic, count] of stats.byTopic) lines.push([topic, String(count)]); lines.push([]);
+      }
+      lines.push(activeCols.map((c) => c.label));
+      rows.forEach((r, idx) => lines.push(activeCols.map((c) => c.key === "photo" ? (r.photoBlob ? `DESC_${idx + 1}.jpg` : "") : c.key === "date" ? formatYmd(r.timestamp) : c.key === "time" ? formatHms(r.timestamp) : c.key === "address" ? (r.address || "") : c.key === "lat" ? (typeof r.lat === "number" ? r.lat.toFixed(6) : "") : c.key === "lon" ? (typeof r.lon === "number" ? r.lon.toFixed(6) : "") : c.key === "actionFr" ? (r.actionFr || "") : c.key === "tags" ? [r.topic, r.stage, r.badge].filter(Boolean).join(" | ") : (r[c.key] || ""))));
+      const csv = "\uFEFF" + lines.map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+      return new File([csv], `Rapport_DESC_${formatYmd(Date.now())}.csv`, { type: "text/csv;charset=utf-8;" });
+    }
+
+    async function renderExportGroups() {
+      releaseTrackedUrls();
+      const rows = (await dbAll()).filter((r) => r.photoBlob).sort((a, b) => b.timestamp - a.timestamp), groups = new Map();
+      for (const r of rows) { const d = formatYmd(r.timestamp); if (!groups.has(d)) groups.set(d, []); groups.get(d).push(r); }
+      $("exportGroups").innerHTML = [...groups.entries()].map(([day, items]) => `<div><div class="date-group-title"><span>${day} (${items.length})</span></div><div class="photo-grid">${items.map((r) => `<label class="photo-tile"><img src="${trackUrl(r.photoBlob)}" alt="DESC" /><input type="checkbox" class="sel-chk" data-id="${r.id}" ${state.selectedIds.has(r.id) ? "checked" : ""} /></label>`).join("")}</div></div>`).join("") || "<p>لا توجد صور بعد</p>";
+      document.querySelectorAll(".sel-chk").forEach((chk) => chk.addEventListener("change", () => { const id = Number(chk.dataset.id); if (chk.checked) state.selectedIds.add(id); else state.selectedIds.delete(id); $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`; }));
+      $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`;
+    }
+
+    $("btnOpenShareExport").addEventListener("click", async () => { await renderExportGroups(); $("drawerExport").classList.add("open"); });
+    $("closeDrawerExport").addEventListener("click", () => { releaseTrackedUrls(); $("drawerExport").classList.remove("open"); });
+    $("btnToggleSelectAll").addEventListener("click", async () => { const rows = (await dbAll()).filter((r) => r.photoBlob); if (state.selectedIds.size === rows.length) state.selectedIds.clear(); else rows.forEach((r) => state.selectedIds.add(r.id)); await renderExportGroups(); });
+
+    $("btnDeleteSelected").addEventListener("click", async () => {
+      const ids = [...state.selectedIds]; if (!ids.length) return toast("اختر صورة أو أكثر أولاً");
+      if (!confirm(`Supprimer ${ids.length} photo(s) ?`)) return;
+      await dbDeleteMany(ids); ids.forEach((id) => state.selectedIds.delete(id));
+      await renderExportGroups(); await refreshCount(); toast("تم حذف الصور المحددة");
+    });
+
+    $("btnClearAllPhotos").addEventListener("click", async () => {
+      const all = await dbAll().catch(() => []); if (!all.length) return toast("قاعدة البيانات فارغة أصلاً");
+      if (!confirm(`Supprimer toutes les ${all.length} photos ?`)) return;
+      await dbClearAll(); state.selectedIds.clear(); state.lastStampedBlob = null; $("apercuBox").innerHTML = "DESC";
+      await renderExportGroups(); await refreshCount(); toast("تم مسح جميع الصور");
+    });
+
+    $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
+    $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
+    document.querySelectorAll("#drawerShareTargets [data-target]").forEach((btn) => btn.addEventListener("click", async () => {
+      const target = btn.dataset.target, rows = await getSelectedRows(); $("drawerShareTargets").classList.remove("open");
+      if (target === "csv") { const csvFile = await buildCsvFile(rows); if (navigator.canShare && navigator.canShare({ files: [csvFile] })) await navigator.share({ title: getReportCfg().title, files: [csvFile] }); else downloadBlob(csvFile, csvFile.name); return; }
+      const files = rows.filter((r) => r.photoBlob).map((r, i) => new File([r.photoBlob], `DESC_${i + 1}.jpg`, { type: "image/jpeg" })), text = `Rapport DESC (${rows.length} photo(s))`;
+      if (navigator.share && files.length && (!navigator.canShare || navigator.canShare({ files }))) { try { await navigator.share({ title: "DESC", text, files }); return; } catch (e) { if (e?.name === "AbortError") return; } }
+      if (target === "whatsapp" || target === "wabusiness") window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      else if (target === "telegram") window.open(`https://t.me/share/url?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+      else if (target === "email") window.location.href = `mailto:?subject=${encodeURIComponent("Rapport DESC")}&body=${encodeURIComponent(text)}`;
+      else files.forEach((f) => downloadBlob(f, f.name));
+    }));
+
+    async function renderReport() {
+      releaseTrackedUrls(); const rows = (await dbAll()).sort((a, b) => a.timestamp - b.timestamp), cfg = getReportCfg(), stats = computeLiveReportStats(rows);
+      $("reportSummaryView").innerHTML = `<div class="report-banner">${cfg.title}</div><table class="summary-table"><tr><td>Préparé par</td><td><strong>${cfg.preparedBy}</strong></td></tr><tr><td>Période</td><td>${stats.periodText}</td></tr><tr><td>Rapport généré</td><td>${stats.generatedAt}</td></tr><tr><td>Total</td><td><strong>${stats.totalPhotos} photos</strong> • <strong>${stats.placesCount} lieux</strong></td></tr>${stats.byTopic.map(([t, n]) => `<tr><td>${t}</td><td>${n} photos</td><td>-</td></tr>`).join("")}</table>`;
+      const activeCols = cfg.columns.filter((c) => c.enabled);
+      const colWidths = { photo: "18%", date: "11%", time: "10%", address: "25%", lat: "9%", lon: "9%", actionFr: "11%", tags: "17%" };
+      $("reportPhotosView").innerHTML = `
+        <div class="excel-table-wrap">
+          <table class="excel-table">
+            <colgroup>${activeCols.map((c) => `<col style="width:${colWidths[c.key] || "12%"};" />`).join("")}</colgroup>
+            <thead><tr>${activeCols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${rows.map((r) => `
+                <tr>
+                  ${activeCols.map((c) => {
+                    if (c.key === "photo") return `<td>${r.photoBlob ? `<img src="${trackUrl(r.photoBlob)}" alt="DESC" />` : "-"}</td>`;
+                    if (c.key === "date") return `<td style="text-align:center;white-space:nowrap;">${formatYmd(r.timestamp)}</td>`;
+                    if (c.key === "time") return `<td style="text-align:center;white-space:nowrap;">${formatHms(r.timestamp)}</td>`;
+                    if (c.key === "address") return `<td>${formatPdfPlaceLabel(r.address)}</td>`;
+                    if (c.key === "lat") return `<td style="text-align:right;white-space:nowrap;">${typeof r.lat === "number" ? r.lat.toFixed(6) : "-"}</td>`;
+                    if (c.key === "lon") return `<td style="text-align:right;white-space:nowrap;">${typeof r.lon === "number" ? r.lon.toFixed(6) : "-"}</td>`;
+                    if (c.key === "actionFr") return `<td>${r.actionFr || "-"}</td>`;
+                    if (c.key === "tags") return `<td>${[r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
+                    return `<td>${r[c.key] || ""}</td>`;
+                  }).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    async function openReport() { state.reportTab = "summary"; $("reportSummaryView").style.display = "block"; $("reportPhotosView").style.display = "none"; $("btnSwitchReportTab").textContent = "Photos"; await renderReport(); $("drawerReport").classList.add("open"); }
+    $("tabRapports").addEventListener("click", openReport); $("btnApercu").addEventListener("click", openReport); $("btnOpenReportFromExport").addEventListener("click", openReport);
+    $("closeDrawerReport").addEventListener("click", () => { releaseTrackedUrls(); $("drawerReport").classList.remove("open"); });
+    $("btnOpenPdfFromExport").addEventListener("click", () => openGroupedPdfReport(true)); $("btnOpenPdfFromReport").addEventListener("click", () => openGroupedPdfReport(false));
+    $("btnSwitchReportTab").addEventListener("click", () => { const toPhotos = state.reportTab === "summary"; state.reportTab = toPhotos ? "photos" : "summary"; $("reportSummaryView").style.display = toPhotos ? "none" : "block"; $("reportPhotosView").style.display = toPhotos ? "block" : "none"; $("btnSwitchReportTab").textContent = toPhotos ? "Résumé" : "Photos"; });
+
+    $("btnPrintReportLandscape").addEventListener("click", () => {
+      $("reportSummaryView").style.display = "none";
+      $("reportPhotosView").style.display = "block";
+      document.body.classList.add("print-excel-landscape");
+      window.print();
+      setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500);
+    });
+
+    $("btnOpenEditReport").addEventListener("click", () => {
+      const cfg = getReportCfg(); $("cfgSummaryPage").checked = cfg.summaryPage; $("cfgTitle").value = cfg.title; $("cfgPreparedBy").value = cfg.preparedBy; $("cfgLegend").value = cfg.legend || "";
+      $("cfgColumnsList").innerHTML = cfg.columns.map((c, idx) => `<div class="col-row"><label style="display:flex;align-items:center;gap:8px;margin:0;"><input type="checkbox" data-col-idx="${idx}" ${c.enabled ? "checked" : ""} style="width:auto;" /> ${c.label}</label><span style="display:flex;gap:4px;"><button class="icon-btn" type="button" data-move="${idx},-1">↑</button><button class="icon-btn" type="button" data-move="${idx},1">↓</button></span></div>`).join("");
+      document.querySelectorAll("[data-move]").forEach((b) => b.addEventListener("click", () => { const [i, d] = b.dataset.move.split(",").map(Number), j = i + d; if (j < 0 || j >= cfg.columns.length) return; const tmp = cfg.columns[i]; cfg.columns[i] = cfg.columns[j]; cfg.columns[j] = tmp; saveReportCfg(cfg); $("btnOpenEditReport").click(); }));
+      $("drawerEditReport").classList.add("open");
+    });
+    $("closeDrawerEditReport").addEventListener("click", () => $("drawerEditReport").classList.remove("open"));
+    $("btnSaveReportConfig").addEventListener("click", async () => { const cfg = getReportCfg(); cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim() || "Rapport de contrôle"; cfg.preparedBy = $("cfgPreparedBy").value.trim() || "Jaouad El Alami"; cfg.legend = $("cfgLegend").value.trim(); document.querySelectorAll("[data-col-idx]").forEach((chk) => { cfg.columns[Number(chk.dataset.colIdx)].enabled = chk.checked; }); saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReport(); toast("تم حفظ إعدادات Excel"); });
+    $("btnShareReportExcel").addEventListener("click", async () => { const file = await buildCsvFile(await getSelectedRows()); if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ title: getReportCfg().title, files: [file] }); else downloadBlob(file, file.name); });
+
+    document.querySelectorAll(".nav button").forEach((btn) => btn.addEventListener("click", async () => {
+      document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active")); btn.classList.add("active");
+      const tab = btn.dataset.tab;
+      if (tab === "photo") { state.mode = "photo"; await startLiveCamera(); toast("Mode Photo"); }
+      else if (tab === "video") { state.mode = "video"; toast("Mode Vidéo"); }
+      else if (tab === "rapports") await openReport();
+    }));
+
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    window.addEventListener("pagehide", () => { if (camStream) camStream.getTracks().forEach((t) => t.stop()); releaseTrackedUrls(); });
+
+    updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera();
+    fetchLiveGeo().then(async (geo) => { state.coords = geo.coords; state.address = geo.address; const compUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18); if (compUrl) { state.mapDataUrl = compUrl; localStorage.setItem("desc_map_dataurl", compUrl); } persistPrefs(); syncStampUI(); });
+  </script>
+</body>
+</html>
