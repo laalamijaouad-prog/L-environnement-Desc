@@ -121,7 +121,8 @@
     .map-target::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); }
 
     .strip-wrap { padding: 8px 12px 4px; background: var(--panel); display: flex; align-items: center; gap: 8px; }
-    .strip-btn { flex: 1; height: 40px; border: 1px solid #bfdbfe; border-radius: 11px; background: var(--ice); color: #0f172a; font-weight: 800; font-size: 13px; cursor: pointer; }
+    .strip-btn { flex: 1; height: 40px; border: 1px solid #bfdbfe; border-radius: 11px; background: var(--ice); color: #0f172a; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+    .strip-btn--wa { flex: 0 0 auto; padding: 0 14px; background: #dcfce7; border-color: #16a34a; color: #14532d; }
 
     .shutter-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 22px; background: var(--panel); }
     .side-action { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; border: 0; background: none; color: var(--ink); font-size: 11px; font-weight: 700; }
@@ -320,7 +321,10 @@
       </div>
     </main>
 
-    <div class="strip-wrap"><button class="strip-btn" id="btnDownloadLast" type="button">DESC → Télécharger dernière photo</button></div>
+    <div class="strip-wrap">
+      <button class="strip-btn" id="btnDownloadLast" type="button">DESC → Télécharger dernière photo</button>
+      <button class="strip-btn strip-btn--wa" id="btnWhatsAppDirect" type="button">WA + Map</button>
+    </div>
 
     <section class="shutter-row">
       <button class="side-action" id="btnApercu" type="button"><span class="apercu-box" id="apercuBox">DESC</span><span>Aperçu</span></button>
@@ -1082,10 +1086,34 @@
       };
     }
 
+    async function sendLastPhotoToWhatsAppDirect() {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      const lastRecord = all[0] || null;
+      const blob = state.pendingCapture?.photoBlob || state.lastStampedBlob || lastRecord?.photoBlob;
+      if (!blob) return toast("ما كاينة حتى صورة للتحويل");
+
+      const currentItem = state.pendingCapture
+        ? getCurrentReviewItem()
+        : (lastRecord || {
+            timestamp: Date.now(),
+            badge: state.badge,
+            topic: state.topic,
+            stage: state.stage,
+            address: state.address,
+            coords: state.coords,
+            lat: liveGeoCache.lat,
+            lon: liveGeoCache.lon,
+            actionFr: state.actionFr,
+            photoBlob: blob
+          });
+
+      await shareRecordToWhatsApp({ ...currentItem, photoBlob: blob });
+    }
+
+    $("btnWhatsAppDirect").addEventListener("click", sendLastPhotoToWhatsAppDirect);
     $("btnShareWhatsappCapture").addEventListener("click", async () => {
       await shareRecordToWhatsApp(getCurrentReviewItem());
     });
-
     $("btnShareWhatsAppSos").addEventListener("click", async () => {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all.slice(0, 1);
