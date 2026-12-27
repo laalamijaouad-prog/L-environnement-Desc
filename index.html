@@ -2,82 +2,225 @@
 <html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DESC — Inspection Environnement</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>DESC — Caméra Terrain</title>
   <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#0f172a" />
+  <meta name="theme-color" content="#ffffff" />
   <style>
     :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #eab308;
-      --ok: #16a34a;
-      --border: #334155;
+      --panel: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --green: #14532d;
+      --ice: #dbeafe;
+      --line: #e2e8f0;
     }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
-    body { margin: 0; background: var(--bg); color: var(--text); padding: 16px; }
-    .app { max-width: 720px; margin: 0 auto; display: grid; gap: 14px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: grid; gap: 10px; }
-    h1 { margin: 0; font-size: 1.2rem; }
-    .muted { color: var(--muted); font-size: 0.85rem; }
-    label { font-size: 0.85rem; color: var(--muted); display: grid; gap: 4px; }
-    input, textarea, select {
-      width: 100%; padding: 10px; border-radius: 8px;
-      border: 1px solid var(--border); background: #0b1220; color: var(--text);
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html, body { margin: 0; padding: 0; background: var(--panel); color: var(--ink); height: 100%; overflow: hidden; }
+    .shell { height: 100dvh; display: grid; grid-template-rows: 52px 1fr 56px 116px 54px; }
+
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 12px; background: #fff; border-bottom: 1px solid var(--line); gap: 8px;
     }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; }
-    button {
-      border: 0; border-radius: 8px; padding: 11px 14px; font-weight: 600; cursor: pointer;
-      background: var(--accent); color: #0f172a;
+    .icon-btn {
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 999px;
+      height: 36px; min-width: 36px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px;
+      font-weight: 700; font-size: 12px; color: var(--ink); cursor: pointer;
     }
-    button.secondary { background: #334155; color: var(--text); }
-    button.ok { background: var(--ok); color: #fff; }
-    img.preview { width: 100%; border-radius: 10px; border: 1px solid var(--border); display: none; }
-    .item { border: 1px solid var(--border); border-radius: 10px; padding: 10px; display: grid; gap: 6px; background: #0b1220; }
-    .status { font-size: 0.85rem; color: #fde047; min-height: 1.2em; }
+    .pill-dark { background: #0f172a; color: #fff; border-color: #0f172a; }
+
+    .viewport { position: relative; background: #050505; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .viewport img, .viewport video { width: 100%; height: 100%; object-fit: cover; display: none; }
+    .placeholder { color: #cbd5e1; text-align: center; padding: 16px; font-size: 13px; }
+    .zoom-badge {
+      position: absolute; right: 12px; bottom: 184px; z-index: 4;
+      width: 38px; height: 38px; border-radius: 50%; background: rgba(15,23,42,.78);
+      color: #fff; border: 1px solid rgba(255,255,255,.35); font-size: 12px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; cursor: pointer;
+    }
+
+    .stamp {
+      position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
+      padding: 10px 12px 12px;
+      background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 72%, rgba(0,0,0,0) 100%);
+      display: grid; grid-template-columns: 1fr 94px; gap: 10px; align-items: end;
+      pointer-events: none;
+    }
+    .badge-desc {
+      display: inline-block; background: var(--green); color: #fff;
+      font-weight: 900; font-size: 20px; letter-spacing: 1px; padding: 2px 10px; border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .dt-row { display: flex; align-items: center; gap: 8px; color: #fff; }
+    .time-big { font-size: 34px; font-weight: 800; line-height: 1; }
+    .date-sub { font-size: 12px; line-height: 1.25; border-left: 2px solid #fff; padding-left: 7px; }
+    .meta-lines { color: #f1f5f9; font-size: 12px; line-height: 1.35; margin-top: 4px; }
+    .map-box {
+      width: 94px; height: 94px; border-radius: 8px; overflow: hidden;
+      border: 2px solid rgba(255,255,255,.85); background: #1e293b; position: relative;
+    }
+    .map-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .map-pin {
+      position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; border-radius: 50%;
+      background: #2563eb; border: 2px solid #fff; transform: translate(-50%,-50%);
+    }
+
+    .strip-wrap { padding: 8px 12px; background: #fff; display: flex; align-items: center; }
+    .strip-btn {
+      width: 100%; height: 40px; border: 0; border-radius: 8px;
+      background: var(--ice); color: #0f172a; font-weight: 800; font-size: 15px; cursor: pointer;
+    }
+
+    .shutter-row {
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      padding: 0 20px; background: #fff;
+    }
+    .side-action { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; border: 0; background: none; color: var(--ink); font-size: 11px; font-weight: 600; }
+    .apercu-box { width: 46px; height: 46px; border-radius: 6px; background: var(--green); color: #fff; font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .apercu-box img { width: 100%; height: 100%; object-fit: cover; }
+    .shutter {
+      width: 74px; height: 74px; border-radius: 50%; background: #fff;
+      border: 5px solid #0f172a; box-shadow: inset 0 0 0 3px #fff; cursor: pointer;
+    }
+
+    .nav { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); background: #fff; }
+    .nav button { border: 0; background: none; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; position: relative; }
+    .nav button.active { color: var(--ink); font-weight: 800; }
+    .nav button.active::after {
+      content: ""; position: absolute; left: 50%; bottom: 6px; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--ink); transform: translateX(-50%);
+    }
+
+    .drawer { position: fixed; inset: 0; background: rgba(15,23,42,.65); z-index: 20; display: none; align-items: flex-end; }
+    .drawer.open { display: flex; }
+    .sheet { width: 100%; max-height: 82dvh; overflow: auto; background: #fff; border-radius: 16px 16px 0 0; padding: 16px; display: grid; gap: 10px; }
+    .sheet input, .sheet select { width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
+    .card-row { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 4px; font-size: 13px; }
+    .btn-dark { background: #0f172a; color: #fff; border: 0; border-radius: 8px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+    .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+    .toast {
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 30;
+      background: rgba(15,23,42,.92); color: #fff; padding: 6px 14px; border-radius: 999px;
+      font-size: 12px; display: none;
+    }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="card">
-      <h1>DESC — Terrain &amp; Inspection</h1>
-      <div class="muted" id="geoStatus">GPS : en attente...</div>
-      <div class="status" id="statusMsg"></div>
+  <div class="shell">
+    <header class="topbar">
+      <button class="icon-btn" id="btnMenu" type="button">☰</button>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <button class="icon-btn" id="btnAutoSave" type="button">AUTO ✓</button>
+        <button class="icon-btn" id="btnEditMeta" type="button">✓ DESC</button>
+        <button class="icon-btn pill-dark" id="btnModelsTop" type="button">✦ Modèles</button>
+      </div>
+      <button class="icon-btn" id="btnAudio" type="button">🎙️</button>
+    </header>
+
+    <main class="viewport" id="viewport">
+      <div class="placeholder" id="placeholder">
+        برك على الدائرة الكبيرة — كل صورة كتخرج مختومة ومسجلة أوتوماتيكياً<br/>
+        <span id="dbCountText">0 تسجيل في IndexedDB</span>
+      </div>
+      <img id="mainPreview" alt="Inspection DESC" />
+      <video id="mainVideo" controls playsinline></video>
+
+      <button class="zoom-badge" id="btnZoom" type="button">1.0x</button>
+
+      <div class="stamp" id="stampOverlay">
+        <div>
+          <div class="badge-desc" id="stampBadge">DESC</div>
+          <div class="dt-row">
+            <div class="time-big" id="stampTime">00:00</div>
+            <div class="date-sub" id="stampDate">-- --- ----<br/>---</div>
+          </div>
+          <div class="meta-lines">
+            <div id="stampAddr">Alwfak 30, Casablanca 20250</div>
+            <div id="stampCoords">Coordonnée: 33.596610°N, 7.538031°W</div>
+            <div id="stampService">Service de l'environnement</div>
+          </div>
+        </div>
+        <div class="map-box" id="mapBox">
+          <img id="mapImg" alt="Carte" style="display:none;" />
+          <div class="map-pin"></div>
+        </div>
+      </div>
+    </main>
+
+    <div class="strip-wrap">
+      <button class="strip-btn" id="btnDownloadLast" type="button">DESC → Télécharger dernière photo</button>
     </div>
 
-    <div class="card">
-      <div class="row">
-        <label style="flex:1">Étape / Stage
-          <input id="stageInput" placeholder="Ex: Constat initial" />
-        </label>
-        <label style="flex:1">Pair ID
-          <input id="pairIdInput" placeholder="Ex: DESC-01" />
-        </label>
-      </div>
-      <label>Adresse / Lieu
-        <input id="addressInput" placeholder="Ex: Aïn Sebaâ - Hay Mohammadi" />
-      </label>
-      <label>Notes
-        <textarea id="notesInput" rows="2" placeholder="Observations terrain..."></textarea>
-      </label>
+    <section class="shutter-row">
+      <button class="side-action" id="btnApercu" type="button">
+        <span class="apercu-box" id="apercuBox">DESC</span>
+        <span>Aperçu</span>
+      </button>
+      <button class="shutter" id="btnShutter" type="button" aria-label="Capturer"></button>
+      <button class="side-action" id="btnModels" type="button">
+        <span class="apercu-box" style="background:#f1f5f9;color:#0f172a;border:1px solid var(--line);">≡</span>
+        <span>Modèles</span>
+      </button>
+    </section>
 
-      <div class="row">
-        <button id="btnTakePhoto" type="button">Caméra / Galerie</button>
-        <button id="btnAudio" type="button" class="secondary">Enregistrer audio</button>
-        <button id="btnSave" type="button" class="ok">Enregistrer (IndexedDB)</button>
-        <button id="btnExport" type="button" class="secondary">Exporter JSON</button>
-      </div>
+    <nav class="nav">
+      <button data-tab="rapports" id="tabRapports" type="button">Rapports</button>
+      <button data-tab="video" id="tabVideo" type="button">Vidéo</button>
+      <button data-tab="photo" id="tabPhoto" class="active" type="button">Photo</button>
+      <button data-tab="pointage" id="tabPointage" type="button">Pointage</button>
+      <button data-tab="liste" id="tabListe" type="button">ListeDeVé</button>
+    </nav>
+  </div>
 
-      <input id="photoInput" type="file" accept="image/*" hidden />
-      <img id="previewImg" class="preview" alt="Aperçu horodaté" />
-      <audio id="audioPlayback" controls style="display:none; width:100%;"></audio>
+  <div class="toast" id="toast"></div>
+
+  <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
+  <input id="videoInput" type="file" accept="video/*" capture="environment" hidden />
+
+  <div class="drawer" id="drawerMeta">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Paramètres DESC (ثابتين لكل الصور)</strong>
+        <button class="icon-btn" id="closeDrawerMeta" type="button">✕</button>
+      </div>
+      <label>Modèle / Badge
+        <select id="selBadge">
+          <option value="DESC">DESC (Vert)</option>
+          <option value="DESC-CONTROLE">DESC-CONTROLE</option>
+          <option value="DESC-TERRAIN">DESC-TERRAIN</option>
+        </select>
+      </label>
+      <label>Service
+        <input id="inpService" />
+      </label>
+      <label>Adresse
+        <input id="inpAddr" />
+      </label>
+      <label>Coordonnées
+        <input id="inpCoords" />
+      </label>
+      <label>Carte miniature (كتحفظ مرة وحدة)
+        <input id="mapFileInput" type="file" accept="image/*" />
+      </label>
+      <div style="display:flex;gap:8px;">
+        <button class="btn-green" style="flex:1" id="btnApplyMeta" type="button">حفظ وتطبيق</button>
+        <button class="btn-dark" id="btnRefreshGPS" type="button">GPS</button>
+      </div>
     </div>
+  </div>
 
-    <div class="card">
-      <strong>Inspections enregistrées (<span id="countSpan">0</span>)</strong>
-      <div id="listContainer"></div>
+  <div class="drawer" id="drawerList">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong id="drawerTitle">Rapports</strong>
+        <button class="icon-btn" id="closeDrawerList" type="button">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn-dark" id="btnExportJson" type="button">Exporter JSON</button>
+        <button class="btn-green" id="btnAddCheckin" type="button">+ Pointage / Véhicule</button>
+      </div>
+      <div id="drawerContent"></div>
     </div>
   </div>
 
@@ -85,44 +228,60 @@
     const DB_NAME = "desc_environnement_db";
     const DB_VERSION = 1;
     const STORE_NAME = "inspections";
+    const PREFS_KEY = "desc_prefs_v1";
 
-    const els = {
-      geoStatus: document.getElementById("geoStatus"),
-      statusMsg: document.getElementById("statusMsg"),
-      stage: document.getElementById("stageInput"),
-      pairId: document.getElementById("pairIdInput"),
-      address: document.getElementById("addressInput"),
-      notes: document.getElementById("notesInput"),
-      btnTakePhoto: document.getElementById("btnTakePhoto"),
-      photoInput: document.getElementById("photoInput"),
-      preview: document.getElementById("previewImg"),
-      btnAudio: document.getElementById("btnAudio"),
-      audioPlayback: document.getElementById("audioPlayback"),
-      btnSave: document.getElementById("btnSave"),
-      btnExport: document.getElementById("btnExport"),
-      count: document.getElementById("countSpan"),
-      list: document.getElementById("listContainer"),
+    const defaults = {
+      badge: "DESC",
+      service: "Service de l'environnement",
+      address: "Alwfak 30, Casablanca 20250",
+      coords: "33.596610°N, 7.538031°W",
+      autoSave: true,
+      autoDownload: false,
+      mapDataUrl: localStorage.getItem("desc_map_dataurl") || "",
     };
 
-    let currentPhotoBlob = null;
-    let currentPhotoUrl = null;
-    let currentAudioBlob = null;
-    let coordsText = "";
-    let mediaRecorder = null;
-    let audioChunks = [];
+    const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+    const state = {
+      mode: "photo",
+      zoom: 1,
+      ...defaults,
+      ...savedPrefs,
+      lastStampedBlob: null,
+      lastVideoBlob: null,
+      audioBlob: null,
+      mediaRecorder: null,
+      audioChunks: [],
+    };
 
-    const setStatus = (msg) => { els.statusMsg.textContent = msg; };
+    const $ = (id) => document.getElementById(id);
+    const toast = (msg) => {
+      const el = $("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => { el.style.display = "none"; }, 2200);
+    };
+
+    function persistPrefs() {
+      localStorage.setItem(PREFS_KEY, JSON.stringify({
+        badge: state.badge,
+        service: state.service,
+        address: state.address,
+        coords: state.coords,
+        autoSave: state.autoSave,
+        autoDownload: state.autoDownload,
+      }));
+    }
 
     function openDB() {
       return new Promise((resolve, reject) => {
-        if (!("indexedDB" in window)) return reject(new Error("IndexedDB indisponible"));
         const req = indexedDB.open(DB_NAME, DB_VERSION);
         req.onupgradeneeded = (e) => {
           const db = e.target.result;
           if (!db.objectStoreNames.contains(STORE_NAME)) {
-            const store = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
-            store.createIndex("pairId", "pairId", { unique: false });
-            store.createIndex("timestamp", "timestamp", { unique: false });
+            const st = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
+            st.createIndex("pairId", "pairId", { unique: false });
+            st.createIndex("timestamp", "timestamp", { unique: false });
           }
         };
         req.onsuccess = () => resolve(req.result);
@@ -130,7 +289,7 @@
       });
     }
 
-    async function saveRecord(record) {
+    async function dbAdd(record) {
       const db = await openDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
@@ -140,7 +299,7 @@
       });
     }
 
-    async function getAllRecords() {
+    async function dbAll() {
       const db = await openDB();
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readonly");
@@ -150,183 +309,331 @@
       });
     }
 
-    function getGeoMeta() {
-      if (!("geolocation" in navigator)) {
-        els.geoStatus.textContent = "GPS : non supporté";
-        return;
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const dayName = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "");
+      const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
+      $("stampTime").textContent = `${hh}:${mm}`;
+      $("stampDate").innerHTML = `${dateStr}<br/>${dayName.charAt(0).toUpperCase() + dayName.slice(1)}`;
+    }
+
+    async function loadDefaultMapIfNeeded() {
+      if (state.mapDataUrl) return;
+      try {
+        const res = await fetch("./map-thumb.png", { cache: "no-store" });
+        if (!res.ok) return;
+        const blob = await res.blob();
+        const reader = new FileReader();
+        state.mapDataUrl = await new Promise((resolve) => {
+          reader.onload = () => resolve(reader.result);
+          reader.readAsDataURL(blob);
+        });
+        localStorage.setItem("desc_map_dataurl", state.mapDataUrl);
+      } catch {}
+    }
+
+    function syncStampUI() {
+      $("selBadge").value = state.badge;
+      $("inpService").value = state.service;
+      $("inpAddr").value = state.address;
+      $("inpCoords").value = state.coords;
+      $("stampBadge").textContent = state.badge;
+      $("stampAddr").textContent = state.address;
+      $("stampCoords").textContent = `Coordonnée: ${state.coords}`;
+      $("stampService").textContent = state.service;
+      $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF";
+      if (state.mapDataUrl) {
+        $("mapImg").src = state.mapDataUrl;
+        $("mapImg").style.display = "block";
       }
+    }
+
+    async function refreshCount() {
+      const all = await dbAll().catch(() => []);
+      $("dbCountText").textContent = `${all.length} تسجيل في IndexedDB`;
+    }
+
+    function fetchGPS(silent = true) {
+      if (!("geolocation" in navigator)) return;
       navigator.geolocation.getCurrentPosition(
         (pos) => {
-          const { latitude, longitude, accuracy } = pos.coords;
-          coordsText = `${latitude.toFixed(6)}, ${longitude.toFixed(6)} (±${Math.round(accuracy)}m)`;
-          els.geoStatus.textContent = `GPS : ${coordsText}`;
+          const { latitude: lat, longitude: lon } = pos.coords;
+          const ns = lat >= 0 ? "N" : "S";
+          const ew = lon >= 0 ? "E" : "W";
+          state.coords = `${Math.abs(lat).toFixed(6)}°${ns}, ${Math.abs(lon).toFixed(6)}°${ew}`;
+          persistPrefs();
+          syncStampUI();
+          if (!silent) toast("GPS mis à jour");
         },
-        () => {
-          els.geoStatus.textContent = "GPS : refusé ou indisponible";
-        },
-        { enableHighAccuracy: true, timeout: 10000 }
+        () => { if (!silent) toast("GPS non disponible"); },
+        { enableHighAccuracy: true, timeout: 7000 }
       );
     }
 
-    async function stampDescTimestamp(source, opts = {}) {
-      const w = source.videoWidth || source.naturalWidth || source.width || 1280;
-      const h = source.videoHeight || source.naturalHeight || source.height || 720;
+    async function stampPhoto(imgEl) {
+      const w = imgEl.naturalWidth || 1280;
+      const h = imgEl.naturalHeight || 720;
       const canvas = document.createElement("canvas");
       canvas.width = w;
       canvas.height = h;
       const ctx = canvas.getContext("2d");
-      ctx.drawImage(source, 0, 0, w, h);
+      ctx.drawImage(imgEl, 0, 0, w, h);
 
-      const barH = Math.max(90, Math.round(h * 0.14));
-      ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
-      ctx.fillRect(0, h - barH, w, barH);
+      const pad = Math.round(w * 0.03);
+      const boxH = Math.max(150, Math.round(h * 0.24));
+      const grad = ctx.createLinearGradient(0, h - boxH * 1.3, 0, h);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(1, "rgba(0,0,0,0.92)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, h - boxH * 1.3, w, boxH * 1.3);
 
-      ctx.fillStyle = "#f8fafc";
-      ctx.font = `bold ${Math.max(20, Math.round(barH * 0.24))}px sans-serif`;
-      ctx.fillText(`${opts.badge || "DESC"} — ${opts.service || "Service de l'environnement"}`, 20, h - barH + 30);
+      const bw = Math.max(110, Math.round(w * 0.17));
+      const bh = Math.max(38, Math.round(h * 0.05));
+      ctx.fillStyle = "#14532d";
+      ctx.fillRect(pad, h - boxH, bw, bh);
+      ctx.fillStyle = "#fff";
+      ctx.font = `900 ${Math.round(bh * 0.62)}px sans-serif`;
+      ctx.fillText(state.badge, pad + 10, h - boxH + Math.round(bh * 0.74));
 
-      ctx.fillStyle = "#fde047";
-      ctx.font = `${Math.max(16, Math.round(barH * 0.18))}px sans-serif`;
-      ctx.fillText(`${new Date().toLocaleString("fr-MA")} | ${opts.coordsText || "GPS N/A"}`, 20, h - barH + 60);
+      const now = new Date();
+      const timeStr = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+      const dateStr = now.toLocaleDateString("fr-FR", { day:"2-digit", month:"short", year:"numeric" });
+      ctx.font = `800 ${Math.round(h * 0.06)}px sans-serif`;
+      ctx.fillText(timeStr, pad, h - boxH + bh + Math.round(h * 0.065));
 
-      if (opts.stage || opts.pairId || opts.addressText) {
-        ctx.fillStyle = "#cbd5e1";
-        ctx.fillText(
-          `Stage: ${opts.stage || "-"} | Pair: ${opts.pairId || "-"} | ${opts.addressText || ""}`,
-          20,
-          h - barH + 86
-        );
+      ctx.font = `600 ${Math.round(h * 0.024)}px sans-serif`;
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillText(`${dateStr} — ${state.address}`, pad, h - boxH + bh + Math.round(h * 0.105));
+      ctx.fillText(`Coordonnée: ${state.coords}`, pad, h - boxH + bh + Math.round(h * 0.138));
+      ctx.fillText(state.service, pad, h - boxH + bh + Math.round(h * 0.17));
+
+      if (state.mapDataUrl) {
+        const mImg = new Image();
+        mImg.src = state.mapDataUrl;
+        await mImg.decode().catch(() => {});
+        const mw = Math.min(220, Math.round(w * 0.22));
+        ctx.drawImage(mImg, w - mw - pad, h - mw - pad, mw, mw);
       }
 
-      return new Promise((resolve) => canvas.toBlob((b) => resolve(b), "image/jpeg", 0.9));
+      return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
     }
 
-    els.btnTakePhoto.addEventListener("click", () => {
-      els.photoInput.value = "";
-      els.photoInput.click();
-    });
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
 
-    els.photoInput.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const tempUrl = URL.createObjectURL(file);
-      try {
-        const img = new Image();
-        img.src = tempUrl;
-        await img.decode();
-        const stamped = await stampDescTimestamp(img, {
-          stage: els.stage.value.trim(),
-          pairId: els.pairId.value.trim(),
-          addressText: els.address.value.trim(),
-          coordsText,
-        });
-        currentPhotoBlob = stamped;
-        if (currentPhotoUrl) URL.revokeObjectURL(currentPhotoUrl);
-        currentPhotoUrl = URL.createObjectURL(stamped);
-        els.preview.src = currentPhotoUrl;
-        els.preview.style.display = "block";
-        setStatus("Photo horodatée prête.");
-      } catch (err) {
-        console.error(err);
-        setStatus("Erreur traitement photo.");
-      } finally {
-        URL.revokeObjectURL(tempUrl);
+    async function saveEntry(kind, payload) {
+      await dbAdd({
+        timestamp: Date.now(),
+        kind,
+        badge: state.badge,
+        service: state.service,
+        address: state.address,
+        coords: state.coords,
+        ...payload,
+      });
+      await refreshCount();
+    }
+
+    $("btnShutter").addEventListener("click", () => {
+      if (state.mode === "video") {
+        $("videoInput").value = "";
+        $("videoInput").click();
+      } else {
+        $("photoInput").value = "";
+        $("photoInput").click();
       }
     });
 
-    els.btnAudio.addEventListener("click", async () => {
-      if (mediaRecorder && mediaRecorder.state === "recording") {
-        mediaRecorder.stop();
-        els.btnAudio.textContent = "Enregistrer audio";
+    $("photoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const tmp = URL.createObjectURL(file);
+      try {
+        const img = new Image();
+        img.src = tmp;
+        await img.decode();
+        const stamped = await stampPhoto(img);
+        state.lastStampedBlob = stamped;
+        state.lastVideoBlob = null;
+
+        const url = URL.createObjectURL(stamped);
+        $("mainVideo").style.display = "none";
+        $("mainPreview").src = url;
+        $("mainPreview").style.display = "block";
+        $("placeholder").style.display = "none";
+        $("apercuBox").innerHTML = `<img src="${url}" alt="Aperçu" />`;
+
+        if (state.autoSave) {
+          await saveEntry("photo", { photoBlob: stamped, audioBlob: state.audioBlob });
+          state.audioBlob = null;
+          $("btnAudio").textContent = "🎙️";
+          toast("مختومة ومسجلة أوتوماتيكياً");
+        }
+        if (state.autoDownload) {
+          downloadBlob(stamped, `DESC_${Date.now()}.jpg`);
+        }
+      } finally {
+        URL.revokeObjectURL(tmp);
+      }
+    });
+
+    $("videoInput").addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      state.lastVideoBlob = file;
+      state.lastStampedBlob = null;
+      const url = URL.createObjectURL(file);
+      $("mainPreview").style.display = "none";
+      $("mainVideo").src = url;
+      $("mainVideo").style.display = "block";
+      $("placeholder").style.display = "none";
+      if (state.autoSave) {
+        await saveEntry("video", { videoBlob: file, audioBlob: state.audioBlob });
+        state.audioBlob = null;
+        $("btnAudio").textContent = "🎙️";
+        toast("فيديو مسجل أوتوماتيكياً");
+      }
+    });
+
+    $("btnDownloadLast").addEventListener("click", () => {
+      if (!state.lastStampedBlob) return toast("صور شي صورة أولاً");
+      downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`);
+    });
+
+    $("btnAutoSave").addEventListener("click", () => {
+      state.autoSave = !state.autoSave;
+      persistPrefs();
+      syncStampUI();
+      toast(state.autoSave ? "الحفظ التلقائي مفعّل" : "الحفظ التلقائي متوقف");
+    });
+
+    $("btnAudio").addEventListener("click", async () => {
+      if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
+        state.mediaRecorder.stop();
         return;
       }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        audioChunks = [];
-        mediaRecorder = new MediaRecorder(stream);
-        mediaRecorder.ondataavailable = (e) => audioChunks.push(e.data);
-        mediaRecorder.onstop = () => {
+        state.audioChunks = [];
+        const rec = new MediaRecorder(stream);
+        rec.ondataavailable = (ev) => state.audioChunks.push(ev.data);
+        rec.onstop = () => {
           stream.getTracks().forEach((t) => t.stop());
-          currentAudioBlob = new Blob(audioChunks, { type: "audio/webm" });
-          els.audioPlayback.src = URL.createObjectURL(currentAudioBlob);
-          els.audioPlayback.style.display = "block";
-          setStatus("Note vocale enregistrée.");
+          state.audioBlob = new Blob(state.audioChunks, { type: "audio/webm" });
+          $("btnAudio").textContent = "🎙️✓";
+          toast("Audio جاهز يتسجل مع الصورة الجاية");
         };
-        mediaRecorder.start();
-        els.btnAudio.textContent = "Arrêter audio";
-        setStatus("Enregistrement en cours...");
-      } catch (err) {
-        console.error(err);
-        setStatus("Micro refusé ou indisponible.");
+        rec.start();
+        state.mediaRecorder = rec;
+        $("btnAudio").textContent = "⏹";
+      } catch {
+        toast("Micro indisponible");
       }
     });
 
-    async function renderList() {
-      const records = await getAllRecords();
-      els.count.textContent = records.length;
-      els.list.innerHTML = "";
-      records.slice().reverse().forEach((r) => {
-        const div = document.createElement("div");
-        div.className = "item";
-        div.innerHTML = `
-          <strong>#${r.id} — ${r.pairId || "Sans ID"} (${r.stage || "Inspection"})</strong>
-          <div class="muted">${new Date(r.timestamp).toLocaleString("fr-MA")} | ${r.coordsText || "GPS N/A"}</div>
-          <div>${r.addressText || ""}</div>
-          <div>${r.notes || ""}</div>
-          <div class="muted">Photo: ${r.photoBlob ? "Oui" : "Non"} | Audio: ${r.audioBlob ? "Oui" : "Non"}</div>
-        `;
-        els.list.appendChild(div);
-      });
+    $("btnZoom").addEventListener("click", () => {
+      state.zoom = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1;
+      $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`;
+      $("mainPreview").style.transform = `scale(${state.zoom})`;
+    });
+
+    const openMeta = () => $("drawerMeta").classList.add("open");
+    $("btnModels").addEventListener("click", openMeta);
+    $("btnModelsTop").addEventListener("click", openMeta);
+    $("btnEditMeta").addEventListener("click", openMeta);
+    $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
+    $("btnRefreshGPS").addEventListener("click", () => fetchGPS(false));
+
+    $("mapFileInput").addEventListener("change", (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        state.mapDataUrl = r.result;
+        localStorage.setItem("desc_map_dataurl", state.mapDataUrl);
+        syncStampUI();
+      };
+      r.readAsDataURL(f);
+    });
+
+    $("btnApplyMeta").addEventListener("click", () => {
+      state.badge = $("selBadge").value;
+      state.service = $("inpService").value.trim() || defaults.service;
+      state.address = $("inpAddr").value.trim() || defaults.address;
+      state.coords = $("inpCoords").value.trim() || defaults.coords;
+      persistPrefs();
+      syncStampUI();
+      $("drawerMeta").classList.remove("open");
+      toast("تحفظات لكل الصور الجاية");
+    });
+
+    async function openListDrawer(title, filterKind = null) {
+      $("drawerTitle").textContent = title;
+      const rows = await dbAll().catch(() => []);
+      const filtered = filterKind ? rows.filter((r) => r.kind === filterKind) : rows;
+      $("drawerContent").innerHTML = filtered.length
+        ? filtered.slice().reverse().map((r) => `
+            <div class="card-row">
+              <strong>#${r.id} • ${r.badge || "DESC"} (${r.kind || "photo"})</strong>
+              <span>${new Date(r.timestamp).toLocaleString("fr-FR")}</span>
+              <span>${r.address || ""} — ${r.coords || ""}</span>
+            </div>
+          `).join("")
+        : `<div class="card-row">لا توجد عناصر بعد</div>`;
+      $("drawerList").classList.add("open");
     }
 
-    els.btnSave.addEventListener("click", async () => {
-      try {
-        await saveRecord({
-          timestamp: Date.now(),
-          stage: els.stage.value.trim(),
-          pairId: els.pairId.value.trim(),
-          addressText: els.address.value.trim(),
-          notes: els.notes.value.trim(),
-          coordsText,
-          photoBlob: currentPhotoBlob,
-          audioBlob: currentAudioBlob,
-        });
-        currentPhotoBlob = null;
-        currentAudioBlob = null;
-        els.preview.style.display = "none";
-        els.audioPlayback.style.display = "none";
-        els.notes.value = "";
-        setStatus("Enregistré dans IndexedDB.");
-        await renderList();
-      } catch (err) {
-        console.error(err);
-        setStatus("Erreur d'enregistrement.");
-      }
+    document.querySelectorAll(".nav button").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const tab = btn.dataset.tab;
+        if (tab === "photo") { state.mode = "photo"; toast("Mode Photo"); }
+        else if (tab === "video") { state.mode = "video"; toast("Mode Vidéo"); }
+        else if (tab === "rapports") await openListDrawer("Rapports");
+        else if (tab === "pointage") await openListDrawer("Pointage", "pointage");
+        else if (tab === "liste") await openListDrawer("ListeDeVé", "vehicule");
+      });
     });
 
-    els.btnExport.addEventListener("click", async () => {
-      const records = await getAllRecords();
-      const exportData = records.map(({ photoBlob, audioBlob, ...rest }) => ({
+    $("btnApercu").addEventListener("click", () => openListDrawer("Aperçu — Inspections"));
+    $("closeDrawerList").addEventListener("click", () => $("drawerList").classList.remove("open"));
+    $("btnAddCheckin").addEventListener("click", async () => {
+      const kind = $("drawerTitle").textContent === "ListeDeVé" ? "vehicule" : "pointage";
+      await saveEntry(kind, {});
+      await openListDrawer($("drawerTitle").textContent, kind);
+      toast("تسجل");
+    });
+
+    $("btnExportJson").addEventListener("click", async () => {
+      const rows = await dbAll();
+      const clean = rows.map(({ photoBlob, videoBlob, audioBlob, ...rest }) => ({
         ...rest,
         hasPhoto: Boolean(photoBlob),
+        hasVideo: Boolean(videoBlob),
         hasAudio: Boolean(audioBlob),
       }));
-      const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `desc-inspections-${Date.now()}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
-      setStatus("Export JSON prêt.");
+      downloadBlob(new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" }), `desc-export-${Date.now()}.json`);
     });
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
 
-    getGeoMeta();
-    renderList().catch(console.error);
+    updateClock();
+    setInterval(updateClock, 15000);
+    await loadDefaultMapIfNeeded();
+    syncStampUI();
+    refreshCount();
+    fetchGPS(true);
   </script>
 </body>
 </html>
