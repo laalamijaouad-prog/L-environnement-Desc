@@ -1,144 +1,161 @@
-export async function startCamera(videoEl) {
-  const stream = await navigator.mediaDevices.getUserMedia({
-    video: {
-      facingMode: { ideal: "environment" },
-      width: { ideal: 1920 },
-      height: { ideal: 1080 },
-    },
-    audio: false,
-  });
-  videoEl.srcObject = stream;
-  await videoEl.play();
-  return stream;
-}
-
-export function stopCamera(stream) {
-  if (!stream) return;
-  stream.getTracks().forEach((track) => track.stop());
-}
-
-export function getCurrentCoords(timeoutMs = 8000) {
-  return new Promise((resolve) => {
-    if (!navigator.geolocation) {
-      resolve({ lat: null, lng: null });
-      return;
-    }
-    navigator.geolocation.getCurrentPosition(
-      (pos) =>
-        resolve({
-          lat: Number(pos.coords.latitude.toFixed(6)),
-          lng: Number(pos.coords.longitude.toFixed(6)),
-        }),
-      () => resolve({ lat: null, lng: null }),
-      { enableHighAccuracy: true, timeout: timeoutMs, maximumAge: 15000 }
-    );
-  });
-}
-
-export async function reverseGeocode(lat, lng) {
-  if (lat == null || lng == null || !navigator.onLine) {
-    return "Casablanca, Maroc";
-  }
-  try {
-    const url = `https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lng}`;
-    const res = await fetch(url, {
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) throw new Error("geocode failed");
-    const json = await res.json();
-    return json.display_name || "Casablanca, Maroc";
-  } catch {
-    return "Casablanca, Maroc";
-  }
-}
-
-function formatCoords(lat, lng) {
-  if (lat == null || lng == null) return "GPS indisponible";
-  const ns = lat >= 0 ? "N" : "S";
-  const ew = lng >= 0 ? "E" : "W";
-  return `${Math.abs(lat).toFixed(6)}°${ns}, ${Math.abs(lng).toFixed(6)}°${ew}`;
-}
-
-export async function captureStampedPhoto(videoEl, options = {}) {
+export async function stampDescTimemark(source, options = {}) {
   const {
     badge = "DESC",
     service = "Service de l'environnement",
-    stage = "Avant",
+    stage = "",
     pairId = "",
+    addressText = "",
+    coordsText = "",
+    verifyCode = "",
+    mapImage = null,
+    quality = 0.9,
   } = options;
 
-  const width = videoEl.videoWidth || 1280;
-  const height = videoEl.videoHeight || 720;
-
   const canvas = document.createElement("canvas");
-  canvas.width = width;
-  canvas.height = height;
-  const ctx = canvas.getContext("2d");
+  const w = source.videoWidth || source.naturalWidth || source.width || 1080;
+  const h = source.videoHeight || source.naturalHeight || source.height || 1920;
+  canvas.width = w;
+  canvas.height = h;
 
-  ctx.drawImage(videoEl, 0, 0, width, height);
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(source, 0, 0, w, h);
 
   const now = new Date();
+  const hh = String(now.getHours()).padStart(2, "0");
+  const mm = String(now.getMinutes()).padStart(2, "0");
+  const timeStr = `${hh}:${mm}`;
+
+  const dayShort = now
+    .toLocaleDateString("fr-FR", { weekday: "short" })
+    .replace(".", "");
+  const dayCap = dayShort.charAt(0).toUpperCase() + dayShort.slice(1);
   const dateStr = now.toLocaleDateString("fr-FR", {
     day: "2-digit",
     month: "short",
     year: "numeric",
   });
-  const timeStr = now.toLocaleTimeString("fr-FR", {
-    hour: "2-digit",
-    minute: "2-digit",
+
+  const pad = Math.round(w * 0.035);
+  const bottomMargin = Math.round(h * 0.03);
+
+  // 1. شارة DESC خضراء
+  const badgeH = Math.round(h * 0.052);
+  const badgeW = Math.round(w * 0.28);
+  const badgeY = h - bottomMargin - Math.round(h * 0.255);
+
+  ctx.fillStyle = "#156b3b";
+  roundRect(ctx, pad, badgeY, badgeW, badgeH, Math.round(badgeH * 0.14));
+  ctx.fill();
+
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `800 ${Math.round(badgeH * 0.62)}px system-ui, -apple-system, sans-serif`;
+  ctx.textBaseline = "middle";
+  ctx.textAlign = "center";
+  ctx.fillText(badge, pad + badgeW / 2, badgeY + badgeH / 2 + 1);
+
+  // 2. الساعة الكبيرة + الخط العمودي + التاريخ
+  ctx.textAlign = "left";
+  const timeY = badgeY + badgeH + Math.round(h * 0.018);
+  const timeSize = Math.round(w * 0.145);
+  ctx.font = `700 ${timeSize}px system-ui, -apple-system, sans-serif`;
+  ctx.textBaseline = "top";
+
+  ctx.fillStyle = "rgba(0,0,0,0.45)";
+  ctx.fillText(timeStr, pad + 2, timeY + 2);
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(timeStr, pad, timeY);
+
+  const timeMetrics = ctx.measureText(timeStr);
+  const dividerX = pad + timeMetrics.width + Math.round(w * 0.03);
+  const dividerH = Math.round(timeSize * 0.72);
+  const dividerY = timeY + Math.round(timeSize * 0.14);
+
+  ctx.fillStyle = "#facc15";
+  ctx.fillRect(dividerX, dividerY, Math.max(3, Math.round(w * 0.006)), dividerH);
+
+  const dateX = dividerX + Math.round(w * 0.03);
+  ctx.font = `600 ${Math.round(w * 0.036)}px system-ui, -apple-system, sans-serif`;
+  ctx.fillStyle = "#ffffff";
+  ctx.fillText(dateStr, dateX, dividerY);
+  ctx.fillText(
+    `${dayCap}${stage ? " · " + stage : ""}${pairId ? " · " + pairId : ""}`,
+    dateX,
+    dividerY + Math.round(w * 0.048)
+  );
+
+  // 3. شريط العنوان + الإحداثيات + المصلحة
+  const infoStartY = timeY + timeSize + Math.round(h * 0.016);
+  const lineH = Math.round(w * 0.042);
+
+  const lines = [
+    addressText || "Casablanca, Maroc",
+    `Coordonnée: ${coordsText || "GPS indisponible"}`,
+    service,
+  ];
+
+  lines.forEach((txt, idx) => {
+    const y = infoStartY + idx * (lineH + Math.round(h * 0.008));
+    const boxW = Math.min(
+      ctx.measureText(txt).width + Math.round(w * 0.04),
+      w * 0.64
+    );
+    ctx.fillStyle = "rgba(15, 23, 42, 0.55)";
+    roundRect(ctx, pad, y - 3, boxW, lineH + 6, 6);
+    ctx.fill();
+
+    ctx.fillStyle = idx === 2 ? "#e2e8f0" : "#ffffff";
+    ctx.font = `${idx === 0 ? 600 : 500} ${Math.round(w * 0.034)}px system-ui, -apple-system, sans-serif`;
+    ctx.fillText(txt, pad + Math.round(w * 0.018), y + 2);
   });
 
-  const { lat, lng } = await getCurrentCoords();
-  const address = await reverseGeocode(lat, lng);
-  const coordsStr = formatCoords(lat, lng);
+  // 4. خريطة صغيرة على اليمين (إلى توفرت mapImage)
+  const mapW = Math.round(w * 0.27);
+  const mapH = Math.round(mapW * 0.78);
+  const mapX = w - pad - mapW;
+  const mapY = h - bottomMargin - mapH;
 
-  const pad = Math.round(width * 0.025);
-  const badgeW = Math.round(width * 0.16);
-  const badgeH = Math.round(height * 0.065);
+  if (mapImage) {
+    ctx.save();
+    roundRect(ctx, mapX, mapY, mapW, mapH, 8);
+    ctx.clip();
+    ctx.drawImage(mapImage, mapX, mapY, mapW, mapH);
+    ctx.restore();
+    ctx.strokeStyle = "rgba(255,255,255,0.85)";
+    ctx.lineWidth = 3;
+    roundRect(ctx, mapX, mapY, mapW, mapH, 8);
+    ctx.stroke();
+  }
 
-  // شارة DESC في الأعلى يساراً
-  ctx.fillStyle = "#156b3b";
-  ctx.fillRect(pad, pad, badgeW, badgeH);
-  ctx.fillStyle = "#ffffff";
-  ctx.font = `bold ${Math.round(badgeH * 0.58)}px sans-serif`;
-  ctx.textBaseline = "middle";
-  ctx.fillText(badge, pad + Math.round(badgeW * 0.18), pad + badgeH / 2);
+  // 5. رمز تحقق عمودي على اليمين (اختياري)
+  if (verifyCode) {
+    ctx.save();
+    ctx.translate(w - Math.round(w * 0.018), h * 0.45);
+    ctx.rotate(-Math.PI / 2);
+    ctx.fillStyle = "rgba(255,255,255,0.72)";
+    ctx.font = `600 ${Math.round(w * 0.024)}px monospace`;
+    ctx.textAlign = "center";
+    ctx.fillText(verifyCode, 0, 0);
+    ctx.restore();
+  }
 
-  // شريط المعلومات في الأسفل
-  const boxH = Math.round(height * 0.21);
-  const boxY = height - boxH - pad;
-  ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
-  ctx.fillRect(pad, boxY, width - pad * 2, boxH);
-
-  ctx.fillStyle = "#ffffff";
-  ctx.textBaseline = "top";
-  const textX = pad + Math.round(width * 0.02);
-  let y = boxY + Math.round(boxH * 0.12);
-
-  ctx.font = `bold ${Math.round(boxH * 0.28)}px sans-serif`;
-  ctx.fillText(`${timeStr}  |  ${dateStr}  (${stage}${pairId ? " · " + pairId : ""})`, textX, y);
-
-  y += Math.round(boxH * 0.32);
-  ctx.font = `${Math.round(boxH * 0.19)}px sans-serif`;
-  ctx.fillText(address.slice(0, 72), textX, y);
-
-  y += Math.round(boxH * 0.24);
-  ctx.fillStyle = "#cbd5e1";
-  ctx.fillText(`Coordonnée : ${coordsStr}  —  ${service}`, textX, y);
-
-  const photoBlob = await new Promise((resolve) =>
-    canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.9)
+  const blob = await new Promise((resolve) =>
+    canvas.toBlob((b) => resolve(b), "image/jpeg", quality)
   );
 
   return {
-    photoBlob,
-    photoName: `desc_${Date.now()}.jpg`,
+    blob,
+    dataUrl: canvas.toDataURL("image/jpeg", quality),
     timestamp: now.toISOString(),
-    lat,
-    lng,
-    address,
-    service,
-    stage,
-    pairId,
   };
+}
+
+function roundRect(ctx, x, y, w, h, r) {
+  const radius = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + radius, y);
+  ctx.arcTo(x + w, y, x + w, y + h, radius);
+  ctx.arcTo(x + w, y + h, x, y + h, radius);
+  ctx.arcTo(x, y + h, x, y, radius);
+  ctx.arcTo(x, y, x + w, y, radius);
+  ctx.closePath();
 }
