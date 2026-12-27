@@ -316,3 +316,132 @@
   </script>
 </body>
 </html>
+<label class="btn-gold" style="display:block;text-align:center;padding:10px;border-radius:8px;cursor:pointer;margin-bottom:8px">
+  التقاط عبر كاميرا الهاتف / استيراد صورة
+  <input id="fileCapture" type="file" accept="image/*" capture="environment" hidden />
+</label>
+import { getCurrentCoords, reverseGeocode } from "./camera.js";
+
+const fileCaptureEl = document.getElementById("fileCapture");
+
+function formatCoords(lat, lng) {
+  if (lat == null || lng == null) return "GPS indisponible";
+  const ns = lat >= 0 ? "N" : "S";
+  const ew = lng >= 0 ? "E" : "W";
+  return `${Math.abs(lat).toFixed(6)}°${ns}, ${Math.abs(lng).toFixed(6)}°${ew}`;
+}
+
+async function stampUploadedImage(file, options = {}) {
+  const {
+    badge = "DESC",
+    service = "Service de l'environnement",
+    stage = "قبل",
+    pairId = "",
+  } = options;
+
+  const img = new Image();
+  const objectUrl = URL.createObjectURL(file);
+  await new Promise((resolve, reject) => {
+    img.onload = resolve;
+    img.onerror = reject;
+    img.src = objectUrl;
+  });
+
+  const width = img.naturalWidth || 1280;
+  const height = img.naturalHeight || 720;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  ctx.drawImage(img, 0, 0, width, height);
+  URL.revokeObjectURL(objectUrl);
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("fr-FR", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+  const timeStr = now.toLocaleTimeString("fr-FR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  const { lat, lng } = await getCurrentCoords();
+  const address = await reverseGeocode(lat, lng);
+  const coordsStr = formatCoords(lat, lng);
+
+  const pad = Math.round(width * 0.025);
+  const badgeW = Math.round(width * 0.16);
+  const badgeH = Math.round(height * 0.065);
+
+  ctx.fillStyle = "#156b3b";
+  ctx.fillRect(pad, pad, badgeW, badgeH);
+  ctx.fillStyle = "#ffffff";
+  ctx.font = `bold ${Math.round(badgeH * 0.58)}px sans-serif`;
+  ctx.textBaseline = "middle";
+  ctx.fillText(badge, pad + Math.round(badgeW * 0.18), pad + badgeH / 2);
+
+  const boxH = Math.round(height * 0.21);
+  const boxY = height - boxH - pad;
+  ctx.fillStyle = "rgba(15, 23, 42, 0.82)";
+  ctx.fillRect(pad, boxY, width - pad * 2, boxH);
+
+  ctx.fillStyle = "#ffffff";
+  ctx.textBaseline = "top";
+  const textX = pad + Math.round(width * 0.02);
+  let y = boxY + Math.round(boxH * 0.12);
+
+  ctx.font = `bold ${Math.round(boxH * 0.28)}px sans-serif`;
+  ctx.fillText(`${timeStr}  |  ${dateStr}  (${stage}${pairId ? " · " + pairId : ""})`, textX, y);
+
+  y += Math.round(boxH * 0.32);
+  ctx.font = `${Math.round(boxH * 0.19)}px sans-serif`;
+  ctx.fillText(address.slice(0, 72), textX, y);
+
+  y += Math.round(boxH * 0.24);
+  ctx.fillStyle = "#cbd5e1";
+  ctx.fillText(`Coordonnée : ${coordsStr}  —  ${service}`, textX, y);
+
+  const photoBlob = await new Promise((resolve) =>
+    canvas.toBlob((blob) => resolve(blob), "image/jpeg", 0.9)
+  );
+
+  return {
+    photoBlob,
+    photoName: `desc_${Date.now()}.jpg`,
+    timestamp: now.toISOString(),
+    lat,
+    lng,
+    address,
+    service,
+    stage,
+    pairId,
+  };
+}
+
+fileCaptureEl.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+  try {
+    setStatus("جاري معالجة الصورة ودمج GPS...");
+    const photoData = await stampUploadedImage(file, {
+      badge: "DESC",
+      service: "Service de l'environnement",
+      stage: stageEl.value,
+      pairId: pairIdEl.value.trim(),
+    });
+    await addInspection({
+      ...photoData,
+      ...(lastAudio || {}),
+      transcript: transcriptEl.value.trim(),
+    });
+    lastAudio = null;
+    transcriptEl.value = "";
+    fileCaptureEl.value = "";
+    await refreshList();
+    setStatus("تم حفظ الصورة المختومة في IndexedDB.");
+  } catch (err) {
+    setStatus("خطأ أثناء معالجة الصورة: " + err.message);
+  }
+});
