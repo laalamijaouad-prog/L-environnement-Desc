@@ -1,322 +1,157 @@
-<!doctype html>
-<html lang="ar" dir="rtl">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>DESC — Rapport S.O.S AL BAYDA</title>
-  <link rel="manifest" href="./manifest.json" />
-  <meta name="theme-color" content="#156b3b" />
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #156b3b;
-      --warn: #dc2626;
-      --ok: #16a34a;
-      --gold: #facc15;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding: 14px;
-    }
-    header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--gold);
-      padding-bottom: 10px;
-      margin-bottom: 14px;
-    }
-    .badge {
-      background: var(--accent);
-      color: #fff;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 13px;
-    }
-    .panel {
-      background: var(--card);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-    .row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    input, select, button {
-      width: 100%;
-      padding: 10px;
-      border-radius: 8px;
-      border: 1px solid #334155;
-      background: #0f172a;
-      color: var(--text);
-      font-size: 14px;
-    }
-    button {
-      cursor: pointer;
-      font-weight: 700;
-      border: none;
-    }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-rec { background: var(--warn); color: #fff; }
-    .btn-ok { background: var(--ok); color: #fff; }
-    .btn-gold { background: var(--gold); color: #0f172a; }
-    video {
-      width: 100%;
-      max-height: 320px;
-      object-fit: cover;
-      border-radius: 10px;
-      background: #000;
-      margin-bottom: 8px;
-    }
-    .status {
-      font-size: 13px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-    .item {
-      display: grid;
-      grid-template-columns: 92px 1fr;
-      gap: 10px;
-      background: #0f172a;
-      border-radius: 10px;
-      padding: 8px;
-      margin-bottom: 8px;
-      align-items: center;
-    }
-    .item img {
-      width: 92px;
-      height: 92px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-    .item-meta { font-size: 12px; line-height: 1.5; }
-    .tag {
-      display: inline-block;
-      padding: 1px 6px;
-      border-radius: 5px;
-      font-size: 11px;
-      font-weight: 700;
-      margin-left: 4px;
-    }
-    .tag-avant { background: var(--warn); }
-    .tag-apres { background: var(--ok); }
-    audio { width: 100%; height: 32px; margin-top: 4px; }
-  </style>
-</head>
-<body>
-  <header>
-    <div>
-      <strong>Rapport S.O.S AL BAYDA</strong>
-      <div class="status">Service de l'environnement — Jaouad El Alami</div>
-    </div>
-    <span class="badge">DESC</span>
-  </header>
+<script type="module">
+  import { addInspection, getAllInspections } from "./db.js";
+  import { VoiceRecorder } from "./audio.js";
+  import {
+    exportInspectionsToExcel,
+    exportMediaBundleZip,
+    openPrintableReport,
+  } from "./export.js";
 
-  <section class="panel">
-    <video id="video" playsinline muted></video>
-    <div class="row">
-      <select id="stage">
-        <option value="قبل">قبل / Avant</option>
-        <option value="بعد">بعد / Après</option>
-      </select>
-      <input id="pairId" type="text" placeholder="معرف المقارنة (مثال: INSP-01)" />
-    </div>
-    <input id="transcript" type="text" placeholder="ملاحظة نصية (اختياري)" style="margin-bottom:8px" />
-    <div class="row">
-      <button id="btnStartCam" class="btn-primary">تشغيل الكاميرا</button>
-      <button id="btnCapture" class="btn-ok">التقاط وحفظ</button>
-    </div>
-    <div class="row">
-      <button id="btnRecStart" class="btn-rec">بدء تسجيل صوتي</button>
-      <button id="btnRecStop" class="btn-gold" disabled>إيقاف الصوت</button>
-    </div>
-    <div id="status" class="status">جاهز.</div>
-  </section>
+  // تحميل آمن لدوال الكاميرا والالتقاط بلا ما يطيح السكريبت كامل
+  let startCameraFn = null;
+  let captureStampedPhotoFn = null;
+  let stampDescTimemarkFn = null;
+  let captureAndSaveInspectionFn = null;
 
-  <section class="panel">
-    <div class="row">
-      <button id="btnExportExcel" class="btn-gold">تصدير Excel (.xlsx)</button>
-      <button id="btnExportZip" class="btn-primary">تصدير ZIP (صور+صوت)</button>
-    </div>
-    <button id="btnReport" class="btn-ok">فتح التقرير (PDF / طباعة)</button>
-  </section>
+  try {
+    const camMod = await import("./camera.js");
+    startCameraFn = camMod.startCamera || null;
+    captureStampedPhotoFn = camMod.captureStampedPhoto || null;
+    stampDescTimemarkFn = camMod.stampDescTimemark || null;
+  } catch (err) {
+    console.error("camera.js import error:", err);
+  }
 
-  <section class="panel">
-    <h3 style="margin:0 0 10px 0;font-size:15px">العناصر المسجلة (<span id="count">0</span>)</h3>
-    <div id="list"></div>
-  </section>
+  try {
+    const inspMod = await import("./inspection.js");
+    captureAndSaveInspectionFn = inspMod.captureAndSaveInspection || null;
+  } catch (_) {
+    // اختياري إذا لم يكن مستعملاً في بعض النسخ
+  }
 
-  <script type="module">
-    import { addInspection, getAllInspections } from "./db.js";
-    import { startCamera, captureStampedPhoto } from "./camera.js";
-    import { VoiceRecorder } from "./audio.js";
-    import {
-      exportInspectionsToExcel,
-      exportMediaBundleZip,
-      openPrintableReport,
-    } from "./export.js";
+  const videoEl = document.getElementById("video");
+  const stageEl = document.getElementById("stage");
+  const pairIdEl = document.getElementById("pairId");
+  const transcriptEl = document.getElementById("transcript");
+  const statusEl = document.getElementById("status");
+  const listEl = document.getElementById("list");
+  const countEl = document.getElementById("count");
+  const fileCaptureEl = document.getElementById("fileCapture");
 
-    const videoEl = document.getElementById("video");
-    const stageEl = document.getElementById("stage");
-    const pairIdEl = document.getElementById("pairId");
-    const transcriptEl = document.getElementById("transcript");
-    const statusEl = document.getElementById("status");
-    const listEl = document.getElementById("list");
-    const countEl = document.getElementById("count");
+  const btnStartCam = document.getElementById("btnStartCam");
+  const btnCapture = document.getElementById("btnCapture");
+  const btnRecStart = document.getElementById("btnRecStart");
+  const btnRecStop = document.getElementById("btnRecStop");
+  const btnExportExcel = document.getElementById("btnExportExcel");
+  const btnExportZip = document.getElementById("btnExportZip");
+  const btnReport = document.getElementById("btnReport");
 
-    const btnStartCam = document.getElementById("btnStartCam");
-    const btnCapture = document.getElementById("btnCapture");
-    const btnRecStart = document.getElementById("btnRecStart");
-    const btnRecStop = document.getElementById("btnRecStop");
-    const btnExportExcel = document.getElementById("btnExportExcel");
-    const btnExportZip = document.getElementById("btnExportZip");
-    const btnReport = document.getElementById("btnReport");
+  const recorder = new VoiceRecorder();
+  let lastAudio = null;
+  let records = [];
 
-    const recorder = new VoiceRecorder();
-    let lastAudio = null;
-    let records = [];
+  function setStatus(msg) {
+    if (statusEl) statusEl.textContent = msg;
+  }
 
-    function setStatus(msg) {
-      statusEl.textContent = msg;
+  window.addEventListener("error", (e) => {
+    setStatus("خطأ JS: " + (e.message || "غير معروف"));
+  });
+
+  window.addEventListener("unhandledrejection", (e) => {
+    const reason = e.reason?.message || String(e.reason || "Promise error");
+    setStatus("خطأ غير معالج: " + reason);
+  });
+
+  function getGeoMeta() {
+    return new Promise((resolve) => {
+      if (!("geolocation" in navigator)) {
+        resolve({ lat: null, lng: null, coordsText: "GPS indisponible" });
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const lat = Number(pos.coords.latitude.toFixed(6));
+          const lng = Number(pos.coords.longitude.toFixed(6));
+          resolve({ lat, lng, coordsText: `${lat}, ${lng}` });
+        },
+        () => resolve({ lat: null, lng: null, coordsText: "GPS indisponible" }),
+        { enableHighAccuracy: true, timeout: 4000, maximumAge: 60000 }
+      );
+    });
+  }
+
+  async function refreshList() {
+    records = await getAllInspections();
+    if (countEl) countEl.textContent = String(records.length);
+    if (!listEl) return;
+    listEl.innerHTML = "";
+
+    records
+      .slice()
+      .reverse()
+      .forEach((r) => {
+        const imgUrl = r.photoBlob ? URL.createObjectURL(r.photoBlob) : "";
+        const audioUrl = r.audioBlob ? URL.createObjectURL(r.audioBlob) : "";
+        const isAfter = r.stage === "بعد" || (r.stage || "").toLowerCase().includes("après");
+
+        const div = document.createElement("div");
+        div.className = "item";
+        div.innerHTML = `
+          ${imgUrl ? `<img src="${imgUrl}" alt="inspection" />` : ""} <div class="item-meta"> <div> <span class="tag ${isAfter ? "tag-apres" : "tag-avant"}">${r.stage \vert{}\vert{} "قبل"}</span> <strong>${r.pairId \vert{}\vert{} "بدون معرف"}</strong> </div> <div>${r.address \vert{}\vert{} r.addressText \vert{}\vert{} "-"}</div> <div>GPS: ${r.lat ?? "-"}, ${r.lng ?? "-"}</div> ${r.transcript ? `<div>ملاحظة: ${r.transcript}</div>` : ""}
+            ${audioUrl ? `<audio controls src="${audioUrl}"></audio>` : ""}
+          </div>
+        `;
+        listEl.appendChild(div);
+      });
+  }
+
+  // 1. تشغيل الكاميرا المباشرة
+  btnStartCam?.addEventListener("click", async () => {
+    try {
+      if (!startCameraFn) throw new Error("startCamera غير متوفرة في camera.js");
+      await startCameraFn(videoEl);
+      setStatus("الكاميرا شغالة.");
+    } catch (err) {
+      setStatus("خطأ في الكاميرا: " + (err?.message || err));
     }
+  });
 
-    async function refreshList() {
-      records = await getAllInspections();
-      countEl.textContent = String(records.length);
-      listEl.innerHTML = "";
+  // 2. التقاط وحفظ من الكاميرا المباشرة
+  btnCapture?.addEventListener("click", async () => {
+    try {
+      if (!videoEl || !videoEl.videoWidth) {
+        throw new Error("شغّل الكاميرا أو استعمل زر التقاط عبر الهاتف.");
+      }
+      setStatus("جاري الالتقاط والحفظ...");
+      const geo = await getGeoMeta();
+      const pairId = pairIdEl?.value.trim() || "TEST-01";
+      const stage = stageEl?.value || "Avant";
+      const transcript = transcriptEl?.value.trim() || "";
+      const addressText = "Casablanca, Maroc";
 
-      records
-        .slice()
-        .reverse()
-        .forEach((r) => {
-          const imgUrl = r.photoBlob ? URL.createObjectURL(r.photoBlob) : "";
-          const audioUrl = r.audioBlob ? URL.createObjectURL(r.audioBlob) : "";
-          const isAfter = r.stage === "بعد" || (r.stage || "").toLowerCase().includes("après");
+      let photoBlob = null;
+      let timestamp = new Date().toISOString();
 
-          const div = document.createElement("div");
-          div.className = "item";
-          div.innerHTML = `
-            ${imgUrl ? `<img src="${imgUrl}" alt="inspection" />` : "<div>—</div>"}
-            <div class="item-meta">
-              <div>
-                <span class="tag ${isAfter ? "tag-apres" : "tag-avant"}">${r.stage || "قبل"}</span>
-                <strong>${r.pairId || "بدون معرف"}</strong>
-              </div>
-              <div>${r.address || "—"}</div>
-              <div>GPS: ${r.lat ?? "—"}, ${r.lng ?? "—"}</div>
-              ${r.transcript ? `<div>ملاحظة: ${r.transcript}</div>` : ""}
-              ${audioUrl ? `<audio controls src="${audioUrl}"></audio>` : ""}
-            </div>
-          `;
-          listEl.appendChild(div);
+      if (captureStampedPhotoFn) {
+        const res = await captureStampedPhotoFn(videoEl, {
+          stage,
+          pairId,
+          addressText,
+          coordsText: geo.coordsText,
         });
-    }
-
-    btnStartCam.addEventListener("click", async () => {
-      try {
-        await startCamera(videoEl);
-        setStatus("الكاميرا شغالة.");
-      } catch (err) {
-        setStatus("خطأ في الكاميرا: " + err.message);
-      }
-    });
-
-    btnRecStart.addEventListener("click", async () => {
-      try {
-        await recorder.start();
-        btnRecStart.disabled = true;
-        btnRecStop.disabled = false;
-        setStatus("جاري التسجيل الصوتي...");
-      } catch (err) {
-        setStatus("خطأ في الميكروفون: " + err.message);
-      }
-    });
-
-    btnRecStop.addEventListener("click", async () => {
-      try {
-        lastAudio = await recorder.stop();
-        btnRecStart.disabled = false;
-        btnRecStop.disabled = true;
-        setStatus(
-          lastAudio
-            ? `تم حفظ الصوت (${lastAudio.audioDurationSec} ثانية). اربطه بالتقاط صورة.`
-            : "لم يتم تسجيل صوت."
-        );
-      } catch (err) {
-        btnRecStart.disabled = false;
-        btnRecStop.disabled = true;
-        setStatus("خطأ عند إيقاف الصوت: " + err.message);
-      }
-    });
-
-    btnCapture.addEventListener("click", async () => {
-      try {
-        setStatus("جاري التقاط الصورة ودمج GPS...");
-        const stage = stageEl.value;
-        const pairId = pairIdEl.value.trim();
-        const transcript = transcriptEl.value.trim();
-
-        const photoData = await captureStampedPhoto(videoEl, {
+        photoBlob = res?.blob || res;
+        timestamp = res?.timestamp || timestamp;
+      } else if (stampDescTimemarkFn) {
+        const res = await stampDescTimemarkFn(videoEl, {
           badge: "DESC",
           service: "Service de l'environnement",
           stage,
           pairId,
+          addressText,
+          coordsText: geo.coordsText,
+          quality: 0.9,
         });
-
-        const record = {
-          ...photoData,
-          ...(lastAudio || {}),
-          transcript,
-        };
-
-        await addInspection(record);
-        lastAudio = null;
-        transcriptEl.value = "";
-        await refreshList();
-        setStatus("تم حفظ العنصر في IndexedDB.");
-      } catch (err) {
-        setStatus("خطأ أثناء الالتقاط: " + err.message);
-      }
-    });
-
-    btnExportExcel.addEventListener("click", () => {
-      exportInspectionsToExcel(records, `rapport-desc-${Date.now()}.xlsx`);
-    });
-
-    btnExportZip.addEventListener("click", async () => {
-      setStatus("جاري تجهيز ملف ZIP...");
-      await exportMediaBundleZip(records, `medias-desc-${Date.now()}.zip`);
-      setStatus("تم تحميل ملف ZIP.");
-    });
-
-    btnReport.addEventListener("click", () => {
-      openPrintableReport(records, {
-        author: "Jaouad El Alami",
-        title: "Rapport S.O.S AL BAYDA",
-        service: "Service de l'environnement",
-      });
-    });
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
-
-    refreshList();
-  </script>
-</body>
-</html>
-<label class="btn-gold" style="display:block;text-align:center;padding:10px;border-radius:8px;cursor:pointer;margin-bottom:8px">
-  التقاط عبر كاميرا الهاتف / استيراد صورة
-  <input id="fileCapture" type="file" accept="image/*" capture="environment" hidden />
-</label>
+        photoBlob = res?.blob || res;
+        timestamp = res?.timestamp || timestamp;
+      } else
