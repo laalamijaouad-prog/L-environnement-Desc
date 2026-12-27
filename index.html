@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DESC — Caméra Terrain</title>
+  <title>DESC — Caméra &amp; Rapport Terrain</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#ffffff" />
   <style>
@@ -12,6 +12,7 @@
       --ink: #0f172a;
       --muted: #64748b;
       --green: #14532d;
+      --blue: #2563eb;
       --ice: #dbeafe;
       --line: #e2e8f0;
     }
@@ -19,6 +20,7 @@
     html, body { margin: 0; padding: 0; background: var(--panel); color: var(--ink); height: 100%; overflow: hidden; }
     .shell { height: 100dvh; display: grid; grid-template-rows: 52px 1fr 56px 116px 54px; }
 
+    /* Topbar */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 12px; background: #fff; border-bottom: 1px solid var(--line); gap: 8px;
@@ -30,20 +32,22 @@
     }
     .pill-dark { background: #0f172a; color: #fff; border-color: #0f172a; }
 
+    /* Viewport */
     .viewport { position: relative; background: #050505; overflow: hidden; display: flex; align-items: center; justify-content: center; }
     .viewport img, .viewport video { width: 100%; height: 100%; object-fit: cover; display: none; }
-    .placeholder { color: #cbd5e1; text-align: center; padding: 16px; font-size: 13px; }
+    .placeholder { color: #cbd5e1; text-align: center; padding: 16px; font-size: 13px; line-height: 1.5; }
     .zoom-badge {
       position: absolute; right: 12px; bottom: 184px; z-index: 4;
-      width: 38px; height: 38px; border-radius: 50%; background: rgba(15,23,42,.78);
+      width: 40px; height: 40px; border-radius: 50%; background: rgba(15,23,42,.8);
       color: #fff; border: 1px solid rgba(255,255,255,.35); font-size: 12px; font-weight: 700;
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
+    /* Stamp */
     .stamp {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
       padding: 10px 12px 12px;
-      background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.72) 72%, rgba(0,0,0,0) 100%);
+      background: linear-gradient(to top, rgba(0,0,0,.93) 0%, rgba(0,0,0,.74) 72%, rgba(0,0,0,0) 100%);
       display: grid; grid-template-columns: 1fr 94px; gap: 10px; align-items: end;
       pointer-events: none;
     }
@@ -58,32 +62,44 @@
     .meta-lines { color: #f1f5f9; font-size: 12px; line-height: 1.35; margin-top: 4px; }
     .map-box {
       width: 94px; height: 94px; border-radius: 8px; overflow: hidden;
-      border: 2px solid rgba(255,255,255,.85); background: #1e293b; position: relative;
+      border: 2px solid rgba(255,255,255,.92); background: #1e293b; position: relative;
     }
     .map-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .map-pin {
-      position: absolute; left: 50%; top: 50%; width: 12px; height: 12px; border-radius: 50%;
-      background: #2563eb; border: 2px solid #fff; transform: translate(-50%,-50%);
+      position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--blue); border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(37,99,235,.35);
+      transform: translate(-50%,-50%);
+    }
+    .map-label {
+      position: absolute; left: 5px; bottom: 3px; font-size: 9px; font-weight: 700;
+      color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.95);
     }
 
-    .strip-wrap { padding: 8px 12px; background: #fff; display: flex; align-items: center; }
+    /* Strip & Controls */
+    .strip-wrap { padding: 8px 12px; background: #fff; display: flex; align-items: center; gap: 8px; }
     .strip-btn {
-      width: 100%; height: 40px; border: 0; border-radius: 8px;
-      background: var(--ice); color: #0f172a; font-weight: 800; font-size: 15px; cursor: pointer;
+      flex: 1; height: 40px; border: 0; border-radius: 8px;
+      background: var(--ice); color: #0f172a; font-weight: 800; font-size: 14px; cursor: pointer;
     }
-
     .shutter-row {
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
       padding: 0 20px; background: #fff;
     }
-    .side-action { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; border: 0; background: none; color: var(--ink); font-size: 11px; font-weight: 600; }
-    .apercu-box { width: 46px; height: 46px; border-radius: 6px; background: var(--green); color: #fff; font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .side-action {
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      cursor: pointer; border: 0; background: none; color: var(--ink); font-size: 11px; font-weight: 600;
+    }
+    .apercu-box {
+      width: 46px; height: 46px; border-radius: 8px; background: var(--green); color: #fff;
+      font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
     .apercu-box img { width: 100%; height: 100%; object-fit: cover; }
     .shutter {
       width: 74px; height: 74px; border-radius: 50%; background: #fff;
       border: 5px solid #0f172a; box-shadow: inset 0 0 0 3px #fff; cursor: pointer;
     }
 
+    /* Nav */
     .nav { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); background: #fff; }
     .nav button { border: 0; background: none; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; position: relative; }
     .nav button.active { color: var(--ink); font-weight: 800; }
@@ -92,15 +108,34 @@
       background: var(--ink); transform: translateX(-50%);
     }
 
+    /* Drawers */
     .drawer { position: fixed; inset: 0; background: rgba(15,23,42,.65); z-index: 20; display: none; align-items: flex-end; }
     .drawer.open { display: flex; }
-    .sheet { width: 100%; max-height: 82dvh; overflow: auto; background: #fff; border-radius: 16px 16px 0 0; padding: 16px; display: grid; gap: 10px; }
+    .sheet {
+      width: 100%; max-height: 90dvh; overflow: auto; background: #fff;
+      border-radius: 16px 16px 0 0; padding: 16px; display: grid; gap: 10px;
+    }
     .sheet input, .sheet select { width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
-    .card-row { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 4px; font-size: 13px; }
     .btn-dark { background: #0f172a; color: #fff; border: 0; border-radius: 8px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+    .btn-blue { background: var(--blue); color: #fff; border: 0; border-radius: 8px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+
+    /* Report & Gallery */
+    .date-group-title {
+      display: flex; justify-content: space-between; align-items: center;
+      font-weight: 800; font-size: 13px; padding: 8px 0 4px; border-bottom: 1px solid var(--line);
+    }
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+    .photo-tile { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1 / 1; background: #0f172a; }
+    .photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .photo-tile input { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; accent-color: var(--blue); }
+    .report-banner { background: var(--blue); color: #fff; padding: 12px; border-radius: 10px; font-size: 18px; font-weight: 800; }
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .summary-table th, .summary-table td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+    .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+
     .toast {
-      position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 30;
+      position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 40;
       background: rgba(15,23,42,.92); color: #fff; padding: 6px 14px; border-radius: 999px;
       font-size: 12px; display: none;
     }
@@ -109,7 +144,7 @@
 <body>
   <div class="shell">
     <header class="topbar">
-      <button class="icon-btn" id="btnMenu" type="button">☰</button>
+      <button class="icon-btn" id="btnOpenShareExport" type="button">☰ Export</button>
       <div style="display:flex;gap:6px;align-items:center;">
         <button class="icon-btn" id="btnAutoSave" type="button">AUTO ✓</button>
         <button class="icon-btn" id="btnEditMeta" type="button">✓ DESC</button>
@@ -120,12 +155,11 @@
 
     <main class="viewport" id="viewport">
       <div class="placeholder" id="placeholder">
-        برك على الدائرة الكبيرة — كل صورة كتخرج مختومة ومسجلة أوتوماتيكياً<br/>
+        صور مباشرة — كل صورة كتاخد الوقت وGPS والعنوان والخريطة أوتوماتيكياً<br/>
         <span id="dbCountText">0 تسجيل في IndexedDB</span>
       </div>
       <img id="mainPreview" alt="Inspection DESC" />
       <video id="mainVideo" controls playsinline></video>
-
       <button class="zoom-badge" id="btnZoom" type="button">1.0x</button>
 
       <div class="stamp" id="stampOverlay">
@@ -144,6 +178,7 @@
         <div class="map-box" id="mapBox">
           <img id="mapImg" alt="Carte" style="display:none;" />
           <div class="map-pin"></div>
+          <div class="map-label">Google</div>
         </div>
       </div>
     </main>
@@ -174,35 +209,27 @@
   </div>
 
   <div class="toast" id="toast"></div>
-
   <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
   <input id="videoInput" type="file" accept="video/*" capture="environment" hidden />
 
+  <!-- Drawer 1: Paramètres DESC -->
   <div class="drawer" id="drawerMeta">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Paramètres DESC (ثابتين لكل الصور)</strong>
+        <strong>Paramètres DESC &amp; Modèles</strong>
         <button class="icon-btn" id="closeDrawerMeta" type="button">✕</button>
       </div>
       <label>Modèle / Badge
         <select id="selBadge">
-          <option value="DESC">DESC (Vert)</option>
+          <option value="DESC">DESC</option>
           <option value="DESC-CONTROLE">DESC-CONTROLE</option>
           <option value="DESC-TERRAIN">DESC-TERRAIN</option>
         </select>
       </label>
-      <label>Service
-        <input id="inpService" />
-      </label>
-      <label>Adresse
-        <input id="inpAddr" />
-      </label>
-      <label>Coordonnées
-        <input id="inpCoords" />
-      </label>
-      <label>Carte miniature (كتحفظ مرة وحدة)
-        <input id="mapFileInput" type="file" accept="image/*" />
-      </label>
+      <label>Service <input id="inpService" /></label>
+      <label>Adresse <input id="inpAddr" /></label>
+      <label>Coordonnées <input id="inpCoords" /></label>
+      <label>Carte de secours (محفوظة محلياً) <input id="mapFileInput" type="file" accept="image/*" /></label>
       <div style="display:flex;gap:8px;">
         <button class="btn-green" style="flex:1" id="btnApplyMeta" type="button">حفظ وتطبيق</button>
         <button class="btn-dark" id="btnRefreshGPS" type="button">GPS</button>
@@ -210,17 +237,76 @@
     </div>
   </div>
 
-  <div class="drawer" id="drawerList">
+  <!-- Drawer 2: Exporter et Partager (تجميع بالتاريخ + تحديد) -->
+  <div class="drawer" id="drawerExport">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong id="drawerTitle">Rapports</strong>
-        <button class="icon-btn" id="closeDrawerList" type="button">✕</button>
+        <strong>Exporter et Partager</strong>
+        <button class="icon-btn" id="closeDrawerExport" type="button">✕</button>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn-dark" id="btnExportJson" type="button">Exporter JSON</button>
-        <button class="btn-green" id="btnAddCheckin" type="button">+ Pointage / Véhicule</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span id="selectedCountLabel">0 photo sélectionnée</span>
+        <button class="icon-btn" id="btnToggleSelectAll" type="button">Tout sélectionner</button>
       </div>
-      <div id="drawerContent"></div>
+      <div id="exportGroups"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <button class="btn-blue" id="btnOpenShareTargets" type="button">Partager</button>
+        <button class="btn-dark" id="btnOpenReportFromExport" type="button">Rapport / Excel</button>
+        <button class="btn-green" id="btnDownloadSelected" type="button">Télécharger</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer 3: Partager sur -->
+  <div class="drawer" id="drawerShareTargets">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Partager sur</strong>
+        <button class="icon-btn" id="closeDrawerShare" type="button">✕</button>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;text-align:center;">
+        <button class="side-action" data-target="whatsapp" type="button"><span class="apercu-box" style="background:#25D366;">WA</span><span>WhatsApp</span></button>
+        <button class="side-action" data-target="wabusiness" type="button"><span class="apercu-box" style="background:#16a34a;">WAB</span><span>WA Business</span></button>
+        <button class="side-action" data-target="telegram" type="button"><span class="apercu-box" style="background:#0284c7;">TG</span><span>Telegram</span></button>
+        <button class="side-action" data-target="facebook" type="button"><span class="apercu-box" style="background:#1877f2;">FB</span><span>Facebook</span></button>
+        <button class="side-action" data-target="instagram" type="button"><span class="apercu-box" style="background:#db2777;">IG</span><span>Instagram</span></button>
+        <button class="side-action" data-target="email" type="button"><span class="apercu-box" style="background:#2563eb;">@</span><span>E-mail</span></button>
+        <button class="side-action" data-target="csv" type="button"><span class="apercu-box" style="background:#0f766e;">XLS</span><span>Excel CSV</span></button>
+        <button class="side-action" data-target="system" type="button"><span class="apercu-box" style="background:#0f172a;">•••</span><span>Plus</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer 4: Ma Feuille de Photos -->
+  <div class="drawer" id="drawerReport">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Ma Feuille de Photos</strong>
+        <button class="icon-btn" id="closeDrawerReport" type="button">✕</button>
+      </div>
+      <div id="reportSummaryView"></div>
+      <div id="reportPhotosView" style="display:none;overflow:auto;"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-dark" id="btnSwitchReportTab" type="button">Photos</button>
+        <button class="btn-green" id="btnOpenEditReport" type="button">Éditer</button>
+      </div>
+      <button class="btn-blue" id="btnShareReportExcel" type="button">Partager (Excel / CSV)</button>
+    </div>
+  </div>
+
+  <!-- Drawer 5: Modifier Excel -->
+  <div class="drawer" id="drawerEditReport">
+    <div class="sheet">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>Modifier Excel</strong>
+        <button class="icon-btn" id="closeDrawerEditReport" type="button">✕</button>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="cfgSummaryPage" style="width:auto;" /> Page de résumé</label>
+      <label>Titre du rapport <input id="cfgTitle" /></label>
+      <label>Préparé par <input id="cfgPreparedBy" /></label>
+      <label>Légende <input id="cfgLegend" placeholder="Votre légende" /></label>
+      <div id="cfgColumnsList" style="display:grid;gap:6px;"></div>
+      <button class="btn-green" id="btnSaveReportConfig" type="button">Terminé</button>
     </div>
   </div>
 
@@ -228,7 +314,21 @@
     const DB_NAME = "desc_environnement_db";
     const DB_VERSION = 1;
     const STORE_NAME = "inspections";
-    const PREFS_KEY = "desc_prefs_v1";
+    const PREFS_KEY = "desc_prefs_v2";
+    const REPORT_CFG_KEY = "desc_report_cfg_v1";
+
+    const DEFAULT_COLUMNS = [
+      { key: "photo", label: "Photo", enabled: true },
+      { key: "date", label: "Date", enabled: true },
+      { key: "time", label: "Heure", enabled: true },
+      { key: "address", label: "Emplacement", enabled: true },
+      { key: "coords", label: "Coordonnée", enabled: true },
+      { key: "tags", label: "Tags", enabled: true },
+      { key: "weather", label: "Météo", enabled: false },
+      { key: "altitude", label: "Altitude", enabled: false },
+      { key: "direction", label: "Direction", enabled: false },
+      { key: "photoCode", label: "Code photo", enabled: false },
+    ];
 
     const defaults = {
       badge: "DESC",
@@ -236,21 +336,21 @@
       address: "Alwfak 30, Casablanca 20250",
       coords: "33.596610°N, 7.538031°W",
       autoSave: true,
-      autoDownload: false,
       mapDataUrl: localStorage.getItem("desc_map_dataurl") || "",
     };
 
-    const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
     const state = {
       mode: "photo",
       zoom: 1,
       ...defaults,
-      ...savedPrefs,
+      ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"),
       lastStampedBlob: null,
-      lastVideoBlob: null,
       audioBlob: null,
       mediaRecorder: null,
       audioChunks: [],
+      selectedIds: new Set(),
+      reportTab: "summary",
+      activeUrls: [],
     };
 
     const $ = (id) => document.getElementById(id);
@@ -262,6 +362,17 @@
       toast._t = setTimeout(() => { el.style.display = "none"; }, 2200);
     };
 
+    function trackUrl(blob) {
+      const u = URL.createObjectURL(blob);
+      state.activeUrls.push(u);
+      return u;
+    }
+
+    function releaseTrackedUrls() {
+      state.activeUrls.forEach((u) => URL.revokeObjectURL(u));
+      state.activeUrls = [];
+    }
+
     function persistPrefs() {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
         badge: state.badge,
@@ -269,8 +380,22 @@
         address: state.address,
         coords: state.coords,
         autoSave: state.autoSave,
-        autoDownload: state.autoDownload,
       }));
+    }
+
+    function getReportCfg() {
+      const saved = JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null");
+      return saved || {
+        summaryPage: true,
+        title: "Rapport de nettoyage",
+        preparedBy: "Jaouad El Alami",
+        legend: "",
+        columns: DEFAULT_COLUMNS.map((c) => ({ ...c })),
+      };
+    }
+
+    function saveReportCfg(cfg) {
+      localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg));
     }
 
     function openDB() {
@@ -280,7 +405,6 @@
           const db = e.target.result;
           if (!db.objectStoreNames.contains(STORE_NAME)) {
             const st = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
-            st.createIndex("pairId", "pairId", { unique: false });
             st.createIndex("timestamp", "timestamp", { unique: false });
           }
         };
@@ -309,6 +433,16 @@
       });
     }
 
+    function formatYmd(ts) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function formatHms(ts) {
+      const d = new Date(ts);
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
+    }
+
     function updateClock() {
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, "0");
@@ -317,21 +451,6 @@
       const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
       $("stampTime").textContent = `${hh}:${mm}`;
       $("stampDate").innerHTML = `${dateStr}<br/>${dayName.charAt(0).toUpperCase() + dayName.slice(1)}`;
-    }
-
-    async function loadDefaultMapIfNeeded() {
-      if (state.mapDataUrl) return;
-      try {
-        const res = await fetch("./map-thumb.png", { cache: "no-store" });
-        if (!res.ok) return;
-        const blob = await res.blob();
-        const reader = new FileReader();
-        state.mapDataUrl = await new Promise((resolve) => {
-          reader.onload = () => resolve(reader.result);
-          reader.readAsDataURL(blob);
-        });
-        localStorage.setItem("desc_map_dataurl", state.mapDataUrl);
-      } catch {}
     }
 
     function syncStampUI() {
@@ -355,24 +474,61 @@
       $("dbCountText").textContent = `${all.length} تسجيل في IndexedDB`;
     }
 
-    function fetchGPS(silent = true) {
-      if (!("geolocation" in navigator)) return;
-      navigator.geolocation.getCurrentPosition(
-        (pos) => {
-          const { latitude: lat, longitude: lon } = pos.coords;
-          const ns = lat >= 0 ? "N" : "S";
-          const ew = lon >= 0 ? "E" : "W";
-          state.coords = `${Math.abs(lat).toFixed(6)}°${ns}, ${Math.abs(lon).toFixed(6)}°${ew}`;
-          persistPrefs();
-          syncStampUI();
-          if (!silent) toast("GPS mis à jour");
-        },
-        () => { if (!silent) toast("GPS non disponible"); },
-        { enableHighAccuracy: true, timeout: 7000 }
-      );
+    function lon2tile(lon, z) { return Math.floor(((lon + 180) / 360) * Math.pow(2, z)); }
+    function lat2tile(lat, z) {
+      const rad = (lat * Math.PI) / 180;
+      return Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * Math.pow(2, z));
     }
 
-    async function stampPhoto(imgEl) {
+    async function getTileDataUrl(lat, lon, z = 16) {
+      if (lat == null || lon == null) return state.mapDataUrl || "";
+      try {
+        const res = await fetch(`https://tile.openstreetmap.org/${z}/${lon2tile(lon, z)}/${lat2tile(lat, z)}.png`);
+        if (!res.ok) return state.mapDataUrl || "";
+        const blob = await res.blob();
+        return await new Promise((resolve) => {
+          const r = new FileReader();
+          r.onload = () => resolve(r.result);
+          r.readAsDataURL(blob);
+        });
+      } catch {
+        return state.mapDataUrl || "";
+      }
+    }
+
+    async function fetchLiveGeo() {
+      return new Promise((resolve) => {
+        if (!("geolocation" in navigator)) {
+          return resolve({ coords: state.coords, address: state.address, lat: null, lon: null, altitude: "" });
+        }
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const { latitude: lat, longitude: lon, altitude } = pos.coords;
+            const ns = lat >= 0 ? "N" : "S";
+            const ew = lon >= 0 ? "E" : "W";
+            const coords = `${Math.abs(lat).toFixed(6)}°${ns}, ${Math.abs(lon).toFixed(6)}°${ew}`;
+            let address = state.address;
+            try {
+              const res = await fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${lat}&lon=${lon}`, {
+                headers: { Accept: "application/json" },
+              });
+              if (res.ok) {
+                const data = await res.json();
+                const a = data.address || {};
+                const line = [a.road || a.suburb || a.neighbourhood, a.city || a.town || a.village, a.postcode]
+                  .filter(Boolean).join(", ");
+                if (line) address = line;
+              }
+            } catch {}
+            resolve({ coords, address, lat, lon, altitude: altitude != null ? `${Math.round(altitude)} m` : "" });
+          },
+          () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, altitude: "" }),
+          { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
+        );
+      });
+    }
+
+    async function stampPhoto(imgEl, capturedAt, mapUrl) {
       const w = imgEl.naturalWidth || 1280;
       const h = imgEl.naturalHeight || 720;
       const canvas = document.createElement("canvas");
@@ -382,24 +538,24 @@
       ctx.drawImage(imgEl, 0, 0, w, h);
 
       const pad = Math.round(w * 0.03);
-      const boxH = Math.max(150, Math.round(h * 0.24));
+      const boxH = Math.max(160, Math.round(h * 0.24));
       const grad = ctx.createLinearGradient(0, h - boxH * 1.3, 0, h);
       grad.addColorStop(0, "rgba(0,0,0,0)");
-      grad.addColorStop(1, "rgba(0,0,0,0.92)");
+      grad.addColorStop(1, "rgba(0,0,0,0.93)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, h - boxH * 1.3, w, boxH * 1.3);
 
-      const bw = Math.max(110, Math.round(w * 0.17));
-      const bh = Math.max(38, Math.round(h * 0.05));
+      const bw = Math.max(115, Math.round(w * 0.17));
+      const bh = Math.max(40, Math.round(h * 0.05));
       ctx.fillStyle = "#14532d";
       ctx.fillRect(pad, h - boxH, bw, bh);
       ctx.fillStyle = "#fff";
       ctx.font = `900 ${Math.round(bh * 0.62)}px sans-serif`;
       ctx.fillText(state.badge, pad + 10, h - boxH + Math.round(bh * 0.74));
 
-      const now = new Date();
-      const timeStr = `${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
-      const dateStr = now.toLocaleDateString("fr-FR", { day:"2-digit", month:"short", year:"numeric" });
+      const now = capturedAt || new Date();
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+      const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
       ctx.font = `800 ${Math.round(h * 0.06)}px sans-serif`;
       ctx.fillText(timeStr, pad, h - boxH + bh + Math.round(h * 0.065));
 
@@ -409,13 +565,36 @@
       ctx.fillText(`Coordonnée: ${state.coords}`, pad, h - boxH + bh + Math.round(h * 0.138));
       ctx.fillText(state.service, pad, h - boxH + bh + Math.round(h * 0.17));
 
-      if (state.mapDataUrl) {
+      const mapToDraw = mapUrl || state.mapDataUrl;
+      const mw = Math.min(220, Math.round(w * 0.22));
+      const mx = w - mw - pad;
+      const my = h - mw - pad;
+
+      ctx.save();
+      ctx.fillStyle = "#1e293b";
+      ctx.fillRect(mx, my, mw, mw);
+      if (mapToDraw) {
         const mImg = new Image();
-        mImg.src = state.mapDataUrl;
+        mImg.src = mapToDraw;
         await mImg.decode().catch(() => {});
-        const mw = Math.min(220, Math.round(w * 0.22));
-        ctx.drawImage(mImg, w - mw - pad, h - mw - pad, mw, mw);
+        if (mImg.naturalWidth) ctx.drawImage(mImg, mx, my, mw, mw);
       }
+      ctx.lineWidth = Math.max(3, Math.round(mw * 0.025));
+      ctx.strokeStyle = "rgba(255,255,255,0.92)";
+      ctx.strokeRect(mx, my, mw, mw);
+
+      ctx.beginPath();
+      ctx.arc(mx + mw / 2, my + mw / 2, Math.max(7, Math.round(mw * 0.075)), 0, Math.PI * 2);
+      ctx.fillStyle = "#2563eb";
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      ctx.font = `700 ${Math.max(12, Math.round(mw * 0.11))}px sans-serif`;
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText("Google", mx + 8, my + mw - 8);
+      ctx.restore();
 
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
     }
@@ -429,41 +608,35 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    async function saveEntry(kind, payload) {
-      await dbAdd({
-        timestamp: Date.now(),
-        kind,
-        badge: state.badge,
-        service: state.service,
-        address: state.address,
-        coords: state.coords,
-        ...payload,
-      });
-      await refreshCount();
-    }
-
+    // Capture
     $("btnShutter").addEventListener("click", () => {
-      if (state.mode === "video") {
-        $("videoInput").value = "";
-        $("videoInput").click();
-      } else {
-        $("photoInput").value = "";
-        $("photoInput").click();
-      }
+      if (state.mode === "video") { $("videoInput").value = ""; $("videoInput").click(); }
+      else { $("photoInput").value = ""; $("photoInput").click(); }
     });
 
     $("photoInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
+      const capturedAt = new Date();
       const tmp = URL.createObjectURL(file);
       try {
         const img = new Image();
         img.src = tmp;
         await img.decode();
-        const stamped = await stampPhoto(img);
-        state.lastStampedBlob = stamped;
-        state.lastVideoBlob = null;
 
+        const geo = await fetchLiveGeo();
+        state.coords = geo.coords;
+        state.address = geo.address;
+        const liveMapUrl = await getTileDataUrl(geo.lat, geo.lon, 16);
+        if (liveMapUrl) {
+          state.mapDataUrl = liveMapUrl;
+          localStorage.setItem("desc_map_dataurl", liveMapUrl);
+        }
+        persistPrefs();
+        syncStampUI();
+
+        const stamped = await stampPhoto(img, capturedAt, liveMapUrl);
+        state.lastStampedBlob = stamped;
         const url = URL.createObjectURL(stamped);
         $("mainVideo").style.display = "none";
         $("mainPreview").src = url;
@@ -472,13 +645,21 @@
         $("apercuBox").innerHTML = `<img src="${url}" alt="Aperçu" />`;
 
         if (state.autoSave) {
-          await saveEntry("photo", { photoBlob: stamped, audioBlob: state.audioBlob });
+          await dbAdd({
+            timestamp: capturedAt.getTime(),
+            kind: "photo",
+            badge: state.badge,
+            service: state.service,
+            address: state.address,
+            coords: state.coords,
+            altitude: geo.altitude,
+            photoBlob: stamped,
+            audioBlob: state.audioBlob,
+          });
           state.audioBlob = null;
           $("btnAudio").textContent = "🎙️";
+          await refreshCount();
           toast("مختومة ومسجلة أوتوماتيكياً");
-        }
-        if (state.autoDownload) {
-          downloadBlob(stamped, `DESC_${Date.now()}.jpg`);
         }
       } finally {
         URL.revokeObjectURL(tmp);
@@ -488,18 +669,15 @@
     $("videoInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      state.lastVideoBlob = file;
-      state.lastStampedBlob = null;
       const url = URL.createObjectURL(file);
       $("mainPreview").style.display = "none";
       $("mainVideo").src = url;
       $("mainVideo").style.display = "block";
       $("placeholder").style.display = "none";
       if (state.autoSave) {
-        await saveEntry("video", { videoBlob: file, audioBlob: state.audioBlob });
-        state.audioBlob = null;
-        $("btnAudio").textContent = "🎙️";
-        toast("فيديو مسجل أوتوماتيكياً");
+        await dbAdd({ timestamp: Date.now(), kind: "video", badge: state.badge, service: state.service, address: state.address, coords: state.coords, videoBlob: file });
+        await refreshCount();
+        toast("فيديو مسجل");
       }
     });
 
@@ -512,14 +690,11 @@
       state.autoSave = !state.autoSave;
       persistPrefs();
       syncStampUI();
-      toast(state.autoSave ? "الحفظ التلقائي مفعّل" : "الحفظ التلقائي متوقف");
+      toast(state.autoSave ? "AUTO ✓" : "AUTO OFF");
     });
 
     $("btnAudio").addEventListener("click", async () => {
-      if (state.mediaRecorder && state.mediaRecorder.state === "recording") {
-        state.mediaRecorder.stop();
-        return;
-      }
+      if (state.mediaRecorder && state.mediaRecorder.state === "recording") { state.mediaRecorder.stop(); return; }
       try {
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
         state.audioChunks = [];
@@ -529,14 +704,12 @@
           stream.getTracks().forEach((t) => t.stop());
           state.audioBlob = new Blob(state.audioChunks, { type: "audio/webm" });
           $("btnAudio").textContent = "🎙️✓";
-          toast("Audio جاهز يتسجل مع الصورة الجاية");
+          toast("Audio جاهز");
         };
         rec.start();
         state.mediaRecorder = rec;
         $("btnAudio").textContent = "⏹";
-      } catch {
-        toast("Micro indisponible");
-      }
+      } catch { toast("Micro indisponible"); }
     });
 
     $("btnZoom").addEventListener("click", () => {
@@ -545,25 +718,27 @@
       $("mainPreview").style.transform = `scale(${state.zoom})`;
     });
 
+    // Meta Drawer
     const openMeta = () => $("drawerMeta").classList.add("open");
     $("btnModels").addEventListener("click", openMeta);
     $("btnModelsTop").addEventListener("click", openMeta);
     $("btnEditMeta").addEventListener("click", openMeta);
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
-    $("btnRefreshGPS").addEventListener("click", () => fetchGPS(false));
-
+    $("btnRefreshGPS").addEventListener("click", async () => {
+      const geo = await fetchLiveGeo();
+      state.coords = geo.coords;
+      state.address = geo.address;
+      persistPrefs();
+      syncStampUI();
+      toast("GPS mis à jour");
+    });
     $("mapFileInput").addEventListener("change", (e) => {
       const f = e.target.files?.[0];
       if (!f) return;
       const r = new FileReader();
-      r.onload = () => {
-        state.mapDataUrl = r.result;
-        localStorage.setItem("desc_map_dataurl", state.mapDataUrl);
-        syncStampUI();
-      };
+      r.onload = () => { state.mapDataUrl = r.result; localStorage.setItem("desc_map_dataurl", state.mapDataUrl); syncStampUI(); };
       r.readAsDataURL(f);
     });
-
     $("btnApplyMeta").addEventListener("click", () => {
       state.badge = $("selBadge").value;
       state.service = $("inpService").value.trim() || defaults.service;
@@ -572,24 +747,250 @@
       persistPrefs();
       syncStampUI();
       $("drawerMeta").classList.remove("open");
-      toast("تحفظات لكل الصور الجاية");
+      toast("تم الحفظ");
     });
 
-    async function openListDrawer(title, filterKind = null) {
-      $("drawerTitle").textContent = title;
-      const rows = await dbAll().catch(() => []);
-      const filtered = filterKind ? rows.filter((r) => r.kind === filterKind) : rows;
-      $("drawerContent").innerHTML = filtered.length
-        ? filtered.slice().reverse().map((r) => `
-            <div class="card-row">
-              <strong>#${r.id} • ${r.badge || "DESC"} (${r.kind || "photo"})</strong>
-              <span>${new Date(r.timestamp).toLocaleString("fr-FR")}</span>
-              <span>${r.address || ""} — ${r.coords || ""}</span>
-            </div>
-          `).join("")
-        : `<div class="card-row">لا توجد عناصر بعد</div>`;
-      $("drawerList").classList.add("open");
+    // Export & Share Drawer
+    async function renderExportGroups() {
+      releaseTrackedUrls();
+      const rows = (await dbAll()).filter((r) => r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      const groups = new Map();
+      for (const r of rows) {
+        const d = formatYmd(r.timestamp);
+        if (!groups.has(d)) groups.set(d, []);
+        groups.get(d).push(r);
+      }
+
+      $("exportGroups").innerHTML = [...groups.entries()].map(([day, items]) => `
+        <div>
+          <div class="date-group-title"><span>${day} (${items.length})</span></div>
+          <div class="photo-grid">
+            ${items.map((r) => `
+              <label class="photo-tile">
+                <img src="${trackUrl(r.photoBlob)}" alt="DESC" />
+                <input type="checkbox" class="sel-chk" data-id="${r.id}" ${state.selectedIds.has(r.id) ? "checked" : ""} />
+              </label>
+            `).join("")}
+          </div>
+        </div>
+      `).join("") || "<p>لا توجد صور بعد</p>";
+
+      document.querySelectorAll(".sel-chk").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const id = Number(chk.dataset.id);
+          if (chk.checked) state.selectedIds.add(id); else state.selectedIds.delete(id);
+          $("selectedCountLabel").textContent = `${state.selectedIds.size} photo(s) sélectionnée(s)`;
+        });
+      });
+      $("selectedCountLabel").textContent = `${state.selectedIds.size} photo(s) sélectionnée(s)`;
     }
+
+    $("btnOpenShareExport").addEventListener("click", async () => { await renderExportGroups(); $("drawerExport").classList.add("open"); });
+    $("closeDrawerExport").addEventListener("click", () => { releaseTrackedUrls(); $("drawerExport").classList.remove("open"); });
+    $("btnToggleSelectAll").addEventListener("click", async () => {
+      const rows = (await dbAll()).filter((r) => r.photoBlob);
+      if (state.selectedIds.size === rows.length) state.selectedIds.clear();
+      else rows.forEach((r) => state.selectedIds.add(r.id));
+      await renderExportGroups();
+    });
+
+    async function getSelectedRows() {
+      const all = await dbAll();
+      if (!state.selectedIds.size) return all;
+      return all.filter((r) => state.selectedIds.has(r.id));
+    }
+
+    $("btnDownloadSelected").addEventListener("click", async () => {
+      const rows = await getSelectedRows();
+      rows.forEach((r, i) => { if (r.photoBlob) downloadBlob(r.photoBlob, `DESC_${formatYmd(r.timestamp)}_${i + 1}.jpg`); });
+    });
+
+    $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
+    $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
+
+    async function buildCsvFile(rows) {
+      const cfg = getReportCfg();
+      const activeCols = cfg.columns.filter((c) => c.enabled);
+      const lines = [];
+      if (cfg.summaryPage) {
+        const dates = rows.map((r) => formatYmd(r.timestamp)).sort();
+        const places = new Set(rows.map((r) => (r.address || "").trim()).filter(Boolean));
+        lines.push([cfg.title]);
+        lines.push(["Préparé par", cfg.preparedBy]);
+        lines.push(["Plage de temps des photos", dates.length ? `${dates[0]} — ${dates[dates.length - 1]}` : "-"]);
+        lines.push(["Rapport généré", new Date().toLocaleString("fr-FR")]);
+        lines.push(["Légende", cfg.legend || "-"]);
+        lines.push([]);
+        lines.push(["Date", "Photos", "Lieux"]);
+        lines.push(["Total", String(rows.length), String(places.size)]);
+        lines.push([]);
+      }
+      lines.push(activeCols.map((c) => c.label));
+      rows.forEach((r, idx) => {
+        lines.push(activeCols.map((c) => {
+          if (c.key === "photo") return r.photoBlob ? `DESC_${idx + 1}.jpg` : "";
+          if (c.key === "date") return formatYmd(r.timestamp);
+          if (c.key === "time") return formatHms(r.timestamp);
+          if (c.key === "address") return r.address || "";
+          if (c.key === "coords") return r.coords || "";
+          if (c.key === "tags") return r.badge || "DESC";
+          return r[c.key] || "";
+        }));
+      });
+      const csv = "\uFEFF" + lines.map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+      return new File([csv], `Rapport_DESC_${formatYmd(Date.now())}.csv`, { type: "text/csv;charset=utf-8;" });
+    }
+
+    document.querySelectorAll("#drawerShareTargets [data-target]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const target = btn.dataset.target;
+        const rows = await getSelectedRows();
+        $("drawerShareTargets").classList.remove("open");
+
+        if (target === "csv") {
+          const csvFile = await buildCsvFile(rows);
+          if (navigator.canShare && navigator.canShare({ files: [csvFile] })) {
+            await navigator.share({ title: getReportCfg().title, files: [csvFile] });
+          } else downloadBlob(csvFile, csvFile.name);
+          return;
+        }
+
+        const files = rows.filter((r) => r.photoBlob).map((r, i) => new File([r.photoBlob], `DESC_${i + 1}.jpg`, { type: "image/jpeg" }));
+        const text = `Rapport DESC (${rows.length} photo(s))`;
+        if (navigator.share && files.length && (!navigator.canShare || navigator.canShare({ files }))) {
+          try { await navigator.share({ title: "DESC", text, files }); return; } catch (e) { if (e?.name === "AbortError") return; }
+        }
+        if (target === "whatsapp" || target === "wabusiness") window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        else if (target === "telegram") window.open(`https://t.me/share/url?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+        else if (target === "email") window.location.href = `mailto:?subject=${encodeURIComponent("Rapport DESC")}&body=${encodeURIComponent(text)}`;
+        else files.forEach((f) => downloadBlob(f, f.name));
+      });
+    });
+
+    // Report Drawer
+    async function renderReport() {
+      releaseTrackedUrls();
+      const rows = (await dbAll()).sort((a, b) => a.timestamp - b.timestamp);
+      const cfg = getReportCfg();
+      const dates = rows.map((r) => formatYmd(r.timestamp));
+      const places = new Set(rows.map((r) => (r.address || "").trim()).filter(Boolean));
+      const byDate = new Map();
+      rows.forEach((r) => {
+        const k = formatYmd(r.timestamp);
+        if (!byDate.has(k)) byDate.set(k, { count: 0, places: new Set() });
+        byDate.get(k).count += 1;
+        if (r.address) byDate.get(k).places.add(r.address.trim());
+      });
+
+      $("reportSummaryView").innerHTML = `
+        <div class="report-banner">${cfg.title}</div>
+        <table class="summary-table">
+          <tr><td>Préparé par</td><td><strong>${cfg.preparedBy}</strong></td></tr>
+          <tr><td>Plage de temps</td><td>${dates.length ? `${dates[0]} — ${dates[dates.length - 1]}` : "-"}</td></tr>
+          <tr><td>Rapport généré</td><td>${new Date().toLocaleString("fr-FR")}</td></tr>
+          <tr><td>Légende</td><td>${cfg.legend || "-"}</td></tr>
+          <tr><td><strong>Total</strong></td><td><strong>${rows.length} photos</strong> • <strong>${places.size} lieux</strong></td></tr>
+          ${[...byDate.entries()].map(([d, info]) => `<tr><td>${d}</td><td>${info.count} photos</td><td>${info.places.size} lieux</td></tr>`).join("")}
+        </table>
+      `;
+
+      const activeCols = cfg.columns.filter((c) => c.enabled);
+      $("reportPhotosView").innerHTML = `
+        <table class="summary-table">
+          <thead><tr>${activeCols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead>
+          <tbody>
+            ${rows.map((r) => `
+              <tr>
+                ${activeCols.map((c) => {
+                  if (c.key === "photo") return `<td>${r.photoBlob ? `<img src="${trackUrl(r.photoBlob)}" style="width:54px;height:54px;object-fit:cover;border-radius:4px;" />` : "-"}</td>`;
+                  if (c.key === "date") return `<td>${formatYmd(r.timestamp)}</td>`;
+                  if (c.key === "time") return `<td>${formatHms(r.timestamp)}</td>`;
+                  if (c.key === "address") return `<td>${r.address || ""}</td>`;
+                  if (c.key === "coords") return `<td>${r.coords || ""}</td>`;
+                  if (c.key === "tags") return `<td>${r.badge || "DESC"}</td>`;
+                  return `<td>${r[c.key] || ""}</td>`;
+                }).join("")}
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      `;
+    }
+
+    async function openReport() {
+      state.reportTab = "summary";
+      $("reportSummaryView").style.display = "block";
+      $("reportPhotosView").style.display = "none";
+      $("btnSwitchReportTab").textContent = "Photos";
+      await renderReport();
+      $("drawerReport").classList.add("open");
+    }
+
+    $("tabRapports").addEventListener("click", openReport);
+    $("btnApercu").addEventListener("click", openReport);
+    $("btnOpenReportFromExport").addEventListener("click", openReport);
+    $("closeDrawerReport").addEventListener("click", () => { releaseTrackedUrls(); $("drawerReport").classList.remove("open"); });
+
+    $("btnSwitchReportTab").addEventListener("click", () => {
+      const toPhotos = state.reportTab === "summary";
+      state.reportTab = toPhotos ? "photos" : "summary";
+      $("reportSummaryView").style.display = toPhotos ? "none" : "block";
+      $("reportPhotosView").style.display = toPhotos ? "block" : "none";
+      $("btnSwitchReportTab").textContent = toPhotos ? "Résumé" : "Photos";
+    });
+
+    $("btnOpenEditReport").addEventListener("click", () => {
+      const cfg = getReportCfg();
+      $("cfgSummaryPage").checked = cfg.summaryPage;
+      $("cfgTitle").value = cfg.title;
+      $("cfgPreparedBy").value = cfg.preparedBy;
+      $("cfgLegend").value = cfg.legend || "";
+      $("cfgColumnsList").innerHTML = cfg.columns.map((c, idx) => `
+        <div class="col-row">
+          <label style="display:flex;align-items:center;gap:8px;margin:0;"><input type="checkbox" data-col-idx="${idx}" ${c.enabled ? "checked" : ""} style="width:auto;" /> ${c.label}</label>
+          <span style="display:flex;gap:4px;">
+            <button class="icon-btn" type="button" data-move="${idx},-1">↑</button>
+            <button class="icon-btn" type="button" data-move="${idx},1">↓</button>
+          </span>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("[data-move]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const [i, d] = b.dataset.move.split(",").map(Number);
+          const j = i + d;
+          if (j < 0 || j >= cfg.columns.length) return;
+          const tmp = cfg.columns[i]; cfg.columns[i] = cfg.columns[j]; cfg.columns[j] = tmp;
+          saveReportCfg(cfg);
+          $("btnOpenEditReport").click();
+        });
+      });
+      $("drawerEditReport").classList.add("open");
+    });
+
+    $("closeDrawerEditReport").addEventListener("click", () => $("drawerEditReport").classList.remove("open"));
+    $("btnSaveReportConfig").addEventListener("click", async () => {
+      const cfg = getReportCfg();
+      cfg.summaryPage = $("cfgSummaryPage").checked;
+      cfg.title = $("cfgTitle").value.trim() || "Rapport de nettoyage";
+      cfg.preparedBy = $("cfgPreparedBy").value.trim() || "Jaouad El Alami";
+      cfg.legend = $("cfgLegend").value.trim();
+      document.querySelectorAll("[data-col-idx]").forEach((chk) => {
+        cfg.columns[Number(chk.dataset.colIdx)].enabled = chk.checked;
+      });
+      saveReportCfg(cfg);
+      $("drawerEditReport").classList.remove("open");
+      await renderReport();
+      toast("تم حفظ إعدادات Excel");
+    });
+
+    $("btnShareReportExcel").addEventListener("click", async () => {
+      const rows = await getSelectedRows();
+      const file = await buildCsvFile(rows);
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        await navigator.share({ title: getReportCfg().title, files: [file] });
+      } else downloadBlob(file, file.name);
+    });
 
     document.querySelectorAll(".nav button").forEach((btn) => {
       btn.addEventListener("click", async () => {
@@ -598,42 +999,19 @@
         const tab = btn.dataset.tab;
         if (tab === "photo") { state.mode = "photo"; toast("Mode Photo"); }
         else if (tab === "video") { state.mode = "video"; toast("Mode Vidéo"); }
-        else if (tab === "rapports") await openListDrawer("Rapports");
-        else if (tab === "pointage") await openListDrawer("Pointage", "pointage");
-        else if (tab === "liste") await openListDrawer("ListeDeVé", "vehicule");
+        else if (tab === "rapports") await openReport();
+        else if (tab === "pointage") { await dbAdd({ timestamp: Date.now(), kind: "pointage", badge: state.badge, service: state.service, address: state.address, coords: state.coords }); await refreshCount(); toast("Pointage enregistré"); }
+        else if (tab === "liste") { await dbAdd({ timestamp: Date.now(), kind: "vehicule", badge: state.badge, service: state.service, address: state.address, coords: state.coords }); await refreshCount(); toast("Véhicule enregistré"); }
       });
     });
 
-    $("btnApercu").addEventListener("click", () => openListDrawer("Aperçu — Inspections"));
-    $("closeDrawerList").addEventListener("click", () => $("drawerList").classList.remove("open"));
-    $("btnAddCheckin").addEventListener("click", async () => {
-      const kind = $("drawerTitle").textContent === "ListeDeVé" ? "vehicule" : "pointage";
-      await saveEntry(kind, {});
-      await openListDrawer($("drawerTitle").textContent, kind);
-      toast("تسجل");
-    });
-
-    $("btnExportJson").addEventListener("click", async () => {
-      const rows = await dbAll();
-      const clean = rows.map(({ photoBlob, videoBlob, audioBlob, ...rest }) => ({
-        ...rest,
-        hasPhoto: Boolean(photoBlob),
-        hasVideo: Boolean(videoBlob),
-        hasAudio: Boolean(audioBlob),
-      }));
-      downloadBlob(new Blob([JSON.stringify(clean, null, 2)], { type: "application/json" }), `desc-export-${Date.now()}.json`);
-    });
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js").catch(() => {});
-    }
+    if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
     updateClock();
     setInterval(updateClock, 15000);
-    await loadDefaultMapIfNeeded();
     syncStampUI();
     refreshCount();
-    fetchGPS(true);
+    fetchLiveGeo().then((geo) => { state.coords = geo.coords; state.address = geo.address; persistPrefs(); syncStampUI(); });
   </script>
 </body>
 </html>
