@@ -17,7 +17,6 @@
       --blue: #2563eb;
       --ice: #eff6ff;
       --line: #e2e8f0;
-      --radius: 14px;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); height: 100%; overflow: hidden; }
@@ -38,7 +37,7 @@
       background: #f8fafc; border: 1px solid var(--line); border-radius: 999px;
       height: 34px; min-width: 34px; padding: 0 11px; display: inline-flex; align-items: center; gap: 5px;
       font-weight: 700; font-size: 11.5px; color: var(--ink); cursor: pointer; white-space: nowrap;
-      transition: transform .12s ease, background .15s ease, border-color .15s ease;
+      transition: transform .12s ease, background .15s ease;
     }
     .icon-btn:active { transform: scale(.96); }
     .pill-dark { background: var(--green); color: #fff; border-color: var(--green); }
@@ -70,47 +69,80 @@
 
     .stamp {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
-      padding: 10px 12px 12px; background: none;
-      display: grid; grid-template-columns: 1fr 114px; gap: 10px; align-items: end;
+      padding: 10px 12px 12px;
+      display: grid; grid-template-columns: 1fr 124px; gap: 10px; align-items: end;
       pointer-events: none;
       text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.65);
     }
+    .stamp[data-tpl="feuille"] .stamp-left {
+      background: rgba(255,255,255,.92); color: #0f172a;
+      border-radius: 10px; padding: 8px 10px; text-shadow: none;
+      border-left: 4px solid #0f766e;
+    }
+    .stamp[data-tpl="feuille"] .meta-lines,
+    .stamp[data-tpl="feuille"] .dt-row { color: #0f172a; }
+    .stamp[data-tpl="feuille"] .date-sub { border-left-color: #0f766e; }
+    .stamp[data-tpl="bandeau"] {
+      background: rgba(15,23,42,.78); backdrop-filter: blur(6px);
+      border-top: 2px solid rgba(255,255,255,.22);
+    }
     .badge-desc {
       display: inline-block; background: var(--green); color: #fff;
-      font-weight: 900; font-size: 19px; letter-spacing: 1px; padding: 2px 10px; border-radius: 6px;
+      font-weight: 900; font-size: 18px; letter-spacing: 1px; padding: 2px 10px; border-radius: 6px;
       margin-bottom: 4px; border: 1.5px solid rgba(255,255,255,.9);
     }
     .dt-row { display: flex; align-items: center; gap: 8px; color: #fff; }
-    .time-big { font-size: 33px; font-weight: 800; line-height: 1; }
+    .time-big { font-size: 32px; font-weight: 800; line-height: 1; }
     .date-sub { font-size: 11.5px; line-height: 1.25; border-left: 2px solid #fff; padding-left: 7px; }
     .meta-lines { color: #f8fafc; font-size: 11.5px; line-height: 1.35; margin-top: 4px; }
+    .action-tag { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #fde68a; }
+    .stamp[data-tpl="feuille"] .action-tag { color: #0f766e; }
+
     .map-box {
-      width: 114px; height: 92px; border-radius: 8px; overflow: hidden;
-      border: 2px solid rgba(255,255,255,.92); background: #1e293b; position: relative;
-      box-shadow: 0 4px 12px rgba(0,0,0,.45);
+      width: 124px; height: 98px; border-radius: 8px; overflow: hidden;
+      border: 2px solid rgba(255,255,255,.96); background: #1e293b; position: relative;
+      box-shadow: 0 6px 18px rgba(0,0,0,.48);
     }
-    .map-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .map-tiles {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+    .map-tiles img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .map-vignette {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0) 48%, rgba(15,23,42,.28) 100%);
+      pointer-events: none;
+    }
     .map-pin {
-      position: absolute; left: 50%; top: 48%; width: 18px; height: 18px; border-radius: 50%;
-      background: var(--blue); border: 3px solid #fff;
-      box-shadow: 0 0 0 4px rgba(37,99,235,.32), 0 2px 6px rgba(0,0,0,.6);
+      position: absolute; left: 50%; top: 48%; width: 20px; height: 20px; border-radius: 50%;
+      background: #1a73e8; border: 3px solid #fff;
+      box-shadow: 0 0 0 6px rgba(255,255,255,.32), 0 0 0 9px rgba(26,115,232,.25), 0 3px 8px rgba(0,0,0,.65);
       transform: translate(-50%,-50%);
     }
     .map-pin::after {
-      content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px;
+      content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px;
       border-radius: 50%; background: #fff; transform: translate(-50%,-50%);
     }
+    .map-roads-tag {
+      position: absolute; left: 50%; top: 20%; transform: translate(-50%,-50%);
+      font-size: 8px; font-weight: 700; color: rgba(255,255,255,.9);
+      text-shadow: 0 1px 2px rgba(0,0,0,.95); white-space: nowrap; pointer-events: none;
+    }
     .map-label {
-      position: absolute; left: 6px; bottom: 5px; font-size: 12px; font-weight: 600;
-      color: #fff; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,.95);
+      position: absolute; left: 7px; bottom: 6px; font-size: 12.5px; font-weight: 700;
+      letter-spacing: -0.4px; color: #fff; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,.95);
     }
     .map-label::after {
-      content: ""; display: block; width: 32px; height: 2px; margin-top: 2px;
-      background: rgba(255,255,255,.8); border-radius: 2px;
+      content: ""; display: block; width: 34px; height: 2px; margin-top: 2px;
+      background: rgba(255,255,255,.85); border-radius: 2px;
     }
     .map-target {
-      position: absolute; right: 5px; bottom: 5px; width: 15px; height: 15px;
-      border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9); background: rgba(15,23,42,.55);
+      position: absolute; right: 6px; bottom: 6px; width: 16px; height: 16px;
+      border-radius: 50%; border: 1.6px solid rgba(255,255,255,.95);
+      background: rgba(15,23,42,.55);
+    }
+    .map-target::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px;
+      border-radius: 50%; background: #fff; transform: translate(-50%,-50%);
     }
 
     .strip-wrap { padding: 8px 12px 4px; background: var(--panel); display: flex; align-items: center; gap: 8px; }
@@ -138,12 +170,11 @@
     .shutter:active { transform: scale(.93); }
 
     .nav {
-      display: grid; grid-template-columns: repeat(5, 1fr);
-      border-top: 1px solid var(--line); background: var(--panel); padding: 0 4px;
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--line); background: var(--panel); padding: 0 6px;
     }
-    .nav button { border: 0; background: none; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 10px; margin: 4px 2px; }
+    .nav button { border: 0; background: none; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 10px; margin: 4px 3px; }
     .nav button.active { color: var(--green); font-weight: 800; background: var(--green-soft); }
-    .nav button.active::after { content: none; display: none; }
 
     .drawer { position: fixed; inset: 0; background: rgba(15,23,42,.62); backdrop-filter: blur(3px); z-index: 20; display: none; align-items: flex-end; justify-content: center; }
     .drawer.open { display: flex; }
@@ -157,10 +188,7 @@
     .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-blue { background: var(--blue); color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
 
-    .date-group-title {
-      display: flex; justify-content: space-between; align-items: center;
-      font-weight: 800; font-size: 12.5px; padding: 8px 0 4px; border-bottom: 1px solid var(--line);
-    }
+    .date-group-title { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 12.5px; padding: 8px 0 4px; border-bottom: 1px solid var(--line); }
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
     .photo-tile { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1 / 1; background: #0f172a; }
     .photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -169,7 +197,8 @@
     .report-banner { background: var(--green); color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 17px; font-weight: 800; }
     .summary-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .summary-table th, .summary-table td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
-    .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 13px; background: #f8fafc; }
+    .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: #f8fafc; cursor: pointer; }
+    .col-row.active-tpl { border-color: var(--green); background: var(--green-soft); }
 
     @page { size: A4 portrait; margin: 10mm; }
     .pdf-page {
@@ -187,8 +216,8 @@
       width: 22px; height: 22px; border-radius: 50%; background: #16a34a; color: #fff;
       font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
     }
-    .pdf-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .pdf-card { position: relative; border-radius: 8px; overflow: hidden; border: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; }
+    .pdf-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .pdf-card { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; display: flex; flex-direction: column; }
     .pdf-stage {
       position: absolute; top: 6px; left: 6px; background: #d97706; color: #fff;
       font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
@@ -236,8 +265,8 @@
       <video id="mainVideo" controls playsinline></video>
       <button class="zoom-badge" id="btnZoom" type="button">1.0x</button>
 
-      <div class="stamp" id="stampOverlay">
-        <div>
+      <div class="stamp" id="stampOverlay" data-tpl="classic">
+        <div class="stamp-left">
           <div class="badge-desc" id="stampBadge">DESC</div>
           <div class="dt-row">
             <div class="time-big" id="stampTime">00:00</div>
@@ -247,10 +276,13 @@
             <div id="stampAddr">Alwfak 30, Casablanca 20250</div>
             <div id="stampCoords">Coordonnée: 33.596610°N, 7.538031°W</div>
             <div id="stampService">Service de l'environnement</div>
+            <div class="action-tag" id="stampAction"></div>
           </div>
         </div>
         <div class="map-box" id="mapBox">
-          <img id="mapImg" alt="Carte" style="display:none;" />
+          <div class="map-tiles" id="mapTilesGrid"></div>
+          <div class="map-vignette"></div>
+          <div class="map-roads-tag" id="mapZoneLabel">Casablanca</div>
           <div class="map-pin"></div>
           <div class="map-label">Google</div>
           <div class="map-target"></div>
@@ -276,10 +308,8 @@
 
     <nav class="nav">
       <button data-tab="rapports" id="tabRapports" type="button">Rapports</button>
-      <button data-tab="video" id="tabVideo" type="button">Vidéo</button>
       <button data-tab="photo" id="tabPhoto" class="active" type="button">Photo</button>
-      <button data-tab="pointage" id="tabPointage" type="button">Pointage</button>
-      <button data-tab="liste" id="tabListe" type="button">ListeDeVé</button>
+      <button data-tab="video" id="tabVideo" type="button">Vidéo</button>
     </nav>
   </div>
 
@@ -293,7 +323,7 @@
         <button class="icon-btn" id="btnRetakePhoto" type="button">Retake</button>
       </div>
       <div style="background:#050505;border-radius:12px;overflow:hidden;border:1px solid var(--line);">
-        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:50dvh;object-fit:contain;display:block;" />
+        <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:46dvh;object-fit:contain;display:block;" />
       </div>
       <label style="font-size:12px;font-weight:700;">Anomalie / Titre détecté
         <select id="reviewTopicSelect">
@@ -306,6 +336,16 @@
           <option value="Gravats">Gravats</option>
         </select>
       </label>
+      <label style="font-size:12px;font-weight:700;">Instruction / Action requise (FR)
+        <input id="reviewActionInput" placeholder="Ex: Bac débordé à couvrir" />
+      </label>
+      <div id="quickActionsBar" style="display:flex;flex-wrap:wrap;gap:6px;">
+        <button type="button" class="icon-btn" data-act="Manque de balayage">Manque balayage</button>
+        <button type="button" class="icon-btn" data-act="Besoin de lavage">Besoin lavage</button>
+        <button type="button" class="icon-btn" data-act="Bac débordé à couvrir">Bac débordé</button>
+        <button type="button" class="icon-btn" data-act="À évacuer d'urgence">À évacuer</button>
+        <button type="button" class="icon-btn" data-act="À désherber">À désherber</button>
+      </div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <button class="btn-dark" id="btnDiscardPhoto" type="button">إلغاء / إعادة</button>
         <button class="btn-green" id="btnConfirmSavePhoto" type="button">Save</button>
@@ -316,15 +356,20 @@
   <div class="drawer" id="drawerMeta">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Paramètres DESC &amp; Modèles</strong>
+        <strong>Paramètres &amp; Modèles</strong>
         <button class="icon-btn" id="closeDrawerMeta" type="button">✕</button>
       </div>
-      <label>Modèle / Badge
-        <select id="selBadge">
-          <option value="DESC">DESC</option>
-          <option value="DESC-CONTROLE">DESC-CONTROLE</option>
-          <option value="DESC-TERRAIN">DESC-TERRAIN</option>
-        </select>
+      <div style="display:grid;gap:6px;">
+        <strong style="font-size:12px;">Modèles visuels (Tampon)</strong>
+        <div id="templateCards" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button type="button" class="col-row active-tpl" data-tpl="classic" style="border-left:5px solid #14532d;"><span><strong>Classic</strong><br/><small style="color:var(--muted);">DESC • Heure • X/Y</small></span></button>
+          <button type="button" class="col-row" data-tpl="service_top" style="border-left:5px solid #1d4ed8;"><span><strong>Service Top</strong><br/><small style="color:var(--muted);">Service en haut</small></span></button>
+          <button type="button" class="col-row" data-tpl="feuille" style="border-left:5px solid #0f766e;"><span><strong>Feuille</strong><br/><small style="color:var(--muted);">Bloc clair</small></span></button>
+          <button type="button" class="col-row" data-tpl="bandeau" style="border-left:5px solid #b45309;"><span><strong>Bandeau</strong><br/><small style="color:var(--muted);">Barre sombre</small></span></button>
+        </div>
+      </div>
+      <label>En-tête / Badge (modifiable, sans DESC)
+        <input id="inpBadgeCustom" placeholder="Ex: PROPRETÉ, CONTRÔLE, SOS..." />
       </label>
       <label>Catégorie / Titre du rapport
         <select id="selTopic">
@@ -345,21 +390,10 @@
         </select>
       </label>
       <label>Service <input id="inpService" /></label>
+      <label>Action requise par défaut (FR) <input id="inpActionFr" /></label>
       <div style="display:flex;gap:8px;">
         <button class="btn-green" style="flex:1" id="btnApplyMeta" type="button">حفظ وتطبيق</button>
       </div>
-    </div>
-  </div>
-
-  <div class="drawer" id="drawerLogs">
-    <div class="sheet" style="max-height:90dvh;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <strong id="logsTitle">Pointage</strong>
-        <button class="icon-btn" id="closeDrawerLogs" type="button">✕</button>
-      </div>
-      <div id="logsFormBox" style="display:grid;gap:8px;"></div>
-      <button class="btn-green" id="btnAddLogEntry" type="button">Enregistrer</button>
-      <div id="logsListBox" style="display:grid;gap:6px;overflow:auto;"></div>
     </div>
   </div>
 
@@ -392,8 +426,6 @@
         <button class="side-action" data-target="whatsapp" type="button"><span class="apercu-box" style="background:#25D366;">WA</span><span>WhatsApp</span></button>
         <button class="side-action" data-target="wabusiness" type="button"><span class="apercu-box" style="background:#16a34a;">WAB</span><span>WA Business</span></button>
         <button class="side-action" data-target="telegram" type="button"><span class="apercu-box" style="background:#0284c7;">TG</span><span>Telegram</span></button>
-        <button class="side-action" data-target="facebook" type="button"><span class="apercu-box" style="background:#1877f2;">FB</span><span>Facebook</span></button>
-        <button class="side-action" data-target="instagram" type="button"><span class="apercu-box" style="background:#db2777;">IG</span><span>Instagram</span></button>
         <button class="side-action" data-target="email" type="button"><span class="apercu-box" style="background:#2563eb;">@</span><span>E-mail</span></button>
         <button class="side-action" data-target="csv" type="button"><span class="apercu-box" style="background:#0f766e;">XLS</span><span>Excel CSV</span></button>
         <button class="side-action" data-target="system" type="button"><span class="apercu-box" style="background:#0f172a;">•••</span><span>Plus</span></button>
@@ -469,7 +501,7 @@
     const DB_NAME = "desc_environnement_db";
     const DB_VERSION = 1;
     const STORE_NAME = "inspections";
-    const PREFS_KEY = "desc_prefs_v6";
+    const PREFS_KEY = "desc_prefs_v7";
     const REPORT_CFG_KEY = "desc_report_cfg_v1";
 
     const DEFAULT_COLUMNS = [
@@ -479,14 +511,34 @@
       { key: "address", label: "Emplacement", enabled: true },
       { key: "lat", label: "Latitude (Y)", enabled: true },
       { key: "lon", label: "Longitude (X)", enabled: true },
+      { key: "actionFr", label: "Action / Instruction", enabled: true },
       { key: "tags", label: "Tags", enabled: true },
     ];
 
+    const ANOMALY_ACTIONS = {
+      "Désherbage": "À désherber / coupe d'herbes requise",
+      "Balayage": "Manque de balayage — à balayer",
+      "Balayage mécanique": "Besoin de balayage mécanique",
+      "Déchets verts": "Déchets verts à ramasser et évacuer",
+      "Déchets divers": "Déchets divers à collecter",
+      "Gravats": "Gravats à évacuer — dépôt sauvage",
+      "": "Bac débordé à couvrir / contrôle requis",
+    };
+
+    const TPL_COLORS = {
+      classic: "#14532d",
+      service_top: "#1d4ed8",
+      feuille: "#0f766e",
+      bandeau: "#b45309",
+    };
+
     const defaults = {
       badge: "DESC",
+      tpl: "classic",
       topic: "Désherbage",
       stage: "",
       service: "Service de l'environnement",
+      actionFr: ANOMALY_ACTIONS["Désherbage"],
       address: "Alwfak 30, Casablanca 20250",
       coords: "33.596610°N, 7.538031°W",
       autoSave: true,
@@ -511,12 +563,10 @@
     };
 
     let camStream = null;
-    let currentLogKind = "pointage";
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => {
       const el = $("toast");
-      el.textContent = msg;
-      el.style.display = "block";
+      el.textContent = msg; el.style.display = "block";
       clearTimeout(toast._t);
       toast._t = setTimeout(() => { el.style.display = "none"; }, 2200);
     };
@@ -526,14 +576,15 @@
 
     function persistPrefs() {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
-        badge: state.badge, topic: state.topic, stage: state.stage,
-        service: state.service, address: state.address, coords: state.coords, autoSave: state.autoSave,
+        badge: state.badge, tpl: state.tpl, topic: state.topic, stage: state.stage,
+        service: state.service, actionFr: state.actionFr, address: state.address,
+        coords: state.coords, autoSave: state.autoSave,
       }));
     }
 
     function getReportCfg() {
       return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || {
-        summaryPage: true, title: "Rapport de nettoyage", preparedBy: "Jaouad El Alami",
+        summaryPage: true, title: "Rapport de contrôle — SOS البيضاء", preparedBy: "Jaouad El Alami",
         legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })),
       };
     }
@@ -574,21 +625,10 @@
       });
     }
 
-    async function dbDelete(id) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        tx.objectStore(STORE_NAME).delete(id);
-        tx.oncomplete = () => resolve();
-        tx.onerror = () => reject(tx.error);
-      });
-    }
-
     function formatYmd(ts) {
       const d = new Date(ts);
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
-
     function formatHms(ts) {
       const d = new Date(ts);
       return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`;
@@ -605,18 +645,29 @@
     }
 
     function syncStampUI() {
-      $("selBadge").value = state.badge;
+      const accent = TPL_COLORS[state.tpl] || "#14532d";
+      $("selBadge") && ($("selBadge").value = state.badge);
+      $("inpBadgeCustom").value = state.badge || "";
       $("selTopic").value = state.topic || "";
       $("selStage").value = state.stage || "";
       $("inpService").value = state.service;
-      $("stampBadge").textContent = state.badge;
+      $("inpActionFr").value = state.actionFr || "";
+      $("stampOverlay").dataset.tpl = state.tpl || "classic";
+      $("stampBadge").textContent = state.badge || "—";
+      $("stampBadge").style.background = accent;
       $("stampAddr").textContent = state.address;
       $("stampCoords").textContent = `Coordonnée: ${state.coords}`;
       $("stampService").textContent = state.service;
+      $("stampAction").textContent = state.actionFr ? `• ${state.actionFr}` : "";
       $("hudTopic").textContent = state.topic || "Aucun";
       $("hudStage").textContent = state.stage || "Sans étape";
       $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF";
-      if (state.mapDataUrl) { $("mapImg").src = state.mapDataUrl; $("mapImg").style.display = "block"; }
+      document.querySelectorAll("#templateCards [data-tpl]").forEach((b) => {
+        b.classList.toggle("active-tpl", b.dataset.tpl === state.tpl);
+      });
+      if (state.mapDataUrl) {
+        $("mapTilesGrid").innerHTML = `<img src="${state.mapDataUrl}" alt="Satellite" />`;
+      }
     }
 
     async function refreshCount() {
@@ -637,28 +688,86 @@
       } catch { toast("تعذر فتح الكاميرا المباشرة"); }
     }
 
-    function lon2tile(lon, z) { return Math.floor(((lon + 180) / 360) * Math.pow(2, z)); }
-    function lat2tile(lat, z) {
-      const rad = (lat * Math.PI) / 180;
-      return Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * Math.pow(2, z));
+    function playShutterSound() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1150, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.055);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(0.22, now + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(now); osc.stop(now + 0.07);
+        setTimeout(() => ctx.close().catch(() => {}), 200);
+      } catch {}
     }
 
-    async function getTileDataUrl(lat, lon, z = 18) {
-      if (lat == null || lon == null) return state.mapDataUrl || "";
-      const x = lon2tile(lon, z), y = lat2tile(lat, z);
-      const sources = [
-        `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
-        `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
-      ];
-      for (const url of sources) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const blob = await res.blob();
-          return await new Promise((resolve) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.readAsDataURL(blob); });
-        } catch {}
+    function lon2tileFloat(lon, z) { return ((lon + 180) / 360) * Math.pow(2, z); }
+    function lat2tileFloat(lat, z) {
+      const rad = (lat * Math.PI) / 180;
+      return ((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * Math.pow(2, z);
+    }
+
+    async function fetchTileImg(url) {
+      try {
+        const res = await fetch(url, { mode: "cors" });
+        if (!res.ok) return null;
+        const blob = await res.blob();
+        const img = new Image();
+        img.src = URL.createObjectURL(blob);
+        await img.decode();
+        return img;
+      } catch { return null; }
+    }
+
+    async function buildSatelliteComposite(lat, lon, z = 18, outW = 360, outH = 290) {
+      const canvas = document.createElement("canvas");
+      canvas.width = outW; canvas.height = outH;
+      const ctx = canvas.getContext("2d");
+
+      if (lat == null || lon == null) {
+        if (state.mapDataUrl) {
+          const fb = new Image(); fb.src = state.mapDataUrl;
+          await fb.decode().catch(() => {});
+          if (fb.naturalWidth) ctx.drawImage(fb, 0, 0, outW, outH);
+        }
+        return canvas.toDataURL("image/jpeg", 0.9);
       }
-      return state.mapDataUrl || "";
+
+      const fx = lon2tileFloat(lon, z), fy = lat2tileFloat(lat, z);
+      const cx = Math.floor(fx), cy = Math.floor(fy), tilePx = 256;
+      const jobs = [];
+      for (let dy = -1; dy <= 1; dy++) {
+        for (let dx = -1; dx <= 1; dx++) {
+          const url = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${cy + dy}/${cx + dx}`;
+          jobs.push(fetchTileImg(url).then((img) => ({ dx, dy, img })));
+        }
+      }
+      const tiles = await Promise.all(jobs);
+      const offsetX = outW / 2 - (fx - cx) * tilePx;
+      const offsetY = outH * 0.48 - (fy - cy) * tilePx;
+      let loadedAny = false;
+      for (const { dx, dy, img } of tiles) {
+        if (!img) continue;
+        loadedAny = true;
+        ctx.drawImage(img, offsetX + (dx + 1) * tilePx - tilePx, offsetY + (dy + 1) * tilePx - tilePx, tilePx, tilePx);
+        URL.revokeObjectURL(img.src);
+      }
+      if (!loadedAny && state.mapDataUrl) {
+        const fb = new Image(); fb.src = state.mapDataUrl;
+        await fb.decode().catch(() => {});
+        if (fb.naturalWidth) ctx.drawImage(fb, 0, 0, outW, outH);
+      }
+      const grad = ctx.createRadialGradient(outW / 2, outH * 0.48, outW * 0.14, outW / 2, outH * 0.48, outW * 0.68);
+      grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(15,23,42,0.34)");
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, outW, outH);
+      return canvas.toDataURL("image/jpeg", 0.9);
     }
 
     async function fetchLiveGeo() {
@@ -677,6 +786,7 @@
                 if (line) address = line;
               }
             } catch {}
+            $("mapZoneLabel").textContent = (address.split(",")[0] || "Casablanca").trim();
             resolve({ coords, address, lat, lon });
           },
           () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null }),
@@ -691,7 +801,6 @@
       const ctx = c.getContext("2d");
       ctx.drawImage(imgEl, 0, 0, size, size);
       const { data } = ctx.getImageData(0, 0, size, size);
-
       let greenCount = 0, oliveCount = 0, rubbleCount = 0, grayCount = 0, edges = 0, satSum = 0, prevLuma = 0;
       const total = data.length / 4;
       for (let i = 0; i < data.length; i += 4) {
@@ -735,80 +844,110 @@
       ctx.arcTo(x, y, x + w, y, rad); ctx.closePath();
     }
 
-    async function stampPhoto(imgEl, capturedAt, mapUrl) {
+    async function stampPhoto(imgEl, capturedAt, mapUrl, actionText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720;
       const canvas = document.createElement("canvas");
       canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext("2d");
       ctx.drawImage(imgEl, 0, 0, w, h);
 
-      const pad = Math.round(w * 0.032), gap = Math.round(w * 0.025);
-      const mw = Math.max(150, Math.min(Math.round(w * 0.24), 280)), mh = Math.round(mw * 0.80);
-      const lineH = Math.max(26, Math.round(h * 0.032));
-      const badgeH = Math.max(40, Math.round(h * 0.044));
-      const timeSize = Math.max(40, Math.round(h * 0.058));
-      const dSize = Math.max(16, Math.round(h * 0.021));
-      const metaBlockH = lineH * 3 + 12;
-      const dtBlockH = Math.max(timeSize, dSize * 2 + 8);
-      const stampTotalH = badgeH + Math.round(h * 0.018) + dtBlockH + Math.round(h * 0.016) + metaBlockH;
+      const accent = TPL_COLORS[state.tpl] || "#14532d";
+      const pad = Math.round(w * 0.032), gap = Math.round(w * 0.04);
+      const mw = Math.max(150, Math.min(Math.round(w * 0.23), 270)), mh = Math.round(mw * 0.80);
+      const lineH = Math.max(25, Math.round(h * 0.031));
+      const badgeH = Math.max(38, Math.round(h * 0.042));
+      const timeSize = Math.max(38, Math.round(h * 0.056));
+      const dSize = Math.max(15, Math.round(h * 0.020));
       const bottomMargin = Math.max(pad, Math.round(h * 0.045));
-      const stampTopY = h - bottomMargin - stampTotalH;
       const mx = w - mw - pad, my = h - bottomMargin - mh;
-      const textMaxW = Math.max(180, mx - pad - gap);
+      const textMaxW = Math.max(140, mx - pad - gap);
+      const extraRows = (state.tpl === "service_top" ? 1 : 0) + (actionText ? 1 : 0);
+      const stampTotalH = badgeH + lineH * (3 + extraRows) + timeSize + 36;
+      const stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
 
-      ctx.font = `900 ${Math.round(badgeH * 0.62)}px system-ui, -apple-system, sans-serif`;
-      const badgeW = Math.max(104, Math.round(ctx.measureText(state.badge).width + 28));
-      const badgeY = stampTopY;
+      if (state.tpl === "bandeau") {
+        ctx.fillStyle = "rgba(15,23,42,0.78)";
+        ctx.fillRect(0, h - bottomMargin - Math.max(mh + 20, stampTotalH + 14), w, h);
+      }
 
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.9)"; ctx.shadowBlur = 5; ctx.shadowOffsetY = 1;
-      drawRoundedRect(ctx, pad, badgeY, badgeW, badgeH, 6);
-      ctx.fillStyle = "#14532d"; ctx.fill();
+      ctx.beginPath(); ctx.rect(pad - 2, stampTopY - 2, textMaxW + 4, h - stampTopY + 4); ctx.clip();
+
+      if (state.tpl === "feuille") {
+        drawRoundedRect(ctx, pad - 6, stampTopY - 4, textMaxW + 10, h - bottomMargin - stampTopY + 8, 12);
+        ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.fill();
+      }
+
+      let curY = stampTopY;
+      ctx.font = `900 ${Math.round(badgeH * 0.6)}px system-ui, -apple-system, sans-serif`;
+      const badgeW = Math.min(textMaxW, Math.max(104, Math.round(ctx.measureText(state.badge).width + 26)));
+      drawRoundedRect(ctx, pad, curY, badgeW, badgeH, 6);
+      ctx.fillStyle = accent; ctx.fill();
       ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
       ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle";
-      ctx.fillText(state.badge, pad + 14, badgeY + badgeH / 2 + 1);
-      ctx.restore();
+      ctx.fillText(fitLineText(ctx, state.badge, badgeW - 22, Math.round(badgeH * 0.6), 14, "900"), pad + 11, curY + badgeH / 2 + 1);
+      curY += badgeH + 8;
+
+      if (state.tpl === "service_top") {
+        ctx.font = `700 ${Math.round(h * 0.020)}px system-ui, -apple-system, sans-serif`;
+        ctx.fillStyle = state.tpl === "feuille" ? "#0f172a" : "#ffffff";
+        ctx.fillText(fitLineText(ctx, state.service, textMaxW, Math.round(h * 0.020), 13, "700"), pad, curY + lineH / 2);
+        curY += lineH + 4;
+      }
 
       const now = capturedAt || new Date();
       const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const dateTop = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
       const dayRaw = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "");
       const dateBottom = dayRaw.charAt(0).toUpperCase() + dayRaw.slice(1);
-      const dtY = badgeY + badgeH + Math.round(h * 0.018);
+      const isLight = state.tpl === "feuille";
 
       ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.92)"; ctx.shadowBlur = 6; ctx.shadowOffsetY = 1;
-      ctx.fillStyle = "#ffffff"; ctx.textBaseline = "top";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
       ctx.font = `800 ${timeSize}px system-ui, -apple-system, sans-serif`;
-      ctx.fillText(timeStr, pad, dtY);
-      const timeW = ctx.measureText(timeStr).width, divX = pad + timeW + Math.round(w * 0.022);
-      ctx.fillRect(divX, dtY + Math.round(timeSize * 0.08), 3, Math.round(timeSize * 0.86));
-      const dX = divX + 12;
-      ctx.font = `700 ${dSize}px system-ui, -apple-system, sans-serif`;
-      ctx.fillText(dateTop, dX, dtY + Math.round(timeSize * 0.06));
-      ctx.font = `600 ${dSize}px system-ui, -apple-system, sans-serif`;
-      ctx.fillText(dateBottom, dX, dtY + Math.round(timeSize * 0.06) + dSize + 4);
+      ctx.fillText(timeStr, pad, curY);
+      const divX = pad + ctx.measureText(timeStr).width + Math.round(w * 0.02);
+      if (divX + 40 < pad + textMaxW) {
+        ctx.fillStyle = isLight ? accent : "#ffffff";
+        ctx.fillRect(divX, curY + 4, 3, Math.round(timeSize * 0.85));
+        const dX = divX + 12, dMax = Math.max(40, pad + textMaxW - dX);
+        ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+        ctx.font = `700 ${dSize}px system-ui, -apple-system, sans-serif`;
+        ctx.fillText(fitLineText(ctx, dateTop, dMax, dSize, 12, "700"), dX, curY + 3);
+        ctx.font = `600 ${dSize}px system-ui, -apple-system, sans-serif`;
+        ctx.fillText(fitLineText(ctx, dateBottom, dMax, dSize, 12, "600"), dX, curY + dSize + 7);
+      }
       ctx.restore();
+      curY += timeSize + 10;
 
-      const metaStartY = dtY + dtBlockH + Math.round(h * 0.016);
-      const addrText = fitLineText(ctx, state.address, textMaxW, Math.round(h * 0.022), 14, "600");
-      const coordText = fitLineText(ctx, `Coordonnée: ${state.coords}`, textMaxW, Math.round(h * 0.020), 13, "600");
-      const servText = fitLineText(ctx, state.service, textMaxW, Math.round(h * 0.020), 13, "500");
+      ctx.textBaseline = "middle";
+      const addrText = fitLineText(ctx, state.address, textMaxW, Math.round(h * 0.020), 13, "600");
+      ctx.fillStyle = isLight ? "#0f172a" : "#ffffff";
+      ctx.fillText(addrText, pad, curY + lineH / 2);
+      curY += lineH + 4;
 
-      ctx.save(); ctx.textBaseline = "middle";
-      ctx.shadowColor = "rgba(0,0,0,0.92)"; ctx.shadowBlur = 5; ctx.shadowOffsetY = 1;
-      ctx.font = `600 ${Math.round(h * 0.022)}px system-ui, -apple-system, sans-serif`;
-      ctx.fillStyle = "#ffffff"; ctx.fillText(addrText, pad, metaStartY + lineH / 2);
+      const coordText = fitLineText(ctx, `Coordonnée: ${state.coords}`, textMaxW - 16, Math.round(h * 0.018), 12, "600");
+      const cW = Math.min(textMaxW, Math.round(ctx.measureText(coordText).width + 16));
+      drawRoundedRect(ctx, pad, curY, cW, lineH, 5);
+      ctx.fillStyle = isLight ? "#e2e8f0" : "rgba(15,23,42,0.72)"; ctx.fill();
+      ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc"; ctx.fillText(coordText, pad + 8, curY + lineH / 2 + 1);
+      curY += lineH + 4;
 
-      const cY = metaStartY + lineH + 4, cW = Math.min(textMaxW, Math.round(ctx.measureText(coordText).width + 18));
-      drawRoundedRect(ctx, pad, cY, cW, lineH, 5);
-      ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill();
-      ctx.fillStyle = "#f8fafc"; ctx.fillText(coordText, pad + 9, cY + lineH / 2 + 1);
+      if (state.tpl !== "service_top") {
+        const servText = fitLineText(ctx, state.service, textMaxW - 16, Math.round(h * 0.018), 12, "500");
+        const sW = Math.min(textMaxW, Math.round(ctx.measureText(servText).width + 16));
+        drawRoundedRect(ctx, pad, curY, sW, lineH, 5);
+        ctx.fillStyle = isLight ? "#e2e8f0" : "rgba(15,23,42,0.72)"; ctx.fill();
+        ctx.fillStyle = isLight ? "#0f172a" : "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1);
+        curY += lineH + 4;
+      }
 
-      const sY = cY + lineH + 5, sW = Math.min(textMaxW, Math.round(ctx.measureText(servText).width + 18));
-      drawRoundedRect(ctx, pad, sY, sW, lineH, 5);
-      ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill();
-      ctx.fillStyle = "#f1f5f9"; ctx.fillText(servText, pad + 9, sY + lineH / 2 + 1);
+      if (actionText) {
+        ctx.font = `800 ${Math.round(h * 0.018)}px system-ui, -apple-system, sans-serif`;
+        ctx.fillStyle = isLight ? accent : "#fde68a";
+        ctx.fillText(fitLineText(ctx, `• ${actionText}`, textMaxW, Math.round(h * 0.018), 12, "800"), pad, curY + lineH / 2);
+      }
       ctx.restore();
 
       const mapToDraw = mapUrl || state.mapDataUrl;
@@ -820,23 +959,22 @@
         if (mImg.naturalWidth) ctx.drawImage(mImg, mx, my, mw, mh);
       }
       const cx = mx + mw / 2, cy = my + mh * 0.48, pr = Math.max(10, Math.round(mw * 0.072));
-      ctx.beginPath(); ctx.arc(cx, cy, pr + 6, 0, Math.PI * 2); ctx.fillStyle = "rgba(37,99,235,0.34)"; ctx.fill();
-      ctx.beginPath(); ctx.arc(cx, cy, pr, 0, Math.PI * 2); ctx.fillStyle = "#2563eb"; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, pr + 8, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,0.32)"; ctx.fill();
+      ctx.beginPath(); ctx.arc(cx, cy, pr, 0, Math.PI * 2); ctx.fillStyle = "#1a73e8"; ctx.fill();
       ctx.lineWidth = 3.5; ctx.strokeStyle = "#ffffff"; ctx.stroke();
       ctx.beginPath(); ctx.arc(cx, cy, Math.max(3, pr * 0.28), 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
 
-      const lblSize = Math.max(16, Math.round(mw * 0.125));
-      ctx.font = `600 ${lblSize}px system-ui, -apple-system, sans-serif`;
+      const lblSize = Math.max(15, Math.round(mw * 0.12));
+      ctx.font = `700 ${lblSize}px system-ui, -apple-system, sans-serif`;
       ctx.fillStyle = "#ffffff"; ctx.shadowColor = "rgba(0,0,0,0.95)"; ctx.shadowBlur = 4;
-      ctx.fillText("Google", mx + 10, my + mh - 16); ctx.shadowBlur = 0;
-      ctx.fillRect(mx + 10, my + mh - 11, Math.round(lblSize * 2.5), 2.5);
-      const tR = Math.max(8, Math.round(mw * 0.065)), tX = mx + mw - tR - 8, tY = my + mh - tR - 8;
+      ctx.fillText("Google", mx + 9, my + mh - 15); ctx.shadowBlur = 0;
+      ctx.fillRect(mx + 9, my + mh - 10, Math.round(lblSize * 2.4), 2.5);
+      const tR = Math.max(8, Math.round(mw * 0.062)), tX = mx + mw - tR - 7, tY = my + mh - tR - 7;
       ctx.beginPath(); ctx.arc(tX, tY, tR, 0, Math.PI * 2); ctx.fillStyle = "rgba(15,23,42,0.6)"; ctx.fill();
       ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.stroke();
-      ctx.beginPath(); ctx.arc(tX, tY, Math.max(2.5, tR * 0.35), 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
       ctx.restore();
 
-      ctx.save(); drawRoundedRect(ctx, mx, my, mw, mh, 8); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.stroke(); ctx.restore();
+      ctx.save(); drawRoundedRect(ctx, mx, my, mw, mh, 8); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.stroke(); ctx.restore();
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
     }
 
@@ -865,33 +1003,48 @@
       frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95);
       await frameImg.decode();
 
+      playShutterSound();
+      if (navigator.vibrate) navigator.vibrate(25);
+
       const detectedTopic = analyzePhotoTopic(frameImg);
+      const autoAction = ANOMALY_ACTIONS[detectedTopic] || state.actionFr || "Bac débordé à couvrir";
       state.topic = detectedTopic;
       $("reviewTopicSelect").value = detectedTopic;
+      $("reviewActionInput").value = autoAction;
 
       const geo = await fetchLiveGeo();
       state.coords = geo.coords; state.address = geo.address;
-      const liveMapUrl = await getTileDataUrl(geo.lat, geo.lon, 18);
+      const liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
       if (liveMapUrl) { state.mapDataUrl = liveMapUrl; localStorage.setItem("desc_map_dataurl", liveMapUrl); }
       persistPrefs(); syncStampUI();
 
-      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl);
+      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction);
       state.lastStampedBlob = stamped;
       state.pendingCapture = {
         timestamp: capturedAt.getTime(), kind: "photo", badge: state.badge,
         topic: state.topic, stage: state.stage || "", service: state.service,
-        address: state.address, coords: state.coords, lat: geo.lat, lon: geo.lon,
-        photoBlob: stamped, audioBlob: state.audioBlob,
+        actionFr: autoAction, address: state.address, coords: state.coords,
+        lat: geo.lat, lon: geo.lon, photoBlob: stamped, audioBlob: state.audioBlob,
       };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped);
       $("drawerReviewPhoto").classList.add("open");
     }
 
+    $("reviewTopicSelect").addEventListener("change", () => {
+      const t = $("reviewTopicSelect").value;
+      $("reviewActionInput").value = ANOMALY_ACTIONS[t] || "Bac débordé à couvrir";
+    });
+    document.querySelectorAll("#quickActionsBar [data-act]").forEach((btn) => {
+      btn.addEventListener("click", () => { $("reviewActionInput").value = btn.dataset.act; });
+    });
+
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
       const chosenTopic = $("reviewTopicSelect").value;
-      state.topic = chosenTopic; persistPrefs(); syncStampUI();
-      const item = { ...state.pendingCapture, topic: chosenTopic };
+      const chosenAction = ($("reviewActionInput").value || "").trim();
+      state.topic = chosenTopic; state.actionFr = chosenAction || state.actionFr;
+      persistPrefs(); syncStampUI();
+      const item = { ...state.pendingCapture, topic: chosenTopic, actionFr: chosenAction };
       await dbAdd(item);
       state.pendingCapture = null; state.audioBlob = null;
       $("btnAudio").textContent = "🎙️";
@@ -912,7 +1065,7 @@
       const file = e.target.files?.[0]; if (!file) return;
       $("liveCam").style.display = "none"; $("mainVideo").src = trackUrl(file); $("mainVideo").style.display = "block";
       if (state.autoSave) {
-        await dbAdd({ timestamp: Date.now(), kind: "video", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, address: state.address, coords: state.coords, videoBlob: file });
+        await dbAdd({ timestamp: Date.now(), kind: "video", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: state.actionFr, address: state.address, coords: state.coords, videoBlob: file });
         await refreshCount(); toast("فيديو مسجل");
       }
     });
@@ -922,7 +1075,7 @@
       downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`);
     });
 
-    $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); toast(state.autoSave ? "AUTO ✓" : "AUTO OFF"); });
+    $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); });
 
     $("btnAudio").addEventListener("click", async () => {
       if (state.mediaRecorder && state.mediaRecorder.state === "recording") { state.mediaRecorder.stop(); return; }
@@ -940,39 +1093,19 @@
       $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`; $("liveCam").style.transform = `scale(${state.zoom})`;
     });
 
-    const openMeta = () => $("drawerMeta").classList.add("open");
+    const openMeta = () => { syncStampUI(); $("drawerMeta").classList.add("open"); };
     $("btnModels").addEventListener("click", openMeta); $("btnModelsTop").addEventListener("click", openMeta); $("btnEditMeta").addEventListener("click", openMeta);
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
-    $("btnApplyMeta").addEventListener("click", () => {
-      state.badge = $("selBadge").value; state.topic = $("selTopic").value; state.stage = $("selStage").value;
-      state.service = $("inpService").value.trim() || defaults.service;
-      persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
+    document.querySelectorAll("#templateCards [data-tpl]").forEach((btn) => {
+      btn.addEventListener("click", () => { state.tpl = btn.dataset.tpl; persistPrefs(); syncStampUI(); });
     });
-
-    function renderLogForm() {
-      if (currentLogKind === "pointage") {
-        $("logsTitle").textContent = "Pointage Terrain";
-        $("logsFormBox").innerHTML = `<input id="logAgent" placeholder="Nom / Matricule" value="${getReportCfg().preparedBy || ""}" /><select id="logType"><option value="Entrée">Entrée</option><option value="Sortie">Sortie</option><option value="Pause">Pause</option></select>`;
-      } else {
-        $("logsTitle").textContent = "Liste de Véhicules";
-        $("logsFormBox").innerHTML = `<input id="logVehicule" placeholder="Matricule / Véhicule" /><input id="logEtat" placeholder="État / Observation" />`;
-      }
-    }
-
-    async function refreshLogsList() {
-      const rows = (await dbAll()).filter((r) => r.kind === currentLogKind).sort((a, b) => b.timestamp - a.timestamp);
-      $("logsListBox").innerHTML = rows.map((r) => `<div class="col-row"><div><strong>${r.label || r.badge || currentLogKind}</strong><div style="font-size:11px;color:var(--muted);">${formatYmd(r.timestamp)} ${formatHms(r.timestamp)} • ${r.address || ""}</div></div><button class="icon-btn" type="button" data-del-log="${r.id}">🗑</button></div>`).join("") || `<div style="color:var(--muted);font-size:12px;">لا توجد تسجيلات بعد.</div>`;
-      document.querySelectorAll("[data-del-log]").forEach((btn) => btn.addEventListener("click", async () => { await dbDelete(Number(btn.dataset.delLog)); await refreshLogsList(); await refreshCount(); }));
-    }
-
-    async function openLogsDrawer(kind) { currentLogKind = kind; renderLogForm(); await refreshLogsList(); $("drawerLogs").classList.add("open"); }
-    $("closeDrawerLogs").addEventListener("click", () => $("drawerLogs").classList.remove("open"));
-    $("btnAddLogEntry").addEventListener("click", async () => {
-      const label = currentLogKind === "pointage"
-        ? `${$("logType")?.value || "Entrée"} — ${($("logAgent")?.value || "").trim() || getReportCfg().preparedBy}`
-        : `${($("logVehicule")?.value || "").trim() || "Véhicule"} — ${($("logEtat")?.value || "").trim() || "OK"}`;
-      await dbAdd({ timestamp: Date.now(), kind: currentLogKind, label, badge: state.badge, topic: currentLogKind === "pointage" ? "Pointage" : "Véhicules", service: state.service, address: state.address, coords: state.coords });
-      await refreshLogsList(); await refreshCount(); toast("تم التسجيل");
+    $("btnApplyMeta").addEventListener("click", () => {
+      state.badge = ($("inpBadgeCustom").value || "").trim() || "DESC";
+      state.topic = $("selTopic").value;
+      state.stage = $("selStage").value;
+      state.service = $("inpService").value.trim() || defaults.service;
+      state.actionFr = $("inpActionFr").value.trim();
+      persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
     });
 
     function computeLiveReportStats(rows) {
@@ -1000,7 +1133,7 @@
       const pages = [];
       for (const [topic, items] of byTopic.entries()) for (const group of chunkArray(items, 4)) pages.push({ topic, items: group });
       return {
-        title: cfg.title || "Rapport de nettoyage", preparedBy: cfg.preparedBy || "Jaouad El Alami",
+        title: cfg.title || "Rapport de contrôle", preparedBy: cfg.preparedBy || "Jaouad El Alami",
         totalPhotos: stats.totalPhotos, summaryText: stats.byTopic.map(([t, n]) => `${t} : ${n} photos`).join(" • "),
         byTopic: stats.byTopic, pages,
         guardFields: [
@@ -1048,13 +1181,25 @@
       const pagesHtml = d.pages.length ? d.pages.map((p, idx) => `
         <section class="pdf-page">
           <div>
-            <div class="pdf-header"><span>Généré par DESC — ${d.preparedBy}</span><span>Page ${idx + 1} sur ${totalPages}</span></div>
+            <div class="pdf-header"><span>DESC</span><span>Page ${idx + 1} sur ${totalPages}</span></div>
             <div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span class="slide-topic-edit" data-page-idx="${idx}" ${state.slidesEditMode ? 'contenteditable="true" style="outline:2px dashed #2563eb;padding:2px 6px;border-radius:6px;"' : ""}>${p.topic}</span></div>
             <div class="pdf-grid-4">
               ${p.items.map((r) => {
-                const latTxt = typeof r.lat === "number" ? r.lat.toFixed(6) : "-";
-                const lonTxt = typeof r.lon === "number" ? r.lon.toFixed(6) : "-";
-                return `<div class="pdf-card"><div style="position:relative;aspect-ratio:4/3;background:#0f172a;"><img src="${trackUrl(r.photoBlob)}" alt="${p.topic}" style="width:100%;height:100%;object-fit:cover;display:block;" />${r.stage ? `<span class="pdf-stage">${r.stage}</span>` : ""}</div><div style="padding:6px;font-size:10px;line-height:1.35;background:#f8fafc;"><div><strong>${formatYmd(r.timestamp)} ${formatHms(r.timestamp)}</strong></div><div>${r.address || "-"}</div><div>Y: ${latTxt} | X: ${lonTxt}</div></div></div>`;
+                const parts = (r.address || "").split(",").map((s) => s.trim()).filter(Boolean);
+                const rue = parts[0] || "Voie / Rue";
+                const quartier = parts[1] || "";
+                const lieu = quartier ? `${rue} — ${quartier}` : rue;
+                return `
+                  <div class="pdf-card">
+                    <div style="position:relative;aspect-ratio:4/3;background:#0f172a;">
+                      <img src="${trackUrl(r.photoBlob)}" alt="${p.topic}" style="width:100%;height:100%;object-fit:cover;display:block;" />
+                      ${r.stage ? `<span class="pdf-stage">${r.stage}</span>` : ""}
+                    </div>
+                    <div style="padding:6px 8px;margin:4px;border:1px solid #cbd5e1;border-left:3px solid var(--green);border-radius:6px;background:#f8fafc;font-size:10.5px;line-height:1.3;">
+                      <div style="font-weight:800;color:#0f172a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">📍 ${lieu}</div>
+                      ${r.actionFr ? `<div style="color:#b45309;font-weight:700;margin-top:2px;">${r.actionFr}</div>` : ""}
+                    </div>
+                  </div>`;
               }).join("")}
             </div>
           </div>
@@ -1069,7 +1214,7 @@
 
     function applyGuardInputsToDraft() {
       if (!state.slideDraft) return;
-      state.slideDraft.title = $("slideGuardTitle").value.trim() || "Rapport de nettoyage";
+      state.slideDraft.title = $("slideGuardTitle").value.trim() || "Rapport de contrôle";
       state.slideDraft.preparedBy = $("slideGuardAuthor").value.trim() || "Jaouad El Alami";
       state.slideDraft.summaryText = $("slideGuardSummary").value.trim();
       state.slideDraft.byTopic = [];
@@ -1111,6 +1256,7 @@
           if (c.key === "address") return r.address || "";
           if (c.key === "lat") return typeof r.lat === "number" ? r.lat.toFixed(6) : "";
           if (c.key === "lon") return typeof r.lon === "number" ? r.lon.toFixed(6) : "";
+          if (c.key === "actionFr") return r.actionFr || "";
           if (c.key === "tags") return [r.topic, r.stage, r.badge].filter(Boolean).join(" | ");
           return r[c.key] || "";
         }));
@@ -1160,6 +1306,7 @@
         if (c.key === "address") return `<td>${r.address || ""}</td>`;
         if (c.key === "lat") return `<td>${typeof r.lat === "number" ? r.lat.toFixed(6) : "-"}</td>`;
         if (c.key === "lon") return `<td>${typeof r.lon === "number" ? r.lon.toFixed(6) : "-"}</td>`;
+        if (c.key === "actionFr") return `<td>${r.actionFr || "-"}</td>`;
         if (c.key === "tags") return `<td>${[r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
         return `<td>${r[c.key] || ""}</td>`;
       }).join("")}</tr>`).join("")}</tbody></table>`;
@@ -1180,7 +1327,7 @@
     });
     $("closeDrawerEditReport").addEventListener("click", () => $("drawerEditReport").classList.remove("open"));
     $("btnSaveReportConfig").addEventListener("click", async () => {
-      const cfg = getReportCfg(); cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim() || "Rapport de nettoyage"; cfg.preparedBy = $("cfgPreparedBy").value.trim() || "Jaouad El Alami"; cfg.legend = $("cfgLegend").value.trim();
+      const cfg = getReportCfg(); cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim() || "Rapport de contrôle"; cfg.preparedBy = $("cfgPreparedBy").value.trim() || "Jaouad El Alami"; cfg.legend = $("cfgLegend").value.trim();
       document.querySelectorAll("[data-col-idx]").forEach((chk) => { cfg.columns[Number(chk.dataset.colIdx)].enabled = chk.checked; });
       saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReport(); toast("تم حفظ إعدادات Excel");
     });
@@ -1193,15 +1340,18 @@
       if (tab === "photo") { state.mode = "photo"; await startLiveCamera(); toast("Mode Photo"); }
       else if (tab === "video") { state.mode = "video"; toast("Mode Vidéo"); }
       else if (tab === "rapports") await openReport();
-      else if (tab === "pointage") await openLogsDrawer("pointage");
-      else if (tab === "liste") await openLogsDrawer("vehicule");
     }));
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
     window.addEventListener("pagehide", () => { if (camStream) camStream.getTracks().forEach((t) => t.stop()); releaseTrackedUrls(); });
 
     updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera();
-    fetchLiveGeo().then((geo) => { state.coords = geo.coords; state.address = geo.address; persistPrefs(); syncStampUI(); });
+    fetchLiveGeo().then(async (geo) => {
+      state.coords = geo.coords; state.address = geo.address;
+      const compUrl = await buildSatelliteComposite(geo.lat, geo.lon, 18);
+      if (compUrl) { state.mapDataUrl = compUrl; localStorage.setItem("desc_map_dataurl", compUrl); }
+      persistPrefs(); syncStampUI();
+    });
   </script>
 </body>
 </html>
