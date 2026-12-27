@@ -20,7 +20,6 @@
     html, body { margin: 0; padding: 0; background: var(--panel); color: var(--ink); height: 100%; overflow: hidden; }
     .shell { height: 100dvh; display: grid; grid-template-rows: 52px 1fr 56px 116px 54px; }
 
-    /* Topbar */
     .topbar {
       display: flex; align-items: center; justify-content: space-between;
       padding: 0 12px; background: #fff; border-bottom: 1px solid var(--line); gap: 8px;
@@ -32,9 +31,9 @@
     }
     .pill-dark { background: #0f172a; color: #fff; border-color: #0f172a; }
 
-    /* Viewport */
     .viewport { position: relative; background: #050505; overflow: hidden; display: flex; align-items: center; justify-content: center; }
-    .viewport img, .viewport video { width: 100%; height: 100%; object-fit: cover; display: none; }
+    #liveCam, .viewport img, .viewport video { width: 100%; height: 100%; object-fit: cover; }
+    .viewport img, .viewport video { display: none; }
     .placeholder { color: #cbd5e1; text-align: center; padding: 16px; font-size: 13px; line-height: 1.5; }
     .zoom-badge {
       position: absolute; right: 12px; bottom: 184px; z-index: 4;
@@ -43,12 +42,11 @@
       display: flex; align-items: center; justify-content: center; cursor: pointer;
     }
 
-    /* Stamp */
     .stamp {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
       padding: 10px 12px 12px;
-      background: linear-gradient(to top, rgba(0,0,0,.93) 0%, rgba(0,0,0,.74) 72%, rgba(0,0,0,0) 100%);
-      display: grid; grid-template-columns: 1fr 94px; gap: 10px; align-items: end;
+      background: linear-gradient(to top, rgba(0,0,0,.96) 0%, rgba(0,0,0,.84) 76%, rgba(0,0,0,0) 100%);
+      display: grid; grid-template-columns: 1fr 118px; gap: 10px; align-items: end;
       pointer-events: none;
     }
     .badge-desc {
@@ -61,21 +59,36 @@
     .date-sub { font-size: 12px; line-height: 1.25; border-left: 2px solid #fff; padding-left: 7px; }
     .meta-lines { color: #f1f5f9; font-size: 12px; line-height: 1.35; margin-top: 4px; }
     .map-box {
-      width: 94px; height: 94px; border-radius: 8px; overflow: hidden;
+      width: 118px; height: 96px; border-radius: 6px; overflow: hidden;
       border: 2px solid rgba(255,255,255,.92); background: #1e293b; position: relative;
+      box-shadow: 0 4px 12px rgba(0,0,0,.45);
     }
     .map-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .map-pin {
-      position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; border-radius: 50%;
-      background: var(--blue); border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(37,99,235,.35);
+      position: absolute; left: 50%; top: 48%; width: 18px; height: 18px; border-radius: 50%;
+      background: var(--blue); border: 3px solid #fff;
+      box-shadow: 0 0 0 4px rgba(37,99,235,.32), 0 2px 6px rgba(0,0,0,.6);
       transform: translate(-50%,-50%);
     }
+    .map-pin::after {
+      content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px;
+      border-radius: 50%; background: #fff; transform: translate(-50%,-50%);
+    }
     .map-label {
-      position: absolute; left: 5px; bottom: 3px; font-size: 9px; font-weight: 700;
-      color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.95);
+      position: absolute; left: 6px; bottom: 5px; font-size: 13px; font-weight: 600;
+      letter-spacing: -0.3px; color: #fff; line-height: 1;
+      text-shadow: 0 1px 3px rgba(0,0,0,.95);
+    }
+    .map-label::after {
+      content: ""; display: block; width: 34px; height: 2px; margin-top: 2px;
+      background: rgba(255,255,255,.75); border-radius: 2px;
+    }
+    .map-target {
+      position: absolute; right: 5px; bottom: 5px; width: 16px; height: 16px;
+      border-radius: 50%; border: 1.5px solid rgba(255,255,255,.9);
+      background: rgba(15,23,42,.55);
     }
 
-    /* Strip & Controls */
     .strip-wrap { padding: 8px 12px; background: #fff; display: flex; align-items: center; gap: 8px; }
     .strip-btn {
       flex: 1; height: 40px; border: 0; border-radius: 8px;
@@ -99,7 +112,6 @@
       border: 5px solid #0f172a; box-shadow: inset 0 0 0 3px #fff; cursor: pointer;
     }
 
-    /* Nav */
     .nav { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid var(--line); background: #fff; }
     .nav button { border: 0; background: none; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; position: relative; }
     .nav button.active { color: var(--ink); font-weight: 800; }
@@ -108,11 +120,10 @@
       background: var(--ink); transform: translateX(-50%);
     }
 
-    /* Drawers */
     .drawer { position: fixed; inset: 0; background: rgba(15,23,42,.65); z-index: 20; display: none; align-items: flex-end; }
     .drawer.open { display: flex; }
     .sheet {
-      width: 100%; max-height: 90dvh; overflow: auto; background: #fff;
+      width: 100%; max-height: 92dvh; overflow: auto; background: #fff;
       border-radius: 16px 16px 0 0; padding: 16px; display: grid; gap: 10px;
     }
     .sheet input, .sheet select { width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px; font-size: 14px; }
@@ -120,7 +131,6 @@
     .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 8px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-blue { background: var(--blue); color: #fff; border: 0; border-radius: 8px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
 
-    /* Report & Gallery */
     .date-group-title {
       display: flex; justify-content: space-between; align-items: center;
       font-weight: 800; font-size: 13px; padding: 8px 0 4px; border-bottom: 1px solid var(--line);
@@ -133,6 +143,32 @@
     .summary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
     .summary-table th, .summary-table td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
     .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: 13px; }
+
+    .pdf-page {
+      width: 100%; background: #fff; color: #0f172a; border: 1px solid var(--line);
+      border-radius: 10px; padding: 12px; margin-bottom: 12px;
+    }
+    .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+    .pdf-topic { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 800; margin-bottom: 10px; }
+    .pdf-topic-dot {
+      width: 22px; height: 22px; border-radius: 50%; background: #16a34a; color: #fff;
+      font-size: 12px; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .pdf-grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .pdf-card { position: relative; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 3 / 4; background: #0f172a; }
+    .pdf-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .pdf-stage {
+      position: absolute; top: 6px; left: 6px; background: #d97706; color: #fff;
+      font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 4px;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #drawerPdfReport, #drawerPdfReport * { visibility: visible; }
+      #drawerPdfReport { position: static; background: #fff; display: block; }
+      .no-print { display: none !important; }
+      .pdf-page { border: 0; margin: 0; page-break-after: always; break-after: page; }
+    }
 
     .toast {
       position: fixed; top: 62px; left: 50%; transform: translateX(-50%); z-index: 40;
@@ -154,8 +190,8 @@
     </header>
 
     <main class="viewport" id="viewport">
-      <div class="placeholder" id="placeholder">
-        صور مباشرة — كل صورة كتاخد الوقت وGPS والعنوان والخريطة أوتوماتيكياً<br/>
+      <video id="liveCam" autoplay playsinline muted></video>
+      <div class="placeholder" id="placeholder" style="display:none;">
         <span id="dbCountText">0 تسجيل في IndexedDB</span>
       </div>
       <img id="mainPreview" alt="Inspection DESC" />
@@ -179,6 +215,7 @@
           <img id="mapImg" alt="Carte" style="display:none;" />
           <div class="map-pin"></div>
           <div class="map-label">Google</div>
+          <div class="map-target"></div>
         </div>
       </div>
     </main>
@@ -209,10 +246,8 @@
   </div>
 
   <div class="toast" id="toast"></div>
-  <input id="photoInput" type="file" accept="image/*" capture="environment" hidden />
   <input id="videoInput" type="file" accept="video/*" capture="environment" hidden />
 
-  <!-- Drawer 1: Paramètres DESC -->
   <div class="drawer" id="drawerMeta">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -226,10 +261,24 @@
           <option value="DESC-TERRAIN">DESC-TERRAIN</option>
         </select>
       </label>
+      <label>Catégorie / Titre du rapport
+        <select id="selTopic">
+          <option value="Désherbage">Désherbage</option>
+          <option value="Déchets verts">Déchets verts</option>
+          <option value="Nettoyage">Nettoyage</option>
+          <option value="Collecte">Collecte</option>
+        </select>
+      </label>
+      <label>Étape
+        <select id="selStage">
+          <option value="Avant">Avant</option>
+          <option value="Après">Après</option>
+        </select>
+      </label>
       <label>Service <input id="inpService" /></label>
       <label>Adresse <input id="inpAddr" /></label>
       <label>Coordonnées <input id="inpCoords" /></label>
-      <label>Carte de secours (محفوظة محلياً) <input id="mapFileInput" type="file" accept="image/*" /></label>
+      <label>Carte de secours <input id="mapFileInput" type="file" accept="image/*" /></label>
       <div style="display:flex;gap:8px;">
         <button class="btn-green" style="flex:1" id="btnApplyMeta" type="button">حفظ وتطبيق</button>
         <button class="btn-dark" id="btnRefreshGPS" type="button">GPS</button>
@@ -237,7 +286,6 @@
     </div>
   </div>
 
-  <!-- Drawer 2: Exporter et Partager (تجميع بالتاريخ + تحديد) -->
   <div class="drawer" id="drawerExport">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -251,13 +299,12 @@
       <div id="exportGroups"></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
         <button class="btn-blue" id="btnOpenShareTargets" type="button">Partager</button>
-        <button class="btn-dark" id="btnOpenReportFromExport" type="button">Rapport / Excel</button>
-        <button class="btn-green" id="btnDownloadSelected" type="button">Télécharger</button>
+        <button class="btn-dark" id="btnOpenPdfFromExport" type="button">Slides / PDF</button>
+        <button class="btn-green" id="btnOpenReportFromExport" type="button">Excel / Résumé</button>
       </div>
     </div>
   </div>
 
-  <!-- Drawer 3: Partager sur -->
   <div class="drawer" id="drawerShareTargets">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -277,7 +324,6 @@
     </div>
   </div>
 
-  <!-- Drawer 4: Ma Feuille de Photos -->
   <div class="drawer" id="drawerReport">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -290,11 +336,13 @@
         <button class="btn-dark" id="btnSwitchReportTab" type="button">Photos</button>
         <button class="btn-green" id="btnOpenEditReport" type="button">Éditer</button>
       </div>
-      <button class="btn-blue" id="btnShareReportExcel" type="button">Partager (Excel / CSV)</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <button class="btn-blue" id="btnShareReportExcel" type="button">Partager Excel</button>
+        <button class="btn-dark" id="btnOpenPdfFromReport" type="button">Rapport PDF (4/page)</button>
+      </div>
     </div>
   </div>
 
-  <!-- Drawer 5: Modifier Excel -->
   <div class="drawer" id="drawerEditReport">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -310,11 +358,24 @@
     </div>
   </div>
 
+  <div class="drawer" id="drawerPdfReport">
+    <div class="sheet" style="max-height:94dvh;">
+      <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong id="pdfReportTitle">report-DESC</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn-green" id="btnPrintPdf" type="button">PDF / Imprimer</button>
+          <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
+        </div>
+      </div>
+      <div id="pdfPagesContainer"></div>
+    </div>
+  </div>
+
   <script type="module">
     const DB_NAME = "desc_environnement_db";
     const DB_VERSION = 1;
     const STORE_NAME = "inspections";
-    const PREFS_KEY = "desc_prefs_v2";
+    const PREFS_KEY = "desc_prefs_v4";
     const REPORT_CFG_KEY = "desc_report_cfg_v1";
 
     const DEFAULT_COLUMNS = [
@@ -324,14 +385,12 @@
       { key: "address", label: "Emplacement", enabled: true },
       { key: "coords", label: "Coordonnée", enabled: true },
       { key: "tags", label: "Tags", enabled: true },
-      { key: "weather", label: "Météo", enabled: false },
-      { key: "altitude", label: "Altitude", enabled: false },
-      { key: "direction", label: "Direction", enabled: false },
-      { key: "photoCode", label: "Code photo", enabled: false },
     ];
 
     const defaults = {
       badge: "DESC",
+      topic: "Désherbage",
+      stage: "Avant",
       service: "Service de l'environnement",
       address: "Alwfak 30, Casablanca 20250",
       coords: "33.596610°N, 7.538031°W",
@@ -353,6 +412,7 @@
       activeUrls: [],
     };
 
+    let camStream = null;
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => {
       const el = $("toast");
@@ -376,6 +436,8 @@
     function persistPrefs() {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
         badge: state.badge,
+        topic: state.topic,
+        stage: state.stage,
         service: state.service,
         address: state.address,
         coords: state.coords,
@@ -455,6 +517,8 @@
 
     function syncStampUI() {
       $("selBadge").value = state.badge;
+      $("selTopic").value = state.topic;
+      $("selStage").value = state.stage;
       $("inpService").value = state.service;
       $("inpAddr").value = state.address;
       $("inpCoords").value = state.coords;
@@ -474,36 +538,58 @@
       $("dbCountText").textContent = `${all.length} تسجيل في IndexedDB`;
     }
 
+    async function startLiveCamera() {
+      try {
+        if (camStream) camStream.getTracks().forEach((t) => t.stop());
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } },
+          audio: false,
+        });
+        const video = $("liveCam");
+        video.srcObject = camStream;
+        video.style.display = "block";
+        $("mainVideo").style.display = "none";
+        await video.play().catch(() => {});
+      } catch {
+        toast("تعذر فتح الكاميرا المباشرة");
+      }
+    }
+
     function lon2tile(lon, z) { return Math.floor(((lon + 180) / 360) * Math.pow(2, z)); }
     function lat2tile(lat, z) {
       const rad = (lat * Math.PI) / 180;
       return Math.floor(((1 - Math.log(Math.tan(rad) + 1 / Math.cos(rad)) / Math.PI) / 2) * Math.pow(2, z));
     }
 
-    async function getTileDataUrl(lat, lon, z = 16) {
+    async function getTileDataUrl(lat, lon, z = 18) {
       if (lat == null || lon == null) return state.mapDataUrl || "";
-      try {
-        const res = await fetch(`https://tile.openstreetmap.org/${z}/${lon2tile(lon, z)}/${lat2tile(lat, z)}.png`);
-        if (!res.ok) return state.mapDataUrl || "";
-        const blob = await res.blob();
-        return await new Promise((resolve) => {
-          const r = new FileReader();
-          r.onload = () => resolve(r.result);
-          r.readAsDataURL(blob);
-        });
-      } catch {
-        return state.mapDataUrl || "";
+      const x = lon2tile(lon, z);
+      const y = lat2tile(lat, z);
+      const sources = [
+        `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${y}/${x}`,
+        `https://tile.openstreetmap.org/${z}/${x}/${y}.png`,
+      ];
+      for (const url of sources) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const blob = await res.blob();
+          return await new Promise((resolve) => {
+            const r = new FileReader();
+            r.onload = () => resolve(r.result);
+            r.readAsDataURL(blob);
+          });
+        } catch {}
       }
+      return state.mapDataUrl || "";
     }
 
     async function fetchLiveGeo() {
       return new Promise((resolve) => {
-        if (!("geolocation" in navigator)) {
-          return resolve({ coords: state.coords, address: state.address, lat: null, lon: null, altitude: "" });
-        }
+        if (!("geolocation" in navigator)) return resolve({ coords: state.coords, address: state.address, lat: null, lon: null });
         navigator.geolocation.getCurrentPosition(
           async (pos) => {
-            const { latitude: lat, longitude: lon, altitude } = pos.coords;
+            const { latitude: lat, longitude: lon } = pos.coords;
             const ns = lat >= 0 ? "N" : "S";
             const ew = lon >= 0 ? "E" : "W";
             const coords = `${Math.abs(lat).toFixed(6)}°${ns}, ${Math.abs(lon).toFixed(6)}°${ew}`;
@@ -515,14 +601,13 @@
               if (res.ok) {
                 const data = await res.json();
                 const a = data.address || {};
-                const line = [a.road || a.suburb || a.neighbourhood, a.city || a.town || a.village, a.postcode]
-                  .filter(Boolean).join(", ");
+                const line = [a.road || a.suburb || a.neighbourhood, a.city || a.town || a.village, a.postcode].filter(Boolean).join(", ");
                 if (line) address = line;
               }
             } catch {}
-            resolve({ coords, address, lat, lon, altitude: altitude != null ? `${Math.round(altitude)} m` : "" });
+            resolve({ coords, address, lat, lon });
           },
-          () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, altitude: "" }),
+          () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null }),
           { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 }
         );
       });
@@ -541,7 +626,7 @@
       const boxH = Math.max(160, Math.round(h * 0.24));
       const grad = ctx.createLinearGradient(0, h - boxH * 1.3, 0, h);
       grad.addColorStop(0, "rgba(0,0,0,0)");
-      grad.addColorStop(1, "rgba(0,0,0,0.93)");
+      grad.addColorStop(1, "rgba(0,0,0,0.96)");
       ctx.fillStyle = grad;
       ctx.fillRect(0, h - boxH * 1.3, w, boxH * 1.3);
 
@@ -566,34 +651,52 @@
       ctx.fillText(state.service, pad, h - boxH + bh + Math.round(h * 0.17));
 
       const mapToDraw = mapUrl || state.mapDataUrl;
-      const mw = Math.min(220, Math.round(w * 0.22));
+      const mw = Math.min(250, Math.round(w * 0.25));
+      const mh = Math.round(mw * 0.82);
       const mx = w - mw - pad;
-      const my = h - mw - pad;
-
+      const my = h - mh - pad;
       ctx.save();
       ctx.fillStyle = "#1e293b";
-      ctx.fillRect(mx, my, mw, mw);
+      ctx.fillRect(mx, my, mw, mh);
       if (mapToDraw) {
         const mImg = new Image();
         mImg.src = mapToDraw;
         await mImg.decode().catch(() => {});
-        if (mImg.naturalWidth) ctx.drawImage(mImg, mx, my, mw, mw);
+        if (mImg.naturalWidth) ctx.drawImage(mImg, mx, my, mw, mh);
       }
-      ctx.lineWidth = Math.max(3, Math.round(mw * 0.025));
+      ctx.lineWidth = Math.max(3, Math.round(mw * 0.02));
       ctx.strokeStyle = "rgba(255,255,255,0.92)";
-      ctx.strokeRect(mx, my, mw, mw);
+      ctx.strokeRect(mx, my, mw, mh);
+
+      const cx = mx + mw / 2;
+      const cy = my + mh * 0.48;
+      const pr = Math.max(9, Math.round(mw * 0.072));
+      ctx.beginPath();
+      ctx.arc(cx, cy, pr + 5, 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(37,99,235,0.32)";
+      ctx.fill();
 
       ctx.beginPath();
-      ctx.arc(mx + mw / 2, my + mw / 2, Math.max(7, Math.round(mw * 0.075)), 0, Math.PI * 2);
+      ctx.arc(cx, cy, pr, 0, Math.PI * 2);
       ctx.fillStyle = "#2563eb";
       ctx.fill();
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 3.5;
       ctx.strokeStyle = "#ffffff";
       ctx.stroke();
 
-      ctx.font = `700 ${Math.max(12, Math.round(mw * 0.11))}px sans-serif`;
+      ctx.beginPath();
+      ctx.arc(cx, cy, Math.max(3, pr * 0.28), 0, Math.PI * 2);
       ctx.fillStyle = "#ffffff";
-      ctx.fillText("Google", mx + 8, my + mw - 8);
+      ctx.fill();
+
+      const lblSize = Math.max(15, Math.round(mw * 0.12));
+      ctx.font = `600 ${lblSize}px sans-serif`;
+      ctx.fillStyle = "#ffffff";
+      ctx.shadowColor = "rgba(0,0,0,0.95)";
+      ctx.shadowBlur = 4;
+      ctx.fillText("Google", mx + 10, my + mh - 14);
+      ctx.shadowBlur = 0;
+      ctx.fillRect(mx + 10, my + mh - 10, Math.round(lblSize * 2.4), 2.5);
       ctx.restore();
 
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
@@ -608,74 +711,72 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    // Capture
-    $("btnShutter").addEventListener("click", () => {
-      if (state.mode === "video") { $("videoInput").value = ""; $("videoInput").click(); }
-      else { $("photoInput").value = ""; $("photoInput").click(); }
-    });
-
-    $("photoInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
+    async function captureFromLiveCamera() {
+      const video = $("liveCam");
+      if (!video.srcObject || !video.videoWidth) await startLiveCamera();
       const capturedAt = new Date();
-      const tmp = URL.createObjectURL(file);
-      try {
-        const img = new Image();
-        img.src = tmp;
-        await img.decode();
+      const vw = video.videoWidth || 1280;
+      const vh = video.videoHeight || 720;
+      const cropW = vw / state.zoom;
+      const cropH = vh / state.zoom;
 
-        const geo = await fetchLiveGeo();
-        state.coords = geo.coords;
-        state.address = geo.address;
-        const liveMapUrl = await getTileDataUrl(geo.lat, geo.lon, 16);
-        if (liveMapUrl) {
-          state.mapDataUrl = liveMapUrl;
-          localStorage.setItem("desc_map_dataurl", liveMapUrl);
-        }
-        persistPrefs();
-        syncStampUI();
+      const rawCanvas = document.createElement("canvas");
+      rawCanvas.width = vw;
+      rawCanvas.height = vh;
+      rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
 
-        const stamped = await stampPhoto(img, capturedAt, liveMapUrl);
-        state.lastStampedBlob = stamped;
-        const url = URL.createObjectURL(stamped);
-        $("mainVideo").style.display = "none";
-        $("mainPreview").src = url;
-        $("mainPreview").style.display = "block";
-        $("placeholder").style.display = "none";
-        $("apercuBox").innerHTML = `<img src="${url}" alt="Aperçu" />`;
+      const frameImg = new Image();
+      frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95);
+      await frameImg.decode();
 
-        if (state.autoSave) {
-          await dbAdd({
-            timestamp: capturedAt.getTime(),
-            kind: "photo",
-            badge: state.badge,
-            service: state.service,
-            address: state.address,
-            coords: state.coords,
-            altitude: geo.altitude,
-            photoBlob: stamped,
-            audioBlob: state.audioBlob,
-          });
-          state.audioBlob = null;
-          $("btnAudio").textContent = "🎙️";
-          await refreshCount();
-          toast("مختومة ومسجلة أوتوماتيكياً");
-        }
-      } finally {
-        URL.revokeObjectURL(tmp);
+      const geo = await fetchLiveGeo();
+      state.coords = geo.coords;
+      state.address = geo.address;
+      const liveMapUrl = await getTileDataUrl(geo.lat, geo.lon, 18);
+      if (liveMapUrl) {
+        state.mapDataUrl = liveMapUrl;
+        localStorage.setItem("desc_map_dataurl", liveMapUrl);
       }
+      persistPrefs();
+      syncStampUI();
+
+      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl);
+      state.lastStampedBlob = stamped;
+      $("apercuBox").innerHTML = `<img src="${trackUrl(stamped)}" alt="Aperçu" />`;
+
+      if (state.autoSave) {
+        await dbAdd({
+          timestamp: capturedAt.getTime(),
+          kind: "photo",
+          badge: state.badge,
+          topic: state.topic,
+          stage: state.stage,
+          service: state.service,
+          address: state.address,
+          coords: state.coords,
+          photoBlob: stamped,
+          audioBlob: state.audioBlob,
+        });
+        state.audioBlob = null;
+        $("btnAudio").textContent = "🎙️";
+        await refreshCount();
+        toast("تصورت وتختمات أوتوماتيكياً");
+      }
+    }
+
+    $("btnShutter").addEventListener("click", async () => {
+      if (state.mode === "video") { $("videoInput").value = ""; $("videoInput").click(); return; }
+      await captureFromLiveCamera();
     });
 
     $("videoInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const url = URL.createObjectURL(file);
-      $("mainPreview").style.display = "none";
-      $("mainVideo").src = url;
+      $("liveCam").style.display = "none";
+      $("mainVideo").src = trackUrl(file);
       $("mainVideo").style.display = "block";
-      $("placeholder").style.display = "none";
       if (state.autoSave) {
-        await dbAdd({ timestamp: Date.now(), kind: "video", badge: state.badge, service: state.service, address: state.address, coords: state.coords, videoBlob: file });
+        await dbAdd({ timestamp: Date.now(), kind: "video", badge: state.badge, topic: state.topic, service: state.service, address: state.address, coords: state.coords, videoBlob: file });
         await refreshCount();
         toast("فيديو مسجل");
       }
@@ -688,8 +789,7 @@
 
     $("btnAutoSave").addEventListener("click", () => {
       state.autoSave = !state.autoSave;
-      persistPrefs();
-      syncStampUI();
+      persistPrefs(); syncStampUI();
       toast(state.autoSave ? "AUTO ✓" : "AUTO OFF");
     });
 
@@ -715,10 +815,9 @@
     $("btnZoom").addEventListener("click", () => {
       state.zoom = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1;
       $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`;
-      $("mainPreview").style.transform = `scale(${state.zoom})`;
+      $("liveCam").style.transform = `scale(${state.zoom})`;
     });
 
-    // Meta Drawer
     const openMeta = () => $("drawerMeta").classList.add("open");
     $("btnModels").addEventListener("click", openMeta);
     $("btnModelsTop").addEventListener("click", openMeta);
@@ -726,11 +825,8 @@
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
     $("btnRefreshGPS").addEventListener("click", async () => {
       const geo = await fetchLiveGeo();
-      state.coords = geo.coords;
-      state.address = geo.address;
-      persistPrefs();
-      syncStampUI();
-      toast("GPS mis à jour");
+      state.coords = geo.coords; state.address = geo.address;
+      persistPrefs(); syncStampUI(); toast("GPS mis à jour");
     });
     $("mapFileInput").addEventListener("change", (e) => {
       const f = e.target.files?.[0];
@@ -741,16 +837,105 @@
     });
     $("btnApplyMeta").addEventListener("click", () => {
       state.badge = $("selBadge").value;
+      state.topic = $("selTopic").value;
+      state.stage = $("selStage").value;
       state.service = $("inpService").value.trim() || defaults.service;
       state.address = $("inpAddr").value.trim() || defaults.address;
       state.coords = $("inpCoords").value.trim() || defaults.coords;
-      persistPrefs();
-      syncStampUI();
+      persistPrefs(); syncStampUI();
       $("drawerMeta").classList.remove("open");
       toast("تم الحفظ");
     });
 
-    // Export & Share Drawer
+    function computeLiveReportStats(rows) {
+      const photos = rows.filter((r) => r.photoBlob || r.kind === "photo");
+      const sorted = [...photos].sort((a, b) => a.timestamp - b.timestamp);
+      const minDate = sorted.length ? formatYmd(sorted[0].timestamp) : "-";
+      const maxDate = sorted.length ? formatYmd(sorted[sorted.length - 1].timestamp) : "-";
+      const byTopic = new Map();
+      const places = new Set();
+      const zones = new Set();
+
+      for (const r of photos) {
+        const topic = (r.topic || r.badge || "DESC").trim();
+        byTopic.set(topic, (byTopic.get(topic) || 0) + 1);
+        if (r.address) {
+          places.add(r.address.trim());
+          const first = r.address.split(",")[0].trim();
+          if (first) zones.add(first);
+        }
+      }
+      return {
+        totalPhotos: photos.length,
+        placesCount: places.size,
+        zonesText: [...zones].slice(0, 4).join("، ") || state.address,
+        periodText: sorted.length ? `${minDate} — ${maxDate}` : "-",
+        generatedAt: new Date().toLocaleString("fr-FR"),
+        byTopic: [...byTopic.entries()].sort((a, b) => b[1] - a[1]),
+      };
+    }
+
+    function renderExecutiveSlideHtml(cfg, stats) {
+      const breakdown = stats.byTopic.map(([t, n]) => `<li><strong>${t}</strong> : ${n} photos</li>`).join("");
+      return `
+        <section class="pdf-page" style="background:#14532d;color:#fff;border-color:#14532d;">
+          <div style="text-align:center;padding:12px 6px;">
+            <div style="font-size:20px;font-weight:900;">RAPPORT PHOTOGRAPHIQUE</div>
+            <div style="font-size:12px;opacity:.92;margin-top:4px;">${cfg.title} — ${cfg.preparedBy}</div>
+          </div>
+          <table class="summary-table" style="background:#fff;color:#0f172a;border-radius:8px;overflow:hidden;">
+            <tr><td><strong>Période de constat</strong></td><td>${stats.periodText}</td></tr>
+            <tr><td><strong>Zones concernées</strong></td><td>${stats.zonesText}</td></tr>
+            <tr><td><strong>Nombre de photos</strong></td><td>${stats.totalPhotos} images documentées</td></tr>
+            <tr><td><strong>Rapport généré</strong></td><td>${stats.generatedAt}</td></tr>
+          </table>
+          <div style="background:rgba(255,255,255,.12);border-radius:8px;padding:10px;margin-top:10px;font-size:12px;">
+            <div style="font-weight:800;margin-bottom:6px;">RÉSUMÉ EXÉCUTIF</div>
+            <ul style="margin:0;padding-left:18px;line-height:1.6;">${breakdown || "<li>Aucune photo</li>"}</ul>
+          </div>
+        </section>
+      `;
+    }
+
+    async function getSelectedRows() {
+      const all = await dbAll();
+      if (!state.selectedIds.size) return all;
+      return all.filter((r) => state.selectedIds.has(r.id));
+    }
+
+    async function buildCsvFile(rows) {
+      const cfg = getReportCfg();
+      const stats = computeLiveReportStats(rows);
+      const activeCols = cfg.columns.filter((c) => c.enabled);
+      const lines = [];
+      if (cfg.summaryPage) {
+        lines.push(["RAPPORT PHOTOGRAPHIQUE", cfg.title]);
+        lines.push(["Préparé par", cfg.preparedBy]);
+        lines.push(["Période de constat", stats.periodText]);
+        lines.push(["Zones concernées", stats.zonesText]);
+        lines.push(["Nombre de photos", String(stats.totalPhotos)]);
+        lines.push(["Rapport généré", stats.generatedAt]);
+        lines.push([]);
+        lines.push(["Catégorie / Titre", "Nombre de photos"]);
+        for (const [topic, count] of stats.byTopic) lines.push([topic, String(count)]);
+        lines.push([]);
+      }
+      lines.push(activeCols.map((c) => c.label));
+      rows.forEach((r, idx) => {
+        lines.push(activeCols.map((c) => {
+          if (c.key === "photo") return r.photoBlob ? `DESC_${idx + 1}.jpg` : "";
+          if (c.key === "date") return formatYmd(r.timestamp);
+          if (c.key === "time") return formatHms(r.timestamp);
+          if (c.key === "address") return r.address || "";
+          if (c.key === "coords") return r.coords || "";
+          if (c.key === "tags") return [r.topic, r.stage, r.badge].filter(Boolean).join(" | ");
+          return r[c.key] || "";
+        }));
+      });
+      const csv = "\uFEFF" + lines.map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
+      return new File([csv], `Rapport_DESC_${formatYmd(Date.now())}.csv`, { type: "text/csv;charset=utf-8;" });
+    }
+
     async function renderExportGroups() {
       releaseTrackedUrls();
       const rows = (await dbAll()).filter((r) => r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
@@ -760,7 +945,6 @@
         if (!groups.has(d)) groups.set(d, []);
         groups.get(d).push(r);
       }
-
       $("exportGroups").innerHTML = [...groups.entries()].map(([day, items]) => `
         <div>
           <div class="date-group-title"><span>${day} (${items.length})</span></div>
@@ -794,67 +978,20 @@
       await renderExportGroups();
     });
 
-    async function getSelectedRows() {
-      const all = await dbAll();
-      if (!state.selectedIds.size) return all;
-      return all.filter((r) => state.selectedIds.has(r.id));
-    }
-
-    $("btnDownloadSelected").addEventListener("click", async () => {
-      const rows = await getSelectedRows();
-      rows.forEach((r, i) => { if (r.photoBlob) downloadBlob(r.photoBlob, `DESC_${formatYmd(r.timestamp)}_${i + 1}.jpg`); });
-    });
-
     $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
     $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
-
-    async function buildCsvFile(rows) {
-      const cfg = getReportCfg();
-      const activeCols = cfg.columns.filter((c) => c.enabled);
-      const lines = [];
-      if (cfg.summaryPage) {
-        const dates = rows.map((r) => formatYmd(r.timestamp)).sort();
-        const places = new Set(rows.map((r) => (r.address || "").trim()).filter(Boolean));
-        lines.push([cfg.title]);
-        lines.push(["Préparé par", cfg.preparedBy]);
-        lines.push(["Plage de temps des photos", dates.length ? `${dates[0]} — ${dates[dates.length - 1]}` : "-"]);
-        lines.push(["Rapport généré", new Date().toLocaleString("fr-FR")]);
-        lines.push(["Légende", cfg.legend || "-"]);
-        lines.push([]);
-        lines.push(["Date", "Photos", "Lieux"]);
-        lines.push(["Total", String(rows.length), String(places.size)]);
-        lines.push([]);
-      }
-      lines.push(activeCols.map((c) => c.label));
-      rows.forEach((r, idx) => {
-        lines.push(activeCols.map((c) => {
-          if (c.key === "photo") return r.photoBlob ? `DESC_${idx + 1}.jpg` : "";
-          if (c.key === "date") return formatYmd(r.timestamp);
-          if (c.key === "time") return formatHms(r.timestamp);
-          if (c.key === "address") return r.address || "";
-          if (c.key === "coords") return r.coords || "";
-          if (c.key === "tags") return r.badge || "DESC";
-          return r[c.key] || "";
-        }));
-      });
-      const csv = "\uFEFF" + lines.map((row) => row.map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\r\n");
-      return new File([csv], `Rapport_DESC_${formatYmd(Date.now())}.csv`, { type: "text/csv;charset=utf-8;" });
-    }
 
     document.querySelectorAll("#drawerShareTargets [data-target]").forEach((btn) => {
       btn.addEventListener("click", async () => {
         const target = btn.dataset.target;
         const rows = await getSelectedRows();
         $("drawerShareTargets").classList.remove("open");
-
         if (target === "csv") {
           const csvFile = await buildCsvFile(rows);
-          if (navigator.canShare && navigator.canShare({ files: [csvFile] })) {
-            await navigator.share({ title: getReportCfg().title, files: [csvFile] });
-          } else downloadBlob(csvFile, csvFile.name);
+          if (navigator.canShare && navigator.canShare({ files: [csvFile] })) await navigator.share({ title: getReportCfg().title, files: [csvFile] });
+          else downloadBlob(csvFile, csvFile.name);
           return;
         }
-
         const files = rows.filter((r) => r.photoBlob).map((r, i) => new File([r.photoBlob], `DESC_${i + 1}.jpg`, { type: "image/jpeg" }));
         const text = `Rapport DESC (${rows.length} photo(s))`;
         if (navigator.share && files.length && (!navigator.canShare || navigator.canShare({ files }))) {
@@ -867,33 +1004,21 @@
       });
     });
 
-    // Report Drawer
     async function renderReport() {
       releaseTrackedUrls();
       const rows = (await dbAll()).sort((a, b) => a.timestamp - b.timestamp);
       const cfg = getReportCfg();
-      const dates = rows.map((r) => formatYmd(r.timestamp));
-      const places = new Set(rows.map((r) => (r.address || "").trim()).filter(Boolean));
-      const byDate = new Map();
-      rows.forEach((r) => {
-        const k = formatYmd(r.timestamp);
-        if (!byDate.has(k)) byDate.set(k, { count: 0, places: new Set() });
-        byDate.get(k).count += 1;
-        if (r.address) byDate.get(k).places.add(r.address.trim());
-      });
-
+      const stats = computeLiveReportStats(rows);
       $("reportSummaryView").innerHTML = `
         <div class="report-banner">${cfg.title}</div>
         <table class="summary-table">
           <tr><td>Préparé par</td><td><strong>${cfg.preparedBy}</strong></td></tr>
-          <tr><td>Plage de temps</td><td>${dates.length ? `${dates[0]} — ${dates[dates.length - 1]}` : "-"}</td></tr>
-          <tr><td>Rapport généré</td><td>${new Date().toLocaleString("fr-FR")}</td></tr>
-          <tr><td>Légende</td><td>${cfg.legend || "-"}</td></tr>
-          <tr><td><strong>Total</strong></td><td><strong>${rows.length} photos</strong> • <strong>${places.size} lieux</strong></td></tr>
-          ${[...byDate.entries()].map(([d, info]) => `<tr><td>${d}</td><td>${info.count} photos</td><td>${info.places.size} lieux</td></tr>`).join("")}
+          <tr><td>Période</td><td>${stats.periodText}</td></tr>
+          <tr><td>Rapport généré</td><td>${stats.generatedAt}</td></tr>
+          <tr><td>Total</td><td><strong>${stats.totalPhotos} photos</strong> • <strong>${stats.placesCount} lieux</strong></td></tr>
+          ${stats.byTopic.map(([t, n]) => `<tr><td>${t}</td><td>${n} photos</td><td>-</td></tr>`).join("")}
         </table>
       `;
-
       const activeCols = cfg.columns.filter((c) => c.enabled);
       $("reportPhotosView").innerHTML = `
         <table class="summary-table">
@@ -907,7 +1032,7 @@
                   if (c.key === "time") return `<td>${formatHms(r.timestamp)}</td>`;
                   if (c.key === "address") return `<td>${r.address || ""}</td>`;
                   if (c.key === "coords") return `<td>${r.coords || ""}</td>`;
-                  if (c.key === "tags") return `<td>${r.badge || "DESC"}</td>`;
+                  if (c.key === "tags") return `<td>${[r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
                   return `<td>${r[c.key] || ""}</td>`;
                 }).join("")}
               </tr>
@@ -926,10 +1051,61 @@
       $("drawerReport").classList.add("open");
     }
 
+    function chunkArray(arr, size = 4) {
+      const out = [];
+      for (let i = 0; i < arr.length; i += size) out.push(arr.slice(i, i + size));
+      return out;
+    }
+
+    async function openGroupedPdfReport(selectedOnly = true) {
+      releaseTrackedUrls();
+      const all = (await dbAll()).filter((r) => r.photoBlob).sort((a, b) => a.timestamp - b.timestamp);
+      const rows = selectedOnly && state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const cfg = getReportCfg();
+      const stats = computeLiveReportStats(rows);
+      const byTopic = new Map();
+      for (const r of rows) {
+        const topic = (r.topic || r.badge || "Désherbage").trim();
+        if (!byTopic.has(topic)) byTopic.set(topic, []);
+        byTopic.get(topic).push(r);
+      }
+      const pages = [];
+      for (const [topic, items] of byTopic.entries()) {
+        for (const group of chunkArray(items, 4)) pages.push({ topic, items: group });
+      }
+      $("pdfReportTitle").textContent = `report-${formatYmd(Date.now())}`;
+      $("pdfPagesContainer").innerHTML =
+        (cfg.summaryPage ? renderExecutiveSlideHtml(cfg, stats) : "") +
+        (pages.length
+          ? pages.map((p, idx) => `
+              <section class="pdf-page">
+                <div class="pdf-header">
+                  <span>Généré par DESC — ${cfg.preparedBy}</span>
+                  <span>Page ${idx + 1} sur ${pages.length}</span>
+                </div>
+                <div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${p.topic}</span></div>
+                <div class="pdf-grid-4">
+                  ${p.items.map((r) => `
+                    <div class="pdf-card">
+                      <img src="${trackUrl(r.photoBlob)}" alt="${p.topic}" />
+                      ${r.stage ? `<span class="pdf-stage">${r.stage}</span>` : ""}
+                    </div>
+                  `).join("")}
+                </div>
+              </section>
+            `).join("")
+          : `<div class="pdf-page">لا توجد صور لتوليد التقرير.</div>`);
+      $("drawerPdfReport").classList.add("open");
+    }
+
     $("tabRapports").addEventListener("click", openReport);
     $("btnApercu").addEventListener("click", openReport);
     $("btnOpenReportFromExport").addEventListener("click", openReport);
     $("closeDrawerReport").addEventListener("click", () => { releaseTrackedUrls(); $("drawerReport").classList.remove("open"); });
+    $("btnOpenPdfFromExport").addEventListener("click", () => openGroupedPdfReport(true));
+    $("btnOpenPdfFromReport").addEventListener("click", () => openGroupedPdfReport(false));
+    $("btnPrintPdf").addEventListener("click", () => window.print());
+    $("closeDrawerPdf").addEventListener("click", () => { releaseTrackedUrls(); $("drawerPdfReport").classList.remove("open"); });
 
     $("btnSwitchReportTab").addEventListener("click", () => {
       const toPhotos = state.reportTab === "summary";
@@ -954,20 +1130,17 @@
           </span>
         </div>
       `).join("");
-
       document.querySelectorAll("[data-move]").forEach((b) => {
         b.addEventListener("click", () => {
           const [i, d] = b.dataset.move.split(",").map(Number);
           const j = i + d;
           if (j < 0 || j >= cfg.columns.length) return;
           const tmp = cfg.columns[i]; cfg.columns[i] = cfg.columns[j]; cfg.columns[j] = tmp;
-          saveReportCfg(cfg);
-          $("btnOpenEditReport").click();
+          saveReportCfg(cfg); $("btnOpenEditReport").click();
         });
       });
       $("drawerEditReport").classList.add("open");
     });
-
     $("closeDrawerEditReport").addEventListener("click", () => $("drawerEditReport").classList.remove("open"));
     $("btnSaveReportConfig").addEventListener("click", async () => {
       const cfg = getReportCfg();
@@ -975,9 +1148,7 @@
       cfg.title = $("cfgTitle").value.trim() || "Rapport de nettoyage";
       cfg.preparedBy = $("cfgPreparedBy").value.trim() || "Jaouad El Alami";
       cfg.legend = $("cfgLegend").value.trim();
-      document.querySelectorAll("[data-col-idx]").forEach((chk) => {
-        cfg.columns[Number(chk.dataset.colIdx)].enabled = chk.checked;
-      });
+      document.querySelectorAll("[data-col-idx]").forEach((chk) => { cfg.columns[Number(chk.dataset.colIdx)].enabled = chk.checked; });
       saveReportCfg(cfg);
       $("drawerEditReport").classList.remove("open");
       await renderReport();
@@ -985,11 +1156,9 @@
     });
 
     $("btnShareReportExcel").addEventListener("click", async () => {
-      const rows = await getSelectedRows();
-      const file = await buildCsvFile(rows);
-      if (navigator.canShare && navigator.canShare({ files: [file] })) {
-        await navigator.share({ title: getReportCfg().title, files: [file] });
-      } else downloadBlob(file, file.name);
+      const file = await buildCsvFile(await getSelectedRows());
+      if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ title: getReportCfg().title, files: [file] });
+      else downloadBlob(file, file.name);
     });
 
     document.querySelectorAll(".nav button").forEach((btn) => {
@@ -997,7 +1166,7 @@
         document.querySelectorAll(".nav button").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const tab = btn.dataset.tab;
-        if (tab === "photo") { state.mode = "photo"; toast("Mode Photo"); }
+        if (tab === "photo") { state.mode = "photo"; await startLiveCamera(); toast("Mode Photo"); }
         else if (tab === "video") { state.mode = "video"; toast("Mode Vidéo"); }
         else if (tab === "rapports") await openReport();
         else if (tab === "pointage") { await dbAdd({ timestamp: Date.now(), kind: "pointage", badge: state.badge, service: state.service, address: state.address, coords: state.coords }); await refreshCount(); toast("Pointage enregistré"); }
@@ -1006,11 +1175,16 @@
     });
 
     if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    window.addEventListener("pagehide", () => {
+      if (camStream) camStream.getTracks().forEach((t) => t.stop());
+      releaseTrackedUrls();
+    });
 
     updateClock();
     setInterval(updateClock, 15000);
     syncStampUI();
     refreshCount();
+    startLiveCamera();
     fetchLiveGeo().then((geo) => { state.coords = geo.coords; state.address = geo.address; persistPrefs(); syncStampUI(); });
   </script>
 </body>
