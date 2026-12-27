@@ -153,6 +153,7 @@
     .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: #f8fafc; cursor: pointer; }
     .col-row.active-tpl { border-color: var(--green); background: var(--green-soft); }
 
+    /* Excel-like black-bordered table + A4 Landscape print */
     .excel-table-wrap { width: 100%; overflow-x: auto; border: 2px solid #000; border-radius: 8px; background: #fff; }
     .excel-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; color: #0f172a; }
     .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; word-break: break-word; }
@@ -160,6 +161,7 @@
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
     .excel-table img { width: 82px; height: 60px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
 
+    /* PDF / Slides A4 Portrait (8 photos/page, full height, centered cover) */
     @page { size: A4 portrait; margin: 8mm; }
     .pdf-page {
       width: 100%; max-width: 194mm; margin: 0 auto 10px;
@@ -288,6 +290,7 @@
         <button class="icon-btn" id="btnEditMeta" type="button">✓ DESC</button>
         <button class="icon-btn pill-dark" id="btnModelsTop" type="button">✦ Modèles</button>
       </div>
+      <button class="icon-btn" id="btnAudio" type="button">🎙️</button>
     </header>
 
     <main class="viewport" id="viewport">
@@ -343,7 +346,6 @@
 
   <div class="toast" id="toast"></div>
   <input id="videoInput" type="file" accept="video/*" capture="environment" hidden />
-  <input id="slideSlotPhotoInput" type="file" accept="image/*" hidden />
 
   <div class="drawer" id="drawerReviewPhoto">
     <div class="sheet" style="max-height:94dvh;">
@@ -394,7 +396,7 @@
           </optgroup>
           <optgroup label="Espaces verts &amp; Déchets">
             <option value="À désherber / coupe d'herbes requise">À désherber / coupe d'herbes</option>
-            <option value="Déchets verts à ramasser et évacuer">Déchets verts à ramasser et évacuer</option>
+            <option value="Déchets verts à ramasser et évacuer">Déchets verts à évacuer</option>
             <option value="Élagage / branches tombées à dégager">Branches tombées à dégager</option>
             <option value="Gravats à évacuer — dépôt sauvage">Gravats à évacuer</option>
             <option value="Encombrants à enlever">Encombrants à enlever</option>
@@ -573,12 +575,11 @@
 
     const state = {
       mode: "photo", zoom: 1, ...defaults, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"),
-      lastStampedBlob: null, pendingCapture: null,
+      lastStampedBlob: null, pendingCapture: null, audioBlob: null, mediaRecorder: null, audioChunks: [],
       selectedIds: new Set(), reportTab: "summary", slidesEditMode: false, slideDraft: null, activeUrls: [],
     };
 
     let camStream = null;
-    let activeSlotTarget = null;
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
     function trackUrl(blob) { const u = URL.createObjectURL(blob); state.activeUrls.push(u); return u; }
@@ -782,7 +783,7 @@
       persistPrefs(); syncStampUI();
       const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, formattedAddr);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords, lat: geo.lat, lon: geo.lon, photoBlob: stamped };
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: formattedAddr, coords: state.coords, lat: geo.lat, lon: geo.lon, photoBlob: stamped, audioBlob: state.audioBlob };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
     }
 
@@ -798,7 +799,7 @@
       state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr; state.lastStampedBlob = finalBlob; persistPrefs(); syncStampUI();
       const { rawDataUrl, liveMapUrl, ...cleanCapture } = state.pendingCapture;
       const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, photoBlob: finalBlob };
-      await dbAdd(item); state.pendingCapture = null;
+      await dbAdd(item); state.pendingCapture = null; state.audioBlob = null; $("btnAudio").textContent = "🎙️";
       $("apercuBox").innerHTML = `<img src="${trackUrl(item.photoBlob)}" alt="Aperçu" />`; closeReviewModal(); await refreshCount(); toast("تم حفظ الصورة في IndexedDB");
     });
 
@@ -808,6 +809,11 @@
     $("videoInput").addEventListener("change", async (e) => { const file = e.target.files?.[0]; if (!file) return; $("liveCam").style.display = "none"; $("mainVideo").src = trackUrl(file); $("mainVideo").style.display = "block"; if (state.autoSave) { await dbAdd({ timestamp: Date.now(), kind: "video", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: state.actionFr, address: state.address, coords: state.coords, videoBlob: file }); await refreshCount(); toast("فيديو مسجل"); } });
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("صور شي صورة أولاً"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); });
+
+    $("btnAudio").addEventListener("click", async () => {
+      if (state.mediaRecorder && state.mediaRecorder.state === "recording") { state.mediaRecorder.stop(); return; }
+      try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); state.audioChunks = []; const rec = new MediaRecorder(stream); rec.ondataavailable = (ev) => state.audioChunks.push(ev.data); rec.onstop = () => { stream.getTracks().forEach((t) => t.stop()); state.audioBlob = new Blob(state.audioChunks, { type: "audio/webm" }); $("btnAudio").textContent = "🎙️✓"; toast("Audio جاهز"); }; rec.start(); state.mediaRecorder = rec; $("btnAudio").textContent = "⏹"; } catch { toast("Micro indisponible"); }
+    });
 
     $("btnZoom").addEventListener("click", () => { state.zoom = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1; $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`; $("liveCam").style.transform = `scale(${state.zoom})`; });
 
@@ -854,59 +860,6 @@
     function syncSlidesEditorInputs() { const d = state.slideDraft; if (!d) return; $("slideGuardTitle").value = d.title; $("slideGuardAuthor").value = d.preparedBy; $("slideGuardSummary").value = d.summaryText; renderGuardFieldsEditor(); }
     $("btnAddGuardField").addEventListener("click", () => { if (!state.slideDraft) return; state.slideDraft.guardFields.push({ id: `custom_${Date.now()}`, label: "Nouveau champ", value: "" }); renderGuardFieldsEditor(); });
 
-    function bindSlideSlotUploads() {
-      document.querySelectorAll(".slide-slot-upload").forEach((el) => {
-        const openPicker = () => {
-          activeSlotTarget = {
-            pageIdx: Number(el.dataset.pageIdx),
-            slotIdx: Number(el.dataset.slotIdx),
-            topic: state.slideDraft?.pages?.[Number(el.dataset.pageIdx)]?.topic || state.topic || "Désherbage",
-          };
-          $("slideSlotPhotoInput").value = "";
-          $("slideSlotPhotoInput").click();
-        };
-        el.addEventListener("click", openPicker);
-        el.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openPicker();
-          }
-        });
-      });
-    }
-
-    $("slideSlotPhotoInput").addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file || !activeSlotTarget || !state.slideDraft) return;
-      const page = state.slideDraft.pages[activeSlotTarget.pageIdx];
-      if (!page) return;
-
-      const newItem = {
-        timestamp: Date.now(),
-        kind: "photo",
-        badge: state.badge,
-        topic: page.topic === "Aucun" ? "" : page.topic,
-        stage: state.stage || "",
-        service: state.service,
-        actionFr: state.actionFr || "",
-        address: state.address,
-        coords: state.coords,
-        photoBlob: file,
-      };
-
-      page.items.splice(activeSlotTarget.slotIdx, 0, newItem);
-      state.slideDraft.totalPhotos = state.slideDraft.pages.reduce((sum, pg) => sum + pg.items.length, 0);
-
-      if (state.autoSave) {
-        await dbAdd(newItem).catch(() => {});
-        await refreshCount();
-      }
-
-      activeSlotTarget = null;
-      renderSlidesFromDraft();
-      toast("تمت إضافة الصورة إلى السلايد");
-    });
-
     function renderSlidesFromDraft() {
       const d = state.slideDraft; if (!d) return;
       const cfg = getReportCfg(), totalPages = Math.max(1, d.pages.length);
@@ -938,14 +891,11 @@
             </div>
           </div>`);
         const missing = Math.max(0, 8 - p.items.length);
-        const placeholders = Array.from({ length: missing }, (_, k) => {
-          const slotIdx = p.items.length + k;
-          return `
-            <div class="pdf-card pdf-card--empty slide-slot-upload" role="button" tabindex="0" data-page-idx="${idx}" data-slot-idx="${slotIdx}" style="cursor:pointer;" title="Ajouter une photo depuis la galerie">
-              <div class="pdf-empty-frame"><span>+</span><span>Emplacement libre</span></div>
-              <div class="pdf-empty-slot-label">${p.topic} • Case ${slotIdx + 1}/8</div>
-            </div>`;
-        });
+        const placeholders = Array.from({ length: missing }, (_, k) => `
+          <div class="pdf-card pdf-card--empty" aria-hidden="true">
+            <div class="pdf-empty-frame"><span>+</span><span>Emplacement libre</span></div>
+            <div class="pdf-empty-slot-label">${p.topic} • Case ${p.items.length + k + 1}/8</div>
+          </div>`);
         return `
           <section class="pdf-page">
             <div class="pdf-page-body">
@@ -963,7 +913,6 @@
       $("pdfPagesContainer").innerHTML = guardHtml + pagesHtml;
       document.querySelectorAll(".slide-topic-edit").forEach((el) => el.addEventListener("input", () => { const idx = Number(el.dataset.pageIdx); if (state.slideDraft?.pages?.[idx]) state.slideDraft.pages[idx].topic = el.textContent.trim() || "Sans titre"; }));
       document.querySelectorAll(".slide-addr-edit").forEach((el) => el.addEventListener("input", () => { const item = state.slideDraft?.pages?.[Number(el.dataset.pageIdx)]?.items?.[Number(el.dataset.itemIdx)]; if (item) item.address = el.textContent.replace(/^📍\s*/, "").trim(); }));
-      bindSlideSlotUploads();
     }
 
     function applyGuardInputsToDraft() { if (!state.slideDraft) return; state.slideDraft.title = $("slideGuardTitle").value.trim() || "Rapport de contrôle"; state.slideDraft.preparedBy = $("slideGuardAuthor").value.trim() || "Jaouad El Alami"; state.slideDraft.summaryText = $("slideGuardSummary").value.trim(); state.slideDraft.byTopic = []; renderSlidesFromDraft(); }
