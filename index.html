@@ -637,14 +637,14 @@
       "Balayage": "Opération de balayage",
       "Balayage mécanique": "Opération de balayage mécanique",
       "Corbeilles": "Opération de vidage des corbeilles",
-      "Lavage": "Opération de lavage",
-      "Besoin de lavage": "Opération de lavage",
+      "Lavage": "Opération de délavage",
+      "Besoin de lavage": "Opération de délavage",
       "Peinture bacs": "Opération de peinture des bacs",
       "Besoin de peinture des bacs": "Opération de peinture des bacs",
       "Rénovation bacs": "Opération de rénovation des bacs",
       "Besoin de rénovation des bacs": "Opération de rénovation des bacs",
-      "Désinfection bacs": "Opération de désinfection des bacs",
-      "Besoin de désinfection des bacs": "Opération de désinfection des bacs",
+      "Désinfection bacs": "Opération de traitement au chlore et désinfection",
+      "Besoin de désinfection des bacs": "Opération de traitement au chlore et désinfection",
       "Abords mosquées": "Opération de lavage des abords des mosquées",
       "Besoin de nettoyage des abords des mosquées": "Opération de lavage des abords des mosquées",
       "Plages & sable": "Opération de nettoyage des plages & sable",
@@ -757,33 +757,44 @@
     };
 
     const CONSTATS_OFFICIELS_18 = {
-      "Absence de balayage": { action: "Balayage requis sur le tronçon constaté", op: "Absence de balayage", pair: "Balayage", ar: "غياب الكنس" },
-      "Bac dégradé": { action: "Réparation ou remplacement du bac requis", op: "Bac dégradé", pair: "Remplacement bacs", ar: "حاوية متدهورة" },
-      "Corbeille dégradée": { action: "Réparation ou remplacement de la corbeille requis", op: "Corbeille dégradée", pair: "Corbeilles", ar: "سلة متدهورة" },
-      "Débordement des bacs à ordures": { action: "Collecte et évacuation urgente des bacs requises", op: "Débordement des bacs à ordures", pair: "Collecte / débordement bacs", ar: "فيضان حاويات الأزبال" },
-      "Débordement des corbeilles": { action: "Vidage urgent des corbeilles requis", op: "Débordement des corbeilles", pair: "Corbeilles", ar: "فيضان السلات" },
-      "Manque de balayage": { action: "Complément de balayage requis", op: "Manque de balayage", pair: "Balayage", ar: "نقص في الكنس" },
-      "Manque de dessablage": { action: "Dessablage de la voirie / trottoir requis", op: "Manque de dessablage", pair: "Plages & sable", ar: "نقص في إزالة الرمال" },
-      "Manque de désherbage": { action: "Désherbage et coupe d'herbes requis", op: "Manque de désherbage", pair: "Désherbage", ar: "نقص في إزالة الأعشاب" },
-      "Manque de finition": { action: "Reprises et finitions de propreté requises", op: "Manque de finition", pair: "Finition / reprises", ar: "نقص في الإنهاء" },
-      "Manque de finition autour des bacs": { action: "Nettoyage et finition autour des bacs requis", op: "Manque de finition autour des bacs", pair: "Finition / reprises", ar: "نقص في الإنهاء حول الحاويات" },
-      "Manque de lavage des bacs": { action: "Lavage et décapage des bacs requis", op: "Manque de lavage des bacs", pair: "Lavage", ar: "نقص في غسل الحاويات" },
-      "Manque de passage de balayeuse mécanique": { action: "Passage de balayeuse mécanique requis", op: "Manque de passage de balayeuse mécanique", pair: "Balayage mécanique", ar: "عدم مرور الكناسة الميكانيكية" },
-      "Manque de passage de cribleuse": { action: "Passage de cribleuse requis", op: "Manque de passage de cribleuse", pair: "Plages & sable", ar: "عدم مرور الغربالة" },
-      "Manque de piquetage": { action: "Piquetage et marquage requis", op: "Manque de piquetage", pair: "Piquetage", ar: "نقص في البيكتاج" },
-      "Présence de déchets divers": { action: "Collecte et évacuation des déchets divers requises", op: "Présence de déchets divers", pair: "Déchets divers", ar: "وجود نفايات متنوعة" },
-      "Présence de déchets verts": { action: "Ramassage et évacuation des déchets verts requis", op: "Présence de déchets verts", pair: "Déchets verts", ar: "وجود نفايات خضراء" },
-      "Présence de sacs de gravats": { action: "Évacuation des sacs de gravats requise", op: "Présence de sacs de gravats", pair: "Gravats", ar: "وجود أكياس الردوم" },
-      "Traitement au chlore des emplacements des bacs à ordures": { action: "Désinfection et traitement au chlore des emplacements requis", op: "Traitement au chlore des emplacements des bacs à ordures", pair: "Désinfection bacs", ar: "المعالجة بالكلور لأماكن الحاويات" },
+      "Absence de balayage": { action: "Balayage requis sur le tronçon constaté", op: "Absence de balayage", pair: "Balayage", pairTitle: "Opération de balayage", ar: "غياب الكنس" },
+      "Bac dégradé": { action: "Réparation ou remplacement du bac requis", op: "Bac dégradé", pair: "Remplacement bacs", pairTitle: "Opération de remplacement des bacs", ar: "حاوية متدهورة" },
+      "Corbeille dégradée": { action: "Réparation ou remplacement de la corbeille requis", op: "Corbeille dégradée", pair: "Corbeilles", pairTitle: "Opération de remise en état des corbeilles", ar: "سلة متدهورة" },
+      "Débordement des bacs à ordures": { action: "Collecte et évacuation urgente des bacs requises", op: "Débordement des bacs à ordures", pair: "Collecte / débordement bacs", pairTitle: "Opération de collecte et résorption des bacs", ar: "فيضان حاويات الأزبال" },
+      "Débordement des corbeilles": { action: "Vidage urgent des corbeilles requis", op: "Débordement des corbeilles", pair: "Corbeilles", pairTitle: "Opération de vidage des corbeilles", ar: "فيضان السلات" },
+      "Manque de balayage": { action: "Complément de balayage requis", op: "Manque de balayage", pair: "Balayage", pairTitle: "Opération de balayage", ar: "نقص في الكنس" },
+      "Manque de dessablage": { action: "Dessablage de la voirie / trottoir requis", op: "Manque de dessablage", pair: "Plages & sable", pairTitle: "Opération de dessablage", ar: "نقص في إزالة الرمال" },
+      "Manque de désherbage": { action: "Désherbage et coupe d'herbes requis", op: "Manque de désherbage", pair: "Désherbage", pairTitle: "Opération de désherbage", ar: "نقص في إزالة الأعشاب" },
+      "Manque de finition": { action: "Reprises et finitions de propreté requises", op: "Manque de finition", pair: "Finition / reprises", pairTitle: "Opération de finition et reprises", ar: "نقص في الإنهاء" },
+      "Manque de finition autour des bacs": { action: "Nettoyage et finition autour des bacs requis", op: "Manque de finition autour des bacs", pair: "Finition / reprises", pairTitle: "Opération de finition autour des bacs", ar: "نقص في الإنهاء حول الحاويات" },
+      "Manque de lavage des bacs": { action: "Lavage et décapage des bacs requis", op: "Manque de lavage des bacs", pair: "Lavage", pairTitle: "Opération de délavage", ar: "نقص في غسل الحاويات" },
+      "Manque de passage de balayeuse mécanique": { action: "Passage de balayeuse mécanique requis", op: "Manque de passage de balayeuse mécanique", pair: "Balayage mécanique", pairTitle: "Opération de balayage mécanique", ar: "عدم مرور الكناسة الميكانيكية" },
+      "Manque de passage de cribleuse": { action: "Passage de cribleuse requis", op: "Manque de passage de cribleuse", pair: "Plages & sable", pairTitle: "Opération de criblage", ar: "عدم مرور الغربالة" },
+      "Manque de piquetage": { action: "Piquetage et marquage requis", op: "Manque de piquetage", pair: "Piquetage", pairTitle: "Opération de piquetage", ar: "نقص في البيكتاج" },
+      "Présence de déchets divers": { action: "Collecte et évacuation des déchets divers requises", op: "Présence de déchets divers", pair: "Déchets divers", pairTitle: "Opération d'évacuation des déchets divers", ar: "وجود نفايات متنوعة" },
+      "Présence de déchets verts": { action: "Ramassage et évacuation des déchets verts requis", op: "Présence de déchets verts", pair: "Déchets verts", pairTitle: "Opération d'évacuation des déchets verts", ar: "وجود نفايات خضراء" },
+      "Présence de sacs de gravats": { action: "Évacuation des sacs de gravats requise", op: "Présence de sacs de gravats", pair: "Gravats", pairTitle: "Opération d'évacuation des gravats", ar: "وجود أكياس الردوم" },
+      "Traitement au chlore des emplacements des bacs à ordures": { action: "Désinfection et traitement au chlore des emplacements requis", op: "Traitement au chlore des emplacements des bacs à ordures", pair: "Désinfection bacs", pairTitle: "Opération de traitement au chlore et désinfection", ar: "المعالجة بالكلور لأماكن الحاويات" },
     };
 
     for (const [k, v] of Object.entries(CONSTATS_OFFICIELS_18)) {
       TOPIC_TO_ACTION[k] = v.action;
       TOPIC_TO_OPERATION_FR[k] = v.op;
-      TOPIC_TO_PAIR_TITLE_FR[k] = `Opération — ${v.pair}`;
+      TOPIC_TO_PAIR_TITLE_FR[k] = v.pairTitle;
+      TOPIC_TO_PAIR_TITLE_FR[v.pair] = v.pairTitle;
       TOPIC_ROUTE_MAP[k] = "constats";
       TOPIC_TO_AR[k] = v.ar;
       CONSTAT_TO_PAIR_TOPIC[k] = v.pair;
+    }
+
+    function constatToOperationTitle(constat = "") {
+      const clean = (constat || "").trim();
+      if (!clean) return "";
+      if (CONSTATS_OFFICIELS_18[clean]?.pairTitle) return CONSTATS_OFFICIELS_18[clean].pairTitle;
+      if (TOPIC_TO_PAIR_TITLE_FR[clean]) return TOPIC_TO_PAIR_TITLE_FR[clean];
+      const mapped = CONSTAT_TO_PAIR_TOPIC[clean];
+      if (mapped && TOPIC_TO_PAIR_TITLE_FR[mapped]) return TOPIC_TO_PAIR_TITLE_FR[mapped];
+      return `Opération de ${clean.toLowerCase()}`;
     }
 
     function detectLetterboxBounds(ctx, w, h) {
@@ -882,13 +893,12 @@
       if (!hint) return;
 
       if (pVal) {
-        const opTitle = TOPIC_TO_PAIR_TITLE_FR[pVal] || `Opération — ${pVal}`;
+        const opTitle = constatToOperationTitle(pVal);
         hint.textContent = `Cible Avant ➔ Après : ${opTitle} (Avant)`;
         return;
       }
       if (cVal) {
-        const mapped = CONSTAT_TO_PAIR_TOPIC[cVal] || cVal;
-        const opTitle = TOPIC_TO_PAIR_TITLE_FR[mapped] || `Opération — ${mapped}`;
+        const opTitle = constatToOperationTitle(cVal);
         hint.textContent = `Auto Avant ➔ Après : ${opTitle} (Avant)`;
         return;
       }
@@ -1356,7 +1366,7 @@
       const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
       const chosenStage = cVal ? "Avant" : (state.stage || "");
       const mirrorToPairs = Boolean(cVal);
-      const pairTopic = cVal ? (CONSTAT_TO_PAIR_TOPIC[cVal] || cVal) : pVal;
+      const pairTopic = cVal || pVal;
       const pairStage = cVal ? "Avant" : chosenStage;
       const chosenAddr = ($("reviewAddressInput").value || "").trim();
       const { rawDataUrl, origLat, origLon, origCoords, ...clean } = state.pendingCapture;
@@ -1463,7 +1473,7 @@
       const sections = [];
       for (const [topicKey, g] of byTopic.entries()) {
         const norm = topicKey === "Déchet verrte" ? "Déchets verts" : topicKey;
-        const opTitle = TOPIC_TO_PAIR_TITLE_FR[norm] || `Opération — ${norm}`;
+        const opTitle = constatToOperationTitle(norm);
         const pairs = [];
         const maxLen = Math.max(g.avant.length, g.apres.length);
         for (let i = 0; i < maxLen; i++) pairs.push({ before: g.avant[i] || null, after: g.apres[i] || null });
