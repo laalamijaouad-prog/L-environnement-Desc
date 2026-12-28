@@ -77,20 +77,19 @@
     .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; }
     .excel-table thead th { background: #14532d; color: #fff; font-weight: 800; text-align: center; }
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
-    .excel-table img { width: 96px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
+    .excel-table img { width: 140px; height: 98px; object-fit: cover; border-radius: 5px; border: 1px solid #0f172a; display: block; margin: 0 auto; }
 
-    .note-panel { direction: rtl; text-align: right; background: #f8fafc; border: 1.5px solid var(--green); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
-    .note-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .note-panel-meta { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-    .note-textarea { min-height: 230px; line-height: 1.9; font-size: 14px; background: #fff !important; border: 1px solid #cbd5e1 !important; border-radius: 10px; padding: 12px; resize: vertical; }
-    .note-badge-sync { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
+    .word-sheet { direction: rtl; text-align: right; background: #ffffff; border: 1.5px solid var(--green); border-radius: 12px; padding: 18px; display: grid; gap: 12px; }
+    .word-sheet-header { border-bottom: 2px solid var(--green); padding-bottom: 10px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #0f172a; }
+    .word-sheet-title { text-align: center; font-size: 20px; font-weight: 900; color: var(--green); margin: 4px 0; }
+    .note-textarea { min-height: 300px; line-height: 1.9; font-size: 14px; background: #fff !important; border: 1px solid #cbd5e1 !important; border-radius: 10px; padding: 12px; resize: vertical; }
 
     .studio-bar { display: none; gap: 5px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
     .studio-bar.open { display: flex; }
 
     @media (max-width: 420px) {
       #drawerPdfReport .icon-btn { padding: 0 8px; font-size: 11px; }
-      #selPdfModel { max-width: 132px !important; font-size: 11px !important; }
+      #selPdfModel { max-width: 155px !important; font-size: 11.5px !important; }
     }
 
     @page { size: A4 portrait; margin: 8mm; }
@@ -114,12 +113,6 @@
     .cover-summary { width: 100%; max-width: 100%; margin: 0 auto; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 14px 16px; font-size: 12px; }
     .cover-summary-title { font-weight: 900; font-size: 12.5px; text-align: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.25); }
     .cover-summary ul { margin: 0 auto; padding-left: 20px; max-width: 100%; line-height: 1.65; }
-
-    .pdf-page--note { direction: rtl; text-align: right; background: #ffffff; color: #0f172a; border: 2px solid var(--green); border-radius: 12px; padding: 14mm 14mm; display: block; min-height: auto; }
-    .pdf-page--note .note-ar-header { float: right; width: 92mm; max-width: 100%; margin: 0 0 8mm 0; direction: rtl; text-align: right; font-size: 10.5px; font-weight: 700; line-height: 1.45; border-bottom: 1.5px solid var(--green); padding-bottom: 5px; }
-    .pdf-page--note .note-ar-title { clear: both; text-align: center; font-size: 20px; font-weight: 900; color: var(--green); margin: 2mm 0 8mm; }
-    .pdf-page--note .note-body-flow { display: flex; flex-direction: column; gap: 5.5mm; }
-    .pdf-page--note p { font-size: 13.5px; line-height: 1.9; margin: 0; text-align: right; word-spacing: normal; letter-spacing: 0; overflow-wrap: break-word; break-inside: avoid; page-break-inside: avoid; }
 
     .pdf-page--pairs { border: 2px solid var(--amber); gap: 6px; height: 274mm; max-height: 274mm; overflow: hidden; }
     .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--amber); padding-bottom: 6px; }
@@ -147,14 +140,13 @@
     .pdf-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .pdf-info-card { margin: 4px; padding: 4px 6px; border-radius: 6px; background: #f0fdf4; border: 1px solid #86efac; border-left: 3px solid var(--green); font-size: 9.5px; line-height: 1.25; }
     .pdf-info-addr { font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pdf-info-action { display: none !important; }
     .pdf-stage { position: absolute; top: 5px; left: 5px; background: #d97706; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
     .pdf-card--empty { border: 2px dashed #16a34a; background: #f0fdf4; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .pdf-empty-frame { flex: 1; min-height: 112px; width: calc(100% - 12px); margin: 6px 6px 0; border-radius: 6px; border: 1.5px dashed #86efac; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--green); font-weight: 800; }
     .pdf-plus-icon { width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; border: 1.5px solid #16a34a; color: #14532d; font-size: 24px; line-height: 1; display: flex; align-items: center; justify-content: center; }
     .pdf-empty-slot-label { margin: 4px 6px 6px; padding: 4px 6px; width: calc(100% - 12px); border-radius: 6px; background: #dcfce7; color: #14532d; font-size: 8.5px; font-weight: 800; text-align: center; }
 
-    .pdf-edit-mode [contenteditable="true"], .studio-editing [contenteditable="true"] { outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text; }
+    .pdf-edit-mode [contenteditable="true"] { outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text; }
     .pdf-card-tools { position: absolute; top: 5px; right: 5px; z-index: 3; display: none; gap: 4px; }
     .pdf-edit-mode .pdf-card-tools { display: flex; }
     .pdf-mini-btn { border: 0; border-radius: 5px; padding: 2px 6px; font-size: 9px; font-weight: 800; color: #fff; background: rgba(15,23,42,.82); cursor: pointer; }
@@ -163,26 +155,28 @@
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
-      .pdf-card-tools, .cover-row-del, .studio-bar, .note-panel-head, .note-textarea, .no-print { display: none !important; }
+      .pdf-card-tools, .cover-row-del, .studio-bar, .no-print { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
-      body:not(.print-excel-landscape) > :not(#drawerPdfReport) { display: none !important; }
-      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; inset: auto !important; display: block !important; width: 100% !important; height: auto !important; background: #ffffff !important; }
-      body:not(.print-excel-landscape) #drawerPdfReport .sheet { position: static !important; width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; display: block !important; }
-      body:not(.print-excel-landscape) #pdfPagesContainer { display: block !important; width: 100% !important; margin: 0 !important; }
-      body:not(.print-excel-landscape) .pdf-page { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-height: 274mm !important; height: auto !important; margin: 0 !important; padding: 6mm !important; overflow: hidden !important; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
-      body:not(.print-excel-landscape) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape) .pdf-page--cover { background-color: #14532d !important; background-image: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 12px !important; }
-      body:not(.print-excel-landscape) .pdf-page--note { padding: 12mm 13mm !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; }
-      body:not(.print-excel-landscape) .pdf-page--note .note-ar-header { float: none !important; align-self: flex-end !important; width: fit-content !important; max-width: 105mm !important; margin: 0 0 6mm 0 !important; font-size: 10px !important; line-height: 1.4 !important; }
-      body:not(.print-excel-landscape) .pdf-page--note .note-ar-title { clear: none !important; margin: 2mm 0 7mm !important; font-size: 19px !important; }
-      body:not(.print-excel-landscape) .pdf-page--note .note-body-flow { gap: 5mm !important; }
-      body:not(.print-excel-landscape) .pdf-page--note p { font-size: 12.8px !important; line-height: 1.82 !important; text-align: right !important; }
+
+      body.print-note-only > :not(#drawerNoteWord) { display: none !important; }
+      body.print-note-only #drawerNoteWord { position: static !important; display: block !important; background: #ffffff !important; }
+      body.print-note-only #drawerNoteWord .sheet { position: static !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
+      body.print-note-only .word-sheet { border: none !important; padding: 4mm !important; }
+
+      body:not(.print-excel-landscape):not(.print-note-only) > :not(#drawerPdfReport) { display: none !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport { position: static !important; inset: auto !important; display: block !important; width: 100% !important; height: auto !important; background: #ffffff !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport .sheet { position: static !important; width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; display: block !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) #pdfPagesContainer { display: block !important; width: 100% !important; margin: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-height: 274mm !important; height: auto !important; margin: 0 !important; padding: 6mm !important; overflow: hidden !important; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { background-color: #14532d !important; background-image: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 12px !important; }
 
       @page landscape { size: A4 landscape; margin: 8mm; }
       body.print-excel-landscape { page: landscape; }
-      body.print-excel-landscape #drawerReport, body.print-excel-landscape #drawerReport * { visibility: visible; }
+      body.print-excel-landscape > :not(#drawerReport) { display: none !important; }
       body.print-excel-landscape #drawerReport { position: static !important; display: block !important; background: #fff !important; }
+      body.print-excel-landscape #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; }
       body.print-excel-landscape .excel-table-wrap { width: 100% !important; overflow: visible !important; border: 2px solid #000 !important; }
       body.print-excel-landscape .excel-table { width: 100% !important; table-layout: fixed !important; font-size: 10px; }
     }
@@ -352,8 +346,8 @@
       <div id="exportGroups"></div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
         <button class="btn-blue" id="btnOpenShareTargets" type="button">Partager</button>
-        <button class="btn-dark" id="btnOpenPdfFromExport" type="button">Slides / PDF</button>
-        <button class="btn-green" id="btnOpenReportFromExport" type="button">Excel / Résumé</button>
+        <button class="btn-dark" id="btnOpenPdfFromExport" type="button">Rapports PDF</button>
+        <button class="btn-green" id="btnOpenReportFromExport" type="button">Excel</button>
       </div>
     </div>
   </div>
@@ -371,23 +365,22 @@
 
   <div class="drawer" id="drawerReport">
     <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Ma Feuille de Photos</strong><button class="icon-btn" id="closeDrawerReport" type="button">✕</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Excel — Tableau &amp; Résumé</strong><button class="icon-btn" id="closeDrawerReport" type="button">✕</button></div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="icon-btn" id="btnToggleExcelEdit" type="button">✎ Éditer Tableau</button>
         <button class="icon-btn" id="btnAddExcelRow" type="button">+ Ligne</button>
+        <button class="icon-btn" id="btnOpenWordFromExcel" type="button">مذكرة (Word)</button>
       </div>
       <div id="reportSummaryView"></div>
       <div id="reportPhotosView" style="display:none;overflow:auto;"></div>
-      <div id="reportNoteView" style="display:none;"></div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
         <button class="btn-dark" id="btnSwitchReportTab" type="button">Photos</button>
-        <button class="btn-green" id="btnReportTabNote" type="button">مذكرة إخبارية</button>
-        <button class="btn-blue" id="btnOpenEditReport" type="button">Éditer</button>
+        <button class="btn-blue" id="btnOpenEditReport" type="button">Éditer Colonnes</button>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
-        <button class="btn-blue" id="btnShareReportExcel" type="button">Partager Excel</button>
-        <button class="btn-green" id="btnPrintReportLandscape" type="button">Imprimer (A4 Paysage)</button>
-        <button class="btn-dark" id="btnOpenPdfFromReport" type="button">Rapport PDF</button>
+        <button class="btn-blue" id="btnShareReportExcel" type="button">Télécharger XLSX</button>
+        <button class="btn-green" id="btnPrintReportLandscape" type="button">PDF (A4 Paysage)</button>
+        <button class="btn-dark" id="btnOpenPdfFromReport" type="button">Rapports PDF</button>
       </div>
     </div>
   </div>
@@ -407,24 +400,20 @@
   <div class="drawer" id="drawerPdfReport">
     <div class="sheet" style="max-height:94dvh;">
       <div class="no-print" style="display:grid;gap:6px;max-width:100%;overflow:hidden;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;">
           <strong id="pdfReportTitle" style="flex:0 0 auto;">report-DESC</strong>
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%;">
-            <select id="selPdfModel" style="width:auto;max-width:138px;min-width:0;padding:6px 8px;border-radius:999px;font-weight:800;font-size:11.5px;">
+          <div style="display:flex;gap:6px;align-items:center;min-width:0;">
+            <select id="selPdfModel" style="width:auto;max-width:170px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
               <option value="constats">1. Constats (8/p)</option>
               <option value="pairs">2. Avant ➔ Après</option>
             </select>
-            <label class="icon-btn" style="cursor:pointer;padding:0 8px;flex:0 1 auto;min-width:0;">
-              <input type="checkbox" id="chkIncludeNotePdf" checked style="width:auto;margin:0;flex:0 0 auto;" />
-              <span style="white-space:nowrap;">مذكرة مع PDF</span>
-            </label>
             <button class="icon-btn" id="closeDrawerPdf" type="button" style="flex:0 0 auto;">✕</button>
           </div>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%;">
-          <button class="icon-btn" id="btnPdfTabNote" type="button">مذكرة</button>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-width:0;">
+          <button class="icon-btn" id="btnOpenWordNoteDrawer" type="button">مذكرة (Word)</button>
           <button class="btn-dark" id="btnTogglePdfEdit" type="button" style="padding:7px 10px;font-size:12px;">✎ Éditer</button>
-          <button class="btn-green" id="btnPrintPdf" type="button" style="padding:7px 11px;font-size:12px;margin-inline-start:auto;white-space:nowrap;">PDF / Imprimer</button>
+          <button class="btn-green" id="btnPrintPdf" type="button" style="padding:7px 12px;font-size:12px;margin-inline-start:auto;white-space:nowrap;">PDF / Imprimer</button>
         </div>
       </div>
 
@@ -471,8 +460,30 @@
         <button class="icon-btn" id="btnResetCover" type="button">↺ Reset</button>
       </div>
 
-      <div id="pdfNotePanelWrap" style="display:none;"></div>
       <div id="pdfPagesContainer"></div>
+    </div>
+  </div>
+
+  <div class="drawer" id="drawerNoteWord">
+    <div class="sheet" style="max-height:94dvh;">
+      <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+        <strong>مذكرة إخبارية (Word)</strong>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button class="icon-btn" id="btnSyncWordNote" type="button">↻ تحليل وتجديد</button>
+          <button class="icon-btn" id="btnCopyWordNote" type="button">نسخ</button>
+          <button class="btn-green" id="btnPrintWordNote" type="button" style="padding:7px 12px;font-size:12px;">PDF المذكرة</button>
+          <button class="icon-btn" id="closeDrawerNoteWord" type="button">✕</button>
+        </div>
+      </div>
+      <div class="word-sheet" id="wordNoteSheet">
+        <div class="word-sheet-header">
+          المملكة المغربية — وزارة الداخلية — ولاية جهة الدار البيضاء - سطات<br/>
+          عمالة مقاطعات عين السبع الحي المحمدي — الكتابة العامة — قسم البيئة والمصالح المفوضة
+        </div>
+        <div class="word-sheet-title">مذكرة إخبارية</div>
+        <div id="wordNoteMeta" style="font-size:12px;color:#475569;font-weight:700;"></div>
+        <textarea id="wordNoteEditor" class="note-textarea"></textarea>
+      </div>
     </div>
   </div>
 
@@ -556,7 +567,7 @@
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null;
     let activePairStage = "", activePairTopic = "";
-    let pdfModel = "constats", pdfShowNoteTab = false;
+    let pdfModel = "constats";
     let activeStudioEl = null, dragStudioMode = false, excelEditMode = false;
 
     const $ = (id) => document.getElementById(id);
@@ -588,7 +599,7 @@
 
     function getPdfOverrides() {
       return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || {
-        cover: {}, footer: "", note: { text: "", manual: false, includeInPrint: true, lastSignature: "" }
+        cover: {}, footer: "", note: { text: "", manual: false, lastSignature: "" }
       };
     }
     function savePdfOverrides(ov) { localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(ov)); }
@@ -856,71 +867,39 @@
             : `من ${fmtDate(stamps[0], false)} إلى ${fmtDate(stamps[stamps.length - 1], true)}`)
         : "الفترة المحددة";
       const topicMap = new Map();
-      (items || []).forEach((r) => { const ar = translateTopicToAr(r.topic); if (ar) topicMap.set(ar, (topicMap.get(ar) || 0) + 1); });
+      let avantCount = 0, apresCount = 0;
+      (items || []).forEach((r) => {
+        const ar = translateTopicToAr(r.topic);
+        if (ar) topicMap.set(ar, (topicMap.get(ar) || 0) + 1);
+        if (r.stage === "Avant") avantCount++;
+        if (r.stage === "Après") apresCount++;
+      });
       const topicsSummary = topicMap.size ? `، همّت أساساً: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")}` : "";
+      const stageSummary = (avantCount || apresCount) ? ` (معاينة قبل التدخل: ${avantCount}، وبعد المعالجة: ${apresCount})` : "";
       const company = (badge || "DESC").trim();
       return [
         `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض، قامت مصالح قسم البيئة والمصالح المفوضة خلال الفترة الممتدة ${period}، بزيارات ميدانية مكثفة لتفقد حالة النظافة العامة.`,
-        `وخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات${topicsSummary}، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${company})، والتي تفاعلت فوراً مع إشعار القسم وقامت بالتدخل لتصحيح الوضع، مع موافاتنا بالصور التوثيقية المرفقة التي تؤكد معالجة هذه النقائص.`,
+        `وخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات${topicsSummary}${stageSummary}، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${company})، والتي تفاعلت فوراً مع إشعار القسم وقامت بالتدخل لتصحيح الوضع، مع موافاتنا بالصور التوثيقية المرفقة التي تؤكد معالجة هذه النقائص.`,
         "هذا، ويواصل القسم تكثيف دوريات المراقبة واليقظة الميدانية لضمان الالتزام التام لشركة التدبير المفوض بدفتر التحملات."
       ].join("\n\n");
     }
 
     function resolveNoteState(items) {
       const ov = getPdfOverrides();
-      ov.note = ov.note || { text: "", manual: false, includeInPrint: true, lastSignature: "" };
+      ov.note = ov.note || { text: "", manual: false, lastSignature: "" };
       const sig = getReportSignature(items);
       const autoText = buildSmartAdminNote(items, { badge: state.badge });
-      const isOutOfSync = !!(ov.note.manual && ov.note.lastSignature && ov.note.lastSignature !== sig);
       const text = (ov.note.manual && ov.note.text) ? ov.note.text : autoText;
-      return { text, autoText, manual: !!ov.note.manual, includeInPrint: ov.note.includeInPrint !== false, isOutOfSync, sig };
+      return { text, autoText, manual: !!ov.note.manual, sig };
     }
 
-    function renderNotePanelHtml(items, contextLabel) {
-      const ns = resolveNoteState(items);
-      return `
-        <div class="note-panel" data-note-context="${contextLabel}">
-          <div class="note-panel-head">
-            <div>
-              <strong>مذكرة إخبارية</strong>
-              <div class="note-panel-meta">التقرير: ${contextLabel} · ${items.length} صورة</div>
-            </div>
-            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-              ${ns.isOutOfSync ? `<span class="note-badge-sync">تقرير محدّث — اضغط ↻</span>` : ""}
-              <button type="button" class="icon-btn" data-note-sync="1">↻ مزامنة</button>
-              <button type="button" class="icon-btn" data-note-copy="1">نسخ</button>
-            </div>
-          </div>
-          <div style="font-size:11.5px;color:#334155;line-height:1.5;">المملكة المغربية — وزارة الداخلية — ولاية جهة الدار البيضاء - سطات — عمالة مقاطعات عين السبع الحي المحمدي — الكتابة العامة — قسم البيئة والمصالح المفوضة</div>
-          <textarea class="note-textarea" data-note-editor="1">${ns.text}</textarea>
-        </div>
-      `;
-    }
-
-    function attachNotePanelEvents(container, items) {
-      container.querySelectorAll("[data-note-editor]").forEach((ta) => {
-        ta.addEventListener("input", () => {
-          const cur = getPdfOverrides(); cur.note = cur.note || {};
-          cur.note.text = ta.value; cur.note.manual = true; cur.note.lastSignature = getReportSignature(items);
-          savePdfOverrides(cur);
-        });
-      });
-      container.querySelectorAll("[data-note-sync]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const cur = getPdfOverrides();
-          cur.note = { text: "", manual: false, includeInPrint: cur.note?.includeInPrint !== false, lastSignature: getReportSignature(items) };
-          savePdfOverrides(cur); toast("تمت مزامنة المذكرة مع التقرير");
-          if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
-          if ($("drawerReport").classList.contains("open")) await renderReportDrawer();
-        });
-      });
-      container.querySelectorAll("[data-note-copy]").forEach((btn) => {
-        btn.addEventListener("click", async () => {
-          const ns = resolveNoteState(items);
-          try { await navigator.clipboard.writeText(`مذكرة إخبارية\n\n${ns.text}`); toast("تم نسخ المذكرة"); }
-          catch { toast("تعذر النسخ التلقائي"); }
-        });
-      });
+    async function openWordNoteDrawer() {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob);
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const ns = resolveNoteState(chosen);
+      $("wordNoteMeta").textContent = `الفترة: ${formatReportDateRange(chosen)} · عدد الصور: ${chosen.length}`;
+      $("wordNoteEditor").value = ns.text;
+      $("drawerNoteWord").classList.add("open");
     }
 
     async function stampPhoto(imgEl, capturedAt, _mapUrl, _actionText, addressText, coordsText) {
@@ -1219,12 +1198,9 @@
         }).join("")}</tr>`;
       }));
       $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table" id="excelPreviewTable"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
-      $("reportNoteView").innerHTML = renderNotePanelHtml(chosen, "Excel / Résumé");
-      attachNotePanelEvents($("reportNoteView"), chosen);
 
       $("reportSummaryView").style.display = state.reportTab === "summary" ? "block" : "none";
       $("reportPhotosView").style.display = state.reportTab === "photos" ? "block" : "none";
-      $("reportNoteView").style.display = state.reportTab === "note" ? "block" : "none";
       $("btnSwitchReportTab").textContent = state.reportTab === "summary" ? "Photos" : "Résumé";
     }
 
@@ -1283,7 +1259,7 @@
     }
 
     function enableStudioInteractions(root) {
-      root.querySelectorAll("[data-studio-block], .cover-header-ar, .cover-hero, .cover-summary, .note-panel, table").forEach((box) => {
+      root.querySelectorAll("[data-studio-block], .cover-header-ar, .cover-hero, .cover-summary, table").forEach((box) => {
         box.addEventListener("click", (e) => { activeStudioEl = box; e.stopPropagation(); });
         let startX = 0, startY = 0, baseX = 0, baseY = 0, dragging = false;
         box.addEventListener("pointerdown", (e) => {
@@ -1299,13 +1275,6 @@
         });
         box.addEventListener("pointerup", () => { dragging = false; });
       });
-    }
-
-    function syncPdfToolbarState() {
-      const ns = resolveNoteState([]);
-      if ($("selPdfModel")) $("selPdfModel").value = pdfModel;
-      if ($("chkIncludeNotePdf")) $("chkIncludeNotePdf").checked = ns.includeInPrint;
-      $("btnPdfTabNote")?.classList.toggle("pill-dark", pdfShowNoteTab);
     }
 
     function buildPairSections(items) {
@@ -1339,17 +1308,7 @@
       const periodRange = formatReportDateRange(chosen);
       const showSummary = ov.cover.showSummary !== false;
       const coverRows = Array.isArray(ov.cover.rows) && ov.cover.rows.length ? ov.cover.rows : getDefaultCoverRows(chosen, periodRange, cfg);
-      const noteState = resolveNoteState(chosen);
-
-      syncPdfToolbarState();
-      const noteWrap = $("pdfNotePanelWrap");
-      if (pdfShowNoteTab) {
-        noteWrap.style.display = "block";
-        noteWrap.innerHTML = renderNotePanelHtml(chosen, pdfModel === "pairs" ? "PDF Avant ➔ Après" : "PDF Constats");
-        attachNotePanelEvents(noteWrap, chosen);
-      } else {
-        noteWrap.style.display = "none"; noteWrap.innerHTML = "";
-      }
+      if ($("selPdfModel")) $("selPdfModel").value = pdfModel;
 
       const container = $("pdfPagesContainer");
       container.classList.toggle("pdf-edit-mode", pdfEditMode);
@@ -1381,18 +1340,6 @@
         ` : ""}
       `;
       container.appendChild(cover);
-
-      if (noteState.includeInPrint) {
-        const notePage = document.createElement("section");
-        notePage.className = "pdf-page pdf-page--note";
-        const paras = noteState.text.split(/\n\n+/).filter(Boolean).map((p) => `<p ${ce}>${p}</p>`).join("");
-        notePage.innerHTML = `
-          <div class="note-ar-header">المملكة المغربية<br/>وزارة الداخلية<br/>ولاية جهة الدار البيضاء - سطات<br/>عمالة مقاطعات عين السبع الحي المحمدي<br/>الكتابة العامة<br/>قسم البيئة والمصالح المفوضة</div>
-          <div class="note-ar-title" ${ce}>مذكرة إخبارية</div>
-          <div class="note-body-flow">${paras}</div>
-        `;
-        container.appendChild(notePage);
-      }
 
       if (pdfModel === "pairs") {
         const sections = buildPairSections(chosen);
@@ -1514,14 +1461,6 @@
           };
           tds[0]?.addEventListener("blur", saveRow); tds[1]?.querySelector("span")?.addEventListener("blur", saveRow);
         });
-        container.querySelectorAll(".pdf-page--note p[contenteditable]").forEach((pEl) => {
-          pEl.addEventListener("blur", () => {
-            const allP = [...container.querySelectorAll(".pdf-page--note p")].map((x) => x.textContent.trim()).filter(Boolean).join("\n\n");
-            const cur = getPdfOverrides();
-            cur.note = { text: allP, manual: true, includeInPrint: cur.note?.includeInPrint !== false, lastSignature: getReportSignature(chosen) };
-            savePdfOverrides(cur);
-          });
-        });
         container.querySelectorAll("[data-rec-id][data-field]").forEach((el) => {
           el.addEventListener("blur", async () => {
             const id = Number(el.dataset.recId); if (!id) return;
@@ -1538,10 +1477,10 @@
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       if (!chosen.length) return toast("ما كاينة حتى صورة للتصدير");
       if (typeof ExcelJS === "undefined") return toast("مكتبة Excel غير متوفرة");
-      toast("جاري تجهيز ملف Excel مع الصور والمذكرة...");
+      toast("جاري تجهيز ملف Excel مع الصور...");
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement", { views: [{ state: "frozen", ySplit: 1 }] });
       ws.columns = [
-        { header: "Photo", key: "photo", width: 22 }, { header: "Date", key: "date", width: 13 }, { header: "Heure", key: "time", width: 11 },
+        { header: "Photo", key: "photo", width: 24 }, { header: "Date", key: "date", width: 13 }, { header: "Heure", key: "time", width: 11 },
         { header: "Emplacement", key: "address", width: 32 }, { header: "Coordonnées", key: "coords", width: 26 },
         { header: "Catégorie", key: "topic", width: 18 }, { header: "Instruction / Action", key: "action", width: 34 }, { header: "Ajouts / Tags", key: "extras", width: 28 }
       ];
@@ -1550,24 +1489,15 @@
       for (let i = 0; i < chosen.length; i++) {
         const r = chosen[i], rowIndex = i + 2;
         const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: r.coords || "", topic: r.topic || "", action: r.actionFr || "", extras: r.extras || "" });
-        row.height = 95;
+        row.height = 105;
         row.eachCell((cell) => { cell.font = { size: 10, color: { argb: "FF0F172A" } }; if (i % 2 === 1) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7F5" } }; cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
         const buffer = await r.photoBlob.arrayBuffer();
         const imageId = wb.addImage({ buffer, extension: "jpeg" });
-        ws.addImage(imageId, { tl: { col: 0.08, row: rowIndex - 1 + 0.08 }, ext: { width: 140, height: 112 } });
+        ws.addImage(imageId, { tl: { col: 0.08, row: rowIndex - 1 + 0.08 }, ext: { width: 156, height: 124 } });
       }
-      const noteWs = wb.addWorksheet("Note_Info", { views: [{ rightToLeft: true }] });
-      const ns = resolveNoteState(chosen);
-      noteWs.getColumn(1).width = 95;
-      ["المملكة المغربية - وزارة الداخلية - ولاية جهة الدار البيضاء - سطات - عمالة مقاطعات عين السبع الحي المحمدي - الكتابة العامة - قسم البيئة والمصالح المفوضة", "مذكرة إخبارية", ...ns.text.split(/\n\n+/)].forEach((line, idx) => {
-        const cell = noteWs.getCell(`A${idx + 1}`); cell.value = line;
-        cell.alignment = { wrapText: true, horizontal: idx === 1 ? "center" : "right", vertical: "middle" };
-        cell.font = { bold: idx <= 1, size: idx === 1 ? 14 : 11 };
-        noteWs.getRow(idx + 1).height = idx === 0 ? 34 : (idx === 1 ? 28 : 68);
-      });
       const outBuffer = await wb.xlsx.writeBuffer();
       downloadBlob(new Blob([outBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_Environnement_${formatYmd(Date.now())}.xlsx`);
-      toast("تم تحميل ملف Excel بالصور والمذكرة!");
+      toast("تم تحميل ملف Excel بالصور!");
     }
 
     // Events
@@ -1601,7 +1531,7 @@
 
     $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
     $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
-    $("btnReportTabNote").addEventListener("click", async () => { state.reportTab = state.reportTab === "note" ? "summary" : "note"; await renderReportDrawer(); });
+    $("btnOpenWordFromExcel").addEventListener("click", openWordNoteDrawer);
     $("btnToggleExcelEdit").addEventListener("click", async () => { excelEditMode = !excelEditMode; state.reportTab = "photos"; await renderReportDrawer(); toast(excelEditMode ? "تعديل الجدول مفعّل" : "تم إيقاف تعديل الجدول"); });
     $("btnAddExcelRow").addEventListener("click", () => {
       const tb = document.querySelector("#excelPreviewTable tbody"); if (!tb) return;
@@ -1613,6 +1543,7 @@
     $("btnShareReportExcel").addEventListener("click", exportExcelWithImages);
     $("btnPrintReportLandscape").addEventListener("click", async () => {
       state.reportTab = "photos"; await renderReportDrawer();
+      document.body.classList.remove("print-note-only");
       document.body.classList.add("print-excel-landscape");
       requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500); }));
     });
@@ -1631,12 +1562,40 @@
       saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer();
     });
 
-    $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; pdfShowNoteTab = false; await renderPdfReport(); });
-    $("chkIncludeNotePdf").addEventListener("change", async (e) => {
-      const cur = getPdfOverrides(); cur.note = cur.note || {}; cur.note.includeInPrint = !!e.target.checked;
-      savePdfOverrides(cur); await renderPdfReport();
+    $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; await renderPdfReport(); });
+    $("btnOpenWordNoteDrawer").addEventListener("click", openWordNoteDrawer);
+    $("closeDrawerNoteWord").addEventListener("click", () => $("drawerNoteWord").classList.remove("open"));
+
+    $("wordNoteEditor").addEventListener("input", async () => {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob);
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const cur = getPdfOverrides();
+      cur.note = { text: $("wordNoteEditor").value, manual: true, lastSignature: getReportSignature(chosen) };
+      savePdfOverrides(cur);
     });
-    $("btnPdfTabNote").addEventListener("click", async () => { pdfShowNoteTab = !pdfShowNoteTab; await renderPdfReport(); });
+
+    $("btnSyncWordNote").addEventListener("click", async () => {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob);
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const autoText = buildSmartAdminNote(chosen, { badge: state.badge });
+      const cur = getPdfOverrides();
+      cur.note = { text: autoText, manual: false, lastSignature: getReportSignature(chosen) };
+      savePdfOverrides(cur);
+      $("wordNoteMeta").textContent = `الفترة: ${formatReportDateRange(chosen)} · عدد الصور: ${chosen.length}`;
+      $("wordNoteEditor").value = autoText;
+      toast("تم تجديد تحليل المذكرة حسب التقريرين");
+    });
+
+    $("btnCopyWordNote").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText(`مذكرة إخبارية\n\n${$("wordNoteEditor").value}`); toast("تم نسخ المذكرة"); }
+      catch { toast("تعذر النسخ التلقائي"); }
+    });
+
+    $("btnPrintWordNote").addEventListener("click", () => {
+      document.body.classList.remove("print-excel-landscape");
+      document.body.classList.add("print-note-only");
+      requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); }));
+    });
 
     $("btnToggleCoverSynth").addEventListener("click", async () => {
       const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.showSummary = cur.cover.showSummary === false ? true : false;
@@ -1693,8 +1652,8 @@
       pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
       $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
     });
-    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; pdfShowNoteTab = false; dragStudioMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
-    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); window.print(); });
+    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; dragStudioMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
+    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); document.body.classList.remove("print-note-only"); window.print(); });
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة أخيرة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
