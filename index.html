@@ -78,11 +78,24 @@
     .excel-table thead th { background: #14532d; color: #fff; font-weight: 800; text-align: center; }
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
     .excel-table img { width: 140px; height: 98px; object-fit: cover; border-radius: 5px; border: 1px solid #0f172a; display: block; margin: 0 auto; }
+    .excel-table th:first-child, .excel-table td:first-child { width: 165px; }
+    .excel-table th:nth-child(2), .excel-table td:nth-child(2) { width: 98px; white-space: nowrap; }
+    .excel-table th:nth-child(3), .excel-table td:nth-child(3) { width: 84px; white-space: nowrap; }
+    .excel-table th:nth-child(5), .excel-table td:nth-child(5) { width: 185px; }
 
-    .word-sheet { direction: rtl; text-align: right; background: #ffffff; border: 1.5px solid var(--green); border-radius: 12px; padding: 18px; display: grid; gap: 12px; }
+    .excel-print-cover { display: none; }
+    .excel-cover-top { font-size: 11.5px; font-weight: 700; line-height: 1.5; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; padding: 10px 14px; max-width: 145mm; }
+    .excel-cover-hero { text-align: center; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.35); border-radius: 12px; padding: 18px; }
+    .excel-cover-badge { display: inline-block; background: #dcfce7; color: #14532d; font-weight: 900; font-size: 12px; padding: 4px 14px; border-radius: 999px; margin-bottom: 8px; }
+    .excel-cover-title { font-size: 24px; font-weight: 900; line-height: 1.25; }
+    .excel-cover-meta { width: 100%; border-collapse: collapse; background: #ffffff; color: #0f172a; border-radius: 10px; overflow: hidden; font-size: 12px; }
+    .excel-cover-meta td { padding: 9px 12px; border: 1px solid #bbf7d0; }
+    .excel-cover-meta td:first-child { width: 34%; background: #f0fdf4; color: #14532d; font-weight: 800; }
+
+    .word-sheet { direction: rtl; text-align: right; background: #ffffff; border: 1.5px solid var(--green); border-radius: 12px; padding: 20px; width: 100%; max-width: 210mm; min-height: 260mm; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; }
     .word-sheet-header { border-bottom: 2px solid var(--green); padding-bottom: 10px; font-size: 12px; font-weight: 700; line-height: 1.6; color: #0f172a; }
     .word-sheet-title { text-align: center; font-size: 20px; font-weight: 900; color: var(--green); margin: 4px 0; }
-    .note-textarea { min-height: 300px; line-height: 1.9; font-size: 14px; background: #fff !important; border: 1px solid #cbd5e1 !important; border-radius: 10px; padding: 12px; resize: vertical; }
+    .note-textarea { flex: 1; min-height: 420px; line-height: 2; font-size: 14.5px; background: #fff !important; border: 1px solid #cbd5e1 !important; border-radius: 10px; padding: 12px; resize: vertical; }
 
     .studio-bar { display: none; gap: 5px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
     .studio-bar.open { display: flex; }
@@ -93,6 +106,9 @@
     }
 
     @page { size: A4 portrait; margin: 8mm; }
+    @page landscape { size: A4 landscape; margin: 8mm; }
+    @page noteA4 { size: A4 portrait; margin: 12mm; }
+
     .pdf-page { width: 100%; max-width: 100%; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 
@@ -143,7 +159,7 @@
     .pdf-stage { position: absolute; top: 5px; left: 5px; background: #d97706; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
     .pdf-card--empty { border: 2px dashed #16a34a; background: #f0fdf4; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .pdf-empty-frame { flex: 1; min-height: 112px; width: calc(100% - 12px); margin: 6px 6px 0; border-radius: 6px; border: 1.5px dashed #86efac; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--green); font-weight: 800; }
-    .pdf-plus-icon { width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; border: 1.5px solid #16a34a; color: #14532d; font-size: 24px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+    .pdf-plus-icon { width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; border: 1.5px solid #16a34a; color: #14532d; font-size: 24px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
     .pdf-empty-slot-label { margin: 4px 6px 6px; padding: 4px 6px; width: calc(100% - 12px); border-radius: 6px; background: #dcfce7; color: #14532d; font-size: 8.5px; font-weight: 800; text-align: center; }
 
     .pdf-edit-mode [contenteditable="true"] { outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text; }
@@ -159,10 +175,33 @@
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
 
+      body.print-note-only { page: noteA4; }
       body.print-note-only > :not(#drawerNoteWord) { display: none !important; }
       body.print-note-only #drawerNoteWord { position: static !important; display: block !important; background: #ffffff !important; }
       body.print-note-only #drawerNoteWord .sheet { position: static !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
-      body.print-note-only .word-sheet { border: none !important; padding: 4mm !important; }
+      body.print-note-only .word-sheet { width: 100% !important; max-width: 100% !important; min-height: 265mm !important; border: none !important; padding: 4mm !important; }
+
+      body.print-excel-landscape { page: landscape; }
+      body.print-excel-landscape > :not(#drawerReport) { display: none !important; }
+      body.print-excel-landscape #drawerReport { position: static !important; display: block !important; background: #fff !important; }
+      body.print-excel-landscape #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
+      body.print-excel-landscape .no-print,
+      body.print-excel-landscape #drawerReport button,
+      body.print-excel-landscape #drawerReport .sheet > div:not(#reportPhotosView):not(#excelPrintCover) { display: none !important; }
+      body.print-excel-landscape #excelPrintCover {
+        display: block !important;
+        background: #14532d !important;
+        color: #ffffff !important;
+        border: 3px solid #86efac !important;
+        border-radius: 12px;
+        padding: 16px 20px;
+        margin-bottom: 12px;
+        page-break-after: always !important;
+        break-after: page !important;
+      }
+      body.print-excel-landscape #reportPhotosView { display: block !important; overflow: visible !important; width: 100% !important; }
+      body.print-excel-landscape .excel-table-wrap { width: 100% !important; overflow: visible !important; border: 2px solid #000 !important; }
+      body.print-excel-landscape .excel-table { width: 100% !important; table-layout: fixed !important; font-size: 10px; }
 
       body:not(.print-excel-landscape):not(.print-note-only) > :not(#drawerPdfReport) { display: none !important; }
       body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport { position: static !important; inset: auto !important; display: block !important; width: 100% !important; height: auto !important; background: #ffffff !important; }
@@ -171,14 +210,6 @@
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-height: 274mm !important; height: auto !important; margin: 0 !important; padding: 6mm !important; overflow: hidden !important; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { background-color: #14532d !important; background-image: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 12px !important; }
-
-      @page landscape { size: A4 landscape; margin: 8mm; }
-      body.print-excel-landscape { page: landscape; }
-      body.print-excel-landscape > :not(#drawerReport) { display: none !important; }
-      body.print-excel-landscape #drawerReport { position: static !important; display: block !important; background: #fff !important; }
-      body.print-excel-landscape #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; }
-      body.print-excel-landscape .excel-table-wrap { width: 100% !important; overflow: visible !important; border: 2px solid #000 !important; }
-      body.print-excel-landscape .excel-table { width: 100% !important; table-layout: fixed !important; font-size: 10px; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -226,7 +257,7 @@
 
     <div class="strip-wrap">
       <button class="strip-btn" id="btnDownloadLast" type="button">DESC → Télécharger dernière photo</button>
-      <button class="strip-btn strip-btn--wa" id="btnWhatsAppDirect" type="button">WA + Map</button>
+      <button class="strip-btn strip-btn--wa" id="btnRefreshGpsExact" type="button">GPS ↻</button>
     </div>
 
     <section class="shutter-row">
@@ -344,10 +375,11 @@
         </div>
       </div>
       <div id="exportGroups"></div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
         <button class="btn-blue" id="btnOpenShareTargets" type="button">Partager</button>
         <button class="btn-dark" id="btnOpenPdfFromExport" type="button">Rapports PDF</button>
         <button class="btn-green" id="btnOpenReportFromExport" type="button">Excel</button>
+        <button class="btn-green" id="btnOpenNoteA4FromExport" type="button" style="background:#0f766e;">مذكرة A4</button>
       </div>
     </div>
   </div>
@@ -365,19 +397,20 @@
 
   <div class="drawer" id="drawerReport">
     <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Excel — Tableau &amp; Résumé</strong><button class="icon-btn" id="closeDrawerReport" type="button">✕</button></div>
-      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+      <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;"><strong>Excel — Tableau &amp; Résumé</strong><button class="icon-btn" id="closeDrawerReport" type="button">✕</button></div>
+      <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="icon-btn" id="btnToggleExcelEdit" type="button">✎ Éditer Tableau</button>
         <button class="icon-btn" id="btnAddExcelRow" type="button">+ Ligne</button>
         <button class="icon-btn" id="btnOpenWordFromExcel" type="button">مذكرة (Word)</button>
       </div>
+      <div id="excelPrintCover" class="excel-print-cover"></div>
       <div id="reportSummaryView"></div>
       <div id="reportPhotosView" style="display:none;overflow:auto;"></div>
-      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
+      <div class="no-print" style="display:grid;grid-template-columns:repeat(2,1fr);gap:8px;">
         <button class="btn-dark" id="btnSwitchReportTab" type="button">Photos</button>
         <button class="btn-blue" id="btnOpenEditReport" type="button">Éditer Colonnes</button>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+      <div class="no-print" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
         <button class="btn-blue" id="btnShareReportExcel" type="button">Télécharger XLSX</button>
         <button class="btn-green" id="btnPrintReportLandscape" type="button">PDF (A4 Paysage)</button>
         <button class="btn-dark" id="btnOpenPdfFromReport" type="button">Rapports PDF</button>
@@ -467,7 +500,7 @@
   <div class="drawer" id="drawerNoteWord">
     <div class="sheet" style="max-height:94dvh;">
       <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-        <strong>مذكرة إخبارية (Word)</strong>
+        <strong>مذكرة إخبارية (Word / A4)</strong>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button class="icon-btn" id="btnSyncWordNote" type="button">↻ تحليل وتجديد</button>
           <button class="icon-btn" id="btnCopyWordNote" type="button">نسخ</button>
@@ -495,8 +528,8 @@
     const DEFAULT_COLUMNS = [
       { key: "photo", label: "Photo", enabled: true }, { key: "date", label: "Date", enabled: true },
       { key: "time", label: "Heure", enabled: true }, { key: "address", label: "Emplacement", enabled: true },
-      { key: "lat", label: "Latitude (Y)", enabled: true }, { key: "lon", label: "Longitude (X)", enabled: true },
-      { key: "actionFr", label: "Action / Instruction", enabled: true }, { key: "extras", label: "Ajouts / Tags", enabled: true },
+      { key: "coords", label: "Coordonnée (X, Y)", enabled: true }, { key: "topic", label: "Catégorie", enabled: true },
+      { key: "actionFr", label: "Action", enabled: true }, { key: "extras", label: "Tags", enabled: true },
     ];
 
     const TOPIC_TO_ACTION = {
@@ -641,6 +674,13 @@
       if (!m) return { lat: null, lon: null };
       return { lat: Number(m[1]) * (m[2].toUpperCase() === "S" ? -1 : 1), lon: Number(m[3]) * (m[4].toUpperCase() === "W" ? -1 : 1) };
     }
+    function formatCoordsExact(r) {
+      if (r.coords && String(r.coords).trim()) return String(r.coords).trim();
+      if (typeof r.lat === "number" && typeof r.lon === "number") return formatCoordsLabel(r.lat, r.lon);
+      const parsed = toSignedCoords(r.coords, r.lat, r.lon);
+      if (parsed.lat != null && parsed.lon != null) return formatCoordsLabel(parsed.lat, parsed.lon);
+      return "—";
+    }
     function distanceMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000, toRad = (d) => (d * Math.PI) / 180;
       const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
@@ -767,6 +807,60 @@
       );
     }
 
+    async function refreshExactGpsNow(showToast = true) {
+      const btn = $("btnRefreshGpsExact");
+      if (!("geolocation" in navigator)) {
+        if (showToast) toast("GPS غير متوفر في المتصفح");
+        return null;
+      }
+      if (btn) { btn.disabled = true; btn.textContent = "GPS..."; }
+      try {
+        const pos = await new Promise((resolve, reject) => {
+          navigator.geolocation.getCurrentPosition(resolve, reject, {
+            enableHighAccuracy: true, timeout: 12000, maximumAge: 0
+          });
+        });
+        const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+        const coords = formatCoordsLabel(lat, lon);
+        const exactAddr = (await reverseGeocodeExact(lat, lon)) || state.address;
+
+        liveGeoCache = { lat, lon, accuracy, address: exactAddr, coords };
+        state.coords = coords;
+        state.address = exactAddr;
+        state.lastGeoAccuracy = accuracy;
+        lastMapFetchKey = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+
+        $("stampCoords").textContent = `Coordonnée: ${coords}`;
+        $("stampAddr").textContent = exactAddr;
+        if ($("drawerReviewPhoto")?.classList.contains("open") && $("reviewAddressInput")) {
+          $("reviewAddressInput").value = exactAddr;
+          if (state.pendingCapture) {
+            state.pendingCapture.lat = lat;
+            state.pendingCapture.lon = lon;
+            state.pendingCapture.coords = coords;
+            state.pendingCapture.origLat = lat;
+            state.pendingCapture.origLon = lon;
+            state.pendingCapture.origCoords = coords;
+            state.pendingCapture.address = exactAddr;
+          }
+          const suggestions = await fetchNearby5m(lat, lon);
+          renderNearbyChips(suggestions);
+        }
+
+        persistPrefs();
+        if (showToast) {
+          const accTxt = typeof accuracy === "number" ? ` (±${Math.round(accuracy)}m)` : "";
+          toast(`تم تحديث GPS${accTxt}`);
+        }
+        return { lat, lon, accuracy, coords, address: exactAddr };
+      } catch {
+        if (showToast) toast("تعذر تحديث GPS — تأكد من تفعيل الموقع");
+        return null;
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "GPS ↻"; }
+      }
+    }
+
     async function extractExifGps(file) {
       try {
         const buf = await file.slice(0, 131072).arrayBuffer(), view = new DataView(buf);
@@ -887,10 +981,9 @@
     function resolveNoteState(items) {
       const ov = getPdfOverrides();
       ov.note = ov.note || { text: "", manual: false, lastSignature: "" };
-      const sig = getReportSignature(items);
       const autoText = buildSmartAdminNote(items, { badge: state.badge });
       const text = (ov.note.manual && ov.note.text) ? ov.note.text : autoText;
-      return { text, autoText, manual: !!ov.note.manual, sig };
+      return { text, autoText, manual: !!ov.note.manual, sig: getReportSignature(items) };
     }
 
     async function openWordNoteDrawer() {
@@ -1044,16 +1137,7 @@
       };
     }
 
-    async function sendLastPhotoToWhatsAppDirect() {
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
-      const lastRecord = all[0] || null;
-      const blob = state.pendingCapture?.photoBlob || state.lastStampedBlob || lastRecord?.photoBlob;
-      if (!blob) return toast("ما كاينة حتى صورة للتحويل");
-      const currentItem = state.pendingCapture ? getCurrentReviewItem() : (lastRecord || { timestamp: Date.now(), badge: state.badge, topic: "", stage: state.stage, address: state.address, coords: state.coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, actionFr: "", photoBlob: blob });
-      await shareRecordToWhatsApp({ ...currentItem, photoBlob: blob });
-    }
-
-    $("btnWhatsAppDirect").addEventListener("click", sendLastPhotoToWhatsAppDirect);
+    $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
     $("btnShareWhatsappCapture").addEventListener("click", async () => { await shareRecordToWhatsApp(getCurrentReviewItem()); });
     $("btnShareWhatsAppSos").addEventListener("click", async () => {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
@@ -1092,36 +1176,21 @@
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
     function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "", replaceId = null }) {
-      activeReplaceRecordId = replaceId;
-      activeEmptySlot = emptySlot;
-      activePairStage = pairStage;
-      activePairTopic = pairTopic;
-
-      const picker = $("gallerySlotInput");
-      if (!picker) return;
-      picker.value = "";
-      requestAnimationFrame(() => picker.click());
+      activeReplaceRecordId = replaceId; activeEmptySlot = emptySlot; activePairStage = pairStage; activePairTopic = pairTopic;
+      const picker = $("gallerySlotInput"); if (!picker) return; picker.value = ""; requestAnimationFrame(() => picker.click());
     }
 
     function bindPdfSlotPickers(root) {
       root.querySelectorAll(".pair-slot-empty").forEach((btn) => {
         btn.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          openGalleryForSlot({
-            pairStage: btn.dataset.pairStage || "Après",
-            pairTopic: btn.dataset.pairTopic || state.topic || ""
-          });
+          e.preventDefault(); e.stopPropagation();
+          openGalleryForSlot({ pairStage: btn.dataset.pairStage || "Après", pairTopic: btn.dataset.pairTopic || state.topic || "" });
         });
       });
-
       root.querySelectorAll(".pdf-card--empty").forEach((card) => {
         card.addEventListener("click", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          openGalleryForSlot({
-            emptySlot: Number(card.dataset.emptySlot) || Date.now()
-          });
+          e.preventDefault(); e.stopPropagation();
+          openGalleryForSlot({ emptySlot: Number(card.dataset.emptySlot) || Date.now() });
         });
       });
     }
@@ -1172,6 +1241,31 @@
       $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`;
     }
 
+    function renderExcelPrintCover(chosen, cfg) {
+      const box = $("excelPrintCover");
+      if (!box) return;
+      const period = formatReportDateRange(chosen);
+      box.innerHTML = `
+        <div class="excel-cover-top">
+          Royaume du Maroc — Ministère de l'Intérieur<br/>
+          Wilaya de la Région de Casablanca-Settat<br/>
+          Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>
+          Division de l'Environnement et des Services Concédés
+        </div>
+        <div class="excel-cover-hero">
+          <div class="excel-cover-badge">${state.badge || "DESC"} — EXCEL</div>
+          <div class="excel-cover-title">${cfg.title || "Rapport de contrôle — Tableau"}</div>
+          <div style="margin-top:6px;font-size:13px;opacity:.95;">${state.service || "Service de l'environnement"}</div>
+        </div>
+        <table class="excel-cover-meta">
+          <tr><td>Préparé par</td><td>${cfg.preparedBy || "Jaouad El Alami"}</td></tr>
+          <tr><td>Nombre de photos</td><td>${chosen.length}</td></tr>
+          <tr><td>Période du rapport</td><td>${period}</td></tr>
+          <tr><td>Date d'édition</td><td>${new Date().toLocaleDateString("fr-FR")}</td></tr>
+        </table>
+      `;
+    }
+
     async function renderReportDrawer() {
       const cfg = getReportCfg();
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
@@ -1182,22 +1276,40 @@
         <div style="font-size:12px;color:var(--muted);margin:6px 0;">Préparé par: <strong>${cfg.preparedBy || ""}</strong> • Total: <strong>${chosen.length}</strong></div>
         <table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table>
       `;
-      const cols = (cfg.columns || DEFAULT_COLUMNS).filter((c) => c.enabled);
+      const cols = [
+        { key: "photo", label: "Photo" },
+        { key: "date", label: "Date" },
+        { key: "time", label: "Heure" },
+        { key: "address", label: "Emplacement" },
+        { key: "coords", label: "Coordonnée (X, Y)" },
+        { key: "topic", label: "Catégorie" },
+        { key: "actionFr", label: "Action" },
+        { key: "extras", label: "Tags" }
+      ];
       const ce = excelEditMode ? 'contenteditable="true"' : "";
       const rowsHtml = await Promise.all(chosen.map(async (r) => {
         const photoSrc = r.photoBlob ? await blobToDataUrl(r.photoBlob) : "";
-        return `<tr>${cols.map((c) => {
-          if (c.key === "photo") return `<td>${photoSrc ? `<img src="${photoSrc}" alt="Photo" />` : ""}</td>`;
-          if (c.key === "date") return `<td ${ce}>${formatYmd(r.timestamp)}</td>`;
-          if (c.key === "time") return `<td ${ce}>${formatHms(r.timestamp)}</td>`;
-          if (c.key === "address") return `<td ${ce}>${r.address || ""}</td>`;
-          if (c.key === "lat") return `<td ${ce}>${r.lat ?? ""}</td>`;
-          if (c.key === "lon") return `<td ${ce}>${r.lon ?? ""}</td>`;
-          if (c.key === "actionFr") return `<td ${ce}>${r.actionFr || ""}</td>`;
-          return `<td ${ce}>${[r.extras, r.badge, r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
-        }).join("")}</tr>`;
+        const exactCoords = formatCoordsExact(r);
+        const cleanAddr = (r.address || "").replace(/Arrondissement d'Aïn Sebaâ,\s*/i, "").trim() || "—";
+        return `<tr>
+          <td>${photoSrc ? `<img src="${photoSrc}" alt="Photo" />` : "—"}</td>
+          <td ${ce}>${formatYmd(r.timestamp)}</td>
+          <td ${ce}>${formatHms(r.timestamp)}</td>
+          <td ${ce}>${cleanAddr}</td>
+          <td ${ce}>${exactCoords}</td>
+          <td ${ce}>${r.topic || "—"}</td>
+          <td ${ce}>${r.actionFr || "—"}</td>
+          <td ${ce}>${r.extras || "—"}</td>
+        </tr>`;
       }));
-      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table" id="excelPreviewTable"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
+      $("reportPhotosView").innerHTML = `
+        <div class="excel-table-wrap">
+          <table class="excel-table" id="excelPreviewTable" style="min-width:860px;">
+            <thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead>
+            <tbody>${rowsHtml.join("")}</tbody>
+          </table>
+        </div>
+      `;
 
       $("reportSummaryView").style.display = state.reportTab === "summary" ? "block" : "none";
       $("reportPhotosView").style.display = state.reportTab === "photos" ? "block" : "none";
@@ -1481,14 +1593,14 @@
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement", { views: [{ state: "frozen", ySplit: 1 }] });
       ws.columns = [
         { header: "Photo", key: "photo", width: 24 }, { header: "Date", key: "date", width: 13 }, { header: "Heure", key: "time", width: 11 },
-        { header: "Emplacement", key: "address", width: 32 }, { header: "Coordonnées", key: "coords", width: 26 },
-        { header: "Catégorie", key: "topic", width: 18 }, { header: "Instruction / Action", key: "action", width: 34 }, { header: "Ajouts / Tags", key: "extras", width: 28 }
+        { header: "Emplacement", key: "address", width: 32 }, { header: "Coordonnée (X, Y)", key: "coords", width: 26 },
+        { header: "Catégorie", key: "topic", width: 18 }, { header: "Action", key: "action", width: 34 }, { header: "Tags", key: "extras", width: 28 }
       ];
       const headerRow = ws.getRow(1); headerRow.height = 28;
       headerRow.eachCell((cell) => { cell.font = { bold: true, color: { argb: "FFFFFFFF" }, size: 11 }; cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF14532D" } }; cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
       for (let i = 0; i < chosen.length; i++) {
         const r = chosen[i], rowIndex = i + 2;
-        const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: r.coords || "", topic: r.topic || "", action: r.actionFr || "", extras: r.extras || "" });
+        const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: formatCoordsExact(r), topic: r.topic || "", action: r.actionFr || "", extras: r.extras || "" });
         row.height = 105;
         row.eachCell((cell) => { cell.font = { size: 10, color: { argb: "FF0F172A" } }; if (i % 2 === 1) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7F5" } }; cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
         const buffer = await r.photoBlob.arrayBuffer();
@@ -1528,6 +1640,7 @@
     $("btnSharePdfQuick").addEventListener("click", async () => { $("drawerShareTargets").classList.remove("open"); await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenPdfFromExport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenReportFromExport").addEventListener("click", async () => { await renderReportDrawer(); $("drawerReport").classList.add("open"); });
+    $("btnOpenNoteA4FromExport").addEventListener("click", async () => { $("drawerExport").classList.remove("open"); await openWordNoteDrawer(); });
 
     $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
     $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
@@ -1542,6 +1655,10 @@
     $("btnOpenPdfFromReport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnShareReportExcel").addEventListener("click", exportExcelWithImages);
     $("btnPrintReportLandscape").addEventListener("click", async () => {
+      const cfg = getReportCfg();
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      renderExcelPrintCover(chosen, cfg);
       state.reportTab = "photos"; await renderReportDrawer();
       document.body.classList.remove("print-note-only");
       document.body.classList.add("print-excel-landscape");
