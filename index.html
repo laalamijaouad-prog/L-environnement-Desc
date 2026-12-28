@@ -55,7 +55,7 @@
 
     .drawer { position: fixed; inset: 0; background: rgba(15,23,42,.62); z-index: 20; display: none; align-items: flex-end; justify-content: center; }
     .drawer.open { display: flex; }
-    .sheet { width: 100%; max-width: 640px; max-height: 92dvh; overflow: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 16px; display: grid; gap: 10px; }
+    .sheet { width: 100%; max-width: 640px; max-height: 92dvh; overflow-y: auto; overflow-x: hidden; background: #fff; border-radius: 20px 20px 0 0; padding: 16px; display: grid; gap: 10px; }
     .sheet input, .sheet select, .sheet textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; background: #f8fafc; }
     .btn-dark { background: #0f172a; color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
@@ -89,29 +89,29 @@
     .studio-bar.open { display: flex; }
 
     @page { size: A4 portrait; margin: 8mm; }
-    .pdf-page { width: 100%; max-width: 194mm; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
+    .pdf-page { width: 100%; max-width: 100%; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 
     .pdf-page--cover { position: relative; background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%); color: #ffffff; border: 3px solid #86efac; border-radius: 14px; min-height: 255mm; padding: 14px 14px 18px; justify-content: flex-start; align-items: stretch; gap: 12px; }
-    .cover-header-ar { align-self: flex-start; width: auto; max-width: 120mm; margin: 0; direction: ltr; text-align: left; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 9px 13px; line-height: 1.45; font-size: 11.5px; font-weight: 700; color: #ffffff; }
+    .cover-header-ar { align-self: flex-start; width: auto; max-width: 100%; margin: 0; direction: ltr; text-align: left; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 9px 13px; line-height: 1.45; font-size: 11.5px; font-weight: 700; color: #ffffff; }
     .cover-header-ar .ar-line-main { font-size: 1.08em; font-weight: 900; }
     .cover-header-ar .ar-sep { text-align: left; opacity: .8; letter-spacing: 2px; font-size: .9em; margin-top: 2px; }
-    .cover-hero { width: 100%; max-width: 172mm; margin: 0 auto; text-align: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); }
+    .cover-hero { width: 100%; max-width: 100%; margin: 0 auto; text-align: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); }
     .cover-badge { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #dcfce7; color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: 1.4px; margin-bottom: 8px; }
     .cover-title { font-size: 22px; font-weight: 900; line-height: 1.25; }
     .cover-subtitle { font-size: 12.5px; opacity: .94; margin-top: 6px; font-weight: 600; }
-    .cover-table { width: 100%; max-width: 172mm; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 12px; overflow: hidden; border: 2px solid #bbf7d0; border-collapse: separate; border-spacing: 0; }
-    .cover-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 12px; }
+    .cover-table { width: 100%; max-width: 100%; table-layout: fixed; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 12px; overflow: hidden; border: 2px solid #bbf7d0; border-collapse: separate; border-spacing: 0; }
+    .cover-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
     .cover-table tr:last-child td { border-bottom: 0; }
     .cover-table td:first-child { width: 38%; background: #f0fdf4; color: var(--green); font-weight: 800; border-right: 1px solid #dcfce7; }
     .cover-row-del { display: none; border: 0; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
     .pdf-edit-mode .cover-row-del { display: inline-block; }
-    .cover-summary { width: 100%; max-width: 172mm; margin: 0 auto; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 14px 16px; font-size: 12px; }
+    .cover-summary { width: 100%; max-width: 100%; margin: 0 auto; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 14px 16px; font-size: 12px; }
     .cover-summary-title { font-weight: 900; font-size: 12.5px; text-align: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.25); }
-    .cover-summary ul { margin: 0 auto; padding-left: 20px; max-width: 140mm; line-height: 1.65; }
+    .cover-summary ul { margin: 0 auto; padding-left: 20px; max-width: 100%; line-height: 1.65; }
 
     .pdf-page--note { direction: rtl; text-align: right; background: #ffffff; color: #0f172a; border: 2px solid var(--green); border-radius: 12px; padding: 14mm 14mm; display: block; min-height: auto; }
-    .pdf-page--note .note-ar-header { float: right; width: 92mm; margin: 0 0 8mm 0; direction: rtl; text-align: right; font-size: 10.5px; font-weight: 700; line-height: 1.45; border-bottom: 1.5px solid var(--green); padding-bottom: 5px; }
+    .pdf-page--note .note-ar-header { float: right; width: 92mm; max-width: 100%; margin: 0 0 8mm 0; direction: rtl; text-align: right; font-size: 10.5px; font-weight: 700; line-height: 1.45; border-bottom: 1.5px solid var(--green); padding-bottom: 5px; }
     .pdf-page--note .note-ar-title { clear: both; text-align: center; font-size: 20px; font-weight: 900; color: var(--green); margin: 2mm 0 8mm; }
     .pdf-page--note .note-body-flow { display: flex; flex-direction: column; gap: 5.5mm; }
     .pdf-page--note p { font-size: 13.5px; line-height: 1.9; margin: 0; text-align: right; word-spacing: normal; letter-spacing: 0; overflow-wrap: break-word; break-inside: avoid; page-break-inside: avoid; }
@@ -246,7 +246,7 @@
 
   <div class="toast" id="toast"></div>
   <input id="videoInput" type="file" accept="video/*" capture="environment" hidden />
-  <input id="gallerySlotInput" type="file" accept="image/*" hidden />
+  <input id="gallerySlotInput" type="file" accept="image/*" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;" />
 
   <div class="drawer" id="drawerReviewPhoto">
     <div class="sheet" style="max-height:94dvh;">
@@ -403,21 +403,25 @@
 
   <div class="drawer" id="drawerPdfReport">
     <div class="sheet" style="max-height:94dvh;">
-      <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-        <strong id="pdfReportTitle">report-DESC</strong>
+      <div class="no-print" style="display:grid;gap:6px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+          <strong id="pdfReportTitle">report-DESC</strong>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0;">
+            <select id="selPdfModel" style="width:auto;max-width:155px;padding:6px 9px;border-radius:999px;font-weight:800;font-size:11.5px;">
+              <option value="constats">1. Constats (8/p)</option>
+              <option value="pairs">2. Avant ➔ Après</option>
+            </select>
+            <label class="icon-btn" style="cursor:pointer;padding:0 9px;">
+              <input type="checkbox" id="chkIncludeNotePdf" checked style="width:auto;margin:0;" />
+              <span>مذكرة مع PDF</span>
+            </label>
+            <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
+          </div>
+        </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-          <select id="selPdfModel" style="width:auto;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
-            <option value="constats">1. Constats (8/p)</option>
-            <option value="pairs">2. Avant ➔ Après</option>
-          </select>
-          <label class="icon-btn" style="cursor:pointer;">
-            <input type="checkbox" id="chkIncludeNotePdf" checked style="width:auto;margin:0;" />
-            <span>مذكرة مع PDF</span>
-          </label>
           <button class="icon-btn" id="btnPdfTabNote" type="button">مذكرة</button>
-          <button class="btn-dark" id="btnTogglePdfEdit" type="button">✎ Éditer</button>
-          <button class="btn-green" id="btnPrintPdf" type="button">PDF / Imprimer</button>
-          <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
+          <button class="btn-dark" id="btnTogglePdfEdit" type="button" style="padding:7px 11px;font-size:12px;">✎ Éditer</button>
+          <button class="btn-green" id="btnPrintPdf" type="button" style="padding:7px 12px;font-size:12px;margin-left:auto;">PDF / Imprimer</button>
         </div>
       </div>
 
@@ -1107,12 +1111,27 @@
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
     $("pdfPagesContainer").addEventListener("click", (e) => {
+      const emptyConstats = e.target.closest(".pdf-card--empty");
       const pairSlot = e.target.closest(".pair-slot-empty");
-      if (!pairSlot) return;
-      activeReplaceRecordId = null; activeEmptySlot = null;
-      activePairStage = pairSlot.dataset.pairStage || "Avant";
-      activePairTopic = pairSlot.dataset.pairTopic || state.topic || "";
-      $("gallerySlotInput").click();
+      if (!emptyConstats && !pairSlot) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+
+      activeReplaceRecordId = null;
+      if (pairSlot) {
+        activeEmptySlot = null;
+        activePairStage = pairSlot.dataset.pairStage || "Avant";
+        activePairTopic = pairSlot.dataset.pairTopic || state.topic || "";
+      } else {
+        activePairStage = "";
+        activePairTopic = "";
+        activeEmptySlot = Number(emptyConstats.dataset.emptySlot) || Date.now();
+      }
+
+      const picker = $("gallerySlotInput");
+      picker.value = "";
+      picker.click();
     });
 
     $("gallerySlotInput").addEventListener("change", async (e) => {
