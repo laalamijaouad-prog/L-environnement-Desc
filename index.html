@@ -298,7 +298,11 @@
       </div>
 
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <label style="font-size:11.5px;font-weight:700;">Constat (8/p)
+        <label style="font-size:11.5px;font-weight:700;">
+          <span style="display:flex;align-items:center;justify-content:space-between;gap:4px;">
+            <span>Constat (8/p)</span>
+            <button type="button" id="btnReanalyzeConstat" title="Ré-analyser la photo pour le constat" style="border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;border-radius:999px;padding:1px 7px;font-size:11px;font-weight:800;cursor:pointer;">↻</button>
+          </span>
           <select id="reviewConstatSelect">
             <option value="">Aucun</option>
             <option value="Besoin de lavage">Besoin de lavage</option>
@@ -367,6 +371,10 @@
             <option value="Remise en état — Chantier">Remise en état — Chantier</option>
           </select>
         </label>
+      </div>
+
+      <div id="pairTargetHint" style="font-size:11.5px;color:#14532d;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:6px 10px;font-weight:700;">
+        Cible Avant ➔ Après : Aucun
       </div>
 
       <label style="font-size:12px;font-weight:700;">Adresse / Quartier / Lieu (modifiable librement)
@@ -762,29 +770,69 @@
     function analyzeImageForConstat(imgEl) {
       try {
         const c = document.createElement("canvas");
-        const w = 96, h = 96;
+        const w = 128, h = 128;
         c.width = w; c.height = h;
         const ctx = c.getContext("2d");
         ctx.drawImage(imgEl, 0, 0, w, h);
         const { data } = ctx.getImageData(0, 0, w, h);
 
-        let greenPx = 0, darkPx = 0, brightPx = 0, warmPx = 0, total = w * h;
-        for (let i = 0; i < data.length; i += 4) {
+        let greenPx = 0, darkPx = 0, brightPx = 0, warmPx = 0, edgeHits = 0;
+        const lumGrid = new Float32Array(w * h);
+        const total = w * h;
+
+        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
           const r = data[i], g = data[i + 1], b = data[i + 2];
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          if (lum < 55) darkPx++;
-          if (lum > 210) brightPx++;
-          if (g > r + 18 && g > b + 12) greenPx++;
-          if (r > 150 && g > 110 && b < 95) warmPx++;
+          lumGrid[p] = lum;
+          if (lum < 50) darkPx++;
+          if (lum > 215) brightPx++;
+          if (g > r + 20 && g > b + 14) greenPx++;
+          if (r > 155 && g > 115 && b < 95) warmPx++;
         }
 
-        if (greenPx / total > 0.22) return "Besoin de désherbage";
-        if (warmPx / total > 0.28 && brightPx / total > 0.15) return "Déchets de construction / gravats";
-        if (darkPx / total > 0.45) return "Point noir";
+        for (let y = 1; y < h - 1; y++) {
+          for (let x = 1; x < w - 1; x++) {
+            const idx = y * w + x;
+            const gx = Math.abs(lumGrid[idx + 1] - lumGrid[idx - 1]);
+            const gy = Math.abs(lumGrid[idx + w] - lumGrid[idx - w]);
+            if (gx + gy > 95) edgeHits++;
+          }
+        }
+
+        const greenRatio = greenPx / total;
+        const warmRatio = warmPx / total;
+        const darkRatio = darkPx / total;
+        const brightRatio = brightPx / total;
+        const clutterRatio = edgeHits / total;
+
+        if (greenRatio > 0.20) return "Besoin de désherbage";
+        if (warmRatio > 0.26 && brightRatio > 0.14) return "Déchets de construction / gravats";
+        if (darkRatio > 0.45) return "Point noir";
+        if (clutterRatio > 0.24) return "Dépôt sauvage";
         return "Manque de finition";
       } catch {
         return "Manque de finition";
       }
+    }
+
+    function updatePairTargetHint() {
+      const cVal = ($("reviewConstatSelect")?.value || "").trim();
+      const pVal = ($("reviewTopicSelect")?.value || "").trim();
+      const hint = $("pairTargetHint");
+      if (!hint) return;
+
+      if (pVal) {
+        const opTitle = TOPIC_TO_PAIR_TITLE_FR[pVal] || `Opération — ${pVal}`;
+        hint.textContent = `Cible Avant ➔ Après : ${opTitle} (Avant)`;
+        return;
+      }
+      if (cVal) {
+        const mapped = CONSTAT_TO_PAIR_TOPIC[cVal] || cVal;
+        const opTitle = TOPIC_TO_PAIR_TITLE_FR[mapped] || `Opération — ${mapped}`;
+        hint.textContent = `Auto Avant ➔ Après : ${opTitle} (Avant)`;
+        return;
+      }
+      hint.textContent = "Cible Avant ➔ Après : Aucun";
     }
 
     function applyConstatSelection(constatValue, { keepPair = false } = {}) {
@@ -794,6 +842,7 @@
       cSel.value = constatValue || "";
       if (!keepPair) pSel.value = "";
       $("hudTopic").textContent = constatValue || pSel.value || state.badge || "DESC";
+      updatePairTargetHint();
     }
 
     function getTopicRoute(topic = "", stage = "") {
@@ -1182,6 +1231,29 @@
       fetchLiveGeo().then((geo) => { if (state.pendingCapture) renderNearbyChips(geo.suggestions); });
     }
 
+    $("btnReanalyzeConstat")?.addEventListener("click", async () => {
+      const btn = $("btnReanalyzeConstat");
+      const src = state.pendingCapture?.rawDataUrl || $("reviewPhotoImg")?.src || "";
+      if (!src) return toast("لا توجد صورة للتحليل");
+      if (btn) { btn.disabled = true; btn.textContent = "…"; }
+      try {
+        const img = new Image();
+        img.src = src;
+        await img.decode();
+        const detected = analyzeImageForConstat(img);
+        applyConstatSelection(detected, { keepPair: false });
+        if (state.pendingCapture) {
+          state.pendingCapture.topic = detected;
+          state.pendingCapture.actionFr = TOPIC_TO_ACTION[detected] ?? "";
+        }
+        toast(`Constat: ${detected}`);
+      } catch {
+        toast("تعذر إعادة التحليل");
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "↻"; }
+      }
+    });
+
     $("reviewConstatSelect")?.addEventListener("change", () => {
       const v = ($("reviewConstatSelect").value || "").trim();
       applyConstatSelection(v, { keepPair: true });
@@ -1194,6 +1266,7 @@
       }
       $("hudTopic").textContent = v || ($("reviewConstatSelect")?.value || "").trim() || state.badge || "DESC";
       $("hudStage").textContent = state.stage || "Sans étape";
+      updatePairTargetHint();
     });
     $("btnApplyAddrType").addEventListener("click", () => { const p = $("reviewAddrTypeSelect").value; if (p) $("reviewAddressInput").value = `${p}${$("reviewAddressInput").value.trim()}`.trim(); });
 
