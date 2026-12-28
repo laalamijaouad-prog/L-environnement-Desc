@@ -9,77 +9,30 @@
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
-      --bg: #f1f5f9;
-      --panel: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --green: #14532d;
-      --green-soft: #dcfce7;
-      --amber: #d97706;
-      --amber-soft: #fff7ed;
-      --blue: #2563eb;
-      --ice: #eff6ff;
-      --line: #e2e8f0;
+      --bg: #f1f5f9; --panel: #ffffff; --ink: #0f172a; --muted: #64748b;
+      --green: #14532d; --green-soft: #dcfce7; --amber: #d97706; --amber-soft: #fff7ed;
+      --blue: #2563eb; --ice: #eff6ff; --line: #e2e8f0;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); height: 100%; overflow: hidden; }
 
-    .shell {
-      height: 100dvh; max-width: 640px; margin: 0 auto; background: var(--panel);
-      display: grid; grid-template-rows: 58px 1fr 56px 118px 60px;
-      box-shadow: 0 0 40px rgba(15,23,42,.08);
-    }
-
-    .topbar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 12px; background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line); gap: 6px; overflow-x: auto;
-    }
+    .shell { height: 100dvh; max-width: 640px; margin: 0 auto; background: var(--panel); display: grid; grid-template-rows: 58px 1fr 56px 118px 60px; box-shadow: 0 0 40px rgba(15,23,42,.08); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; padding: 0 12px; background: rgba(255,255,255,.96); border-bottom: 1px solid var(--line); gap: 6px; overflow-x: auto; }
     .topbar::-webkit-scrollbar { display: none; }
-    .icon-btn {
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 999px;
-      height: 34px; min-width: 34px; padding: 0 11px; display: inline-flex; align-items: center; gap: 5px;
-      font-weight: 700; font-size: 11.5px; color: var(--ink); cursor: pointer; white-space: nowrap;
-      transition: transform .12s ease, background .15s ease;
-    }
+    .icon-btn { background: #f8fafc; border: 1px solid var(--line); border-radius: 999px; height: 34px; min-width: 34px; padding: 0 11px; display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 11.5px; color: var(--ink); cursor: pointer; white-space: nowrap; }
     .icon-btn:active { transform: scale(.96); }
     .pill-dark { background: var(--green); color: #fff; border-color: var(--green); }
 
-    .viewport {
-      position: relative; margin: 10px 12px 2px; border-radius: 18px;
-      background: #0b1120; overflow: hidden; display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 10px 26px rgba(15,23,42,.14);
-    }
+    .viewport { position: relative; margin: 10px 12px 2px; border-radius: 18px; background: #0b1120; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(15,23,42,.14); }
     #liveCam, .viewport img, .viewport video { width: 100%; height: 100%; object-fit: cover; }
     .viewport img, .viewport video { display: none; }
     .placeholder { color: #cbd5e1; text-align: center; padding: 16px; font-size: 13px; line-height: 1.5; }
+    .hud-top { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 4; display: flex; justify-content: space-between; align-items: center; pointer-events: none; }
+    .hud-chip { background: rgba(15,23,42,.62); color: #fff; border: 1px solid rgba(255,255,255,.18); border-radius: 999px; padding: 4px 10px; font-size: 11px; font-weight: 700; }
+    .zoom-badge { position: absolute; right: 12px; bottom: 188px; z-index: 4; width: 42px; height: 42px; border-radius: 50%; background: rgba(15,23,42,.72); color: #fff; border: 1.5px solid rgba(255,255,255,.45); font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer; }
 
-    .hud-top {
-      position: absolute; top: 10px; left: 10px; right: 10px; z-index: 4;
-      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
-    }
-    .hud-chip {
-      background: rgba(15,23,42,.62); backdrop-filter: blur(6px); color: #fff;
-      border: 1px solid rgba(255,255,255,.18); border-radius: 999px;
-      padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: .2px;
-    }
-    .zoom-badge {
-      position: absolute; right: 12px; bottom: 188px; z-index: 4;
-      width: 42px; height: 42px; border-radius: 50%; background: rgba(15,23,42,.72);
-      backdrop-filter: blur(6px); color: #fff; border: 1.5px solid rgba(255,255,255,.45);
-      font-size: 12px; font-weight: 800; display: flex; align-items: center; justify-content: center; cursor: pointer;
-    }
-
-    .stamp {
-      position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
-      padding: 10px 12px 12px; display: block; pointer-events: none;
-      text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.65);
-    }
-    .badge-desc {
-      display: inline-block; background: var(--green); color: #fff;
-      font-weight: 900; font-size: 18px; letter-spacing: 1px; padding: 2px 10px; border-radius: 6px;
-      margin-bottom: 4px; border: 1.5px solid rgba(255,255,255,.9);
-    }
+    .stamp { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; padding: 10px 12px 12px; display: block; pointer-events: none; text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.65); }
+    .badge-desc { display: inline-block; background: var(--green); color: #fff; font-weight: 900; font-size: 18px; letter-spacing: 1px; padding: 2px 10px; border-radius: 6px; margin-bottom: 4px; border: 1.5px solid rgba(255,255,255,.9); }
     .dt-row { display: flex; align-items: center; gap: 8px; color: #fff; }
     .time-big { font-size: 32px; font-weight: 800; line-height: 1; }
     .date-sub { font-size: 11.5px; line-height: 1.25; border-left: 2px solid #fff; padding-left: 7px; }
@@ -92,18 +45,17 @@
 
     .shutter-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 22px; background: var(--panel); }
     .side-action { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; border: 0; background: none; color: var(--ink); font-size: 11px; font-weight: 700; }
-    .apercu-box { width: 46px; height: 46px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; box-shadow: 0 4px 10px rgba(20,83,45,.18); }
+    .apercu-box { width: 46px; height: 46px; border-radius: 12px; background: var(--green); color: #fff; font-weight: 900; font-size: 12px; display: flex; align-items: center; justify-content: center; overflow: hidden; }
     .apercu-box img { width: 100%; height: 100%; object-fit: cover; }
-    .shutter { width: 74px; height: 74px; border-radius: 50%; background: #fff; border: 5px solid var(--green); box-shadow: inset 0 0 0 4px #fff, 0 8px 20px rgba(15,23,42,.18); cursor: pointer; transition: transform .1s ease; }
-    .shutter:active { transform: scale(.93); }
+    .shutter { width: 74px; height: 74px; border-radius: 50%; background: #fff; border: 5px solid var(--green); box-shadow: inset 0 0 0 4px #fff, 0 8px 20px rgba(15,23,42,.18); cursor: pointer; }
 
     .nav { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: var(--panel); padding: 0 6px; }
     .nav button { border: 0; background: none; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 10px; margin: 4px 3px; }
     .nav button.active { color: var(--green); font-weight: 800; background: var(--green-soft); }
 
-    .drawer { position: fixed; inset: 0; background: rgba(15,23,42,.62); backdrop-filter: blur(3px); z-index: 20; display: none; align-items: flex-end; justify-content: center; }
+    .drawer { position: fixed; inset: 0; background: rgba(15,23,42,.62); z-index: 20; display: none; align-items: flex-end; justify-content: center; }
     .drawer.open { display: flex; }
-    .sheet { width: 100%; max-width: 640px; max-height: 92dvh; overflow: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 16px; display: grid; gap: 10px; box-shadow: 0 -12px 32px rgba(15,23,42,.22); }
+    .sheet { width: 100%; max-width: 640px; max-height: 92dvh; overflow: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 16px; display: grid; gap: 10px; }
     .sheet input, .sheet select, .sheet textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; background: #f8fafc; }
     .btn-dark { background: #0f172a; color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
@@ -122,201 +74,113 @@
 
     .excel-table-wrap { width: 100%; overflow-x: auto; border: 2px solid #000; border-radius: 8px; background: #fff; }
     .excel-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; color: #0f172a; }
-    .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; word-break: break-word; }
+    .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; }
     .excel-table thead th { background: #14532d; color: #fff; font-weight: 800; text-align: center; }
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
     .excel-table img { width: 96px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
 
-    .note-panel {
-      direction: rtl; text-align: right; background: #f8fafc;
-      border: 1.5px solid var(--green); border-radius: 14px; padding: 14px;
-      display: grid; gap: 10px;
-    }
+    .note-panel { direction: rtl; text-align: right; background: #f8fafc; border: 1.5px solid var(--green); border-radius: 14px; padding: 14px; display: grid; gap: 10px; }
     .note-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .note-panel-meta { font-size: 11.5px; color: var(--muted); font-weight: 700; }
-    .note-textarea {
-      min-height: 230px; line-height: 1.9; font-size: 14px; background: #fff !important;
-      border: 1px solid #cbd5e1 !important; border-radius: 10px; padding: 12px; resize: vertical;
-    }
-    .note-badge-sync {
-      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
-      border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800;
-    }
+    .note-textarea { min-height: 230px; line-height: 1.9; font-size: 14px; background: #fff !important; border: 1px solid #cbd5e1 !important; border-radius: 10px; padding: 12px; resize: vertical; }
+    .note-badge-sync { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800; }
 
-    .studio-bar {
-      display: none; gap: 5px; flex-wrap: wrap; align-items: center;
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px;
-    }
+    .studio-bar { display: none; gap: 5px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
     .studio-bar.open { display: flex; }
 
     @page { size: A4 portrait; margin: 8mm; }
-    .pdf-page {
-      width: 100%; max-width: 194mm; margin: 0 auto 10px;
-      background: #fff; color: #0f172a;
-      border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
-      break-inside: avoid; page-break-inside: avoid;
-    }
+    .pdf-page { width: 100%; max-width: 194mm; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
-    .pdf-page--cover {
-      position: relative;
-      background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%);
-      color: #ffffff; border: 3px solid #86efac; border-radius: 14px;
-      min-height: 255mm; padding: 14px 14px 18px;
-      justify-content: flex-start; align-items: stretch; gap: 12px;
-      box-shadow: inset 0 0 0 3px rgba(255,255,255,.22);
-    }
-    .cover-header-ar {
-      align-self: flex-start; width: auto; max-width: 120mm; margin: 0;
-      direction: ltr; text-align: left;
-      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
-      border-radius: 10px; padding: 9px 13px; line-height: 1.45;
-      font-size: 11.5px; font-weight: 700; color: #ffffff;
-    }
+
+    .pdf-page--cover { position: relative; background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%); color: #ffffff; border: 3px solid #86efac; border-radius: 14px; min-height: 255mm; padding: 14px 14px 18px; justify-content: flex-start; align-items: stretch; gap: 12px; }
+    .cover-header-ar { align-self: flex-start; width: auto; max-width: 120mm; margin: 0; direction: ltr; text-align: left; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 9px 13px; line-height: 1.45; font-size: 11.5px; font-weight: 700; color: #ffffff; }
     .cover-header-ar .ar-line-main { font-size: 1.08em; font-weight: 900; }
     .cover-header-ar .ar-sep { text-align: left; opacity: .8; letter-spacing: 2px; font-size: .9em; margin-top: 2px; }
-    .cover-hero {
-      width: 100%; max-width: 172mm; margin: 0 auto; text-align: center;
-      padding: 14px; border-radius: 12px;
-      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
-    }
-    .cover-badge {
-      display: inline-block; padding: 4px 14px; border-radius: 999px;
-      background: #dcfce7; color: var(--green); font-size: 11px; font-weight: 900;
-      letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 8px;
-    }
-    .cover-title { font-size: 22px; font-weight: 900; letter-spacing: 1px; line-height: 1.25; }
+    .cover-hero { width: 100%; max-width: 172mm; margin: 0 auto; text-align: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); }
+    .cover-badge { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #dcfce7; color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: 1.4px; margin-bottom: 8px; }
+    .cover-title { font-size: 22px; font-weight: 900; line-height: 1.25; }
     .cover-subtitle { font-size: 12.5px; opacity: .94; margin-top: 6px; font-weight: 600; }
-    .cover-table {
-      width: 100%; max-width: 172mm; margin: 0 auto;
-      background: #ffffff; color: #0f172a; border-radius: 12px; overflow: hidden;
-      border: 2px solid #bbf7d0; border-collapse: separate; border-spacing: 0;
-    }
-    .cover-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; overflow-wrap: anywhere; font-size: 12px; }
+    .cover-table { width: 100%; max-width: 172mm; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 12px; overflow: hidden; border: 2px solid #bbf7d0; border-collapse: separate; border-spacing: 0; }
+    .cover-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 12px; }
     .cover-table tr:last-child td { border-bottom: 0; }
     .cover-table td:first-child { width: 38%; background: #f0fdf4; color: var(--green); font-weight: 800; border-right: 1px solid #dcfce7; }
     .cover-row-del { display: none; border: 0; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
     .pdf-edit-mode .cover-row-del { display: inline-block; }
-    .cover-summary {
-      width: 100%; max-width: 172mm; margin: 0 auto;
-      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
-      border-radius: 12px; padding: 14px 16px; font-size: 12px;
-    }
-    .cover-summary-title { font-weight: 900; font-size: 12.5px; letter-spacing: .8px; text-align: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.25); }
+    .cover-summary { width: 100%; max-width: 172mm; margin: 0 auto; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 14px 16px; font-size: 12px; }
+    .cover-summary-title { font-weight: 900; font-size: 12.5px; text-align: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.25); }
     .cover-summary ul { margin: 0 auto; padding-left: 20px; max-width: 140mm; line-height: 1.65; }
 
-    .pdf-page--note {
-      direction: rtl; text-align: right; background: #ffffff; color: #0f172a;
-      border: 2px solid var(--green); border-radius: 12px; padding: 16mm 14mm;
-      display: flex; flex-direction: column; justify-content: flex-start; gap: 14px;
-      min-height: 255mm;
-    }
-    .note-ar-header {
-      align-self: flex-end; font-size: 11px; font-weight: 700; line-height: 1.5;
-      border-bottom: 1.5px solid var(--green); padding-bottom: 6px;
-    }
-    .note-ar-title { text-align: center; font-size: 20px; font-weight: 900; color: var(--green); margin: 4px 0; }
-    .pdf-page--note p { font-size: 14px; line-height: 1.95; margin: 0; text-align: justify; }
+    .pdf-page--note { direction: rtl; text-align: right; background: #ffffff; color: #0f172a; border: 2px solid var(--green); border-radius: 12px; padding: 14mm 14mm; display: block; min-height: auto; }
+    .pdf-page--note .note-ar-header { float: right; width: 92mm; margin: 0 0 8mm 0; direction: rtl; text-align: right; font-size: 10.5px; font-weight: 700; line-height: 1.45; border-bottom: 1.5px solid var(--green); padding-bottom: 5px; }
+    .pdf-page--note .note-ar-title { clear: both; text-align: center; font-size: 20px; font-weight: 900; color: var(--green); margin: 2mm 0 8mm; }
+    .pdf-page--note .note-body-flow { display: flex; flex-direction: column; gap: 5.5mm; }
+    .pdf-page--note p { font-size: 13.5px; line-height: 1.9; margin: 0; text-align: right; word-spacing: normal; letter-spacing: 0; overflow-wrap: break-word; break-inside: avoid; page-break-inside: avoid; }
 
-    .pdf-page--pairs { border: 2px solid var(--amber); gap: 8px; }
+    .pdf-page--pairs { border: 2px solid var(--amber); gap: 6px; height: 274mm; max-height: 274mm; overflow: hidden; }
     .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--amber); padding-bottom: 6px; }
     .pairs-header-fr { font-size: 8.5px; line-height: 1.3; color: #0f172a; font-weight: 700; }
     .pairs-badge-right { font-size: 16px; font-weight: 900; color: var(--amber); letter-spacing: 2px; }
     .pairs-title-bar { background: var(--amber-soft); border: 1.5px solid var(--amber); color: #0f172a; font-weight: 900; font-size: 13.5px; text-align: center; padding: 6px 10px; border-radius: 6px; }
-    .pairs-grid { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px; }
-    .pair-box { border: 1.5px solid var(--amber); border-radius: 6px; padding: 5px; display: grid; grid-template-columns: 1fr 22px 1fr; align-items: center; gap: 4px; background: #fff; }
-    .pair-box img { width: 100%; height: 100%; min-height: 82px; object-fit: cover; border-radius: 4px; display: block; }
-    .pair-slot-empty { border: 1.5px dashed #cbd5e1; border-radius: 4px; height: 100%; min-height: 82px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10px; font-weight: 700; }
-    .pair-arrow { text-align: center; font-size: 18px; font-weight: 900; color: var(--amber); }
+    .pairs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 7px; }
+    .pair-box { border: 1.5px solid var(--amber); border-radius: 6px; padding: 5px; display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); align-items: stretch; gap: 4px; background: #fff; min-height: 0; overflow: hidden; }
+    .pair-slot { display: flex; flex-direction: column; min-height: 0; gap: 3px; }
+    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; }
+    .pair-slot-media img, .pair-slot-empty { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+    .pair-slot-empty { border: 1.5px dashed #d97706; background: #fff7ed; color: #92400e; font-size: 10px; font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; }
+    .pair-plus { width: 22px; height: 22px; border-radius: 50%; background: #ffedd5; border: 1.5px solid #d97706; color: #b45309; font-size: 15px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
+    .pair-slot-addr { padding: 2px 5px; border-radius: 4px; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 8.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+    .pair-arrow { display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: var(--amber); }
 
     .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; }
     .pdf-topic-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .pdf-topic { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; }
     .pdf-topic-dot { width: 20px; height: 20px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
     .pdf-count-pill { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
-
-    .pdf-grid-8 {
-      flex: 1; min-height: 0; display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-template-rows: repeat(4, minmax(0, 1fr));
-      gap: 7px; align-items: stretch;
-    }
-    .pdf-card {
-      border-radius: 8px; overflow: hidden; border: 1.5px solid var(--green);
-      background: #ffffff; display: flex; flex-direction: column; min-height: 0;
-      break-inside: avoid; page-break-inside: avoid;
-    }
+    .pdf-grid-8 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 7px; align-items: stretch; }
+    .pdf-card { border-radius: 8px; overflow: hidden; border: 1.5px solid var(--green); background: #ffffff; display: flex; flex-direction: column; min-height: 0; break-inside: avoid; page-break-inside: avoid; }
     .pdf-photo-frame { position: relative; flex: 1; min-height: 112px; width: 100%; background: #0f172a; overflow: hidden; border-bottom: 1.5px solid #16a34a; }
     .pdf-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .pdf-info-card { margin: 4px; padding: 4px 6px; border-radius: 6px; background: #f0fdf4; border: 1px solid #86efac; border-left: 3px solid var(--green); font-size: 9.5px; line-height: 1.25; }
     .pdf-info-addr { font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pdf-info-action { display: none !important; }
     .pdf-stage { position: absolute; top: 5px; left: 5px; background: #d97706; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
+    .pdf-card--empty { border: 2px dashed #16a34a; background: #f0fdf4; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    .pdf-empty-frame { flex: 1; min-height: 112px; width: calc(100% - 12px); margin: 6px 6px 0; border-radius: 6px; border: 1.5px dashed #86efac; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--green); font-weight: 800; }
+    .pdf-plus-icon { width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; border: 1.5px solid #16a34a; color: #14532d; font-size: 24px; line-height: 1; display: flex; align-items: center; justify-content: center; }
+    .pdf-empty-slot-label { margin: 4px 6px 6px; padding: 4px 6px; width: calc(100% - 12px); border-radius: 6px; background: #dcfce7; color: #14532d; font-size: 8.5px; font-weight: 800; text-align: center; }
 
-    .pdf-card--empty {
-      border: 2px dashed #16a34a; background: #f0fdf4;
-      display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
-    }
-    .pdf-empty-frame {
-      flex: 1; min-height: 112px; width: calc(100% - 12px); margin: 6px 6px 0;
-      border-radius: 6px; border: 1.5px dashed #86efac; background: #ffffff;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      gap: 4px; color: var(--green); font-weight: 800;
-    }
-    .pdf-plus-icon {
-      width: 38px; height: 38px; border-radius: 50%; background: #dcfce7;
-      border: 1.5px solid #16a34a; color: #14532d; font-size: 24px; line-height: 1;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .pdf-empty-slot-label {
-      margin: 4px 6px 6px; padding: 4px 6px; width: calc(100% - 12px);
-      border-radius: 6px; background: #dcfce7; color: #14532d;
-      font-size: 8.5px; font-weight: 800; text-align: center;
-    }
-
-    .pdf-edit-mode [contenteditable="true"], .studio-editing [contenteditable="true"] {
-      outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text;
-    }
+    .pdf-edit-mode [contenteditable="true"], .studio-editing [contenteditable="true"] { outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text; }
     .pdf-card-tools { position: absolute; top: 5px; right: 5px; z-index: 3; display: none; gap: 4px; }
     .pdf-edit-mode .pdf-card-tools { display: flex; }
     .pdf-mini-btn { border: 0; border-radius: 5px; padding: 2px 6px; font-size: 9px; font-weight: 800; color: #fff; background: rgba(15,23,42,.82); cursor: pointer; }
     .pdf-mini-btn.del { background: #b91c1c; }
-
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 
     @media print {
       .cover-header-ar, .cover-header-ar *, .pdf-page--pairs, .pdf-page--pairs * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .pdf-card-tools, .cover-row-del, .studio-bar { display: none !important; }
+      .pdf-card-tools, .cover-row-del, .studio-bar, .note-panel-head, .note-textarea { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
-      html, body { width: 194mm !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
+      html, body { width: 194mm !important; height: auto !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
       body * { visibility: hidden; }
-      body:not(.print-excel-landscape) #drawerPdfReport,
-      body:not(.print-excel-landscape) #drawerPdfReport * { visibility: visible; }
-      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; }
-      body:not(.print-excel-landscape) #drawerPdfReport .sheet { max-width: 194mm !important; width: 194mm !important; max-height: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; border-radius: 0 !important; }
+      body:not(.print-excel-landscape) #drawerPdfReport, body:not(.print-excel-landscape) #drawerPdfReport * { visibility: visible; }
+      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; width: 100% !important; height: auto !important; }
+      body:not(.print-excel-landscape) #drawerPdfReport .sheet { max-width: 194mm !important; width: 194mm !important; max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; }
       body:not(.print-excel-landscape) .no-print { display: none !important; }
       body:not(.print-excel-landscape) #pdfPagesContainer { display: block !important; width: 194mm !important; margin: 0 auto !important; }
-      body:not(.print-excel-landscape) .pdf-page {
-        box-sizing: border-box !important;
-        width: 194mm !important; max-width: 194mm !important; height: 280mm !important; min-height: 280mm !important; max-height: 280mm !important;
-        margin: 0 auto !important; padding: 5mm 6mm !important; border-radius: 8px !important; box-shadow: none !important; overflow: hidden !important;
-        display: flex !important; flex-direction: column !important; justify-content: space-between !important;
-        page-break-after: always; break-after: page;
-      }
-      body:not(.print-excel-landscape) .pdf-page--cover { justify-content: flex-start !important; align-items: stretch !important; gap: 10px !important; padding: 10mm 9mm !important; }
+      body:not(.print-excel-landscape) .pdf-page { box-sizing: border-box !important; width: 194mm !important; max-width: 194mm !important; height: 276mm !important; min-height: 276mm !important; max-height: 276mm !important; margin: 0 auto !important; padding: 5mm 6mm !important; overflow: hidden !important; page-break-after: always; break-after: page; }
       body:not(.print-excel-landscape) .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+      body:not(.print-excel-landscape) .pdf-page--note { padding: 12mm 13mm !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; }
+      body:not(.print-excel-landscape) .pdf-page--note .note-ar-header { float: none !important; align-self: flex-end !important; width: fit-content !important; max-width: 105mm !important; margin: 0 0 6mm 0 !important; font-size: 10px !important; line-height: 1.4 !important; }
+      body:not(.print-excel-landscape) .pdf-page--note .note-ar-title { clear: none !important; margin: 2mm 0 7mm !important; font-size: 19px !important; }
+      body:not(.print-excel-landscape) .pdf-page--note .note-body-flow { gap: 5mm !important; }
+      body:not(.print-excel-landscape) .pdf-page--note p { font-size: 12.8px !important; line-height: 1.82 !important; text-align: right !important; }
 
       @page landscape { size: A4 landscape; margin: 8mm; }
-      body.print-excel-landscape { page: landscape; width: auto !important; margin: 0 !important; padding: 0 !important; }
-      body.print-excel-landscape #drawerReport,
-      body.print-excel-landscape #drawerReport * { visibility: visible; }
-      body.print-excel-landscape #drawerReport { position: static !important; display: block !important; width: 100% !important; height: auto !important; min-height: 0 !important; background: #fff !important; }
-      body.print-excel-landscape #drawerReport .sheet { max-width: 100% !important; width: 100% !important; max-height: none !important; height: auto !important; min-height: 0 !important; overflow: visible !important; box-shadow: none !important; border-radius: 0 !important; padding: 0 !important; margin: 0 !important; }
-      body.print-excel-landscape .excel-table-wrap { width: 100% !important; overflow: visible !important; border: 2px solid #000 !important; border-radius: 0 !important; }
-      body.print-excel-landscape .excel-table { width: 100% !important; table-layout: fixed !important; font-size: 10px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      body.print-excel-landscape .excel-table thead { display: table-header-group; }
-      body.print-excel-landscape .excel-table tr { break-inside: avoid; page-break-inside: avoid; }
-      body.print-excel-landscape .excel-table img { width: 135px; height: 82px; max-width: 100%; object-fit: cover; border-radius: 3px; }
+      body.print-excel-landscape { page: landscape; }
+      body.print-excel-landscape #drawerReport, body.print-excel-landscape #drawerReport * { visibility: visible; }
+      body.print-excel-landscape #drawerReport { position: static !important; display: block !important; background: #fff !important; }
+      body.print-excel-landscape .excel-table-wrap { width: 100% !important; overflow: visible !important; border: 2px solid #000 !important; }
+      body.print-excel-landscape .excel-table { width: 100% !important; table-layout: fixed !important; font-size: 10px; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -344,7 +208,6 @@
       <img id="mainPreview" alt="Inspection DESC" />
       <video id="mainVideo" controls playsinline></video>
       <button class="zoom-badge" id="btnZoom" type="button">1.0x</button>
-
       <div class="stamp" id="stampOverlay" data-tpl="classic">
         <div class="stamp-left">
           <div class="badge-desc" id="stampBadge">DESC</div>
@@ -423,14 +286,26 @@
         <input id="reviewAddressInput" placeholder="Ex: Quartier Al Wifak / Terrain vague" />
       </label>
       <div id="addrTypeRow" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <select id="reviewAddrTypeSelect" style="width:auto;min-width:140px;padding:7px 10px;font-size:12.5px;font-weight:700;">
+        <select id="reviewAddrTypeSelect" style="width:auto;min-width:165px;padding:7px 10px;font-size:12.5px;font-weight:700;">
           <option value="">Type (Libre)</option>
           <option value="Quartier ">Quartier</option>
           <option value="Hay ">Hay</option>
           <option value="Rue ">Rue</option>
           <option value="Bd ">Bd</option>
+          <option value="Av. ">Av. / Avenue</option>
+          <option value="Route ">Route</option>
+          <option value="Impasse ">Impasse</option>
           <option value="Angle ">Angle</option>
-          <option value="En face ">En face</option>
+          <option value="Au niveau de ">Au niveau de</option>
+          <option value="En face de ">En face de</option>
+          <option value="Devant ">Devant</option>
+          <option value="Derrière ">Derrière</option>
+          <option value="À côté de ">À côté de</option>
+          <option value="Près de ">Près de</option>
+          <option value="Sortie ">Sortie</option>
+          <option value="Entrée ">Entrée</option>
+          <option value="Place ">Place</option>
+          <option value="Résidence ">Résidence</option>
           <option value="Terrain vague">Terrain vague</option>
         </select>
         <button type="button" class="icon-btn" id="btnApplyAddrType">Appliquer</button>
@@ -457,7 +332,6 @@
         <select id="selStage"><option value="">— Aucune —</option><option value="Avant">Avant</option><option value="Après">Après</option></select>
       </label>
       <label>Service <input id="inpService" /></label>
-      <label>Action requise par défaut (FR) <input id="inpActionFr" /></label>
       <button class="btn-green" id="btnApplyMeta" type="button">حفظ وتطبيق</button>
     </div>
   </div>
@@ -531,14 +405,16 @@
     <div class="sheet" style="max-height:94dvh;">
       <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
         <strong id="pdfReportTitle">report-DESC</strong>
-        <div style="display:flex;gap:5px;flex-wrap:wrap;">
-          <button class="icon-btn pill-dark" id="btnPdfModelConstats" type="button">1. Constats (8/p)</button>
-          <button class="icon-btn" id="btnPdfModelPairs" type="button">2. Avant ➔ Après</button>
-          <button class="icon-btn" id="btnPdfTabNote" type="button">مذكرة إخبارية</button>
-          <button class="icon-btn" id="btnToggleNoteInPrint" type="button">مذكرة PDF: ON</button>
-          <button class="icon-btn" id="btnToggleCoverSynth" type="button">Synthèse: ON/OFF</button>
-          <button class="icon-btn" id="btnAddCoverRow" type="button">+ Ligne</button>
-          <button class="icon-btn" id="btnResetCover" type="button">↺ Reset</button>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <select id="selPdfModel" style="width:auto;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
+            <option value="constats">1. Constats (8/p)</option>
+            <option value="pairs">2. Avant ➔ Après</option>
+          </select>
+          <label class="icon-btn" style="cursor:pointer;">
+            <input type="checkbox" id="chkIncludeNotePdf" checked style="width:auto;margin:0;" />
+            <span>مذكرة مع PDF</span>
+          </label>
+          <button class="icon-btn" id="btnPdfTabNote" type="button">مذكرة</button>
           <button class="btn-dark" id="btnTogglePdfEdit" type="button">✎ Éditer</button>
           <button class="btn-green" id="btnPrintPdf" type="button">PDF / Imprimer</button>
           <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
@@ -552,6 +428,8 @@
           <option value="hero">Titre (Rapport)</option>
           <option value="table">Tableau</option>
           <option value="summary">Synthèse</option>
+          <option value="pairsHeader">En-tête Avant/Après</option>
+          <option value="pairsTitle">Titre Opération</option>
         </select>
         <select id="studioFontFamily" style="width:auto;padding:5px 8px;font-size:11.5px;">
           <option value="system-ui, -apple-system, sans-serif">Police: System</option>
@@ -575,13 +453,15 @@
         <button class="icon-btn" id="btnStyleItalic" type="button"><i>I</i></button>
         <button class="icon-btn" id="btnStyleUnderline" type="button"><u>S</u></button>
         <button class="icon-btn" id="btnStyleWordClean" type="button">Word (بلا كادر)</button>
+        <button class="icon-btn" id="btnToggleCoverSynth" type="button">Synthèse</button>
+        <button class="icon-btn" id="btnAddCoverRow" type="button">+ Ligne</button>
         <button class="icon-btn" id="btnAddStudioPara" type="button">+ Texte</button>
         <button class="icon-btn" id="btnAddStudioTable" type="button">+ Tableau</button>
         <button class="icon-btn" id="btnDeleteStudioEl" type="button" style="color:#b91c1c;border-color:#fca5a5;">× Suppr</button>
         <label class="icon-btn" style="padding:0 7px;">Texte <input type="color" id="colTextPicker" value="#ffffff" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
         <label class="icon-btn" style="padding:0 7px;">Fond <input type="color" id="colBgPicker" value="#14532d" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
         <label class="icon-btn" style="padding:0 7px;">Cadre <input type="color" id="colBorderPicker" value="#86efac" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
-        <button class="icon-btn" id="btnResetBlockStyle" type="button">↺ Bloc</button>
+        <button class="icon-btn" id="btnResetCover" type="button">↺ Reset</button>
       </div>
 
       <div id="pdfNotePanelWrap" style="display:none;"></div>
@@ -668,6 +548,7 @@
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null;
+    let activePairStage = "", activePairTopic = "";
     let pdfModel = "constats", pdfShowNoteTab = false;
     let activeStudioEl = null, dragStudioMode = false, excelEditMode = false;
 
@@ -686,7 +567,7 @@
     function persistPrefs() {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
         badge: state.badge, tpl: "classic", topic: state.topic, stage: state.stage,
-        service: state.service, actionFr: state.actionFr, address: state.address, coords: state.coords, autoSave: state.autoSave,
+        service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave,
       }));
     }
 
@@ -764,8 +645,7 @@
     }
 
     function syncStampUI() {
-      $("inpBadgeCustom").value = state.badge || ""; $("selStage").value = state.stage || "";
-      $("inpService").value = state.service; $("inpActionFr").value = state.actionFr || "";
+      $("inpBadgeCustom").value = state.badge || ""; $("selStage").value = state.stage || ""; $("inpService").value = state.service;
       $("stampOverlay").dataset.tpl = "classic"; $("stampBadge").textContent = state.badge || "—"; $("stampBadge").style.background = "#14532d";
       $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service;
       $("stampAction").textContent = "";
@@ -824,7 +704,7 @@
             const key = `${name.toLowerCase()}|${sub}`;
             if (seen.has(key)) continue;
             seen.add(key);
-            out.push({ title: name, subtitle: `${dist}m · ${sub}`, dist, value: tags.highway ? name : `En face ${name}` });
+            out.push({ title: name, subtitle: `${dist}m · ${sub}`, dist, value: tags.highway ? name : `En face de ${name}` });
           }
         }
       } catch {}
@@ -936,17 +816,11 @@
       let out = text; while (out.length > 1 && ctx.measureText(`${out}…`).width > maxWidth) out = out.slice(0, -1); return `${out}…`;
     }
     function drawRoundedRect(ctx, x, y, w, h, r) { const rad = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); }
-    function formatPdfPlaceLabel(rawAddress) {
-      const clean = (rawAddress || "").trim();
-      return clean || "Adresse non spécifiée";
-    }
+    function formatPdfPlaceLabel(rawAddress) { const clean = (rawAddress || "").trim(); return clean || "Adresse non spécifiée"; }
     function formatReportDateRange(items) {
       const valid = (items || []).map((r) => Number(r.timestamp)).filter((t) => Number.isFinite(t) && t > 0).sort((a, b) => a - b);
       if (!valid.length) return "—";
-      const fmt = (ts) => {
-        const d = new Date(ts);
-        return `${d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" })} ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
-      };
+      const fmt = (ts) => { const d = new Date(ts); return `${d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" })} ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`; };
       const first = fmt(valid[0]), last = fmt(valid[valid.length - 1]);
       return first === last ? first : `${first} → ${last}`;
     }
@@ -1010,9 +884,7 @@
               <button type="button" class="icon-btn" data-note-copy="1">نسخ</button>
             </div>
           </div>
-          <div style="font-size:11.5px;color:#334155;line-height:1.5;">
-            المملكة المغربية — وزارة الداخلية — ولاية جهة الدار البيضاء - سطات — عمالة مقاطعات عين السبع الحي المحمدي — الكتابة العامة — قسم البيئة والمصالح المفوضة
-          </div>
+          <div style="font-size:11.5px;color:#334155;line-height:1.5;">المملكة المغربية — وزارة الداخلية — ولاية جهة الدار البيضاء - سطات — عمالة مقاطعات عين السبع الحي المحمدي — الكتابة العامة — قسم البيئة والمصالح المفوضة</div>
           <textarea class="note-textarea" data-note-editor="1">${ns.text}</textarea>
         </div>
       `;
@@ -1094,7 +966,7 @@
         inp.focus(); return;
       }
       if (!prefix) { inp.focus(); return; }
-      const stripped = inp.value.trim().replace(/^(quartier|hay|rue|bd|av\.?|avenue|angle|en face|terrain vague)\s+/i, "");
+      const stripped = inp.value.trim().replace(/^(quartier|hay|rue|bd|av\.?|avenue|route|impasse|angle|au niveau de|en face de|en face|devant|derrière|à côté de|près de|sortie|entrée|place|résidence|terrain vague)\s+/i, "");
       inp.value = `${prefix}${stripped}`.trim(); inp.focus();
     }
 
@@ -1107,7 +979,7 @@
 
       const detectedTopic = analyzePhotoTopic(frameImg);
       const chosenTopic = state.topic === "" ? "" : (state.topic || detectedTopic || "");
-      const autoAction = chosenTopic ? (TOPIC_TO_ACTION[chosenTopic] ?? state.actionFr ?? "") : "";
+      const autoAction = chosenTopic ? (TOPIC_TO_ACTION[chosenTopic] ?? "") : "";
       $("reviewTopicSelect").value = chosenTopic; syncActionControls(autoAction);
 
       const cached = liveGeoCache;
@@ -1234,6 +1106,15 @@
     $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
+    $("pdfPagesContainer").addEventListener("click", (e) => {
+      const pairSlot = e.target.closest(".pair-slot-empty");
+      if (!pairSlot) return;
+      activeReplaceRecordId = null; activeEmptySlot = null;
+      activePairStage = pairSlot.dataset.pairStage || "Avant";
+      activePairTopic = pairSlot.dataset.pairTopic || state.topic || "";
+      $("gallerySlotInput").click();
+    });
+
     $("gallerySlotInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0]; e.target.value = ""; if (!file) return;
       try {
@@ -1250,8 +1131,10 @@
           await dbUpdateRecord(activeReplaceRecordId, { photoBlob: stamped, address: addr, coords, lat, lon });
           activeReplaceRecordId = null; toast("تم استبدال الصورة");
         } else {
-          await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic || "", stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
-          activeEmptySlot = null; toast("تمت إضافة الصورة في الخانة");
+          const finalStage = activePairStage || state.stage || "";
+          const finalTopic = activePairTopic || state.topic || detectedTopic || "";
+          await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
+          activeEmptySlot = null; activePairStage = ""; activePairTopic = ""; toast("تمت إضافة الصورة");
         }
         await refreshCount();
         if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
@@ -1343,10 +1226,7 @@
 
     function mutateCoverStyle(patchFn) {
       if (activeStudioEl && activeStudioEl.dataset?.studioBlock) {
-        const prev = {
-          fontSize: parseFloat(activeStudioEl.style.fontSize) || 12,
-          x: 0, y: 0
-        };
+        const prev = { fontSize: parseFloat(activeStudioEl.style.fontSize) || 12, x: 0, y: 0 };
         const m = (activeStudioEl.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
         if (m) { prev.x = Number(m[1]); prev.y = Number(m[2]); }
         const next = patchFn(prev);
@@ -1391,16 +1271,15 @@
 
     function syncPdfToolbarState() {
       const ns = resolveNoteState([]);
-      $("btnPdfModelConstats").classList.toggle("pill-dark", pdfModel === "constats" && !pdfShowNoteTab);
-      $("btnPdfModelPairs").classList.toggle("pill-dark", pdfModel === "pairs" && !pdfShowNoteTab);
-      $("btnPdfTabNote").classList.toggle("pill-dark", pdfShowNoteTab);
-      $("btnToggleNoteInPrint").textContent = ns.includeInPrint ? "مذكرة PDF: ON" : "مذكرة PDF: OFF";
+      if ($("selPdfModel")) $("selPdfModel").value = pdfModel;
+      if ($("chkIncludeNotePdf")) $("chkIncludeNotePdf").checked = ns.includeInPrint;
+      $("btnPdfTabNote")?.classList.toggle("pill-dark", pdfShowNoteTab);
     }
 
     function buildPairSections(items) {
       const byTopic = new Map();
       items.forEach((r) => {
-        const key = r.topic || "Contrôle";
+        const key = (r.topic || "").trim() || (state.badge || "DESC");
         if (!byTopic.has(key)) byTopic.set(key, { avant: [], apres: [], autres: [] });
         const g = byTopic.get(key);
         if (r.stage === "Avant") g.avant.push(r);
@@ -1408,13 +1287,14 @@
         else g.autres.push(r);
       });
       const sections = [];
-      for (const [topic, g] of byTopic.entries()) {
-        const opTitle = TOPIC_TO_OPERATION_FR[topic] || `Opération — ${topic}`;
+      for (const [topicKey, g] of byTopic.entries()) {
+        const opTitle = TOPIC_TO_OPERATION_FR[topicKey] || `Opération — ${topicKey}`;
         const pairs = [];
         const maxLen = Math.max(g.avant.length, g.apres.length);
         for (let i = 0; i < maxLen; i++) pairs.push({ before: g.avant[i] || null, after: g.apres[i] || null });
         for (let i = 0; i < g.autres.length; i += 2) pairs.push({ before: g.autres[i] || null, after: g.autres[i + 1] || null });
-        for (let i = 0; i < pairs.length; i += 6) sections.push({ title: opTitle, pairs: pairs.slice(i, i + 6) });
+        if (!pairs.length) continue;
+        for (let i = 0; i < pairs.length; i += 6) sections.push({ topicKey, title: opTitle, pairs: pairs.slice(i, i + 6) });
       }
       return sections;
     }
@@ -1442,8 +1322,8 @@
       const container = $("pdfPagesContainer");
       container.classList.toggle("pdf-edit-mode", pdfEditMode);
       container.innerHTML = "";
-
       const ce = pdfEditMode ? 'contenteditable="true"' : "";
+
       const cover = document.createElement("section");
       cover.className = "pdf-page pdf-page--cover";
       cover.innerHTML = `
@@ -1477,36 +1357,49 @@
         notePage.innerHTML = `
           <div class="note-ar-header">المملكة المغربية<br/>وزارة الداخلية<br/>ولاية جهة الدار البيضاء - سطات<br/>عمالة مقاطعات عين السبع الحي المحمدي<br/>الكتابة العامة<br/>قسم البيئة والمصالح المفوضة</div>
           <div class="note-ar-title" ${ce}>مذكرة إخبارية</div>
-          ${paras}
+          <div class="note-body-flow">${paras}</div>
         `;
         container.appendChild(notePage);
       }
 
       if (pdfModel === "pairs") {
         const sections = buildPairSections(chosen);
-        const pagesList = sections.length ? sections : [{ title: "Opération de contrôle", pairs: [] }];
+        const pagesList = sections.length ? sections : [{ topicKey: state.topic || "Balayage", title: TOPIC_TO_OPERATION_FR[state.topic] || "Opération de contrôle", pairs: [] }];
         for (let p = 0; p < pagesList.length; p++) {
           const sec = pagesList[p];
           const pageEl = document.createElement("section");
           pageEl.className = "pdf-page pdf-page--pairs";
           const boxesHtml = await Promise.all(Array.from({ length: 6 }, async (_, idx) => {
             const pair = sec.pairs[idx];
-            const bSrc = pair?.before?.photoBlob ? await blobToDataUrl(pair.before.photoBlob) : "";
-            const aSrc = pair?.after?.photoBlob ? await blobToDataUrl(pair.after.photoBlob) : "";
+            const bRec = pair?.before || null, aRec = pair?.after || null;
+            const bSrc = bRec?.photoBlob ? await blobToDataUrl(bRec.photoBlob) : "";
+            const aSrc = aRec?.photoBlob ? await blobToDataUrl(aRec.photoBlob) : "";
+            const bAddr = bRec ? formatPdfPlaceLabel(bRec.address) : "Avant";
+            const aAddr = aRec ? formatPdfPlaceLabel(aRec.address) : "Après";
             return `
-              <div class="pair-box">
-                ${bSrc ? `<img src="${bSrc}" alt="Avant" />` : `<div class="pair-slot-empty">Avant</div>`}
+              <div class="pair-box" data-studio-block="1">
+                <div class="pair-slot">
+                  <div class="pair-slot-media">
+                    ${bSrc ? `<img src="${bSrc}" alt="Avant" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Avant" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Avant</span></button>`}
+                  </div>
+                  <div class="pair-slot-addr" ${bRec ? `data-rec-id="${bRec.id}" data-field="address" ${ce}` : ""}>${bAddr}</div>
+                </div>
                 <div class="pair-arrow">➔</div>
-                ${aSrc ? `<img src="${aSrc}" alt="Après" />` : `<div class="pair-slot-empty">Après</div>`}
+                <div class="pair-slot">
+                  <div class="pair-slot-media">
+                    ${aSrc ? `<img src="${aSrc}" alt="Après" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Après" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Après</span></button>`}
+                  </div>
+                  <div class="pair-slot-addr" ${aRec ? `data-rec-id="${aRec.id}" data-field="address" ${ce}` : ""}>${aAddr}</div>
+                </div>
               </div>
             `;
           }));
           pageEl.innerHTML = `
-            <div class="pairs-top">
+            <div class="pairs-top" ${getBlockStyleAttr("pairsHeader")}>
               <div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div>
               <div class="pairs-badge-right">${state.badge || "DESC"}</div>
             </div>
-            <div class="pairs-title-bar" ${ce}>${sec.title}</div>
+            <div class="pairs-title-bar" ${ce} ${getBlockStyleAttr("pairsTitle")}>${sec.title}</div>
             <div class="pairs-grid">${boxesHtml.join("")}</div>
             <div class="pdf-footer"><span ${ce}>${cfg.preparedBy || ""}</span><span>Page ${p + 1} / ${pagesList.length}</span></div>
           `;
@@ -1514,11 +1407,7 @@
         }
       } else {
         const byTopic = new Map();
-        chosen.forEach((r) => {
-          const key = (r.topic || "").trim() || (state.badge || "DESC");
-          if (!byTopic.has(key)) byTopic.set(key, []);
-          byTopic.get(key).push(r);
-        });
+        chosen.forEach((r) => { const key = (r.topic || "").trim() || (state.badge || "DESC"); if (!byTopic.has(key)) byTopic.set(key, []); byTopic.get(key).push(r); });
         const groups = byTopic.size ? [...byTopic.entries()] : [[state.badge || "DESC", []]];
         const perPage = 8;
         const totalPages = groups.reduce((sum, [, arr]) => sum + Math.max(1, Math.ceil(arr.length / perPage)), 0);
@@ -1600,9 +1489,9 @@
             savePdfOverrides(cur);
           });
         });
-        container.querySelectorAll(".pdf-card[data-rec-id] [data-field]").forEach((el) => {
+        container.querySelectorAll("[data-rec-id][data-field]").forEach((el) => {
           el.addEventListener("blur", async () => {
-            const card = el.closest("[data-rec-id]"); const id = Number(card?.dataset.recId); if (!id) return;
+            const id = Number(el.dataset.recId); if (!id) return;
             const field = el.dataset.field, val = el.textContent.trim();
             if (field === "address") await dbUpdateRecord(id, { address: val });
             if (field === "stage") await dbUpdateRecord(id, { stage: val });
@@ -1634,18 +1523,15 @@
         const imageId = wb.addImage({ buffer, extension: "jpeg" });
         ws.addImage(imageId, { tl: { col: 0.08, row: rowIndex - 1 + 0.08 }, ext: { width: 140, height: 112 } });
       }
-
       const noteWs = wb.addWorksheet("Note_Info", { views: [{ rightToLeft: true }] });
       const ns = resolveNoteState(chosen);
       noteWs.getColumn(1).width = 95;
       ["المملكة المغربية - وزارة الداخلية - ولاية جهة الدار البيضاء - سطات - عمالة مقاطعات عين السبع الحي المحمدي - الكتابة العامة - قسم البيئة والمصالح المفوضة", "مذكرة إخبارية", ...ns.text.split(/\n\n+/)].forEach((line, idx) => {
-        const cell = noteWs.getCell(`A${idx + 1}`);
-        cell.value = line;
+        const cell = noteWs.getCell(`A${idx + 1}`); cell.value = line;
         cell.alignment = { wrapText: true, horizontal: idx === 1 ? "center" : "right", vertical: "middle" };
         cell.font = { bold: idx <= 1, size: idx === 1 ? 14 : 11 };
         noteWs.getRow(idx + 1).height = idx === 0 ? 34 : (idx === 1 ? 28 : 68);
       });
-
       const outBuffer = await wb.xlsx.writeBuffer();
       downloadBlob(new Blob([outBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_Environnement_${formatYmd(Date.now())}.xlsx`);
       toast("تم تحميل ملف Excel بالصور والمذكرة!");
@@ -1661,7 +1547,7 @@
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
     $("btnApplyMeta").addEventListener("click", () => {
       state.badge = $("inpBadgeCustom").value.trim() || "DESC"; state.tpl = "classic"; state.stage = $("selStage").value;
-      state.service = $("inpService").value.trim() || "Service de l'environnement"; state.actionFr = $("inpActionFr").value.trim();
+      state.service = $("inpService").value.trim() || "Service de l'environnement"; state.actionFr = "";
       persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
     });
 
@@ -1687,8 +1573,7 @@
     $("btnAddExcelRow").addEventListener("click", () => {
       const tb = document.querySelector("#excelPreviewTable tbody"); if (!tb) return;
       const colsCount = document.querySelectorAll("#excelPreviewTable thead th").length || 8;
-      const tr = document.createElement("tr");
-      tr.innerHTML = Array.from({ length: colsCount }, () => `<td contenteditable="true">...</td>`).join("");
+      const tr = document.createElement("tr"); tr.innerHTML = Array.from({ length: colsCount }, () => `<td contenteditable="true">...</td>`).join("");
       tb.appendChild(tr);
     });
     $("btnOpenPdfFromReport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
@@ -1713,25 +1598,21 @@
       saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer();
     });
 
-    $("btnPdfModelConstats").addEventListener("click", async () => { pdfModel = "constats"; pdfShowNoteTab = false; await renderPdfReport(); });
-    $("btnPdfModelPairs").addEventListener("click", async () => { pdfModel = "pairs"; pdfShowNoteTab = false; await renderPdfReport(); });
-    $("btnPdfTabNote").addEventListener("click", async () => { pdfShowNoteTab = !pdfShowNoteTab; await renderPdfReport(); });
-    $("btnToggleNoteInPrint").addEventListener("click", async () => {
-      const cur = getPdfOverrides(); cur.note = cur.note || {};
-      cur.note.includeInPrint = cur.note.includeInPrint === false ? true : false;
+    $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; pdfShowNoteTab = false; await renderPdfReport(); });
+    $("chkIncludeNotePdf").addEventListener("change", async (e) => {
+      const cur = getPdfOverrides(); cur.note = cur.note || {}; cur.note.includeInPrint = !!e.target.checked;
       savePdfOverrides(cur); await renderPdfReport();
     });
+    $("btnPdfTabNote").addEventListener("click", async () => { pdfShowNoteTab = !pdfShowNoteTab; await renderPdfReport(); });
 
     $("btnToggleCoverSynth").addEventListener("click", async () => {
-      const cur = getPdfOverrides(); cur.cover = cur.cover || {};
-      cur.cover.showSummary = cur.cover.showSummary === false ? true : false;
+      const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.showSummary = cur.cover.showSummary === false ? true : false;
       savePdfOverrides(cur); await renderPdfReport();
     });
     $("btnAddCoverRow").addEventListener("click", async () => {
       const cur = getPdfOverrides(); cur.cover = cur.cover || {};
       const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length ? [...cur.cover.rows] : [{ label: "Préparé par", value: getReportCfg().preparedBy || "Jaouad El Alami" }, { label: "Date d'édition", value: new Date().toLocaleDateString("fr-FR") }];
-      rows.push({ label: "Nouveau champ", value: "—" });
-      cur.cover.rows = rows; savePdfOverrides(cur);
+      rows.push({ label: "Nouveau champ", value: "—" }); cur.cover.rows = rows; savePdfOverrides(cur);
       pdfEditMode = true; $("btnTogglePdfEdit").textContent = "✓ Terminer"; $("coverStyleBar").classList.add("open"); await renderPdfReport();
     });
     $("btnResetCover").addEventListener("click", async () => {
@@ -1774,11 +1655,6 @@
     $("colTextPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, color: e.target.value })));
     $("colBgPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, bg: e.target.value })));
     $("colBorderPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, borderColor: e.target.value })));
-    $("btnResetBlockStyle").addEventListener("click", () => {
-      const key = $("coverTargetSel")?.value || "headerAr";
-      const cur = getPdfOverrides(); if (cur.cover?.styles) { delete cur.cover.styles[key]; savePdfOverrides(cur); }
-      renderPdfReport();
-    });
 
     $("btnTogglePdfEdit").addEventListener("click", async () => {
       pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
