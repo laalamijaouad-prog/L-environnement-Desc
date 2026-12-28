@@ -725,6 +725,93 @@
       TOPIC_TO_AR[k] = v.ar;
     }
 
+    const CONSTAT_TO_PAIR_TOPIC = {
+      "Besoin de lavage": "Lavage",
+      "Besoin de peinture des bacs": "Peinture bacs",
+      "Besoin de rénovation des bacs": "Rénovation bacs",
+      "Besoin de désinfection des bacs": "Désinfection bacs",
+      "Besoin de nettoyage des abords des mosquées": "Abords mosquées",
+      "Besoin de nettoyage des plages & sable": "Plages & sable",
+      "Besoin de piquetage": "Piquetage",
+      "Besoin de désherbage": "Désherbage",
+      "Besoin de vidage des corbeilles": "Corbeilles",
+      "Manque de finition": "Finition / reprises",
+      "Reprises de nettoyage": "Finition / reprises",
+      "Nettoyage incomplet": "Finition / reprises",
+      "Trottoirs encombrés": "Nettoyage trottoirs",
+      "Trottoirs sales / boueux": "Nettoyage trottoirs",
+      "Accotements envahis": "Désherbage",
+      "Débordement des bacs": "Collecte / débordement bacs",
+      "Bacs cassés / manquants": "Remplacement bacs",
+      "Bac renversé": "Remplacement bacs",
+      "Corbeilles pleines": "Corbeilles",
+      "Manque de corbeilles": "Corbeilles",
+      "Point noir": "Résorption point noir",
+      "Dépôt sauvage": "Résorption dépôt sauvage",
+      "Déchets de construction / gravats": "Gravats",
+      "Encombrants": "Évacuation encombrants",
+      "Déchets verts": "Déchets verts",
+      "Mauvaises odeurs / lixiviat": "Traitement odeurs / lixiviat",
+      "Eaux stagnantes": "Assèchement eaux stagnantes",
+      "Caniveaux bouchés": "Curage caniveaux",
+      "Affichage sauvage / tags": "Effacement tags / affichages",
+      "Ravages / Tahou": "Remise en état — Ravages / Tahou",
+      "Ravages / Chantier": "Remise en état — Chantier",
+    };
+
+    function analyzeImageForConstat(imgEl) {
+      try {
+        const c = document.createElement("canvas");
+        const w = 96, h = 96;
+        c.width = w; c.height = h;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0, w, h);
+        const { data } = ctx.getImageData(0, 0, w, h);
+
+        let greenPx = 0, darkPx = 0, brightPx = 0, warmPx = 0, total = w * h;
+        for (let i = 0; i < data.length; i += 4) {
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+          if (lum < 55) darkPx++;
+          if (lum > 210) brightPx++;
+          if (g > r + 18 && g > b + 12) greenPx++;
+          if (r > 150 && g > 110 && b < 95) warmPx++;
+        }
+
+        const greenRatio = greenPx / total;
+        const darkRatio = darkPx / total;
+        const warmRatio = warmPx / total;
+
+        if (greenRatio > 0.22) return "Besoin de désherbage";
+        if (warmRatio > 0.28 && brightPx / total > 0.15) return "Déchets de construction / gravats";
+        if (darkRatio > 0.45) return "Point noir";
+        return "Manque de finition";
+      } catch {
+        return "Manque de finition";
+      }
+    }
+
+    function applyConstatSelection(constatValue, { lockManual = false } = {}) {
+      const cSel = $("reviewConstatSelect");
+      const pSel = $("reviewTopicSelect");
+      if (!cSel || !pSel) return;
+
+      cSel.value = constatValue || "";
+      if (constatValue) {
+        const mappedPair = CONSTAT_TO_PAIR_TOPIC[constatValue] || "";
+        if (mappedPair && [...pSel.options].some((o) => o.value === mappedPair)) {
+          pSel.value = mappedPair;
+        } else {
+          pSel.value = "";
+        }
+        state.stage = "Avant";
+        if ($("selStage")) $("selStage").value = "Avant";
+        syncStampUI();
+      } else if (!lockManual) {
+        pSel.value = "";
+      }
+    }
+
     function getTopicRoute(topic = "", stage = "") {
       const clean = (topic || "").trim();
       if (/^besoin\s+de\b/i.test(clean)) return "constats";
@@ -1011,10 +1098,17 @@
       const rawCanvas = document.createElement("canvas"); rawCanvas.width = vw; rawCanvas.height = vh; rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
       const frameImg = new Image(); frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95); await frameImg.decode();
       playShutterSound();
-      const chosenTopic = state.topic || "";
-      const isConstat = Boolean(chosenTopic) && (getTopicRoute(chosenTopic, state.stage) === "constats");
-      $("reviewConstatSelect").value = isConstat ? chosenTopic : "";
-      $("reviewTopicSelect").value = (!isConstat && chosenTopic) ? chosenTopic : "";
+
+      const detectedConstat = state.topic
+        ? (getTopicRoute(state.topic, state.stage) === "constats" ? state.topic : "")
+        : analyzeImageForConstat(frameImg);
+
+      applyConstatSelection(detectedConstat);
+      if (!detectedConstat && state.topic) {
+        $("reviewTopicSelect").value = state.topic;
+      }
+
+      const chosenTopic = ($("reviewConstatSelect").value || $("reviewTopicSelect").value || "").trim();
       const addr = liveGeoCache.address || state.address, coords = liveGeoCache.coords || state.coords;
       $("reviewAddressInput").value = addr;
       const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, coords);
@@ -1025,11 +1119,15 @@
     }
 
     $("reviewConstatSelect")?.addEventListener("change", () => {
-      const v = $("reviewConstatSelect").value;
-      if (v) { $("reviewTopicSelect").value = ""; state.stage = ""; $("selStage").value = ""; syncStampUI(); }
+      const v = ($("reviewConstatSelect").value || "").trim();
+      if (!v) {
+        $("reviewTopicSelect").value = "";
+        return;
+      }
+      applyConstatSelection(v, { lockManual: true });
     });
     $("reviewTopicSelect")?.addEventListener("change", () => {
-      const v = $("reviewTopicSelect").value;
+      const v = ($("reviewTopicSelect").value || "").trim();
       if (v) { $("reviewConstatSelect").value = ""; if (!state.stage) { state.stage = "Avant"; $("selStage").value = "Avant"; syncStampUI(); } }
     });
     $("btnApplyAddrType").addEventListener("click", () => { const p = $("reviewAddrTypeSelect").value; if (p) $("reviewAddressInput").value = `${p}${$("reviewAddressInput").value.trim()}`.trim(); });
@@ -1038,7 +1136,7 @@
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
       const topic = cVal || pVal || state.pendingCapture?.topic || state.topic || "";
-      const stage = cVal ? "" : (state.stage || "");
+      const stage = cVal ? "Avant" : (state.stage || "");
       const address = ($("reviewAddressInput")?.value || "").trim() || state.address;
       const rec = { ...(state.pendingCapture || {}), topic, stage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords };
       await shareWhatsAppSos(rec, state.pendingCapture?.photoBlob || state.lastStampedBlob);
@@ -1050,7 +1148,7 @@
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
       const chosenTopic = cVal || pVal || "";
       const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
-      const chosenStage = cVal ? "" : (state.stage || "");
+      const chosenStage = cVal ? "Avant" : (state.stage || "");
       const mirrorToPairs = Boolean(cVal);
       const pairStage = cVal ? "Avant" : chosenStage;
       const chosenAddr = ($("reviewAddressInput").value || "").trim();
@@ -1246,7 +1344,6 @@
       toast("تم تحميل Excel");
     }
 
-    // Events
     $("btnShutter").addEventListener("click", captureFromLiveCamera);
     $("btnZoom").addEventListener("click", () => { state.zoom = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1; $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`; });
     $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); });
