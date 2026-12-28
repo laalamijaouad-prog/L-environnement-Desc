@@ -300,7 +300,7 @@
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
         <label style="font-size:11.5px;font-weight:700;">Constat (8/p)
           <select id="reviewConstatSelect">
-            <option value="">— Constat —</option>
+            <option value="">Aucun</option>
             <option value="Besoin de lavage">Besoin de lavage</option>
             <option value="Besoin de peinture des bacs">Besoin de peinture des bacs</option>
             <option value="Besoin de rénovation des bacs">Besoin de rénovation des bacs</option>
@@ -310,12 +310,34 @@
             <option value="Besoin de piquetage">Besoin de piquetage</option>
             <option value="Besoin de désherbage">Besoin de désherbage</option>
             <option value="Besoin de vidage des corbeilles">Besoin de vidage des corbeilles</option>
+            <option value="Manque de finition">Manque de finition</option>
+            <option value="Reprises de nettoyage">Reprises de nettoyage</option>
+            <option value="Nettoyage incomplet">Nettoyage incomplet</option>
+            <option value="Trottoirs encombrés">Trottoirs encombrés</option>
+            <option value="Trottoirs sales / boueux">Trottoirs sales / boueux</option>
+            <option value="Accotements envahis">Accotements envahis</option>
+            <option value="Débordement des bacs">Débordement des bacs</option>
+            <option value="Bacs cassés / manquants">Bacs cassés / manquants</option>
+            <option value="Bac renversé">Bac renversé</option>
+            <option value="Corbeilles pleines">Corbeilles pleines</option>
+            <option value="Manque de corbeilles">Manque de corbeilles</option>
+            <option value="Point noir">Point noir</option>
+            <option value="Dépôt sauvage">Dépôt sauvage</option>
+            <option value="Déchets de construction / gravats">Déchets de construction / gravats</option>
+            <option value="Encombrants">Encombrants</option>
+            <option value="Déchets verts">Déchets verts</option>
+            <option value="Mauvaises odeurs / lixiviat">Mauvaises odeurs / lixiviat</option>
+            <option value="Eaux stagnantes">Eaux stagnantes</option>
+            <option value="Caniveaux bouchés">Caniveaux bouchés</option>
+            <option value="Affichage sauvage / tags">Affichage sauvage / tags</option>
+            <option value="Ravages / Tahou">Ravages / Tahou</option>
+            <option value="Ravages / Chantier">Ravages / Chantier</option>
           </select>
         </label>
 
         <label style="font-size:11.5px;font-weight:700;">Avant ➔ Après
           <select id="reviewTopicSelect">
-            <option value="">— Opération —</option>
+            <option value="">Aucun</option>
             <option value="Désherbage">Désherbage</option>
             <option value="Balayage">Balayage</option>
             <option value="Balayage mécanique">Balayage mécanique</option>
@@ -330,6 +352,19 @@
             <option value="Abords mosquées">Abords mosquées</option>
             <option value="Plages & sable">Plages &amp; sable</option>
             <option value="Piquetage">Piquetage</option>
+            <option value="Finition / reprises">Finition / reprises</option>
+            <option value="Nettoyage trottoirs">Nettoyage trottoirs</option>
+            <option value="Résorption dépôt sauvage">Résorption dépôt sauvage</option>
+            <option value="Résorption point noir">Résorption point noir</option>
+            <option value="Collecte / débordement bacs">Collecte / débordement bacs</option>
+            <option value="Remplacement bacs">Remplacement bacs</option>
+            <option value="Évacuation encombrants">Évacuation encombrants</option>
+            <option value="Traitement odeurs / lixiviat">Traitement odeurs / lixiviat</option>
+            <option value="Effacement tags / affichages">Effacement tags / affichages</option>
+            <option value="Curage caniveaux">Curage caniveaux</option>
+            <option value="Assèchement eaux stagnantes">Assèchement eaux stagnantes</option>
+            <option value="Remise en état — Ravages / Tahou">Remise en état — Ravages / Tahou</option>
+            <option value="Remise en état — Chantier">Remise en état — Chantier</option>
           </select>
         </label>
       </div>
@@ -632,6 +667,64 @@
       "Abords mosquées": "pairs", "Plages & sable": "pairs", "Piquetage": "pairs",
     };
 
+    const TOPIC_TO_AR = {
+      "Gravats": "النفايات الهامدة", "Déchets verts": "النفايات الخضراء", "Déchets divers": "النفايات المتنوعة",
+      "Désherbage": "إزالة الأعشاب الضارة والتشذيب", "Balayage": "الكنس اليدوي", "Balayage mécanique": "الكنس الميكانيكي",
+      "Corbeilles": "إفراغ وتجميع السلات العمومية", "Lavage": "الغسل والتنظيف", "Peinture bacs": "صباغة الحاويات",
+      "Rénovation bacs": "تجديد الحاويات", "Désinfection bacs": "تعقيم أماكن الحاويات", "Abords mosquées": "غسل جوانب المساجد",
+      "Plages & sable": "تنظيف الشواطئ والرمال", "Piquetage": "البيكتاج والتشوير",
+      "Besoin de lavage": "حاجة إلى الغسل", "Besoin de peinture des bacs": "حاجة إلى صباغة الحاويات",
+      "Besoin de rénovation des bacs": "حاجة إلى تجديد الحاويات", "Besoin de désinfection des bacs": "حاجة إلى تعقيم أماكن الحاويات",
+      "Besoin de nettoyage des abords des mosquées": "حاجة إلى غسل جوانب المساجد",
+      "Besoin de nettoyage des plages & sable": "حاجة إلى تنظيف الشواطئ والرمال", "Besoin de piquetage": "حاجة إلى البيكتاج والتشوير",
+      "Besoin de désherbage": "حاجة إلى إزالة الأعشاب", "Besoin de vidage des corbeilles": "حاجة إلى إفراغ السلات",
+    };
+
+    const TERMES_TERRAIN_EXTRA = {
+      "Manque de finition": { action: "Reprises et finitions de propreté requises", op: "Manque de finition", pairTitle: "Opération de finition et reprises", route: "constats", ar: "نقص في الإنهاء" },
+      "Reprises de nettoyage": { action: "Reprises de nettoyage requises", op: "Reprises de nettoyage", pairTitle: "Opération de reprises de nettoyage", route: "constats", ar: "إعادة التنظيف" },
+      "Nettoyage incomplet": { action: "Complément de nettoyage requis", op: "Nettoyage incomplet", pairTitle: "Opération de complément de nettoyage", route: "constats", ar: "تنظيف غير مكتمل" },
+      "Trottoirs encombrés": { action: "Libération des trottoirs encombrés requise", op: "Trottoirs encombrés", pairTitle: "Opération de libération des trottoirs", route: "constats", ar: "أرصفة مزدحمة" },
+      "Trottoirs sales / boueux": { action: "Nettoyage et débourbage des trottoirs requis", op: "Trottoirs sales / boueux", pairTitle: "Opération de nettoyage des trottoirs", route: "constats", ar: "أرصفة متسخة أو موحلة" },
+      "Accotements envahis": { action: "Nettoyage des accotements envahis requis", op: "Accotements envahis", pairTitle: "Opération de nettoyage des accotements", route: "constats", ar: "جنبات متضررة" },
+      "Débordement des bacs": { action: "Collecte urgente et régulation des bacs requises", op: "Débordement des bacs", pairTitle: "Opération de résorption du débordement des bacs", route: "constats", ar: "فيضان الحاويات" },
+      "Bacs cassés / manquants": { action: "Réparation ou remplacement des bacs requis", op: "Bacs cassés / manquants", pairTitle: "Opération de remplacement des bacs", route: "constats", ar: "حاويات متكسرة أو ناقصة" },
+      "Bac renversé": { action: "Relèvement et remise en place du bac requis", op: "Bac renversé", pairTitle: "Opération de remise en place des bacs", route: "constats", ar: "حاوية مقلوبة" },
+      "Corbeilles pleines": { action: "Vidage des corbeilles pleines requis", op: "Corbeilles pleines", pairTitle: "Opération de vidage des corbeilles", route: "constats", ar: "سلات ممتلئة" },
+      "Manque de corbeilles": { action: "Installation / remplacement des corbeilles requis", op: "Manque de corbeilles", pairTitle: "Opération de mise en place des corbeilles", route: "constats", ar: "نقص في السلات" },
+      "Point noir": { action: "Résorption de point noir requise", op: "Point noir", pairTitle: "Opération de résorption de point noir", route: "constats", ar: "نقطة سوداء" },
+      "Dépôt sauvage": { action: "Évacuation de dépôt sauvage requise", op: "Dépôt sauvage", pairTitle: "Opération de résorption de dépôt sauvage", route: "constats", ar: "مطرح عشوائي" },
+      "Déchets de construction / gravats": { action: "Évacuation des gravats et déchets de construction requise", op: "Gravats", pairTitle: "Opération d'évacuation des gravats", route: "constats", ar: "مخلفات البناء والردوم" },
+      "Encombrants": { action: "Enlèvement des encombrants requis", op: "Encombrants", pairTitle: "Opération d'évacuation des encombrants", route: "constats", ar: "متلاشيات" },
+      "Mauvaises odeurs / lixiviat": { action: "Lavage, désinfection et traitement du lixiviat requis", op: "Mauvaises odeurs / lixiviat", pairTitle: "Opération de traitement des odeurs / lixiviat", route: "constats", ar: "روائح / عصارة" },
+      "Eaux stagnantes": { action: "Assèchement des eaux stagnantes requis", op: "Eaux stagnantes", pairTitle: "Opération d'assèchement des eaux stagnantes", route: "constats", ar: "مياه راكدة" },
+      "Caniveaux bouchés": { action: "Curage des caniveaux bouchés requis", op: "Caniveaux bouchés", pairTitle: "Opération de curage des caniveaux", route: "constats", ar: "قنوات مسدودة" },
+      "Affichage sauvage / tags": { action: "Effacement des tags et affichages sauvages requis", op: "Affichage sauvage / tags", pairTitle: "Opération d'effacement des tags / affichages", route: "constats", ar: "ملصقات وكتابات عشوائية" },
+      "Finition / reprises": { action: "Travaux de finition et reprises effectués", op: "Manque de finition", pairTitle: "Opération de finition et reprises", route: "pairs", ar: "أشغال الإنهاء" },
+      "Nettoyage trottoirs": { action: "Nettoyage des trottoirs effectué", op: "Trottoirs encombrés", pairTitle: "Opération de nettoyage des trottoirs", route: "pairs", ar: "تنظيف الأرصفة" },
+      "Résorption dépôt sauvage": { action: "Évacuation du dépôt sauvage effectuée", op: "Dépôt sauvage", pairTitle: "Opération de résorption de dépôt sauvage", route: "pairs", ar: "إزالة مطرح عشوائي" },
+      "Résorption point noir": { action: "Résorption du point noir effectuée", op: "Point noir", pairTitle: "Opération de résorption de point noir", route: "pairs", ar: "معالجة نقطة سوداء" },
+      "Collecte / débordement bacs": { action: "Collecte et résorption du débordement effectuées", op: "Débordement des bacs", pairTitle: "Opération de résorption du débordement des bacs", route: "pairs", ar: "معالجة فيضان الحاويات" },
+      "Remplacement bacs": { action: "Remplacement des bacs effectué", op: "Bacs cassés / manquants", pairTitle: "Opération de remplacement des bacs", route: "pairs", ar: "استبدال الحاويات" },
+      "Évacuation encombrants": { action: "Évacuation des encombrants effectuée", op: "Encombrants", pairTitle: "Opération d'évacuation des encombrants", route: "pairs", ar: "إزالة المتلاشيات" },
+      "Traitement odeurs / lixiviat": { action: "Traitement des odeurs / lixiviat effectué", op: "Mauvaises odeurs / lixiviat", pairTitle: "Opération de traitement des odeurs / lixiviat", route: "pairs", ar: "معالجة الروائح والعصارة" },
+      "Effacement tags / affichages": { action: "Effacement des tags / affichages effectué", op: "Affichage sauvage / tags", pairTitle: "Opération d'effacement des tags / affichages", route: "pairs", ar: "إزالة الكتابات والملصقات" },
+      "Curage caniveaux": { action: "Curage des caniveaux effectué", op: "Caniveaux bouchés", pairTitle: "Opération de curage des caniveaux", route: "pairs", ar: "تنقية القنوات" },
+      "Assèchement eaux stagnantes": { action: "Assèchement des eaux stagnantes effectué", op: "Eaux stagnantes", pairTitle: "Opération d'assèchement des eaux stagnantes", route: "pairs", ar: "تجفيف المياه الراكدة" },
+      "Ravages / Tahou": { action: "Constat de ravages et dégradations — intervention requise", op: "Ravages / Tahou", pairTitle: "Opération de remise en état (Ravages / Tahou)", route: "constats", ar: "أضرار ومخلفات (تاهو)" },
+      "Remise en état — Ravages / Tahou": { action: "Remise en état et traitement des ravages effectués", op: "Ravages / Tahou", pairTitle: "Opération de remise en état (Ravages / Tahou)", route: "pairs", ar: "إعادة التهيئة ومعالجة الأضرار (تاهو)" },
+      "Ravages / Chantier": { action: "Constat de ravages et dégradations liés à un chantier — intervention requise", op: "Ravages / Chantier", pairTitle: "Opération de remise en état (Chantier)", route: "constats", ar: "أضرار ومخلفات الورشات" },
+      "Remise en état — Chantier": { action: "Remise en état et nettoyage après chantier effectués", op: "Ravages / Chantier", pairTitle: "Opération de remise en état (Chantier)", route: "pairs", ar: "إعادة التهيئة بعد الأشغال" },
+    };
+
+    for (const [k, v] of Object.entries(TERMES_TERRAIN_EXTRA)) {
+      TOPIC_TO_ACTION[k] = v.action;
+      TOPIC_TO_OPERATION_FR[k] = v.op;
+      TOPIC_TO_PAIR_TITLE_FR[k] = v.pairTitle;
+      TOPIC_ROUTE_MAP[k] = v.route;
+      TOPIC_TO_AR[k] = v.ar;
+    }
+
     function getTopicRoute(topic = "", stage = "") {
       const clean = (topic || "").trim();
       if (/^besoin\s+de\b/i.test(clean)) return "constats";
@@ -674,19 +767,6 @@
       }
       return map;
     }
-
-    const TOPIC_TO_AR = {
-      "Gravats": "النفايات الهامدة", "Déchets verts": "النفايات الخضراء", "Déchets divers": "النفايات المتنوعة",
-      "Désherbage": "إزالة الأعشاب الضارة والتشذيب", "Balayage": "الكنس اليدوي", "Balayage mécanique": "الكنس الميكانيكي",
-      "Corbeilles": "إفراغ وتجميع السلات العمومية", "Lavage": "الغسل والتنظيف", "Peinture bacs": "صباغة الحاويات",
-      "Rénovation bacs": "تجديد الحاويات", "Désinfection bacs": "تعقيم أماكن الحاويات", "Abords mosquées": "غسل جوانب المساجد",
-      "Plages & sable": "تنظيف الشواطئ والرمال", "Piquetage": "البيكتاج والتشوير",
-      "Besoin de lavage": "حاجة إلى الغسل", "Besoin de peinture des bacs": "حاجة إلى صباغة الحاويات",
-      "Besoin de rénovation des bacs": "حاجة إلى تجديد الحاويات", "Besoin de désinfection des bacs": "حاجة إلى تعقيم أماكن الحاويات",
-      "Besoin de nettoyage des abords des mosquées": "حاجة إلى غسل جوانب المساجد",
-      "Besoin de nettoyage des plages & sable": "حاجة إلى تنظيف الشواطئ والرمال", "Besoin de piquetage": "حاجة إلى البيكتاج والتشوير",
-      "Besoin de désherbage": "حاجة إلى إزالة الأعشاب", "Besoin de vidage des corbeilles": "حاجة إلى إفراغ السلات",
-    };
 
     const DEFAULT_HEADER_AR = `<div class="ar-line-main">Royaume du Maroc</div><div>Ministère de l'Intérieur</div><div>Wilaya de la Région de Casablanca-Settat</div><div>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi</div><div>Secrétariat Général</div><div>Division de l'Environnement et des Services Concédés</div><div class="ar-sep">• • • • • •</div>`;
     const DEFAULT_HEADER_FR = `Royaume du Maroc<br/>Ministère de l'Intérieur<br/>Wilaya de la Région de Casablanca-Settat<br/>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>Secrétariat Général<br/>Division de l'Environnement et des Services Concédés<br/>• • • • • •`;
@@ -900,18 +980,12 @@
     function renderNearbyChips(suggestions) { const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = ""; if (suggestions?.length) { box.style.display = "flex"; suggestions.slice(0, 5).forEach((item) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`; btn.onclick = () => { $("reviewAddressInput").value = item.value; }; chips.appendChild(btn); }); } else box.style.display = "none"; }
 
     function buildWhatsAppSosText(rec = {}) {
-      const topic = (rec.topic || state.topic || "DESC").trim();
-      const stage = (rec.stage || state.stage || "").trim();
       const addr = (rec.address || state.address || "").trim();
-      const coords = (rec.coords || state.coords || "").trim();
       const lat = rec.lat ?? liveGeoCache.lat;
       const lon = rec.lon ?? liveGeoCache.lon;
       const mapUrl = typeof lat === "number" && typeof lon === "number" ? `https://maps.google.com/?q=${lat},${lon}` : "";
       return [
-        `🚨 *${state.badge || "DESC"} — SOS Terrain*`,
-        topic ? `📌 Catégorie: ${topic}${stage ? ` (${stage})` : ""}` : "",
         addr ? `📍 Lieu: ${addr}` : "",
-        coords ? `🧭 GPS: ${coords}` : "",
         mapUrl ? `🗺️ Carte: ${mapUrl}` : "",
       ].filter(Boolean).join("\n");
     }
@@ -938,7 +1012,7 @@
       const frameImg = new Image(); frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95); await frameImg.decode();
       playShutterSound();
       const chosenTopic = state.topic || "";
-      const isConstat = /^besoin\s+de\b/i.test(chosenTopic);
+      const isConstat = Boolean(chosenTopic) && (getTopicRoute(chosenTopic, state.stage) === "constats");
       $("reviewConstatSelect").value = isConstat ? chosenTopic : "";
       $("reviewTopicSelect").value = (!isConstat && chosenTopic) ? chosenTopic : "";
       const addr = liveGeoCache.address || state.address, coords = liveGeoCache.coords || state.coords;
@@ -964,7 +1038,7 @@
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
       const topic = cVal || pVal || state.pendingCapture?.topic || state.topic || "";
-      const stage = cVal ? "" : (state.stage || "Avant");
+      const stage = cVal ? "" : (state.stage || "");
       const address = ($("reviewAddressInput")?.value || "").trim() || state.address;
       const rec = { ...(state.pendingCapture || {}), topic, stage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords };
       await shareWhatsAppSos(rec, state.pendingCapture?.photoBlob || state.lastStampedBlob);
@@ -976,7 +1050,7 @@
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
       const chosenTopic = cVal || pVal || "";
       const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
-      const chosenStage = cVal ? "" : (state.stage || "Avant");
+      const chosenStage = cVal ? "" : (state.stage || "");
       const mirrorToPairs = Boolean(cVal);
       const pairStage = cVal ? "Avant" : chosenStage;
       const chosenAddr = ($("reviewAddressInput").value || "").trim();
