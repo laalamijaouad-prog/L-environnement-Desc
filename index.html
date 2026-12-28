@@ -143,6 +143,12 @@
       border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800;
     }
 
+    .studio-bar {
+      display: none; gap: 5px; flex-wrap: wrap; align-items: center;
+      background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px;
+    }
+    .studio-bar.open { display: flex; }
+
     @page { size: A4 portrait; margin: 8mm; }
     .pdf-page {
       width: 100%; max-width: 194mm; margin: 0 auto 10px;
@@ -161,14 +167,14 @@
       box-shadow: inset 0 0 0 3px rgba(255,255,255,.22);
     }
     .cover-header-ar {
-      align-self: flex-end; width: auto; max-width: 112mm; margin: 0;
-      direction: rtl; text-align: right;
+      align-self: flex-start; width: auto; max-width: 120mm; margin: 0;
+      direction: ltr; text-align: left;
       background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
       border-radius: 10px; padding: 9px 13px; line-height: 1.45;
       font-size: 11.5px; font-weight: 700; color: #ffffff;
     }
     .cover-header-ar .ar-line-main { font-size: 1.08em; font-weight: 900; }
-    .cover-header-ar .ar-sep { text-align: center; opacity: .8; letter-spacing: 2px; font-size: .9em; margin-top: 2px; }
+    .cover-header-ar .ar-sep { text-align: left; opacity: .8; letter-spacing: 2px; font-size: .9em; margin-top: 2px; }
     .cover-hero {
       width: 100%; max-width: 172mm; margin: 0 auto; text-align: center;
       padding: 14px; border-radius: 12px;
@@ -242,9 +248,9 @@
     }
     .pdf-photo-frame { position: relative; flex: 1; min-height: 112px; width: 100%; background: #0f172a; overflow: hidden; border-bottom: 1.5px solid #16a34a; }
     .pdf-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .pdf-info-card { margin: 4px; padding: 4px 6px; border-radius: 6px; background: #f0fdf4; border: 1px solid #86efac; border-left: 3px solid var(--green); font-size: 9px; line-height: 1.25; }
+    .pdf-info-card { margin: 4px; padding: 4px 6px; border-radius: 6px; background: #f0fdf4; border: 1px solid #86efac; border-left: 3px solid var(--green); font-size: 9.5px; line-height: 1.25; }
     .pdf-info-addr { font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pdf-info-action { color: #b45309; font-weight: 700; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-info-action { display: none !important; }
     .pdf-stage { position: absolute; top: 5px; left: 5px; background: #d97706; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
 
     .pdf-card--empty {
@@ -268,7 +274,9 @@
       font-size: 8.5px; font-weight: 800; text-align: center;
     }
 
-    .pdf-edit-mode [contenteditable="true"] { outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text; }
+    .pdf-edit-mode [contenteditable="true"], .studio-editing [contenteditable="true"] {
+      outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text;
+    }
     .pdf-card-tools { position: absolute; top: 5px; right: 5px; z-index: 3; display: none; gap: 4px; }
     .pdf-edit-mode .pdf-card-tools { display: flex; }
     .pdf-mini-btn { border: 0; border-radius: 5px; padding: 2px 6px; font-size: 9px; font-weight: 800; color: #fff; background: rgba(15,23,42,.82); cursor: pointer; }
@@ -278,7 +286,7 @@
 
     @media print {
       .cover-header-ar, .cover-header-ar *, .pdf-page--pairs, .pdf-page--pairs * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .pdf-card-tools, .cover-row-del { display: none !important; }
+      .pdf-card-tools, .cover-row-del, .studio-bar { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 194mm !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
       body * { visibility: hidden; }
@@ -411,14 +419,22 @@
         </select>
       </label>
       <input id="reviewActionInput" placeholder="Personnaliser l'instruction (optionnel)" />
-      <label style="font-size:12px;font-weight:700;">Adresse / Boulevard exact (modifiable pour le rapport)
-        <input id="reviewAddressInput" placeholder="Ex: Bd Chaux de ciment" />
+      <label style="font-size:12px;font-weight:700;">Adresse / Quartier / Lieu (modifiable librement)
+        <input id="reviewAddressInput" placeholder="Ex: Quartier Al Wifak / Terrain vague" />
       </label>
-      <div id="quickAddrPrefixes" style="display:flex;flex-wrap:wrap;gap:6px;">
-        <button type="button" class="icon-btn" data-addr-prefix="Bd ">+ Bd</button>
-        <button type="button" class="icon-btn" data-addr-prefix="Rue ">+ Rue</button>
-        <button type="button" class="icon-btn" data-addr-prefix="Angle ">+ Angle</button>
-        <button type="button" class="icon-btn" data-addr-prefix="En face ">+ En face</button>
+      <div id="addrTypeRow" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <select id="reviewAddrTypeSelect" style="width:auto;min-width:140px;padding:7px 10px;font-size:12.5px;font-weight:700;">
+          <option value="">Type (Libre)</option>
+          <option value="Quartier ">Quartier</option>
+          <option value="Hay ">Hay</option>
+          <option value="Rue ">Rue</option>
+          <option value="Bd ">Bd</option>
+          <option value="Angle ">Angle</option>
+          <option value="En face ">En face</option>
+          <option value="Terrain vague">Terrain vague</option>
+        </select>
+        <button type="button" class="icon-btn" id="btnApplyAddrType">Appliquer</button>
+        <button type="button" class="icon-btn" id="btnSetTerrainVague">+ Terrain vague</button>
       </div>
       <div id="nearbyPlacesBox" style="display:none;gap:6px;flex-direction:column;">
         <small style="font-weight:700;color:#475569;">Suggestions proches (≤5m)</small>
@@ -479,6 +495,10 @@
   <div class="drawer" id="drawerReport">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Ma Feuille de Photos</strong><button class="icon-btn" id="closeDrawerReport" type="button">✕</button></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button class="icon-btn" id="btnToggleExcelEdit" type="button">✎ Éditer Tableau</button>
+        <button class="icon-btn" id="btnAddExcelRow" type="button">+ Ligne</button>
+      </div>
       <div id="reportSummaryView"></div>
       <div id="reportPhotosView" style="display:none;overflow:auto;"></div>
       <div id="reportNoteView" style="display:none;"></div>
@@ -525,26 +545,39 @@
         </div>
       </div>
 
-      <div class="no-print" id="coverStyleBar" style="display:none;gap:5px;flex-wrap:wrap;align-items:center;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;">
+      <div class="no-print studio-bar" id="coverStyleBar">
         <strong style="font-size:11.5px;">Bloc:</strong>
         <select id="coverTargetSel" style="width:auto;padding:5px 8px;font-size:11.5px;">
-          <option value="headerAr">En-tête AR (المملكة)</option>
+          <option value="headerAr">En-tête FR</option>
           <option value="hero">Titre (Rapport)</option>
           <option value="table">Tableau</option>
           <option value="summary">Synthèse</option>
+        </select>
+        <select id="studioFontFamily" style="width:auto;padding:5px 8px;font-size:11.5px;">
+          <option value="system-ui, -apple-system, sans-serif">Police: System</option>
+          <option value="Arial, sans-serif">Arial</option>
+          <option value="Tahoma, sans-serif">Tahoma</option>
+          <option value="Georgia, serif">Georgia</option>
         </select>
         <button class="icon-btn" id="btnFontMinus" type="button">A-</button>
         <button class="icon-btn" id="btnFontPlus" type="button">A+</button>
         <button class="icon-btn" id="btnBoxMinus" type="button">Cadre -</button>
         <button class="icon-btn" id="btnBoxPlus" type="button">Cadre +</button>
+        <button class="icon-btn" id="btnAlignLeft" type="button">◧ Gauche</button>
+        <button class="icon-btn" id="btnAlignCenter" type="button">▤ Centre</button>
+        <button class="icon-btn" id="btnAlignRight" type="button">◨ Droite</button>
         <button class="icon-btn" id="btnMoveLeft" type="button">←</button>
         <button class="icon-btn" id="btnMoveRight" type="button">→</button>
         <button class="icon-btn" id="btnMoveUp" type="button">↑</button>
         <button class="icon-btn" id="btnMoveDown" type="button">↓</button>
+        <button class="icon-btn" id="btnToggleDrag" type="button">⤢ Déplacer</button>
         <button class="icon-btn" id="btnStyleBold" type="button"><b>G</b></button>
         <button class="icon-btn" id="btnStyleItalic" type="button"><i>I</i></button>
         <button class="icon-btn" id="btnStyleUnderline" type="button"><u>S</u></button>
         <button class="icon-btn" id="btnStyleWordClean" type="button">Word (بلا كادر)</button>
+        <button class="icon-btn" id="btnAddStudioPara" type="button">+ Texte</button>
+        <button class="icon-btn" id="btnAddStudioTable" type="button">+ Tableau</button>
+        <button class="icon-btn" id="btnDeleteStudioEl" type="button" style="color:#b91c1c;border-color:#fca5a5;">× Suppr</button>
         <label class="icon-btn" style="padding:0 7px;">Texte <input type="color" id="colTextPicker" value="#ffffff" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
         <label class="icon-btn" style="padding:0 7px;">Fond <input type="color" id="colBgPicker" value="#14532d" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
         <label class="icon-btn" style="padding:0 7px;">Cadre <input type="color" id="colBorderPicker" value="#86efac" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
@@ -589,14 +622,24 @@
       "Corbeilles": "Opération de vidage et d'évacuation des corbeilles",
     };
 
+    const TOPIC_TO_AR = {
+      "Gravats": "النفايات الهامدة",
+      "Déchets verts": "النفايات الخضراء",
+      "Déchets divers": "النفايات المتنوعة",
+      "Désherbage": "إزالة الأعشاب الضارة والتشذيب",
+      "Balayage": "الكنس اليدوي",
+      "Balayage mécanique": "الكنس الميكانيكي",
+      "Corbeilles": "إفراغ وتجميع السلات العمومية",
+    };
+
     const DEFAULT_HEADER_AR = `
-      <div class="ar-line-main">المملكة المغربية</div>
-      <div>وزارة الداخلية</div>
-      <div>ولاية جهة الدار البيضاء - سطات</div>
-      <div>عمالة مقاطعات عين السبع الحي المحمدي</div>
-      <div>الكتابة العامة</div>
-      <div>قسم البيئة والمصالح المفوضة</div>
-      <div class="ar-sep">*_*_*_*_*_*_*_*</div>
+      <div class="ar-line-main">Royaume du Maroc</div>
+      <div>Ministère de l'Intérieur</div>
+      <div>Wilaya de la Région de Casablanca-Settat</div>
+      <div>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi</div>
+      <div>Secrétariat Général</div>
+      <div>Division de l'Environnement et des Services Concédés</div>
+      <div class="ar-sep">• • • • • •</div>
     `;
 
     const DEFAULT_HEADER_FR = `
@@ -613,7 +656,7 @@
       badge: "DESC", tpl: "classic", topic: "", stage: "",
       service: "Service de l'environnement", actionFr: "",
       address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W",
-      autoSave: true, mapDataUrl: localStorage.getItem("desc_map_dataurl") || "",
+      autoSave: true,
     };
 
     const state = {
@@ -624,9 +667,9 @@
 
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
-    let cachedNearbyItems = [];
     let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null;
     let pdfModel = "constats", pdfShowNoteTab = false;
+    let activeStudioEl = null, dragStudioMode = false, excelEditMode = false;
 
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
@@ -797,7 +840,6 @@
           const coords = formatCoordsLabel(lat, lon);
           const address = (await reverseGeocodeExact(lat, lon)) || state.address;
           const suggestions = await fetchNearby5m(lat, lon);
-          cachedNearbyItems = suggestions;
           liveGeoCache = { lat, lon, accuracy, address, coords };
           resolve({ coords, address, lat, lon, accuracy, suggestions });
         }, () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, accuracy: null, suggestions: [] }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
@@ -896,10 +938,7 @@
     function drawRoundedRect(ctx, x, y, w, h, r) { const rad = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); }
     function formatPdfPlaceLabel(rawAddress) {
       const clean = (rawAddress || "").trim();
-      if (!clean) return "Adresse non spécifiée";
-      if (/^(angle|en face|café|bd|rue|av\.?|avenue|quartier|hay)\b/i.test(clean)) return clean;
-      const parts = clean.split(/,|—|-/).map((s) => s.trim()).filter((s) => s && !/^\d{4,5}$/.test(s) && !/^casablanca$/i.test(s));
-      return `Rue ${(parts[0] || clean).replace(/^route\s+des\s+/i, "Axe / Route ")}`;
+      return clean || "Adresse non spécifiée";
     }
     function formatReportDateRange(items) {
       const valid = (items || []).map((r) => Number(r.timestamp)).filter((t) => Number.isFinite(t) && t > 0).sort((a, b) => a - b);
@@ -910,6 +949,15 @@
       };
       const first = fmt(valid[0]), last = fmt(valid[valid.length - 1]);
       return first === last ? first : `${first} → ${last}`;
+    }
+
+    function translateTopicToAr(rawTopic = "") {
+      const clean = (rawTopic || "").trim();
+      if (!clean) return "";
+      if (TOPIC_TO_AR[clean]) return TOPIC_TO_AR[clean];
+      const lower = clean.toLowerCase();
+      const hit = Object.entries(TOPIC_TO_AR).find(([k]) => k.toLowerCase() === lower);
+      return hit ? hit[1] : clean;
     }
 
     function getReportSignature(items) {
@@ -927,14 +975,12 @@
             : `من ${fmtDate(stamps[0], false)} إلى ${fmtDate(stamps[stamps.length - 1], true)}`)
         : "الفترة المحددة";
       const topicMap = new Map();
-      (items || []).forEach((r) => { const t = (r.topic || "").trim(); if (t) topicMap.set(t, (topicMap.get(t) || 0) + 1); });
-      const topicsLine = topicMap.size
-        ? ` (شملت ${items.length} صورة همّت: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")})`
-        : (items.length ? ` (شملت ${items.length} صورة توثيقية)` : "");
+      (items || []).forEach((r) => { const ar = translateTopicToAr(r.topic); if (ar) topicMap.set(ar, (topicMap.get(ar) || 0) + 1); });
+      const topicsSummary = topicMap.size ? `، همّت أساساً: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")}` : "";
       const company = (badge || "DESC").trim();
       return [
-        `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض، قامت مصالح قسم البيئة والمصالح المفوضة خلال الفترة الممتدة ${period}، بزيارات ميدانية مكثفة لتفقد حالة النظافة العامة${topicsLine}.`,
-        `وخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${company})، والتي تفاعلت فوراً مع إشعار القسم وقامت بالتدخل لتصحيح الوضع، مع موافاتنا بالصور التوثيقية المرفقة التي تؤكد معالجة هذه النقائص.`,
+        `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض، قامت مصالح قسم البيئة والمصالح المفوضة خلال الفترة الممتدة ${period}، بزيارات ميدانية مكثفة لتفقد حالة النظافة العامة.`,
+        `وخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات${topicsSummary}، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${company})، والتي تفاعلت فوراً مع إشعار القسم وقامت بالتدخل لتصحيح الوضع، مع موافاتنا بالصور التوثيقية المرفقة التي تؤكد معالجة هذه النقائص.`,
         "هذا، ويواصل القسم تكثيف دوريات المراقبة واليقظة الميدانية لضمان الالتزام التام لشركة التدبير المفوض بدفتر التحملات."
       ].join("\n\n");
     }
@@ -975,11 +1021,8 @@
     function attachNotePanelEvents(container, items) {
       container.querySelectorAll("[data-note-editor]").forEach((ta) => {
         ta.addEventListener("input", () => {
-          const cur = getPdfOverrides();
-          cur.note = cur.note || {};
-          cur.note.text = ta.value;
-          cur.note.manual = true;
-          cur.note.lastSignature = getReportSignature(items);
+          const cur = getPdfOverrides(); cur.note = cur.note || {};
+          cur.note.text = ta.value; cur.note.manual = true; cur.note.lastSignature = getReportSignature(items);
           savePdfOverrides(cur);
         });
       });
@@ -987,8 +1030,7 @@
         btn.addEventListener("click", async () => {
           const cur = getPdfOverrides();
           cur.note = { text: "", manual: false, includeInPrint: cur.note?.includeInPrint !== false, lastSignature: getReportSignature(items) };
-          savePdfOverrides(cur);
-          toast("تمت مزامنة المذكرة مع التقرير");
+          savePdfOverrides(cur); toast("تمت مزامنة المذكرة مع التقرير");
           if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
           if ($("drawerReport").classList.contains("open")) await renderReportDrawer();
         });
@@ -996,8 +1038,7 @@
       container.querySelectorAll("[data-note-copy]").forEach((btn) => {
         btn.addEventListener("click", async () => {
           const ns = resolveNoteState(items);
-          const full = `مذكرة إخبارية\n\n${ns.text}`;
-          try { await navigator.clipboard.writeText(full); toast("تم نسخ المذكرة"); }
+          try { await navigator.clipboard.writeText(`مذكرة إخبارية\n\n${ns.text}`); toast("تم نسخ المذكرة"); }
           catch { toast("تعذر النسخ التلقائي"); }
         });
       });
@@ -1045,6 +1086,18 @@
       } else { box.style.display = "none"; }
     }
 
+    function applyAddrPrefixToInput(prefix) {
+      const inp = $("reviewAddressInput"); if (!inp) return;
+      if (prefix === "Terrain vague") {
+        const cur = inp.value.trim();
+        inp.value = cur ? `Terrain vague — ${cur}` : "Terrain vague";
+        inp.focus(); return;
+      }
+      if (!prefix) { inp.focus(); return; }
+      const stripped = inp.value.trim().replace(/^(quartier|hay|rue|bd|av\.?|avenue|angle|en face|terrain vague)\s+/i, "");
+      inp.value = `${prefix}${stripped}`.trim(); inp.focus();
+    }
+
     async function captureFromLiveCamera() {
       const video = $("liveCam"); if (!video.srcObject || !video.videoWidth) await startLiveCamera();
       const capturedAt = new Date(), vw = video.videoWidth || 1280, vh = video.videoHeight || 720, cropW = vw / state.zoom, cropH = vh / state.zoom;
@@ -1055,8 +1108,7 @@
       const detectedTopic = analyzePhotoTopic(frameImg);
       const chosenTopic = state.topic === "" ? "" : (state.topic || detectedTopic || "");
       const autoAction = chosenTopic ? (TOPIC_TO_ACTION[chosenTopic] ?? state.actionFr ?? "") : "";
-      $("reviewTopicSelect").value = chosenTopic;
-      syncActionControls(autoAction);
+      $("reviewTopicSelect").value = chosenTopic; syncActionControls(autoAction);
 
       const cached = liveGeoCache;
       const origLat = cached.lat, origLon = cached.lon, acc = cached.accuracy;
@@ -1080,8 +1132,7 @@
         if (!state.pendingCapture) return;
         renderNearbyChips(geo.suggestions);
         if (geo.address && $("reviewAddressInput").value === addr) {
-          state.pendingCapture.address = geo.address;
-          $("reviewAddressInput").value = geo.address;
+          state.pendingCapture.address = geo.address; $("reviewAddressInput").value = geo.address;
         }
       });
     }
@@ -1096,9 +1147,11 @@
     function buildSosWhatsAppText(item) {
       const mapsUrl = buildGoogleMapsUrl(item.lat, item.lon, item.address, item.coords);
       const cat = (item.topic || "").trim();
+      const badge = (item.badge || "DESC").trim();
+      const service = (state.service || "Service de l'environnement").trim();
       return [
-        `🚨 *SOS Propreté — ${item.badge || "DESC"}*`,
-        cat ? `📌 Catégorie: ${cat}${item.stage ? ` (${item.stage})` : ""}` : "",
+        `🚨 *${badge} — ${service}*`,
+        cat ? `📌 Catégorie: ${cat}` : "",
         item.address ? `📍 Adresse: ${item.address}` : "",
         item.coords ? `🧭 X, Y: ${item.coords}` : "",
         item.actionFr ? `🛠️ Action: ${item.actionFr}` : "",
@@ -1111,7 +1164,7 @@
       const text = buildSosWhatsAppText(item);
       const file = new File([item.photoBlob], `DESC_${formatYmd(item.timestamp || Date.now())}.jpg`, { type: "image/jpeg" });
       if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-        try { await navigator.share({ title: "SOS Propreté", text, files: [file] }); toast("تمت المشاركة"); return; }
+        try { await navigator.share({ title: "DESC", text, files: [file] }); toast("تمت المشاركة"); return; }
         catch (err) { if (err && err.name === "AbortError") return; }
       }
       downloadBlob(item.photoBlob, file.name);
@@ -1126,7 +1179,7 @@
       return {
         timestamp: state.pendingCapture?.timestamp || Date.now(), badge: state.badge,
         topic: $("reviewTopicSelect").value, stage: state.stage,
-        address: ($("reviewAddressInput").value || state.address).trim(),
+        address: ($("reviewAddressInput").value || "").trim(),
         coords: origCoords, lat: origLat, lon: origLon,
         actionFr: ($("reviewActionInput").value || "").trim(), extras: "",
         photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob
@@ -1153,11 +1206,13 @@
 
     $("reviewActionSelect").addEventListener("change", () => { $("reviewActionInput").value = $("reviewActionSelect").value; });
     $("reviewTopicSelect").addEventListener("change", () => { syncActionControls(TOPIC_TO_ACTION[$("reviewTopicSelect").value] ?? ""); });
-    document.querySelectorAll("#quickAddrPrefixes [data-addr-prefix]").forEach((btn) => btn.addEventListener("click", () => { const inp = $("reviewAddressInput"), p = btn.dataset.addrPrefix, cur = inp.value.trim(); inp.value = cur.startsWith(p) ? cur : `${p}${cur}`; inp.focus(); }));
+    $("btnApplyAddrType").addEventListener("click", () => applyAddrPrefixToInput($("reviewAddrTypeSelect").value));
+    $("reviewAddrTypeSelect").addEventListener("change", (e) => { if (e.target.value) applyAddrPrefixToInput(e.target.value); });
+    $("btnSetTerrainVague").addEventListener("click", () => applyAddrPrefixToInput("Terrain vague"));
 
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
-      const chosenTopic = $("reviewTopicSelect").value, chosenAction = ($("reviewActionInput").value || "").trim(), chosenAddr = ($("reviewAddressInput").value || state.pendingCapture.address || "").trim();
+      const chosenTopic = $("reviewTopicSelect").value, chosenAction = ($("reviewActionInput").value || "").trim(), chosenAddr = ($("reviewAddressInput").value || "").trim();
       const origLat = state.pendingCapture.origLat ?? state.pendingCapture.lat ?? liveGeoCache.lat;
       const origLon = state.pendingCapture.origLon ?? state.pendingCapture.lon ?? liveGeoCache.lon;
       const origCoords = state.pendingCapture.origCoords || ((origLat != null && origLon != null) ? formatCoordsLabel(origLat, origLon) : state.coords);
@@ -1165,9 +1220,9 @@
       let finalBlob = state.pendingCapture.photoBlob;
       if (state.pendingCapture.rawDataUrl) {
         const rawImg = new Image(); rawImg.src = state.pendingCapture.rawDataUrl; await rawImg.decode().catch(() => {});
-        if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), "", "", chosenAddr, origCoords);
+        if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), "", "", chosenAddr || state.address, origCoords);
       }
-      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr; state.coords = origCoords; state.lastStampedBlob = finalBlob;
+      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr || state.address; state.coords = origCoords; state.lastStampedBlob = finalBlob;
       persistPrefs(); syncStampUI();
       const { rawDataUrl, liveMapUrl, origLat: _ol, origLon: _on, origCoords: _oc, ...cleanCapture } = state.pendingCapture;
       const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, coords: origCoords, lat: origLat, lon: origLon, extras: "", photoBlob: finalBlob };
@@ -1178,26 +1233,6 @@
     const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); toast("تم إلغاء الصورة"); };
     $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
-
-    $("pdfPagesContainer").addEventListener("click", async (e) => {
-      const delRowBtn = e.target.closest("[data-del-cov-row]");
-      if (delRowBtn) {
-        const idx = Number(delRowBtn.dataset.delCovRow);
-        const cur = getPdfOverrides(); cur.cover = cur.cover || {};
-        if (Array.isArray(cur.cover.rows)) { cur.cover.rows.splice(idx, 1); savePdfOverrides(cur); await renderPdfReport(); toast("تم حذف السطر"); }
-        return;
-      }
-      const repBtn = e.target.closest("[data-replace-id]");
-      if (repBtn) { activeReplaceRecordId = Number(repBtn.dataset.replaceId); activeEmptySlot = null; $("gallerySlotInput").click(); return; }
-      const delBtn = e.target.closest("[data-del-id]");
-      if (delBtn) {
-        const id = Number(delBtn.dataset.delId);
-        await dbDeleteMany([id]); state.selectedIds.delete(id);
-        await refreshCount(); await renderPdfReport(); toast("تم حذف الصورة من التقرير"); return;
-      }
-      const emptyCard = e.target.closest(".pdf-card--empty");
-      if (emptyCard) { activeEmptySlot = Number(emptyCard.dataset.emptySlot) || null; activeReplaceRecordId = null; $("gallerySlotInput").click(); }
-    });
 
     $("gallerySlotInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0]; e.target.value = ""; if (!file) return;
@@ -1254,20 +1289,21 @@
         <table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table>
       `;
       const cols = (cfg.columns || DEFAULT_COLUMNS).filter((c) => c.enabled);
+      const ce = excelEditMode ? 'contenteditable="true"' : "";
       const rowsHtml = await Promise.all(chosen.map(async (r) => {
         const photoSrc = r.photoBlob ? await blobToDataUrl(r.photoBlob) : "";
         return `<tr>${cols.map((c) => {
           if (c.key === "photo") return `<td>${photoSrc ? `<img src="${photoSrc}" alt="Photo" />` : ""}</td>`;
-          if (c.key === "date") return `<td>${formatYmd(r.timestamp)}</td>`;
-          if (c.key === "time") return `<td>${formatHms(r.timestamp)}</td>`;
-          if (c.key === "address") return `<td>${r.address || ""}</td>`;
-          if (c.key === "lat") return `<td>${r.lat ?? ""}</td>`;
-          if (c.key === "lon") return `<td>${r.lon ?? ""}</td>`;
-          if (c.key === "actionFr") return `<td>${r.actionFr || ""}</td>`;
-          return `<td>${[r.extras, r.badge, r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
+          if (c.key === "date") return `<td ${ce}>${formatYmd(r.timestamp)}</td>`;
+          if (c.key === "time") return `<td ${ce}>${formatHms(r.timestamp)}</td>`;
+          if (c.key === "address") return `<td ${ce}>${r.address || ""}</td>`;
+          if (c.key === "lat") return `<td ${ce}>${r.lat ?? ""}</td>`;
+          if (c.key === "lon") return `<td ${ce}>${r.lon ?? ""}</td>`;
+          if (c.key === "actionFr") return `<td ${ce}>${r.actionFr || ""}</td>`;
+          return `<td ${ce}>${[r.extras, r.badge, r.topic, r.stage].filter(Boolean).join(" • ")}</td>`;
         }).join("")}</tr>`;
       }));
-      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
+      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table" id="excelPreviewTable"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
       $("reportNoteView").innerHTML = renderNotePanelHtml(chosen, "Excel / Résumé");
       attachNotePanelEvents($("reportNoteView"), chosen);
 
@@ -1298,17 +1334,59 @@
       if (st.bold) parts.push(`font-weight:900`);
       if (st.italic) parts.push(`font-style:italic`);
       if (st.underline) parts.push(`text-decoration:underline`);
+      if (st.textAlign) parts.push(`text-align:${st.textAlign}`);
+      if (st.fontFamily) parts.push(`font-family:${st.fontFamily}`);
       const tx = st.x || 0, ty = st.y || 0;
       if (tx || ty) parts.push(`transform:translate(${tx}px,${ty}px)`);
       return parts.length ? `style="${parts.join(";")}"` : "";
     }
 
     function mutateCoverStyle(patchFn) {
+      if (activeStudioEl && activeStudioEl.dataset?.studioBlock) {
+        const prev = {
+          fontSize: parseFloat(activeStudioEl.style.fontSize) || 12,
+          x: 0, y: 0
+        };
+        const m = (activeStudioEl.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+        if (m) { prev.x = Number(m[1]); prev.y = Number(m[2]); }
+        const next = patchFn(prev);
+        if (next.fontSize) activeStudioEl.style.fontSize = `${next.fontSize}px`;
+        if (next.color) activeStudioEl.style.color = next.color;
+        if (next.bg !== undefined) activeStudioEl.style.background = next.bg;
+        if (next.borderColor !== undefined) activeStudioEl.style.borderColor = next.borderColor;
+        if (next.borderWidth !== undefined) activeStudioEl.style.borderWidth = `${next.borderWidth}px`;
+        if (next.bold !== undefined) activeStudioEl.style.fontWeight = next.bold ? "900" : "600";
+        if (next.italic !== undefined) activeStudioEl.style.fontStyle = next.italic ? "italic" : "normal";
+        if (next.underline !== undefined) activeStudioEl.style.textDecoration = next.underline ? "underline" : "none";
+        if (next.textAlign) activeStudioEl.style.textAlign = next.textAlign;
+        if (next.fontFamily) activeStudioEl.style.fontFamily = next.fontFamily;
+        activeStudioEl.style.transform = `translate(${next.x || 0}px, ${next.y || 0}px)`;
+        return;
+      }
       const key = $("coverTargetSel")?.value || "headerAr";
       const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.styles = cur.cover.styles || {};
       const prev = cur.cover.styles[key] || { fontSize: 12, maxWidthMm: 172, x: 0, y: 0 };
       cur.cover.styles[key] = patchFn({ ...prev });
       savePdfOverrides(cur); renderPdfReport();
+    }
+
+    function enableStudioInteractions(root) {
+      root.querySelectorAll("[data-studio-block], .cover-header-ar, .cover-hero, .cover-summary, .note-panel, table").forEach((box) => {
+        box.addEventListener("click", (e) => { activeStudioEl = box; e.stopPropagation(); });
+        let startX = 0, startY = 0, baseX = 0, baseY = 0, dragging = false;
+        box.addEventListener("pointerdown", (e) => {
+          if (!dragStudioMode || e.target.closest("button,input,select,textarea")) return;
+          dragging = true; box.setPointerCapture(e.pointerId);
+          const m = (box.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+          baseX = m ? Number(m[1]) : 0; baseY = m ? Number(m[2]) : 0;
+          startX = e.clientX; startY = e.clientY;
+        });
+        box.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          box.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`;
+        });
+        box.addEventListener("pointerup", () => { dragging = false; });
+      });
     }
 
     function syncPdfToolbarState() {
@@ -1358,8 +1436,7 @@
         noteWrap.innerHTML = renderNotePanelHtml(chosen, pdfModel === "pairs" ? "PDF Avant ➔ Après" : "PDF Constats");
         attachNotePanelEvents(noteWrap, chosen);
       } else {
-        noteWrap.style.display = "none";
-        noteWrap.innerHTML = "";
+        noteWrap.style.display = "none"; noteWrap.innerHTML = "";
       }
 
       const container = $("pdfPagesContainer");
@@ -1399,7 +1476,7 @@
         const paras = noteState.text.split(/\n\n+/).filter(Boolean).map((p) => `<p ${ce}>${p}</p>`).join("");
         notePage.innerHTML = `
           <div class="note-ar-header">المملكة المغربية<br/>وزارة الداخلية<br/>ولاية جهة الدار البيضاء - سطات<br/>عمالة مقاطعات عين السبع الحي المحمدي<br/>الكتابة العامة<br/>قسم البيئة والمصالح المفوضة</div>
-          <div class="note-ar-title">مذكرة إخبارية</div>
+          <div class="note-ar-title" ${ce}>مذكرة إخبارية</div>
           ${paras}
         `;
         container.appendChild(notePage);
@@ -1431,52 +1508,70 @@
             </div>
             <div class="pairs-title-bar" ${ce}>${sec.title}</div>
             <div class="pairs-grid">${boxesHtml.join("")}</div>
-            <div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>Page ${p + 1} / ${pagesList.length}</span></div>
+            <div class="pdf-footer"><span ${ce}>${cfg.preparedBy || ""}</span><span>Page ${p + 1} / ${pagesList.length}</span></div>
           `;
           container.appendChild(pageEl);
         }
       } else {
-        const perPage = 8, pages = Math.max(1, Math.ceil(chosen.length / perPage));
-        for (let p = 0; p < pages; p++) {
-          const slice = chosen.slice(p * perPage, (p + 1) * perPage);
-          const pageEl = document.createElement("section");
-          pageEl.className = "pdf-page";
-          const cardsArr = await Promise.all(Array.from({ length: perPage }, async (_, idx) => {
-            const item = slice[idx];
-            const slotNum = p * perPage + idx + 1;
-            if (!item) {
-              return `<div class="pdf-card pdf-card--empty" data-empty-slot="${slotNum}" title="Ajouter une photo depuis la galerie"><div class="pdf-empty-frame"><span class="pdf-plus-icon">+</span><span style="font-size:10px;">Ajouter photo</span></div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
-            }
-            const photoSrc = await blobToDataUrl(item.photoBlob);
-            const subLine = [item.actionFr || item.topic, item.extras].filter(Boolean).join(" • ");
-            return `
-              <div class="pdf-card" data-rec-id="${item.id}">
-                <div class="pdf-photo-frame">
-                  <img src="${photoSrc}" alt="Case ${idx + 1}" />
-                  ${item.stage ? `<span class="pdf-stage" data-field="stage" ${ce}>${item.stage}</span>` : ""}
-                  <div class="pdf-card-tools no-print">
-                    <button type="button" class="pdf-mini-btn" data-replace-id="${item.id}">↻</button>
-                    <button type="button" class="pdf-mini-btn del" data-del-id="${item.id}">✕</button>
+        const byTopic = new Map();
+        chosen.forEach((r) => {
+          const key = (r.topic || "").trim() || (state.badge || "DESC");
+          if (!byTopic.has(key)) byTopic.set(key, []);
+          byTopic.get(key).push(r);
+        });
+        const groups = byTopic.size ? [...byTopic.entries()] : [[state.badge || "DESC", []]];
+        const perPage = 8;
+        const totalPages = groups.reduce((sum, [, arr]) => sum + Math.max(1, Math.ceil(arr.length / perPage)), 0);
+        let pageCounter = 0;
+
+        for (const [topicKey, items] of groups) {
+          const pages = Math.max(1, Math.ceil(items.length / perPage));
+          const headingLabel = TOPIC_TO_OPERATION_FR[topicKey] || topicKey;
+          for (let p = 0; p < pages; p++) {
+            pageCounter += 1;
+            const slice = items.slice(p * perPage, (p + 1) * perPage);
+            const pageEl = document.createElement("section");
+            pageEl.className = "pdf-page";
+            const cardsArr = await Promise.all(Array.from({ length: perPage }, async (_, idx) => {
+              const item = slice[idx];
+              const slotNum = pageCounter * perPage + idx + 1;
+              if (!item) {
+                return `<div class="pdf-card pdf-card--empty" data-empty-slot="${slotNum}" title="Ajouter une photo depuis la galerie"><div class="pdf-empty-frame"><span class="pdf-plus-icon">+</span><span style="font-size:10px;">Ajouter photo</span></div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
+              }
+              const photoSrc = await blobToDataUrl(item.photoBlob);
+              return `
+                <div class="pdf-card" data-rec-id="${item.id}">
+                  <div class="pdf-photo-frame">
+                    <img src="${photoSrc}" alt="Case ${idx + 1}" />
+                    ${item.stage ? `<span class="pdf-stage" data-field="stage" ${ce}>${item.stage}</span>` : ""}
+                    <div class="pdf-card-tools no-print">
+                      <button type="button" class="pdf-mini-btn" data-replace-id="${item.id}">↻</button>
+                      <button type="button" class="pdf-mini-btn del" data-del-id="${item.id}">✕</button>
+                    </div>
+                  </div>
+                  <div class="pdf-info-card">
+                    <div class="pdf-info-addr" data-field="address" ${ce}>${formatPdfPlaceLabel(item.address)}</div>
                   </div>
                 </div>
-                <div class="pdf-info-card">
-                  <div class="pdf-info-addr" data-field="address" ${ce}>${formatPdfPlaceLabel(item.address)}</div>
-                  <div class="pdf-info-action" data-field="actionFr" ${ce}>${subLine}</div>
+              `;
+            }));
+            pageEl.innerHTML = `
+              <div class="pdf-page-body">
+                <div class="pdf-header"><span>${state.service}</span><span>Page ${pageCounter} / ${totalPages}</span></div>
+                <div class="pdf-topic-row">
+                  <div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span data-field="topicHeading" ${ce}>${headingLabel}</span></div>
+                  <span class="pdf-count-pill">${items.length} photo${items.length > 1 ? "s" : ""} · ${p + 1}/${pages}</span>
                 </div>
+                <div class="pdf-grid-8">${cardsArr.join("")}</div>
               </div>
+              <div class="pdf-footer"><span data-cov="footerLeft" ${ce}>${ov.cover.footerLeft || cfg.preparedBy || ""}</span><span data-cov="footerRight" ${ce}>${ov.cover.footerRight || cfg.legend || ""}</span></div>
             `;
-          }));
-          pageEl.innerHTML = `
-            <div class="pdf-page-body">
-              <div class="pdf-header"><span>${state.service}</span><span>Page ${p + 1} / ${pages}</span></div>
-              <div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${state.badge || "DESC"}</span></div><span class="pdf-count-pill">${slice.length} / ${perPage}</span></div>
-              <div class="pdf-grid-8">${cardsArr.join("")}</div>
-            </div>
-            <div class="pdf-footer"><span data-cov="footerLeft" ${ce}>${ov.cover.footerLeft || cfg.preparedBy || ""}</span><span data-cov="footerRight" ${ce}>${ov.cover.footerRight || cfg.legend || ""}</span></div>
-          `;
-          container.appendChild(pageEl);
+            container.appendChild(pageEl);
+          }
         }
       }
+
+      enableStudioInteractions(container);
 
       if (pdfEditMode) {
         container.querySelectorAll("[data-cov]").forEach((el) => {
@@ -1511,7 +1606,6 @@
             const field = el.dataset.field, val = el.textContent.trim();
             if (field === "address") await dbUpdateRecord(id, { address: val });
             if (field === "stage") await dbUpdateRecord(id, { stage: val });
-            if (field === "actionFr") await dbUpdateRecord(id, { actionFr: val, extras: "" });
           });
         });
       }
@@ -1521,11 +1615,7 @@
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       if (!chosen.length) return toast("ما كاينة حتى صورة للتصدير");
-      if (typeof ExcelJS === "undefined") {
-        const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction"], ...chosen.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || ""])];
-        downloadBlob(new Blob(["\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n")], { type: "text/csv;charset=utf-8;" }), "Rapport_Environnement.csv");
-        return;
-      }
+      if (typeof ExcelJS === "undefined") return toast("مكتبة Excel غير متوفرة");
       toast("جاري تجهيز ملف Excel مع الصور والمذكرة...");
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement", { views: [{ state: "frozen", ySplit: 1 }] });
       ws.columns = [
@@ -1593,6 +1683,14 @@
     $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
     $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
     $("btnReportTabNote").addEventListener("click", async () => { state.reportTab = state.reportTab === "note" ? "summary" : "note"; await renderReportDrawer(); });
+    $("btnToggleExcelEdit").addEventListener("click", async () => { excelEditMode = !excelEditMode; state.reportTab = "photos"; await renderReportDrawer(); toast(excelEditMode ? "تعديل الجدول مفعّل" : "تم إيقاف تعديل الجدول"); });
+    $("btnAddExcelRow").addEventListener("click", () => {
+      const tb = document.querySelector("#excelPreviewTable tbody"); if (!tb) return;
+      const colsCount = document.querySelectorAll("#excelPreviewTable thead th").length || 8;
+      const tr = document.createElement("tr");
+      tr.innerHTML = Array.from({ length: colsCount }, () => `<td contenteditable="true">...</td>`).join("");
+      tb.appendChild(tr);
+    });
     $("btnOpenPdfFromReport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnShareReportExcel").addEventListener("click", exportExcelWithImages);
     $("btnPrintReportLandscape").addEventListener("click", async () => {
@@ -1622,7 +1720,6 @@
       const cur = getPdfOverrides(); cur.note = cur.note || {};
       cur.note.includeInPrint = cur.note.includeInPrint === false ? true : false;
       savePdfOverrides(cur); await renderPdfReport();
-      toast(cur.note.includeInPrint ? "المذكرة مدرجة في PDF" : "المذكرة مخفية من PDF");
     });
 
     $("btnToggleCoverSynth").addEventListener("click", async () => {
@@ -1635,25 +1732,45 @@
       const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length ? [...cur.cover.rows] : [{ label: "Préparé par", value: getReportCfg().preparedBy || "Jaouad El Alami" }, { label: "Date d'édition", value: new Date().toLocaleDateString("fr-FR") }];
       rows.push({ label: "Nouveau champ", value: "—" });
       cur.cover.rows = rows; savePdfOverrides(cur);
-      pdfEditMode = true; $("btnTogglePdfEdit").textContent = "✓ Terminer"; $("coverStyleBar").style.display = "flex"; await renderPdfReport();
+      pdfEditMode = true; $("btnTogglePdfEdit").textContent = "✓ Terminer"; $("coverStyleBar").classList.add("open"); await renderPdfReport();
     });
     $("btnResetCover").addEventListener("click", async () => {
       const cur = getPdfOverrides(); cur.cover = { showSummary: false, rows: null, headerAr: DEFAULT_HEADER_AR, styles: {} };
       savePdfOverrides(cur); await renderPdfReport(); toast("تمت إعادة ضبط الغلاف");
     });
 
+    $("studioFontFamily").addEventListener("change", (e) => mutateCoverStyle((s) => ({ ...s, fontFamily: e.target.value })));
     $("btnFontMinus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, fontSize: Math.max(9, (s.fontSize || 12) - 1) })));
     $("btnFontPlus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, fontSize: Math.min(34, (s.fontSize || 12) + 1) })));
     $("btnBoxMinus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, maxWidthMm: Math.max(60, (s.maxWidthMm || 172) - 12) })));
     $("btnBoxPlus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, maxWidthMm: Math.min(182, (s.maxWidthMm || 172) + 12) })));
+    $("btnAlignLeft").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, textAlign: "left" })));
+    $("btnAlignCenter").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, textAlign: "center" })));
+    $("btnAlignRight").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, textAlign: "right" })));
     $("btnMoveLeft").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, x: (s.x || 0) - 8 })));
     $("btnMoveRight").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, x: (s.x || 0) + 8 })));
     $("btnMoveUp").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, y: (s.y || 0) - 8 })));
     $("btnMoveDown").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, y: (s.y || 0) + 8 })));
+    $("btnToggleDrag").addEventListener("click", () => { dragStudioMode = !dragStudioMode; $("btnToggleDrag").classList.toggle("pill-dark", dragStudioMode); toast(dragStudioMode ? "السحب مفعّل" : "تم إيقاف السحب"); });
     $("btnStyleBold").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, bold: !s.bold })));
     $("btnStyleItalic").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, italic: !s.italic })));
     $("btnStyleUnderline").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, underline: !s.underline })));
     $("btnStyleWordClean").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, bg: "transparent", borderColor: "transparent", borderWidth: 0 })));
+    $("btnAddStudioPara").addEventListener("click", () => {
+      const page = activeStudioEl?.closest(".pdf-page") || document.querySelector("#pdfPagesContainer .pdf-page"); if (!page) return;
+      const p = document.createElement("p"); p.dataset.studioBlock = "1"; p.contentEditable = "true"; p.style.cssText = "margin:6px 0;padding:6px;font-size:13px;"; p.textContent = "نص إضافي...";
+      page.appendChild(p); activeStudioEl = p;
+    });
+    $("btnAddStudioTable").addEventListener("click", () => {
+      const page = activeStudioEl?.closest(".pdf-page") || document.querySelector("#pdfPagesContainer .pdf-page"); if (!page) return;
+      const tbl = document.createElement("table"); tbl.dataset.studioBlock = "1"; tbl.style.cssText = "width:100%;border-collapse:collapse;margin:8px 0;background:#fff;color:#0f172a;font-size:12px;";
+      tbl.innerHTML = `<tr><td contenteditable="true" style="border:1.5px solid #14532d;padding:6px;">...</td><td contenteditable="true" style="border:1.5px solid #14532d;padding:6px;">...</td></tr><tr><td contenteditable="true" style="border:1.5px solid #14532d;padding:6px;">...</td><td contenteditable="true" style="border:1.5px solid #14532d;padding:6px;">...</td></tr>`;
+      page.appendChild(tbl); activeStudioEl = tbl;
+    });
+    $("btnDeleteStudioEl").addEventListener("click", () => {
+      if (!activeStudioEl || activeStudioEl.classList?.contains("pdf-page")) return toast("اختر عنصراً أو جدولاً لحذفه");
+      activeStudioEl.remove(); activeStudioEl = null; toast("تم حذف العنصر");
+    });
     $("colTextPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, color: e.target.value })));
     $("colBgPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, bg: e.target.value })));
     $("colBorderPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, borderColor: e.target.value })));
@@ -1665,9 +1782,9 @@
 
     $("btnTogglePdfEdit").addEventListener("click", async () => {
       pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
-      $("coverStyleBar").style.display = pdfEditMode ? "flex" : "none"; await renderPdfReport();
+      $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
     });
-    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; pdfShowNoteTab = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").style.display = "none"; $("drawerPdfReport").classList.remove("open"); });
+    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; pdfShowNoteTab = false; dragStudioMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
     $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); window.print(); });
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة أخيرة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
