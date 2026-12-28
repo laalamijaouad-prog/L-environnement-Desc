@@ -778,38 +778,22 @@
           if (r > 150 && g > 110 && b < 95) warmPx++;
         }
 
-        const greenRatio = greenPx / total;
-        const darkRatio = darkPx / total;
-        const warmRatio = warmPx / total;
-
-        if (greenRatio > 0.22) return "Besoin de désherbage";
-        if (warmRatio > 0.28 && brightPx / total > 0.15) return "Déchets de construction / gravats";
-        if (darkRatio > 0.45) return "Point noir";
+        if (greenPx / total > 0.22) return "Besoin de désherbage";
+        if (warmPx / total > 0.28 && brightPx / total > 0.15) return "Déchets de construction / gravats";
+        if (darkPx / total > 0.45) return "Point noir";
         return "Manque de finition";
       } catch {
         return "Manque de finition";
       }
     }
 
-    function applyConstatSelection(constatValue, { lockManual = false } = {}) {
+    function applyConstatSelection(constatValue, { keepPair = false } = {}) {
       const cSel = $("reviewConstatSelect");
       const pSel = $("reviewTopicSelect");
       if (!cSel || !pSel) return;
-
       cSel.value = constatValue || "";
-      if (constatValue) {
-        const mappedPair = CONSTAT_TO_PAIR_TOPIC[constatValue] || "";
-        if (mappedPair && [...pSel.options].some((o) => o.value === mappedPair)) {
-          pSel.value = mappedPair;
-        } else {
-          pSel.value = "";
-        }
-        state.stage = "Avant";
-        if ($("selStage")) $("selStage").value = "Avant";
-        syncStampUI();
-      } else if (!lockManual) {
-        pSel.value = "";
-      }
+      if (!keepPair) pSel.value = "";
+      $("hudTopic").textContent = constatValue || pSel.value || state.badge || "DESC";
     }
 
     function getTopicRoute(topic = "", stage = "") {
@@ -859,7 +843,8 @@
     const DEFAULT_HEADER_FR = `Royaume du Maroc<br/>Ministère de l'Intérieur<br/>Wilaya de la Région de Casablanca-Settat<br/>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>Secrétariat Général<br/>Division de l'Environnement et des Services Concédés<br/>• • • • • •`;
 
     const defaults = { badge: "DESC", tpl: "classic", topic: "", stage: "", service: "Service de l'environnement", actionFr: "", address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W", autoSave: true };
-    const state = { mode: "photo", zoom: 1, ...defaults, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"), lastStampedBlob: null, pendingCapture: null, lastGeoAccuracy: null, selectedIds: new Set(), reportTab: "summary" };
+    const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
+    const state = { mode: "photo", zoom: 1, ...defaults, ...savedPrefs, topic: "", stage: "", lastStampedBlob: null, pendingCapture: null, lastGeoAccuracy: null, selectedIds: new Set(), reportTab: "summary" };
 
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
@@ -870,7 +855,7 @@
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
     function blobToDataUrl(blob) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); }); }
-    function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: state.topic, stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
+    function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: "", stage: "", service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
     function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "Jaouad El Alami", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
     function getPdfOverrides() { return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: { model: "prefecture", showSummary: true }, footer: "", note: { text: "", manual: false } }; }
@@ -1050,15 +1035,100 @@
     }
 
     async function stampPhoto(imgEl, capturedAt, _m, _a, addressText, coordsText) {
-      const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
-      const pad = Math.round(w * 0.032), badgeH = Math.max(38, Math.round(h * 0.042)), timeSize = Math.max(38, Math.round(h * 0.056)), lineH = Math.max(25, Math.round(h * 0.031));
-      const y0 = Math.max(pad, h - Math.max(pad, Math.round(h * 0.045)) - (badgeH + lineH * 3 + timeSize + 36));
-      drawRoundedRect(ctx, pad, y0, 120, badgeH, 6); ctx.fillStyle = "#14532d"; ctx.fill();
-      ctx.fillStyle = "#fff"; ctx.font = "900 22px system-ui, sans-serif"; ctx.fillText(state.badge || "DESC", pad + 12, y0 + 27);
+      const w = imgEl.naturalWidth || 1280;
+      const h = imgEl.naturalHeight || 720;
+      const canvas = document.createElement("canvas");
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(imgEl, 0, 0, w, h);
+
+      const minDim = Math.min(w, h);
+      const pad = Math.round(minDim * 0.036);
+      const badgeText = (state.badge || "DESC").trim();
+      const badgeFontSize = Math.max(24, Math.round(minDim * 0.034));
+      const badgePadX = Math.round(badgeFontSize * 0.55);
+      const badgeH = Math.round(badgeFontSize * 1.45);
+
+      const timeFontSize = Math.max(44, Math.round(minDim * 0.068));
+      const dateFontSize = Math.max(20, Math.round(minDim * 0.028));
+      const metaFontSize = Math.max(19, Math.round(minDim * 0.026));
+      const lineGap = Math.round(metaFontSize * 1.38);
+
       const now = capturedAt || new Date();
-      ctx.font = `800 ${timeSize}px system-ui, sans-serif`; ctx.fillText(`${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`, pad, y0 + badgeH + timeSize);
-      ctx.font = "600 20px system-ui, sans-serif"; ctx.fillText(fitLineText(ctx, addressText || state.address, w - pad * 2, 20, 13), pad, y0 + badgeH + timeSize + 32);
-      ctx.fillText(`Coordonnée: ${coordsText || state.coords}`, pad, y0 + badgeH + timeSize + 60);
+      const hh = String(now.getHours()).padStart(2, "0");
+      const mm = String(now.getMinutes()).padStart(2, "0");
+      const timeStr = `${hh}:${mm}`;
+      const dayName = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "");
+      const dayCap = dayName.charAt(0).toUpperCase() + dayName.slice(1);
+      const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
+
+      const addrStr = (addressText || state.address || "").trim();
+      const coordsStr = `Coordonnée: ${(coordsText || state.coords || "").trim()}`;
+      const serviceStr = (state.service || "Service de l'environnement").trim();
+
+      const gradH = Math.round(h * 0.34);
+      const grad = ctx.createLinearGradient(0, h - gradH, 0, h);
+      grad.addColorStop(0, "rgba(0,0,0,0)");
+      grad.addColorStop(1, "rgba(0,0,0,0.68)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, h - gradH, w, gradH);
+
+      const metaCount = (addrStr ? 1 : 0) + 1 + (serviceStr ? 1 : 0);
+      const blockH = badgeH + Math.round(badgeFontSize * 0.35) + Math.max(timeFontSize, dateFontSize * 2.2) + Math.round(metaFontSize * 0.5) + metaCount * lineGap;
+      let y = Math.max(pad, h - pad - blockH);
+
+      ctx.save();
+      ctx.font = `900 ${badgeFontSize}px system-ui, -apple-system, sans-serif`;
+      const badgeW = Math.ceil(ctx.measureText(badgeText).width + badgePadX * 2);
+      drawRoundedRect(ctx, pad, y, badgeW, badgeH, Math.round(badgeH * 0.28));
+      ctx.fillStyle = "#14532d";
+      ctx.fill();
+      ctx.lineWidth = Math.max(2, Math.round(minDim * 0.003));
+      ctx.strokeStyle = "rgba(255,255,255,0.92)";
+      ctx.stroke();
+      ctx.fillStyle = "#ffffff";
+      ctx.textBaseline = "middle";
+      ctx.fillText(badgeText, pad + badgePadX, y + badgeH / 2 + 1);
+      ctx.restore();
+
+      y += badgeH + Math.round(badgeFontSize * 0.35);
+
+      ctx.save();
+      ctx.shadowColor = "rgba(0,0,0,0.92)";
+      ctx.shadowBlur = Math.max(6, Math.round(minDim * 0.012));
+      ctx.shadowOffsetX = 0;
+      ctx.shadowOffsetY = 2;
+      ctx.fillStyle = "#ffffff";
+      ctx.textBaseline = "top";
+      ctx.font = `800 ${timeFontSize}px system-ui, -apple-system, sans-serif`;
+      ctx.fillText(timeStr, pad, y);
+      const timeW = ctx.measureText(timeStr).width;
+
+      const divX = pad + timeW + Math.round(pad * 0.45);
+      const divTop = y + Math.round(timeFontSize * 0.14);
+      const divH = Math.round(timeFontSize * 0.72);
+      ctx.fillRect(divX, divTop, Math.max(2.5, Math.round(minDim * 0.0035)), divH);
+
+      const dtX = divX + Math.round(pad * 0.42);
+      ctx.font = `700 ${dateFontSize}px system-ui, -apple-system, sans-serif`;
+      ctx.fillText(dateStr, dtX, divTop);
+      ctx.fillText(dayCap, dtX, divTop + Math.round(dateFontSize * 1.22));
+
+      y += Math.max(timeFontSize, Math.round(dateFontSize * 2.35)) + Math.round(metaFontSize * 0.45);
+      const maxTextW = w - pad * 2;
+      ctx.font = `600 ${metaFontSize}px system-ui, -apple-system, sans-serif`;
+      if (addrStr) {
+        ctx.fillText(fitLineText(ctx, addrStr, maxTextW, metaFontSize, 14), pad, y);
+        y += lineGap;
+      }
+      ctx.fillText(fitLineText(ctx, coordsStr, maxTextW, metaFontSize, 14), pad, y);
+      y += lineGap;
+      if (serviceStr) {
+        ctx.fillText(fitLineText(ctx, serviceStr, maxTextW, metaFontSize, 14), pad, y);
+      }
+      ctx.restore();
+
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
     }
 
@@ -1099,16 +1169,10 @@
       const frameImg = new Image(); frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95); await frameImg.decode();
       playShutterSound();
 
-      const detectedConstat = state.topic
-        ? (getTopicRoute(state.topic, state.stage) === "constats" ? state.topic : "")
-        : analyzeImageForConstat(frameImg);
+      const detectedConstat = analyzeImageForConstat(frameImg);
+      applyConstatSelection(detectedConstat, { keepPair: false });
 
-      applyConstatSelection(detectedConstat);
-      if (!detectedConstat && state.topic) {
-        $("reviewTopicSelect").value = state.topic;
-      }
-
-      const chosenTopic = ($("reviewConstatSelect").value || $("reviewTopicSelect").value || "").trim();
+      const chosenTopic = ($("reviewConstatSelect").value || "").trim();
       const addr = liveGeoCache.address || state.address, coords = liveGeoCache.coords || state.coords;
       $("reviewAddressInput").value = addr;
       const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, coords);
@@ -1120,22 +1184,23 @@
 
     $("reviewConstatSelect")?.addEventListener("change", () => {
       const v = ($("reviewConstatSelect").value || "").trim();
-      if (!v) {
-        $("reviewTopicSelect").value = "";
-        return;
-      }
-      applyConstatSelection(v, { lockManual: true });
+      applyConstatSelection(v, { keepPair: true });
     });
     $("reviewTopicSelect")?.addEventListener("change", () => {
       const v = ($("reviewTopicSelect").value || "").trim();
-      if (v) { $("reviewConstatSelect").value = ""; if (!state.stage) { state.stage = "Avant"; $("selStage").value = "Avant"; syncStampUI(); } }
+      if (v && !state.stage) {
+        state.stage = "Avant";
+        if ($("selStage")) $("selStage").value = "Avant";
+      }
+      $("hudTopic").textContent = v || ($("reviewConstatSelect")?.value || "").trim() || state.badge || "DESC";
+      $("hudStage").textContent = state.stage || "Sans étape";
     });
     $("btnApplyAddrType").addEventListener("click", () => { const p = $("reviewAddrTypeSelect").value; if (p) $("reviewAddressInput").value = `${p}${$("reviewAddressInput").value.trim()}`.trim(); });
 
     $("btnShareWhatsappCapture")?.addEventListener("click", async () => {
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
-      const topic = cVal || pVal || state.pendingCapture?.topic || state.topic || "";
+      const topic = cVal || pVal || state.pendingCapture?.topic || "";
       const stage = cVal ? "Avant" : (state.stage || "");
       const address = ($("reviewAddressInput")?.value || "").trim() || state.address;
       const rec = { ...(state.pendingCapture || {}), topic, stage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords };
@@ -1150,13 +1215,30 @@
       const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
       const chosenStage = cVal ? "Avant" : (state.stage || "");
       const mirrorToPairs = Boolean(cVal);
+      const pairTopic = cVal ? (CONSTAT_TO_PAIR_TOPIC[cVal] || cVal) : pVal;
       const pairStage = cVal ? "Avant" : chosenStage;
       const chosenAddr = ($("reviewAddressInput").value || "").trim();
       const { rawDataUrl, origLat, origLon, origCoords, ...clean } = state.pendingCapture;
-      const item = { ...clean, topic: chosenTopic, stage: chosenStage, pairStage, mirrorToPairs, actionFr: chosenAction, address: chosenAddr || state.address, coords: origCoords || state.coords, lat: origLat, lon: origLon, photoBlob: state.pendingCapture.photoBlob };
-      await dbAdd(item); state.pendingCapture = null;
+      const item = {
+        ...clean,
+        topic: chosenTopic,
+        stage: chosenStage,
+        pairTopic,
+        pairStage,
+        mirrorToPairs,
+        actionFr: chosenAction,
+        address: chosenAddr || state.address,
+        coords: origCoords || state.coords,
+        lat: origLat,
+        lon: origLon,
+        photoBlob: state.pendingCapture.photoBlob
+      };
+      await dbAdd(item);
+      state.pendingCapture = null;
       $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`;
-      closeReviewModal(); await refreshCount(); toast("تم الحفظ");
+      closeReviewModal();
+      await refreshCount();
+      toast("تم الحفظ");
     });
 
     const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); };
@@ -1179,7 +1261,7 @@
       URL.revokeObjectURL(imgUrl);
       const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Besoin de lavage");
       const finalStage = activePairStage || (pdfModel === "pairs" ? "Avant" : "");
-      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairStage: finalStage, mirrorToPairs: false, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
+      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairTopic: finalTopic, pairStage: finalStage, mirrorToPairs: false, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
       activeEmptySlot = null; activePairStage = ""; activePairTopic = "";
       await refreshCount(); if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
     });
@@ -1229,7 +1311,7 @@
     function buildPairSections(items) {
       const byTopic = new Map();
       items.forEach((r) => {
-        const key = (r.topic || "").trim() || "Désherbage";
+        const key = (r.pairTopic || r.topic || "").trim() || "Désherbage";
         if (!byTopic.has(key)) byTopic.set(key, { avant: [], apres: [], autres: [] });
         const g = byTopic.get(key);
         const effectiveStage = r.pairStage || r.stage;
