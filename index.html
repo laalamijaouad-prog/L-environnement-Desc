@@ -86,7 +86,7 @@
     .time-big { font-size: 32px; font-weight: 800; line-height: 1; }
     .date-sub { font-size: 11.5px; line-height: 1.25; border-left: 2px solid #fff; padding-left: 7px; }
     .meta-lines { color: #f8fafc; font-size: 11.5px; line-height: 1.35; margin-top: 4px; }
-    .action-tag { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #fde68a; }
+    .action-tag, #stampAction { display: none !important; }
 
     .map-box { display: none !important; }
 
@@ -151,21 +151,23 @@
     }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
     .pdf-page--cover {
+      position: relative;
       background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%);
       color: #ffffff; border: 3px solid #86efac; border-radius: 14px;
-      min-height: 255mm; padding: 18px 16px;
-      justify-content: center; align-items: center; gap: 14px;
+      min-height: 255mm; padding: 14px 14px 18px;
+      justify-content: flex-start; align-items: stretch; gap: 12px;
       box-shadow: inset 0 0 0 3px rgba(255,255,255,.22);
     }
     .cover-header-ar {
-      width: 100%; max-width: 172mm; margin: 0 auto;
+      align-self: flex-end;
+      width: auto; max-width: 112mm; margin: 0;
       direction: rtl; text-align: right;
       background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
-      border-radius: 12px; padding: 12px 16px; line-height: 1.55;
-      font-size: 12.5px; font-weight: 700; color: #ffffff;
+      border-radius: 10px; padding: 9px 13px; line-height: 1.45;
+      font-size: 11.5px; font-weight: 700; color: #ffffff;
     }
-    .cover-header-ar .ar-line-main { font-size: 13.5px; font-weight: 900; }
-    .cover-header-ar .ar-sep { text-align: center; opacity: .8; letter-spacing: 2px; font-size: 11px; margin-top: 2px; }
+    .cover-header-ar .ar-line-main { font-size: 1.08em; font-weight: 900; }
+    .cover-header-ar .ar-sep { text-align: center; opacity: .8; letter-spacing: 2px; font-size: .9em; margin-top: 2px; }
     .cover-hero {
       width: 100%; max-width: 172mm; margin: 0 auto; text-align: center;
       padding: 14px; border-radius: 12px;
@@ -253,6 +255,7 @@
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 
     @media print {
+      .cover-header-ar, .cover-header-ar * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .pdf-card-tools, .cover-row-del { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 194mm !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
@@ -272,7 +275,7 @@
         page-break-after: always; break-after: page;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
-      body:not(.print-excel-landscape) .pdf-page--cover { justify-content: center !important; align-items: center !important; gap: 12px !important; padding: 10mm 9mm !important; }
+      body:not(.print-excel-landscape) .pdf-page--cover { justify-content: flex-start !important; align-items: stretch !important; gap: 10px !important; padding: 10mm 9mm !important; }
       body:not(.print-excel-landscape) .pdf-page:last-child { page-break-after: auto; break-after: auto; }
 
       @page landscape { size: A4 landscape; margin: 8mm; }
@@ -391,7 +394,7 @@
         </select>
       </label>
       <input id="reviewActionInput" placeholder="Personnaliser l'instruction (optionnel)" />
-      <label style="font-size:12px;font-weight:700;">Adresse / Boulevard exact (modifiable)
+      <label style="font-size:12px;font-weight:700;">Adresse / Boulevard exact (modifiable pour le rapport)
         <input id="reviewAddressInput" placeholder="Ex: Bd Chaux de ciment" />
       </label>
       <div id="quickAddrPrefixes" style="display:flex;flex-wrap:wrap;gap:6px;">
@@ -405,112 +408,11 @@
         <div id="nearbyPlacesChips" style="display:flex;flex-wrap:wrap;gap:6px;"></div>
       </div>
 
-      <div id="gpsExactBox" style="display:grid;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-          <strong style="font-size:12px;">GPS (Y / X)</strong>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="icon-btn" id="btnOpenMapPicker">🗺️ Carte</button>
-            <button type="button" class="icon-btn" id="btnOpenNearbyDrawer">📍 ≤5m</button>
-            <button type="button" class="icon-btn" id="btnRefreshExactGps">↻ GPS</button>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <input id="reviewLatInput" placeholder="Latitude (Y) ex: 33.598320" />
-          <input id="reviewLonInput" placeholder="Longitude (X) ex: -7.535311" />
-        </div>
-        <small id="gpsAccuracyLabel" style="color:var(--muted);font-size:11px;">Précision: --</small>
-      </div>
-
-      <div id="reportExtrasBox" style="display:grid;gap:6px;background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:8px;">
-        <strong style="font-size:12px;color:var(--green);">Ajouts rapport (choix multiples)</strong>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <label class="icon-btn"><input type="checkbox" value="Point noir récurrent" class="extra-chk" style="width:auto;" /> Point noir</label>
-          <label class="icon-btn"><input type="checkbox" value="Passage camion requis" class="extra-chk" style="width:auto;" /> Camion</label>
-          <label class="icon-btn"><input type="checkbox" value="Intervention urgente" class="extra-chk" style="width:auto;" /> Urgent</label>
-          <label class="icon-btn"><input type="checkbox" value="À contrôler après 48h" class="extra-chk" style="width:auto;" /> Suivi 48h</label>
-          <label class="icon-btn"><input type="checkbox" value="Gêne circulation" class="extra-chk" style="width:auto;" /> Circulation</label>
-          <label class="icon-btn"><input type="checkbox" value="Photo avant/après" class="extra-chk" style="width:auto;" /> Avant/Après</label>
-        </div>
-        <input id="reviewExtraNoteInput" placeholder="Note supplémentaire pour le rapport (optionnel)" />
-      </div>
-
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
         <button class="btn-dark" id="btnDiscardPhoto" type="button">إلغاء</button>
         <button class="btn-green" id="btnShareWhatsappCapture" type="button" style="background:#16a34a;">WhatsApp SOS</button>
         <button class="btn-green" id="btnConfirmSavePhoto" type="button">Save</button>
       </div>
-    </div>
-  </div>
-
-  <div class="drawer" id="drawerMapPicker">
-    <div class="sheet" style="max-height:92dvh;">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-        <div>
-          <strong>Point exact sur la carte</strong>
-          <div id="pickerCoordsText" style="font-size:11px;color:var(--muted);">--</div>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button class="icon-btn" id="btnPickerToGps" type="button">◎ GPS</button>
-          <button class="icon-btn" id="btnPickerOpenExternal" type="button">Maps ↗</button>
-          <button class="icon-btn" id="closeDrawerMapPicker" type="button">✕</button>
-        </div>
-      </div>
-
-      <div style="display:flex;gap:6px;">
-        <input id="gmapsApiKeyInput" type="password" placeholder="Google Maps API Key (optionnel)" style="flex:1;" />
-        <button class="icon-btn" id="btnSaveGmapsKey" type="button">حفظ</button>
-      </div>
-
-      <div style="display:flex;gap:6px;">
-        <input id="pickerSearchInput" placeholder="Rechercher rue, quartier, Casablanca..." style="flex:1;" />
-        <button class="icon-btn" id="btnPickerSearch" type="button">🔍</button>
-      </div>
-
-      <div style="position:relative;width:100%;height:290px;border-radius:14px;overflow:hidden;border:2px solid var(--green);background:#0f172a;">
-        <div id="googlePickerMap" style="display:none;width:100%;height:100%;"></div>
-        <div id="leafletPickerMap" style="width:100%;height:100%;"></div>
-        <div style="position:absolute;top:10px;right:10px;z-index:500;display:flex;flex-direction:column;gap:5px;">
-          <button type="button" class="map-ctl-btn" id="btnPickerZoomIn">+</button>
-          <button type="button" class="map-ctl-btn" id="btnPickerZoomOut">−</button>
-          <button type="button" class="map-ctl-btn active" id="btnLayerSat">Sat</button>
-          <button type="button" class="map-ctl-btn" id="btnLayerPlan">Plan</button>
-          <button type="button" class="map-ctl-btn" id="btnLayerPoi">POI</button>
-        </div>
-      </div>
-
-      <input id="pickerAddressInput" placeholder="Adresse exacte du point..." />
-
-      <div id="pickerControlsBox" style="display:grid;gap:6px;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;">
-        <div style="display:flex;flex-wrap:wrap;gap:6px;">
-          <label class="icon-btn"><input type="checkbox" id="chkSyncDateTime" checked style="width:auto;" /> Date &amp; Heure</label>
-          <label class="icon-btn"><input type="checkbox" id="chkSyncCoords" checked style="width:auto;" /> X, Y GPS</label>
-          <label class="icon-btn"><input type="checkbox" id="chkSyncAddress" checked style="width:auto;" /> Adresse</label>
-          <label class="icon-btn"><input type="checkbox" id="chkSyncMapPin" checked style="width:auto;" /> Pin Carte</label>
-        </div>
-        <div id="pickerLiveMeta" style="font-size:11.5px;color:var(--ink);font-weight:700;"></div>
-      </div>
-
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-        <button class="btn-dark" id="btnPickerFetchAddr" type="button">↻ Adresse exacte</button>
-        <button class="btn-green" id="btnApplyMapPicker" type="button">Valider X, Y &amp; Adresse</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="drawer" id="drawerNearbyAddress">
-    <div class="sheet" style="max-height:85dvh;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <div>
-          <strong>Adresse (≤ 5m)</strong>
-          <div id="nearbyAccText" style="font-size:11px;color:var(--muted);">Précis jusqu'à --</div>
-        </div>
-        <div style="display:flex;gap:6px;">
-          <button class="icon-btn" id="btnRefreshNearbyList" type="button">↻</button>
-          <button class="icon-btn" id="closeDrawerNearby" type="button">✕</button>
-        </div>
-      </div>
-      <input id="nearbySearchInput" placeholder="Recherche à proximité..." />
-      <div id="nearbyPlacesList" style="display:grid;gap:6px;max-height:52dvh;overflow:auto;"></div>
     </div>
   </div>
 
@@ -596,13 +498,40 @@
           <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
         </div>
       </div>
+
+      <div class="no-print" id="coverStyleBar" style="display:none;gap:5px;flex-wrap:wrap;align-items:center;background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:8px;">
+        <strong style="font-size:11.5px;">Bloc:</strong>
+        <select id="coverTargetSel" style="width:auto;padding:5px 8px;font-size:11.5px;">
+          <option value="headerAr">En-tête AR (المملكة)</option>
+          <option value="hero">Titre (Rapport)</option>
+          <option value="table">Tableau</option>
+          <option value="summary">Synthèse</option>
+        </select>
+        <button class="icon-btn" id="btnFontMinus" type="button">A-</button>
+        <button class="icon-btn" id="btnFontPlus" type="button">A+</button>
+        <button class="icon-btn" id="btnBoxMinus" type="button">Cadre -</button>
+        <button class="icon-btn" id="btnBoxPlus" type="button">Cadre +</button>
+        <button class="icon-btn" id="btnMoveLeft" type="button">←</button>
+        <button class="icon-btn" id="btnMoveRight" type="button">→</button>
+        <button class="icon-btn" id="btnMoveUp" type="button">↑</button>
+        <button class="icon-btn" id="btnMoveDown" type="button">↓</button>
+        <button class="icon-btn" id="btnStyleBold" type="button"><b>G</b></button>
+        <button class="icon-btn" id="btnStyleItalic" type="button"><i>I</i></button>
+        <button class="icon-btn" id="btnStyleUnderline" type="button"><u>S</u></button>
+        <button class="icon-btn" id="btnStyleWordClean" type="button">Word (بلا كادر)</button>
+        <label class="icon-btn" style="padding:0 7px;">Texte <input type="color" id="colTextPicker" value="#ffffff" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
+        <label class="icon-btn" style="padding:0 7px;">Fond <input type="color" id="colBgPicker" value="#14532d" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
+        <label class="icon-btn" style="padding:0 7px;">Cadre <input type="color" id="colBorderPicker" value="#86efac" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
+        <button class="icon-btn" id="btnResetBlockStyle" type="button">↺ Bloc</button>
+      </div>
+
       <div id="pdfPagesContainer"></div>
     </div>
   </div>
 
   <script type="module">
     const DB_NAME = "desc_environnement_db", DB_VERSION = 1, STORE_NAME = "inspections";
-    const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1", PDF_OVERRIDES_KEY = "desc_pdf_overrides_v1", GMAPS_KEY_STORAGE = "desc_gmaps_api_key";
+    const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1", PDF_OVERRIDES_KEY = "desc_pdf_overrides_v1";
     const NEARBY_RADIUS_M = 5;
 
     const DEFAULT_COLUMNS = [
@@ -648,12 +577,6 @@
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let cachedNearbyItems = [];
-    let pickerCenter = { lat: 33.598320, lon: -7.535311 };
-    const pickerZoom = 18;
-    let leafletMap = null, leafletMarker = null, satLayer = null, planLayer = null;
-    const poiLayer = L.layerGroup();
-    let poiEnabled = false;
-    let gMap = null, gMarker = null, gAutocomplete = null, gGeocoder = null;
     let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null;
 
     const $ = (id) => document.getElementById(id);
@@ -751,7 +674,7 @@
       $("inpService").value = state.service; $("inpActionFr").value = state.actionFr || "";
       $("stampOverlay").dataset.tpl = "classic"; $("stampBadge").textContent = state.badge || "—"; $("stampBadge").style.background = "#14532d";
       $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service;
-      $("stampAction").textContent = state.actionFr ? `• ${state.actionFr}` : "";
+      $("stampAction").textContent = "";
       $("hudTopic").textContent = state.topic || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape";
       $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF";
       if (state.mapDataUrl) $("mapTilesGrid").innerHTML = `<img src="${state.mapDataUrl}" alt="Satellite" />`;
@@ -775,22 +698,6 @@
         gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.22, now + 0.008); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
         osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.07); setTimeout(() => ctx.close().catch(() => {}), 200);
       } catch {}
-    }
-
-    function lon2tileFloat(lon, z) { return ((lon + 180) / 360) * Math.pow(2, z); }
-    function lat2tileFloat(lat, z) { const r = (lat * Math.PI) / 180; return ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * Math.pow(2, z); }
-    async function fetchTileImg(url) { try { const r = await fetch(url, { mode: "cors" }); if (!r.ok) return null; const b = await r.blob(), img = new Image(); img.src = URL.createObjectURL(b); await img.decode(); return img; } catch { return null; } }
-
-    async function buildSatelliteComposite(lat, lon, z = 18, outW = 360, outH = 290) {
-      const c = document.createElement("canvas"); c.width = outW; c.height = outH; const ctx = c.getContext("2d");
-      if (lat == null || lon == null) { if (state.mapDataUrl) { const fb = new Image(); fb.src = state.mapDataUrl; await fb.decode().catch(() => {}); if (fb.naturalWidth) ctx.drawImage(fb, 0, 0, outW, outH); } return c.toDataURL("image/jpeg", 0.9); }
-      const fx = lon2tileFloat(lon, z), fy = lat2tileFloat(lat, z), cx = Math.floor(fx), cy = Math.floor(fy), tilePx = 256, jobs = [];
-      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { const url = `https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/${z}/${cy + dy}/${cx + dx}`; jobs.push(fetchTileImg(url).then((img) => ({ dx, dy, img }))); }
-      const tiles = await Promise.all(jobs), offsetX = outW / 2 - (fx - cx) * tilePx, offsetY = outH * 0.48 - (fy - cy) * tilePx;
-      let ok = false;
-      for (const { dx, dy, img } of tiles) { if (!img) continue; ok = true; ctx.drawImage(img, offsetX + (dx + 1) * tilePx - tilePx, offsetY + (dy + 1) * tilePx - tilePx, tilePx, tilePx); URL.revokeObjectURL(img.src); }
-      if (!ok && state.mapDataUrl) { const fb = new Image(); fb.src = state.mapDataUrl; await fb.decode().catch(() => {}); if (fb.naturalWidth) ctx.drawImage(fb, 0, 0, outW, outH); }
-      return c.toDataURL("image/jpeg", 0.9);
     }
 
     async function reverseGeocodeExact(lat, lon) {
@@ -956,12 +863,12 @@
       return first === last ? first : `${first} → ${last}`;
     }
 
-    async function stampPhoto(imgEl, capturedAt, _mapUrl, actionText, addressText, coordsText) {
+    async function stampPhoto(imgEl, capturedAt, _mapUrl, _actionText, addressText, coordsText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
       const accent = "#14532d", pad = Math.round(w * 0.032), lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
       const timeSize = Math.max(38, Math.round(h * 0.056)), dSize = Math.max(15, Math.round(h * 0.020)), bottomMargin = Math.max(pad, Math.round(h * 0.045));
       const textMaxW = Math.max(220, w - pad * 2);
-      const extraRows = actionText ? 1 : 0, stampTotalH = badgeH + lineH * (3 + extraRows) + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
+      const extraRows = 0, stampTotalH = badgeH + lineH * (3 + extraRows) + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
       ctx.save(); ctx.beginPath(); ctx.rect(pad - 2, stampTopY - 2, textMaxW + 4, h - stampTopY + 4); ctx.clip();
       let curY = stampTopY; ctx.font = `900 ${Math.round(badgeH * 0.6)}px system-ui, -apple-system, sans-serif`;
       const badgeW = Math.min(textMaxW, Math.max(104, Math.round(ctx.measureText(state.badge).width + 26)));
@@ -977,8 +884,7 @@
       const coordText = fitLineText(ctx, `Coordonnée: ${coordsText || state.coords}`, textMaxW - 16, Math.round(h * 0.018), 12, "600"), cW = Math.min(textMaxW, Math.round(ctx.measureText(coordText).width + 16));
       drawRoundedRect(ctx, pad, curY, cW, lineH, 5); ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = "#f8fafc"; ctx.fillText(coordText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
       const servText = fitLineText(ctx, state.service, textMaxW - 16, Math.round(h * 0.018), 12, "500"), sW = Math.min(textMaxW, Math.round(ctx.measureText(servText).width + 16));
-      drawRoundedRect(ctx, pad, curY, sW, lineH, 5); ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
-      if (actionText) { ctx.font = `800 ${Math.round(h * 0.018)}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = "#fde68a"; ctx.fillText(fitLineText(ctx, `• ${actionText}`, textMaxW, Math.round(h * 0.018), 12, "800"), pad, curY + lineH / 2); }
+      drawRoundedRect(ctx, pad, curY, sW, lineH, 5); ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1);
       ctx.restore();
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
     }
@@ -1013,31 +919,29 @@
       syncActionControls(autoAction);
 
       const cached = liveGeoCache;
-      const lat = cached.lat, lon = cached.lon, acc = cached.accuracy;
-      const coords = cached.coords || state.coords, addr = cached.address || state.address;
-      state.coords = coords; state.address = addr; state.lastGeoAccuracy = acc;
+      const origLat = cached.lat, origLon = cached.lon, acc = cached.accuracy;
+      const origCoords = cached.coords || state.coords, addr = cached.address || state.address;
+      state.coords = origCoords; state.address = addr; state.lastGeoAccuracy = acc;
 
       $("reviewAddressInput").value = addr;
-      $("reviewLatInput").value = lat != null ? lat.toFixed(6) : "";
-      $("reviewLonInput").value = lon != null ? lon.toFixed(6) : "";
-      $("gpsAccuracyLabel").textContent = acc ? `Précis jusqu'à ${Math.round(acc)}m · ${coords}` : `Coordonnée: ${coords}`;
-      document.querySelectorAll(".extra-chk").forEach((c) => { c.checked = false; });
-      $("reviewExtraNoteInput").value = "";
-
       persistPrefs(); syncStampUI();
 
-      const stamped = await stampPhoto(frameImg, capturedAt, "", autoAction, addr, coords);
+      const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, origCoords);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl: "", kind: "photo", badge: state.badge, topic: chosenTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "", photoBlob: stamped };
+      state.pendingCapture = {
+        timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl: "", kind: "photo",
+        badge: state.badge, topic: chosenTopic, stage: state.stage || "", service: state.service,
+        actionFr: autoAction, address: addr, coords: origCoords, lat: origLat, lon: origLon,
+        origCoords, origLat, origLon, extras: "", photoBlob: stamped
+      };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
 
       fetchLiveGeo().then((geo) => {
         if (!state.pendingCapture) return;
         renderNearbyChips(geo.suggestions);
-        if (geo.lat != null && geo.lon != null) {
-          state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords;
-          $("reviewLatInput").value = geo.lat.toFixed(6); $("reviewLonInput").value = geo.lon.toFixed(6);
-          if (geo.address) { state.pendingCapture.address = geo.address; $("reviewAddressInput").value = geo.address; }
+        if (geo.address && $("reviewAddressInput").value === addr) {
+          state.pendingCapture.address = geo.address;
+          $("reviewAddressInput").value = geo.address;
         }
       });
     }
@@ -1058,7 +962,6 @@
         item.address ? `📍 Adresse: ${item.address}` : "",
         item.coords ? `🧭 X, Y: ${item.coords}` : "",
         item.actionFr ? `🛠️ Action: ${item.actionFr}` : "",
-        item.extras ? `🏷️ Ajouts: ${item.extras}` : "",
         `🗺️ Google Maps: ${mapsUrl}`
       ].filter(Boolean).join("\n");
     }
@@ -1077,21 +980,18 @@
     }
 
     function getCurrentReviewItem() {
-      const latNum = Number($("reviewLatInput").value), lonNum = Number($("reviewLonInput").value);
-      const hasXY = Number.isFinite(latNum) && Number.isFinite(lonNum) && $("reviewLatInput").value.trim() !== "" && $("reviewLonInput").value.trim() !== "";
-      const lat = hasXY ? latNum : state.pendingCapture?.lat ?? liveGeoCache.lat;
-      const lon = hasXY ? lonNum : state.pendingCapture?.lon ?? liveGeoCache.lon;
-      const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
-      const extras = [...[...document.querySelectorAll(".extra-chk:checked")].map((c) => c.value), ($("reviewExtraNoteInput").value || "").trim()].filter(Boolean).join(" | ");
+      const origLat = state.pendingCapture?.origLat ?? state.pendingCapture?.lat ?? liveGeoCache.lat;
+      const origLon = state.pendingCapture?.origLon ?? state.pendingCapture?.lon ?? liveGeoCache.lon;
+      const origCoords = state.pendingCapture?.origCoords || ((origLat != null && origLon != null) ? formatCoordsLabel(origLat, origLon) : state.coords);
       return {
         timestamp: state.pendingCapture?.timestamp || Date.now(),
         badge: state.badge,
         topic: $("reviewTopicSelect").value,
         stage: state.stage,
         address: ($("reviewAddressInput").value || state.address).trim(),
-        coords, lat, lon,
+        coords: origCoords, lat: origLat, lon: origLon,
         actionFr: ($("reviewActionInput").value || "").trim(),
-        extras,
+        extras: "",
         photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob
       };
     }
@@ -1116,253 +1016,26 @@
       await shareRecordToWhatsApp(chosen[0]);
     });
 
-    function getGmapsKey() { return (localStorage.getItem(GMAPS_KEY_STORAGE) || "").trim(); }
-    function loadGoogleMapsSdk(apiKey) {
-      if (window.google?.maps) return Promise.resolve(true);
-      if (loadGoogleMapsSdk._promise) return loadGoogleMapsSdk._promise;
-      loadGoogleMapsSdk._promise = new Promise((resolve) => {
-        const s = document.createElement("script");
-        s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&v=weekly`;
-        s.async = true; s.defer = true;
-        s.onload = () => resolve(!!window.google?.maps); s.onerror = () => resolve(false);
-        document.head.appendChild(s);
-      });
-      return loadGoogleMapsSdk._promise;
-    }
-
-    function updatePickerLiveMeta(lat, lon, addr) {
-      const now = new Date();
-      $("pickerCoordsText").textContent = formatCoordsLabel(lat, lon);
-      $("pickerLiveMeta").textContent = `${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · ${addr || state.address}`;
-    }
-
-    async function syncGooglePosition(lat, lon) {
-      pickerCenter = { lat, lon };
-      let addr = $("pickerAddressInput").value || state.address;
-      if (gGeocoder) {
-        try { const res = await gGeocoder.geocode({ location: { lat, lng: lon } }); if (res.results?.[0]?.formatted_address) addr = res.results[0].formatted_address; } catch {}
-      } else { addr = (await reverseGeocodeExact(lat, lon)) || addr; }
-      if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
-      if ($("chkSyncCoords").checked) { $("reviewLatInput").value = lat.toFixed(6); $("reviewLonInput").value = lon.toFixed(6); }
-      updatePickerLiveMeta(lat, lon, addr);
-    }
-
-    async function initGoogleFullMap(lat, lon) {
-      const key = getGmapsKey();
-      if (!key || !(await loadGoogleMapsSdk(key))) return false;
-      $("leafletPickerMap").style.display = "none"; $("googlePickerMap").style.display = "block";
-      const center = { lat, lng: lon };
-      if (!gMap) {
-        gGeocoder = new google.maps.Geocoder();
-        gMap = new google.maps.Map($("googlePickerMap"), { center, zoom: pickerZoom, mapTypeId: "hybrid", mapTypeControl: true, streetViewControl: true, fullscreenControl: true, zoomControl: true });
-        gMarker = new google.maps.Marker({ position: center, map: gMap, draggable: true });
-        gMap.addListener("click", async (e) => { if ($("chkSyncMapPin").checked) gMarker.setPosition(e.latLng); await syncGooglePosition(e.latLng.lat(), e.latLng.lng()); });
-        gMarker.addListener("dragend", async () => { const p = gMarker.getPosition(); await syncGooglePosition(p.lat(), p.lng()); });
-        const input = $("pickerSearchInput");
-        if (input && google.maps.places?.Autocomplete) {
-          gAutocomplete = new google.maps.places.Autocomplete(input, { componentRestrictions: { country: "ma" }, fields: ["geometry", "formatted_address", "name"] });
-          gAutocomplete.addListener("place_changed", async () => {
-            const place = gAutocomplete.getPlace(), loc = place.geometry?.location; if (!loc) return;
-            const pLat = loc.lat(), pLng = loc.lng();
-            gMap.setCenter({ lat: pLat, lng: pLng }); gMarker.setPosition({ lat: pLat, lng: pLng }); pickerCenter = { lat: pLat, lon: pLng };
-            const label = [place.name, place.formatted_address].filter(Boolean).join(" — ");
-            if ($("chkSyncAddress").checked && label) $("pickerAddressInput").value = label;
-            if ($("chkSyncCoords").checked) { $("reviewLatInput").value = pLat.toFixed(6); $("reviewLonInput").value = pLng.toFixed(6); }
-            updatePickerLiveMeta(pLat, pLng, label || state.address);
-          });
-        }
-      } else { gMap.setCenter(center); gMarker.setPosition(center); }
-      return true;
-    }
-
-    function initLeafletPicker(lat, lon) {
-      if (typeof L === "undefined") return false;
-      $("googlePickerMap").style.display = "none"; $("leafletPickerMap").style.display = "block";
-      if (!leafletMap) {
-        leafletMap = L.map("leafletPickerMap", { zoomControl: false, attributionControl: false }).setView([lat, lon], pickerZoom);
-        satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20 });
-        planLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
-        satLayer.addTo(leafletMap);
-        const pinIcon = L.divIcon({ className: "", html: `<div style="width:22px;height:22px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.35),0 3px 10px rgba(0,0,0,.65);transform:translate(-50%,-50%);"></div>`, iconSize: [0, 0] });
-        leafletMarker = L.marker([lat, lon], { draggable: true, icon: pinIcon }).addTo(leafletMap);
-        const syncFromLatLng = async (ll) => {
-          pickerCenter = { lat: ll.lat, lon: ll.lng };
-          const addr = (await reverseGeocodeExact(ll.lat, ll.lng)) || $("pickerAddressInput").value || state.address;
-          if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
-          if ($("chkSyncCoords").checked) { $("reviewLatInput").value = ll.lat.toFixed(6); $("reviewLonInput").value = ll.lng.toFixed(6); }
-          updatePickerLiveMeta(ll.lat, ll.lng, addr);
-        };
-        leafletMap.on("click", async (e) => { if ($("chkSyncMapPin").checked) leafletMarker.setLatLng(e.latlng); await syncFromLatLng(e.latlng); });
-        leafletMarker.on("dragend", async () => syncFromLatLng(leafletMarker.getLatLng()));
-      } else { leafletMap.setView([lat, lon], pickerZoom); leafletMarker.setLatLng([lat, lon]); }
-      setTimeout(() => leafletMap.invalidateSize(), 120);
-      return true;
-    }
-
-    async function loadMapPois() {
-      if (!leafletMap) return;
-      const b = leafletMap.getBounds();
-      const q = `[out:json][timeout:6];(node["amenity"~"cafe|restaurant|fast_food|school|college|university"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});way["amenity"~"school|college|university"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});node["shop"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out center 50;`;
-      try {
-        const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: q });
-        const data = await res.json(); poiLayer.clearLayers();
-        for (const el of (data.elements || [])) {
-          const name = el.tags?.name, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
-          if (!name || lat == null || lon == null) continue;
-          const isSchool = /school|college|university/.test(el.tags?.amenity || "");
-          const isCafe = el.tags?.amenity === "cafe";
-          const marker = L.circleMarker([lat, lon], { radius: 6, color: "#fff", weight: 2, fillColor: isSchool ? "#15803d" : (isCafe ? "#d97706" : "#2563eb"), fillOpacity: 0.95 });
-          marker.bindTooltip(name, { permanent: true, direction: "top", offset: [0, -6], className: "poi-tip" });
-          marker.on("click", () => { if ($("chkSyncAddress").checked) $("pickerAddressInput").value = name; toast(name); });
-          marker.addTo(poiLayer);
-        }
-      } catch { toast("تعذر جلب الأسماء"); }
-    }
-
-    async function refreshPickerMap(lat, lon) {
-      pickerCenter = { lat, lon };
-      if ($("gmapsApiKeyInput") && !$("gmapsApiKeyInput").value) $("gmapsApiKeyInput").value = getGmapsKey();
-      const addr = (await reverseGeocodeExact(lat, lon)) || $("pickerAddressInput").value || state.address;
-      if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
-      updatePickerLiveMeta(lat, lon, addr);
-      if (!(await initGoogleFullMap(lat, lon))) initLeafletPicker(lat, lon);
-    }
-
-    async function openMapPickerFromCurrent() {
-      const latNum = Number($("reviewLatInput").value), lonNum = Number($("reviewLonInput").value);
-      const fb = toSignedCoords(state.coords, liveGeoCache.lat, liveGeoCache.lon);
-      const lat = Number.isFinite(latNum) && $("reviewLatInput").value.trim() !== "" ? latNum : (fb.lat ?? 33.598320);
-      const lon = Number.isFinite(lonNum) && $("reviewLonInput").value.trim() !== "" ? lonNum : (fb.lon ?? -7.535311);
-      $("pickerAddressInput").value = $("reviewAddressInput").value || state.address;
-      $("drawerMapPicker").classList.add("open");
-      await refreshPickerMap(lat, lon);
-    }
-
-    $("btnOpenMapPicker").addEventListener("click", openMapPickerFromCurrent);
-    $("btnSaveGmapsKey").addEventListener("click", async () => {
-      const val = ($("gmapsApiKeyInput").value || "").trim();
-      localStorage.setItem(GMAPS_KEY_STORAGE, val);
-      toast(val ? "تم حفظ مفتاح Google Maps" : "تم حذف المفتاح");
-      if (!(await initGoogleFullMap(pickerCenter.lat, pickerCenter.lon))) initLeafletPicker(pickerCenter.lat, pickerCenter.lon);
-    });
-    $("btnPickerZoomIn").addEventListener("click", () => gMap ? gMap.setZoom((gMap.getZoom() || 18) + 1) : leafletMap?.zoomIn());
-    $("btnPickerZoomOut").addEventListener("click", () => gMap ? gMap.setZoom((gMap.getZoom() || 18) - 1) : leafletMap?.zoomOut());
-    $("btnLayerSat").addEventListener("click", () => {
-      if (gMap) return gMap.setMapTypeId("hybrid");
-      if (!leafletMap) return;
-      leafletMap.removeLayer(planLayer); satLayer.addTo(leafletMap);
-      $("btnLayerSat").classList.add("active"); $("btnLayerPlan").classList.remove("active");
-    });
-    $("btnLayerPlan").addEventListener("click", () => {
-      if (gMap) return gMap.setMapTypeId("roadmap");
-      if (!leafletMap) return;
-      leafletMap.removeLayer(satLayer); planLayer.addTo(leafletMap);
-      $("btnLayerPlan").classList.add("active"); $("btnLayerSat").classList.remove("active");
-    });
-    $("btnLayerPoi").addEventListener("click", async () => {
-      if (!leafletMap) return;
-      poiEnabled = !poiEnabled; $("btnLayerPoi").classList.toggle("active", poiEnabled);
-      if (poiEnabled) { poiLayer.addTo(leafletMap); await loadMapPois(); leafletMap.on("moveend", loadMapPois); }
-      else { leafletMap.off("moveend", loadMapPois); leafletMap.removeLayer(poiLayer); }
-    });
-    $("btnPickerOpenExternal").addEventListener("click", () => window.open(buildGoogleMapsUrl(pickerCenter.lat, pickerCenter.lon, $("pickerAddressInput").value, ""), "_blank", "noopener,noreferrer"));
-
-    async function runPickerSearch() {
-      const q = ($("pickerSearchInput").value || "").trim(); if (!q) return;
-      try {
-        const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q + " Casablanca")}`);
-        const list = await res.json(); if (!list?.length) return toast("ما تلقى حتى مكان");
-        const lat = Number(list[0].lat), lon = Number(list[0].lon);
-        await refreshPickerMap(lat, lon);
-        if ($("chkSyncAddress").checked) $("pickerAddressInput").value = list[0].display_name.split(",").slice(0, 2).join(", ");
-      } catch { toast("تعذر البحث"); }
-    }
-    $("btnPickerSearch").addEventListener("click", runPickerSearch);
-    $("pickerSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runPickerSearch(); });
-    $("btnPickerFetchAddr").addEventListener("click", async () => { const addr = await reverseGeocodeExact(pickerCenter.lat, pickerCenter.lon); if (addr) { $("pickerAddressInput").value = addr; updatePickerLiveMeta(pickerCenter.lat, pickerCenter.lon, addr); toast("تم تحديث العنوان"); } });
-    $("btnPickerToGps").addEventListener("click", async () => { const geo = await fetchLiveGeo(); if (geo.lat != null && geo.lon != null) { await refreshPickerMap(geo.lat, geo.lon); if (geo.address) $("pickerAddressInput").value = geo.address; } });
-    $("btnApplyMapPicker").addEventListener("click", async () => {
-      const { lat, lon } = pickerCenter, label = formatCoordsLabel(lat, lon), addr = ($("pickerAddressInput").value || state.address).trim();
-      if ($("chkSyncCoords").checked) { $("reviewLatInput").value = lat.toFixed(6); $("reviewLonInput").value = lon.toFixed(6); state.coords = label; $("stampCoords").textContent = `Coordonnée: ${label}`; }
-      if ($("chkSyncAddress").checked) { $("reviewAddressInput").value = addr; state.address = addr; $("stampAddr").textContent = addr; }
-      if (state.pendingCapture) {
-        if ($("chkSyncDateTime").checked) state.pendingCapture.timestamp = Date.now();
-        if ($("chkSyncCoords").checked) { state.pendingCapture.lat = lat; state.pendingCapture.lon = lon; state.pendingCapture.coords = label; }
-        if ($("chkSyncAddress").checked) state.pendingCapture.address = addr;
-      }
-      persistPrefs(); $("drawerMapPicker").classList.remove("open"); toast("تم تثبيت X, Y والعنوان");
-    });
-    $("closeDrawerMapPicker").addEventListener("click", () => $("drawerMapPicker").classList.remove("open"));
-
     $("reviewActionSelect").addEventListener("change", () => { $("reviewActionInput").value = $("reviewActionSelect").value; });
     $("reviewTopicSelect").addEventListener("change", () => { syncActionControls(TOPIC_TO_ACTION[$("reviewTopicSelect").value] ?? ""); });
     document.querySelectorAll("#quickAddrPrefixes [data-addr-prefix]").forEach((btn) => btn.addEventListener("click", () => { const inp = $("reviewAddressInput"), p = btn.dataset.addrPrefix, cur = inp.value.trim(); inp.value = cur.startsWith(p) ? cur : `${p}${cur}`; inp.focus(); }));
 
-    $("btnRefreshExactGps").addEventListener("click", async () => {
-      $("gpsAccuracyLabel").textContent = "Recherche GPS...";
-      const geo = await fetchLiveGeo();
-      if (geo.lat != null && geo.lon != null) {
-        $("reviewLatInput").value = geo.lat.toFixed(6); $("reviewLonInput").value = geo.lon.toFixed(6);
-        if (geo.address) $("reviewAddressInput").value = geo.address;
-        state.coords = geo.coords; state.lastGeoAccuracy = geo.accuracy;
-        $("gpsAccuracyLabel").textContent = geo.accuracy ? `Précis jusqu'à ${Math.round(geo.accuracy)}m · ${geo.coords}` : geo.coords;
-        renderNearbyChips(geo.suggestions);
-        if (state.pendingCapture) { state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords; }
-      } else { $("gpsAccuracyLabel").textContent = "GPS indisponible — saisie manuelle Y/X"; }
-    });
-
-    function renderNearbyPlacesList(filterText = "") {
-      const q = filterText.trim().toLowerCase(), listEl = $("nearbyPlacesList");
-      const filtered = q ? cachedNearbyItems.filter((x) => x.title.toLowerCase().includes(q) || x.subtitle.toLowerCase().includes(q)) : cachedNearbyItems;
-      if (!filtered.length) return (listEl.innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12px;">Aucun repère à 5m — point exact GPS.</div>`);
-      listEl.innerHTML = filtered.map((item, idx) => `<button type="button" class="col-row" data-nearby-idx="${idx}" style="text-align:left;width:100%;"><span><strong>${item.title}</strong><br/><small style="color:var(--muted);">${item.subtitle}</small></span><span style="font-size:11px;font-weight:800;color:var(--green);">Choisir</span></button>`).join("");
-      listEl.querySelectorAll("[data-nearby-idx]").forEach((btn) => btn.addEventListener("click", () => {
-        const chosen = filtered[Number(btn.dataset.nearbyIdx)]; if (!chosen) return;
-        $("reviewAddressInput").value = chosen.value; state.address = chosen.value; persistPrefs(); syncStampUI();
-        $("drawerNearbyAddress").classList.remove("open"); toast(`تم اختيار: ${chosen.title}`);
-      }));
-    }
-
-    async function loadNearbyPlacesModal(lat, lon, accuracy) {
-      $("nearbyAccText").textContent = accuracy ? `Précis jusqu'à ${Math.round(accuracy)}m · ≤5m` : "≤5m";
-      if (lat == null || lon == null) return ($("nearbyPlacesList").innerHTML = `<div style="padding:10px;color:#b91c1c;font-size:12px;">GPS غير متوفر.</div>`);
-      $("nearbyPlacesList").innerHTML = `<div style="padding:10px;color:var(--muted);font-size:12px;">Recherche ≤5m...</div>`;
-      cachedNearbyItems = await fetchNearby5m(lat, lon);
-      renderNearbyPlacesList($("nearbySearchInput").value);
-    }
-
-    $("btnOpenNearbyDrawer").addEventListener("click", async () => {
-      $("drawerNearbyAddress").classList.add("open");
-      const lat = Number($("reviewLatInput").value), lon = Number($("reviewLonInput").value);
-      if (Number.isFinite(lat) && Number.isFinite(lon) && $("reviewLatInput").value.trim() !== "") await loadNearbyPlacesModal(lat, lon, state.lastGeoAccuracy);
-      else { const geo = await fetchLiveGeo(); await loadNearbyPlacesModal(geo.lat, geo.lon, geo.accuracy); }
-    });
-    $("btnRefreshNearbyList").addEventListener("click", async () => {
-      const geo = await fetchLiveGeo();
-      if (geo.lat != null && geo.lon != null) { $("reviewLatInput").value = geo.lat.toFixed(6); $("reviewLonInput").value = geo.lon.toFixed(6); state.coords = geo.coords; state.lastGeoAccuracy = geo.accuracy; }
-      await loadNearbyPlacesModal(geo.lat, geo.lon, geo.accuracy);
-    });
-    $("nearbySearchInput").addEventListener("input", (e) => renderNearbyPlacesList(e.target.value));
-    $("closeDrawerNearby").addEventListener("click", () => $("drawerNearbyAddress").classList.remove("open"));
-
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
       const chosenTopic = $("reviewTopicSelect").value, chosenAction = ($("reviewActionInput").value || "").trim(), chosenAddr = ($("reviewAddressInput").value || state.pendingCapture.address || "").trim();
-      const manualLat = Number($("reviewLatInput").value), manualLon = Number($("reviewLonInput").value);
-      const hasManual = Number.isFinite(manualLat) && Number.isFinite(manualLon) && $("reviewLatInput").value.trim() !== "" && $("reviewLonInput").value.trim() !== "";
-      const finalLat = hasManual ? manualLat : state.pendingCapture.lat, finalLon = hasManual ? manualLon : state.pendingCapture.lon;
-      const finalCoords = (finalLat != null && finalLon != null) ? formatCoordsLabel(finalLat, finalLon) : state.coords;
-      const extrasLabel = [...[...document.querySelectorAll(".extra-chk:checked")].map((c) => c.value), ($("reviewExtraNoteInput").value || "").trim()].filter(Boolean).join(" | ");
+      const origLat = state.pendingCapture.origLat ?? state.pendingCapture.lat ?? liveGeoCache.lat;
+      const origLon = state.pendingCapture.origLon ?? state.pendingCapture.lon ?? liveGeoCache.lon;
+      const origCoords = state.pendingCapture.origCoords || ((origLat != null && origLon != null) ? formatCoordsLabel(origLat, origLon) : state.coords);
 
       let finalBlob = state.pendingCapture.photoBlob;
       if (state.pendingCapture.rawDataUrl) {
         const rawImg = new Image(); rawImg.src = state.pendingCapture.rawDataUrl; await rawImg.decode().catch(() => {});
-        if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), "", chosenAction, chosenAddr, finalCoords);
+        if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), "", "", chosenAddr, origCoords);
       }
-      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr; state.coords = finalCoords; state.lastStampedBlob = finalBlob;
+      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr; state.coords = origCoords; state.lastStampedBlob = finalBlob;
       persistPrefs(); syncStampUI();
-      const { rawDataUrl, liveMapUrl, ...cleanCapture } = state.pendingCapture;
-      const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, coords: finalCoords, lat: finalLat, lon: finalLon, extras: extrasLabel, photoBlob: finalBlob };
+      const { rawDataUrl, liveMapUrl, origLat: _ol, origLon: _on, origCoords: _oc, ...cleanCapture } = state.pendingCapture;
+      const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, coords: origCoords, lat: origLat, lon: origLon, extras: "", photoBlob: finalBlob };
       await dbAdd(item); state.pendingCapture = null;
       $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`; closeReviewModal(); await refreshCount(); toast("تم حفظ الصورة في IndexedDB");
     });
@@ -1406,7 +1079,7 @@
         const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
         const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = detectedTopic ? (TOPIC_TO_ACTION[detectedTopic] ?? "") : "";
         const addr = (lat != null && lon != null ? await reverseGeocodeExact(lat, lon) : "") || state.address;
-        const stamped = await stampPhoto(imgEl, capturedAt, "", autoAction, addr, coords);
+        const stamped = await stampPhoto(imgEl, capturedAt, "", "", addr, coords);
         URL.revokeObjectURL(imgUrl);
 
         if (activeReplaceRecordId) {
@@ -1483,6 +1156,34 @@
       ];
     }
 
+    function getBlockStyleAttr(key) {
+      const st = getPdfOverrides()?.cover?.styles?.[key] || {};
+      const parts = [];
+      if (st.fontSize) parts.push(`font-size:${st.fontSize}px`);
+      if (st.maxWidthMm) parts.push(`max-width:${st.maxWidthMm}mm`);
+      if (st.color) parts.push(`color:${st.color}`);
+      if (st.bg) parts.push(`background:${st.bg}`);
+      if (st.borderColor) parts.push(`border-color:${st.borderColor}`);
+      if (st.borderWidth !== undefined) parts.push(`border-width:${st.borderWidth}px`);
+      if (st.bold) parts.push(`font-weight:900`);
+      if (st.italic) parts.push(`font-style:italic`);
+      if (st.underline) parts.push(`text-decoration:underline`);
+      const tx = st.x || 0, ty = st.y || 0;
+      if (tx || ty) parts.push(`transform:translate(${tx}px,${ty}px)`);
+      return parts.length ? `style="${parts.join(";")}"` : "";
+    }
+
+    function mutateCoverStyle(patchFn) {
+      const key = $("coverTargetSel")?.value || "headerAr";
+      const cur = getPdfOverrides();
+      cur.cover = cur.cover || {};
+      cur.cover.styles = cur.cover.styles || {};
+      const prev = cur.cover.styles[key] || { fontSize: 12, maxWidthMm: 172, x: 0, y: 0 };
+      cur.cover.styles[key] = patchFn({ ...prev });
+      savePdfOverrides(cur);
+      renderPdfReport();
+    }
+
     async function renderPdfReport() {
       const cfg = getReportCfg(), ov = getPdfOverrides();
       ov.cover = ov.cover || {};
@@ -1502,13 +1203,13 @@
       const cover = document.createElement("section");
       cover.className = "pdf-page pdf-page--cover";
       cover.innerHTML = `
-        <div class="cover-header-ar" data-cov="headerAr" ${ce}>${ov.cover.headerAr || DEFAULT_HEADER_AR}</div>
-        <div class="cover-hero">
+        <div class="cover-header-ar" data-cov="headerAr" ${ce} ${getBlockStyleAttr("headerAr")}>${ov.cover.headerAr || DEFAULT_HEADER_AR}</div>
+        <div class="cover-hero" ${getBlockStyleAttr("hero")}>
           <div class="cover-badge" data-cov="badge" ${ce}>${ov.cover.badge || state.badge || "DESC"}</div>
           <div class="cover-title" data-cov="title" ${ce}>${ov.cover.title || cfg.title || "Rapport de contrôle"}</div>
           <div class="cover-subtitle" data-cov="subtitle" ${ce}>${ov.cover.subtitle || state.service || "Service de l'environnement"}</div>
         </div>
-        <table class="cover-table">
+        <table class="cover-table" ${getBlockStyleAttr("table")}>
           ${coverRows.map((row, idx) => `
             <tr data-cov-row="${idx}">
               <td ${ce}>${row.label}</td>
@@ -1517,7 +1218,7 @@
           `).join("")}
         </table>
         ${showSummary ? `
-          <div class="cover-summary" data-cov-block="summary">
+          <div class="cover-summary" data-cov-block="summary" ${getBlockStyleAttr("summary")}>
             <div class="cover-summary-title" ${ce}>Synthèse</div>
             <ul data-cov="summary" ${ce}>${ov.cover.summary || "<li>Cliquez sur une case <strong>+</strong> pour importer une photo depuis la galerie.</li>"}</ul>
           </div>
@@ -1711,23 +1412,47 @@
       savePdfOverrides(cur);
       pdfEditMode = true;
       $("btnTogglePdfEdit").textContent = "✓ Terminer";
+      $("coverStyleBar").style.display = "flex";
       await renderPdfReport();
     });
     $("btnResetCover").addEventListener("click", async () => {
       const cur = getPdfOverrides();
-      cur.cover = { showSummary: false, rows: null, headerAr: DEFAULT_HEADER_AR };
+      cur.cover = { showSummary: false, rows: null, headerAr: DEFAULT_HEADER_AR, styles: {} };
       savePdfOverrides(cur);
       await renderPdfReport();
       toast("تمت إعادة ضبط الغلاف");
     });
 
+    $("btnFontMinus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, fontSize: Math.max(9, (s.fontSize || 12) - 1) })));
+    $("btnFontPlus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, fontSize: Math.min(34, (s.fontSize || 12) + 1) })));
+    $("btnBoxMinus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, maxWidthMm: Math.max(60, (s.maxWidthMm || 172) - 12) })));
+    $("btnBoxPlus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, maxWidthMm: Math.min(182, (s.maxWidthMm || 172) + 12) })));
+    $("btnMoveLeft").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, x: (s.x || 0) - 8 })));
+    $("btnMoveRight").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, x: (s.x || 0) + 8 })));
+    $("btnMoveUp").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, y: (s.y || 0) - 8 })));
+    $("btnMoveDown").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, y: (s.y || 0) + 8 })));
+    $("btnStyleBold").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, bold: !s.bold })));
+    $("btnStyleItalic").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, italic: !s.italic })));
+    $("btnStyleUnderline").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, underline: !s.underline })));
+    $("btnStyleWordClean").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, bg: "transparent", borderColor: "transparent", borderWidth: 0 })));
+    $("colTextPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, color: e.target.value })));
+    $("colBgPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, bg: e.target.value })));
+    $("colBorderPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, borderColor: e.target.value })));
+    $("btnResetBlockStyle").addEventListener("click", () => {
+      const key = $("coverTargetSel")?.value || "headerAr";
+      const cur = getPdfOverrides();
+      if (cur.cover?.styles) { delete cur.cover.styles[key]; savePdfOverrides(cur); }
+      renderPdfReport();
+    });
+
     $("btnTogglePdfEdit").addEventListener("click", async () => {
       pdfEditMode = !pdfEditMode;
       $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
+      $("coverStyleBar").style.display = pdfEditMode ? "flex" : "none";
       await renderPdfReport();
       toast(pdfEditMode ? "وضع التعديل مفعّل: اضغط على أي نص" : "تم حفظ التعديلات");
     });
-    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("drawerPdfReport").classList.remove("open"); });
+    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").style.display = "none"; $("drawerPdfReport").classList.remove("open"); });
     $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); window.print(); });
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة أخيرة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
