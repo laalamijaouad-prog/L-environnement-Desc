@@ -767,6 +767,22 @@
       "Ravages / Chantier": "Remise en état — Chantier",
     };
 
+    function detectLetterboxBounds(ctx, w, h) {
+      const rowData = ctx.getImageData(0, 0, w, h).data;
+      const isDarkRow = (y) => {
+        let dark = 0;
+        for (let x = 0; x < w; x += 2) {
+          const i = (y * w + x) * 4;
+          if (0.299 * rowData[i] + 0.587 * rowData[i + 1] + 0.114 * rowData[i + 2] < 18) dark++;
+        }
+        return dark / (w / 2) > 0.85;
+      };
+      let top = 0, bottom = h;
+      while (top < h * 0.35 && isDarkRow(top)) top++;
+      while (bottom > h * 0.65 && isDarkRow(bottom - 1)) bottom--;
+      return { top, bottom: Math.max(top + 20, bottom) };
+    }
+
     function analyzeImageForConstat(imgEl) {
       try {
         const c = document.createElement("canvas");
@@ -774,44 +790,69 @@
         c.width = w; c.height = h;
         const ctx = c.getContext("2d");
         ctx.drawImage(imgEl, 0, 0, w, h);
-        const { data } = ctx.getImageData(0, 0, w, h);
 
-        let greenPx = 0, darkPx = 0, brightPx = 0, warmPx = 0, edgeHits = 0;
-        const lumGrid = new Float32Array(w * h);
-        const total = w * h;
+        const { top, bottom } = detectLetterboxBounds(ctx, w, h);
+        const activeH = Math.max(16, bottom - top);
+        const { data } = ctx.getImageData(0, top, w, activeH);
+
+        let greenPx = 0, darkPx = 0, brightPx = 0, gravatsPx = 0, bagColorPx = 0, grayMetalPx = 0, edgeHits = 0;
+        const lumGrid = new Float32Array(w * activeH);
+        const total = w * activeH;
 
         for (let i = 0, p = 0; i < data.length; i += 4, p++) {
           const r = data[i], g = data[i + 1], b = data[i + 2];
+          const maxC = Math.max(r, g, b);
+          const minC = Math.min(r, g, b);
+          const sat = maxC - minC;
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
           lumGrid[p] = lum;
-          if (lum < 50) darkPx++;
-          if (lum > 215) brightPx++;
-          if (g > r + 20 && g > b + 14) greenPx++;
-          if (r > 155 && g > 115 && b < 95) warmPx++;
+
+          if (lum < 38) darkPx++;
+          if (lum > 205) brightPx++;
+          if (g > r + 18 && g > b + 12) greenPx++;
+          if (sat < 48 && lum >= 95 && lum <= 215 && r >= b - 8) gravatsPx++;
+          if (sat < 26 && lum >= 85 && lum <= 185) grayMetalPx++;
+          if (sat > 55 && lum > 68 && !(g > r + 18 && g > b + 12)) bagColorPx++;
         }
 
-        for (let y = 1; y < h - 1; y++) {
+        for (let y = 1; y < activeH - 1; y++) {
           for (let x = 1; x < w - 1; x++) {
             const idx = y * w + x;
             const gx = Math.abs(lumGrid[idx + 1] - lumGrid[idx - 1]);
             const gy = Math.abs(lumGrid[idx + w] - lumGrid[idx - w]);
-            if (gx + gy > 95) edgeHits++;
+            if (gx + gy > 60) edgeHits++;
           }
         }
 
         const greenRatio = greenPx / total;
-        const warmRatio = warmPx / total;
         const darkRatio = darkPx / total;
         const brightRatio = brightPx / total;
+        const gravatsRatio = gravatsPx / total;
+        const metalRatio = grayMetalPx / total;
+        const bagRatio = bagColorPx / total;
         const clutterRatio = edgeHits / total;
 
-        if (greenRatio > 0.20) return "Besoin de désherbage";
-        if (warmRatio > 0.26 && brightRatio > 0.14) return "Déchets de construction / gravats";
-        if (darkRatio > 0.45) return "Point noir";
-        if (clutterRatio > 0.24) return "Dépôt sauvage";
-        return "Manque de finition";
+        const scores = {
+          "Point noir": darkRatio > 0.52 ? darkRatio * 1.4 : 0,
+          "Besoin de désherbage": greenRatio > 0.24 && clutterRatio < 0.26 ? greenRatio * 1.8 : 0,
+          "Déchets verts": greenRatio > 0.14 && clutterRatio >= 0.14 ? (greenRatio + clutterRatio * 0.6) : 0,
+          "Déchets de construction / gravats": gravatsRatio > 0.34 && bagRatio < 0.07 ? gravatsRatio * 1.5 : 0,
+          "Débordement des bacs": bagRatio > 0.07 && metalRatio > 0.12 && clutterRatio > 0.14 ? (bagRatio * 3.2 + clutterRatio) : 0,
+          "Dépôt sauvage": clutterRatio > 0.17 && (bagRatio > 0.05 || brightRatio > 0.18) ? (clutterRatio * 1.9 + bagRatio) : 0,
+          "Reprises de nettoyage": clutterRatio > 0.12 ? clutterRatio * 1.1 : 0.2,
+        };
+
+        let bestLabel = "Reprises de nettoyage";
+        let bestScore = -1;
+        for (const [label, score] of Object.entries(scores)) {
+          if (score > bestScore) {
+            bestScore = score;
+            bestLabel = label;
+          }
+        }
+        return bestLabel;
       } catch {
-        return "Manque de finition";
+        return "Reprises de nettoyage";
       }
     }
 
