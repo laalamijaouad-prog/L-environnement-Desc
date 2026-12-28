@@ -6,8 +6,6 @@
   <title>DESC — Caméra &amp; Rapport Terrain</title>
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#14532d" />
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
     :root {
@@ -17,6 +15,8 @@
       --muted: #64748b;
       --green: #14532d;
       --green-soft: #dcfce7;
+      --amber: #d97706;
+      --amber-soft: #fff7ed;
       --blue: #2563eb;
       --ice: #eff6ff;
       --line: #e2e8f0;
@@ -72,9 +72,7 @@
 
     .stamp {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
-      padding: 10px 12px 12px;
-      display: block;
-      pointer-events: none;
+      padding: 10px 12px 12px; display: block; pointer-events: none;
       text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.65);
     }
     .badge-desc {
@@ -86,9 +84,7 @@
     .time-big { font-size: 32px; font-weight: 800; line-height: 1; }
     .date-sub { font-size: 11.5px; line-height: 1.25; border-left: 2px solid #fff; padding-left: 7px; }
     .meta-lines { color: #f8fafc; font-size: 11.5px; line-height: 1.35; margin-top: 4px; }
-    .action-tag, #stampAction { display: none !important; }
-
-    .map-box { display: none !important; }
+    .action-tag, #stampAction, .map-box { display: none !important; }
 
     .strip-wrap { padding: 8px 12px 4px; background: var(--panel); display: flex; align-items: center; gap: 8px; }
     .strip-btn { flex: 1; height: 40px; border: 1px solid #bfdbfe; border-radius: 11px; background: var(--ice); color: #0f172a; font-weight: 800; font-size: 12.5px; cursor: pointer; }
@@ -108,20 +104,10 @@
     .drawer { position: fixed; inset: 0; background: rgba(15,23,42,.62); backdrop-filter: blur(3px); z-index: 20; display: none; align-items: flex-end; justify-content: center; }
     .drawer.open { display: flex; }
     .sheet { width: 100%; max-width: 640px; max-height: 92dvh; overflow: auto; background: #fff; border-radius: 20px 20px 0 0; padding: 16px; display: grid; gap: 10px; box-shadow: 0 -12px 32px rgba(15,23,42,.22); }
-    .sheet input, .sheet select { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; background: #f8fafc; }
+    .sheet input, .sheet select, .sheet textarea { width: 100%; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px; font-size: 13.5px; background: #f8fafc; }
     .btn-dark { background: #0f172a; color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-green { background: var(--green); color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
     .btn-blue { background: var(--blue); color: #fff; border: 0; border-radius: 10px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
-
-    .map-ctl-btn {
-      background: rgba(255,255,255,.94); color: #0f172a; border: 1px solid #cbd5e1;
-      border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
-    }
-    .map-ctl-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
-    .leaflet-tooltip.poi-tip {
-      background: rgba(15,23,42,.88); color: #fff; border: 1px solid rgba(255,255,255,.5);
-      border-radius: 6px; padding: 1px 5px; font-size: 9px; font-weight: 700; box-shadow: none;
-    }
 
     .date-group-title { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 12.5px; padding: 8px 0 4px; border-bottom: 1px solid var(--line); }
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
@@ -141,6 +127,22 @@
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
     .excel-table img { width: 96px; height: 70px; object-fit: cover; border-radius: 4px; border: 1px solid #000; display: block; margin: 0 auto; }
 
+    .note-panel {
+      direction: rtl; text-align: right; background: #f8fafc;
+      border: 1.5px solid var(--green); border-radius: 14px; padding: 14px;
+      display: grid; gap: 10px;
+    }
+    .note-panel-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .note-panel-meta { font-size: 11.5px; color: var(--muted); font-weight: 700; }
+    .note-textarea {
+      min-height: 230px; line-height: 1.9; font-size: 14px; background: #fff !important;
+      border: 1px solid #cbd5e1 !important; border-radius: 10px; padding: 12px; resize: vertical;
+    }
+    .note-badge-sync {
+      background: #fef3c7; color: #92400e; border: 1px solid #f59e0b;
+      border-radius: 999px; padding: 2px 9px; font-size: 11px; font-weight: 800;
+    }
+
     @page { size: A4 portrait; margin: 8mm; }
     .pdf-page {
       width: 100%; max-width: 194mm; margin: 0 auto 10px;
@@ -159,8 +161,7 @@
       box-shadow: inset 0 0 0 3px rgba(255,255,255,.22);
     }
     .cover-header-ar {
-      align-self: flex-end;
-      width: auto; max-width: 112mm; margin: 0;
+      align-self: flex-end; width: auto; max-width: 112mm; margin: 0;
       direction: rtl; text-align: right;
       background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
       border-radius: 10px; padding: 9px 13px; line-height: 1.45;
@@ -188,7 +189,8 @@
     .cover-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; overflow-wrap: anywhere; font-size: 12px; }
     .cover-table tr:last-child td { border-bottom: 0; }
     .cover-table td:first-child { width: 38%; background: #f0fdf4; color: var(--green); font-weight: 800; border-right: 1px solid #dcfce7; }
-    .cover-row-del { border: 0; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
+    .cover-row-del { display: none; border: 0; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
+    .pdf-edit-mode .cover-row-del { display: inline-block; }
     .cover-summary {
       width: 100%; max-width: 172mm; margin: 0 auto;
       background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
@@ -196,6 +198,30 @@
     }
     .cover-summary-title { font-weight: 900; font-size: 12.5px; letter-spacing: .8px; text-align: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.25); }
     .cover-summary ul { margin: 0 auto; padding-left: 20px; max-width: 140mm; line-height: 1.65; }
+
+    .pdf-page--note {
+      direction: rtl; text-align: right; background: #ffffff; color: #0f172a;
+      border: 2px solid var(--green); border-radius: 12px; padding: 16mm 14mm;
+      display: flex; flex-direction: column; justify-content: flex-start; gap: 14px;
+      min-height: 255mm;
+    }
+    .note-ar-header {
+      align-self: flex-end; font-size: 11px; font-weight: 700; line-height: 1.5;
+      border-bottom: 1.5px solid var(--green); padding-bottom: 6px;
+    }
+    .note-ar-title { text-align: center; font-size: 20px; font-weight: 900; color: var(--green); margin: 4px 0; }
+    .pdf-page--note p { font-size: 14px; line-height: 1.95; margin: 0; text-align: justify; }
+
+    .pdf-page--pairs { border: 2px solid var(--amber); gap: 8px; }
+    .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--amber); padding-bottom: 6px; }
+    .pairs-header-fr { font-size: 8.5px; line-height: 1.3; color: #0f172a; font-weight: 700; }
+    .pairs-badge-right { font-size: 16px; font-weight: 900; color: var(--amber); letter-spacing: 2px; }
+    .pairs-title-bar { background: var(--amber-soft); border: 1.5px solid var(--amber); color: #0f172a; font-weight: 900; font-size: 13.5px; text-align: center; padding: 6px 10px; border-radius: 6px; }
+    .pairs-grid { flex: 1; display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(3, 1fr); gap: 8px; }
+    .pair-box { border: 1.5px solid var(--amber); border-radius: 6px; padding: 5px; display: grid; grid-template-columns: 1fr 22px 1fr; align-items: center; gap: 4px; background: #fff; }
+    .pair-box img { width: 100%; height: 100%; min-height: 82px; object-fit: cover; border-radius: 4px; display: block; }
+    .pair-slot-empty { border: 1.5px dashed #cbd5e1; border-radius: 4px; height: 100%; min-height: 82px; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .pair-arrow { text-align: center; font-size: 18px; font-weight: 900; color: var(--amber); }
 
     .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; }
     .pdf-topic-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -242,11 +268,7 @@
       font-size: 8.5px; font-weight: 800; text-align: center;
     }
 
-    .pdf-edit-mode [contenteditable="true"] {
-      outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text;
-    }
-    .cover-row-del { display: none; }
-    .pdf-edit-mode .cover-row-del { display: inline-block; }
+    .pdf-edit-mode [contenteditable="true"] { outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text; }
     .pdf-card-tools { position: absolute; top: 5px; right: 5px; z-index: 3; display: none; gap: 4px; }
     .pdf-edit-mode .pdf-card-tools { display: flex; }
     .pdf-mini-btn { border: 0; border-radius: 5px; padding: 2px 6px; font-size: 9px; font-weight: 800; color: #fff; background: rgba(15,23,42,.82); cursor: pointer; }
@@ -255,7 +277,7 @@
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 
     @media print {
-      .cover-header-ar, .cover-header-ar * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cover-header-ar, .cover-header-ar *, .pdf-page--pairs, .pdf-page--pairs * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
       .pdf-card-tools, .cover-row-del { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 194mm !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
@@ -269,11 +291,9 @@
       body:not(.print-excel-landscape) .pdf-page {
         box-sizing: border-box !important;
         width: 194mm !important; max-width: 194mm !important; height: 280mm !important; min-height: 280mm !important; max-height: 280mm !important;
-        margin: 0 auto !important; padding: 5mm 6mm !important; border: 1.5px solid var(--green) !important;
-        border-radius: 8px !important; box-shadow: none !important; overflow: hidden !important;
+        margin: 0 auto !important; padding: 5mm 6mm !important; border-radius: 8px !important; box-shadow: none !important; overflow: hidden !important;
         display: flex !important; flex-direction: column !important; justify-content: space-between !important;
         page-break-after: always; break-after: page;
-        -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
       body:not(.print-excel-landscape) .pdf-page--cover { justify-content: flex-start !important; align-items: stretch !important; gap: 10px !important; padding: 10mm 9mm !important; }
       body:not(.print-excel-landscape) .pdf-page:last-child { page-break-after: auto; break-after: auto; }
@@ -331,10 +351,7 @@
             <div class="action-tag" id="stampAction"></div>
           </div>
         </div>
-        <div class="map-box" id="mapBox">
-          <div class="map-tiles" id="mapTilesGrid"></div>
-          <div class="map-roads-tag" id="mapZoneLabel">Casablanca</div>
-        </div>
+        <div class="map-box" id="mapBox"></div>
       </div>
     </main>
 
@@ -378,6 +395,7 @@
           <option value="Déchets verts">Déchets verts</option>
           <option value="Déchets divers">Déchets divers</option>
           <option value="Gravats">Gravats</option>
+          <option value="Corbeilles">Corbeilles</option>
         </select>
       </label>
       <label style="font-size:12px;font-weight:700;">Instruction / Action requise (FR)
@@ -389,8 +407,7 @@
           <option value="Déchets verts à ramasser et évacuer">Déchets verts à ramasser et évacuer</option>
           <option value="Déchets divers à collecter">Déchets divers à collecter</option>
           <option value="Gravats à évacuer — dépôt sauvage">Gravats à évacuer — dépôt sauvage</option>
-          <option value="Bac débordé à couvrir">Bac débordé à couvrir</option>
-          <option value="Situation corrigée — RAS">Situation corrigée — RAS</option>
+          <option value="Vidage et évacuation des corbeilles">Vidage et évacuation des corbeilles</option>
         </select>
       </label>
       <input id="reviewActionInput" placeholder="Personnaliser l'instruction (optionnel)" />
@@ -464,11 +481,16 @@
       <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Ma Feuille de Photos</strong><button class="icon-btn" id="closeDrawerReport" type="button">✕</button></div>
       <div id="reportSummaryView"></div>
       <div id="reportPhotosView" style="display:none;overflow:auto;"></div>
-      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"><button class="btn-dark" id="btnSwitchReportTab" type="button">Photos</button><button class="btn-green" id="btnOpenEditReport" type="button">Éditer</button></div>
+      <div id="reportNoteView" style="display:none;"></div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
+        <button class="btn-dark" id="btnSwitchReportTab" type="button">Photos</button>
+        <button class="btn-green" id="btnReportTabNote" type="button">مذكرة إخبارية</button>
+        <button class="btn-blue" id="btnOpenEditReport" type="button">Éditer</button>
+      </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;">
         <button class="btn-blue" id="btnShareReportExcel" type="button">Partager Excel</button>
         <button class="btn-green" id="btnPrintReportLandscape" type="button">Imprimer (A4 Paysage)</button>
-        <button class="btn-dark" id="btnOpenPdfFromReport" type="button">Rapport PDF (8/page)</button>
+        <button class="btn-dark" id="btnOpenPdfFromReport" type="button">Rapport PDF</button>
       </div>
     </div>
   </div>
@@ -490,6 +512,10 @@
       <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
         <strong id="pdfReportTitle">report-DESC</strong>
         <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="icon-btn pill-dark" id="btnPdfModelConstats" type="button">1. Constats (8/p)</button>
+          <button class="icon-btn" id="btnPdfModelPairs" type="button">2. Avant ➔ Après</button>
+          <button class="icon-btn" id="btnPdfTabNote" type="button">مذكرة إخبارية</button>
+          <button class="icon-btn" id="btnToggleNoteInPrint" type="button">مذكرة PDF: ON</button>
           <button class="icon-btn" id="btnToggleCoverSynth" type="button">Synthèse: ON/OFF</button>
           <button class="icon-btn" id="btnAddCoverRow" type="button">+ Ligne</button>
           <button class="icon-btn" id="btnResetCover" type="button">↺ Reset</button>
@@ -525,6 +551,7 @@
         <button class="icon-btn" id="btnResetBlockStyle" type="button">↺ Bloc</button>
       </div>
 
+      <div id="pdfNotePanelWrap" style="display:none;"></div>
       <div id="pdfPagesContainer"></div>
     </div>
   </div>
@@ -549,6 +576,17 @@
       "Déchets verts": "Déchets verts à ramasser et évacuer",
       "Déchets divers": "Déchets divers à collecter",
       "Gravats": "Gravats à évacuer — dépôt sauvage",
+      "Corbeilles": "Vidage et évacuation des corbeilles",
+    };
+
+    const TOPIC_TO_OPERATION_FR = {
+      "Balayage": "Opération de balayage",
+      "Balayage mécanique": "Opération de balayage mécanique",
+      "Désherbage": "Opération de désherbage",
+      "Déchets verts": "Opération d'évacuation de déchets verts",
+      "Déchets divers": "Opération d'évacuation de déchets divers",
+      "Gravats": "Opération d'évacuation de gravats",
+      "Corbeilles": "Opération de vidage et d'évacuation des corbeilles",
     };
 
     const DEFAULT_HEADER_AR = `
@@ -559,6 +597,16 @@
       <div>الكتابة العامة</div>
       <div>قسم البيئة والمصالح المفوضة</div>
       <div class="ar-sep">*_*_*_*_*_*_*_*</div>
+    `;
+
+    const DEFAULT_HEADER_FR = `
+      Royaume du Maroc<br/>
+      Ministère de l'Intérieur<br/>
+      Wilaya de la Région de Casablanca-Settat<br/>
+      Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>
+      Secrétariat Général<br/>
+      Division de l'Environnement et des Services Concédés<br/>
+      • • • • • •
     `;
 
     const defaults = {
@@ -578,6 +626,7 @@
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let cachedNearbyItems = [];
     let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null;
+    let pdfModel = "constats", pdfShowNoteTab = false;
 
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
@@ -607,7 +656,9 @@
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
 
     function getPdfOverrides() {
-      return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: {}, footer: "" };
+      return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || {
+        cover: {}, footer: "", note: { text: "", manual: false, includeInPrint: true, lastSignature: "" }
+      };
     }
     function savePdfOverrides(ov) { localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(ov)); }
 
@@ -677,7 +728,6 @@
       $("stampAction").textContent = "";
       $("hudTopic").textContent = state.topic || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape";
       $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF";
-      if (state.mapDataUrl) $("mapTilesGrid").innerHTML = `<img src="${state.mapDataUrl}" alt="Satellite" />`;
     }
 
     async function refreshCount() { const all = await dbAll().catch(() => []); $("dbCountText").textContent = `${all.length} تسجيل في IndexedDB`; }
@@ -749,7 +799,6 @@
           const suggestions = await fetchNearby5m(lat, lon);
           cachedNearbyItems = suggestions;
           liveGeoCache = { lat, lon, accuracy, address, coords };
-          $("mapZoneLabel").textContent = (address.split(",")[0] || "Casablanca").trim();
           resolve({ coords, address, lat, lon, accuracy, suggestions });
         }, () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, accuracy: null, suggestions: [] }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
       });
@@ -769,7 +818,7 @@
           if (key !== lastMapFetchKey) {
             lastMapFetchKey = key;
             const addr = await reverseGeocodeExact(lat, lon);
-            if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; $("mapZoneLabel").textContent = (addr.split(",")[0] || "Casablanca").trim(); }
+            if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; }
             persistPrefs();
           }
         },
@@ -863,12 +912,103 @@
       return first === last ? first : `${first} → ${last}`;
     }
 
+    function getReportSignature(items) {
+      const ids = (items || []).map((r) => `${r.id || ""}:${r.timestamp || ""}:${r.topic || ""}:${r.stage || ""}`).join("|");
+      return `${state.badge || "DESC"}::${ids}`;
+    }
+
+    function buildSmartAdminNote(items = [], { badge = "DESC", manualOverride = "" } = {}) {
+      if (manualOverride && manualOverride.trim()) return manualOverride.trim();
+      const stamps = (items || []).map((r) => Number(r.timestamp)).filter((t) => Number.isFinite(t) && t > 0).sort((a, b) => a - b);
+      const fmtDate = (ts, withYear = false) => new Date(ts).toLocaleDateString("ar-MA", { day: "2-digit", month: "long", ...(withYear ? { year: "numeric" } : {}) });
+      const period = stamps.length
+        ? (new Date(stamps[0]).toDateString() === new Date(stamps[stamps.length - 1]).toDateString()
+            ? `يوم ${fmtDate(stamps[0], true)}`
+            : `من ${fmtDate(stamps[0], false)} إلى ${fmtDate(stamps[stamps.length - 1], true)}`)
+        : "الفترة المحددة";
+      const topicMap = new Map();
+      (items || []).forEach((r) => { const t = (r.topic || "").trim(); if (t) topicMap.set(t, (topicMap.get(t) || 0) + 1); });
+      const topicsLine = topicMap.size
+        ? ` (شملت ${items.length} صورة همّت: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")})`
+        : (items.length ? ` (شملت ${items.length} صورة توثيقية)` : "");
+      const company = (badge || "DESC").trim();
+      return [
+        `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض، قامت مصالح قسم البيئة والمصالح المفوضة خلال الفترة الممتدة ${period}، بزيارات ميدانية مكثفة لتفقد حالة النظافة العامة${topicsLine}.`,
+        `وخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${company})، والتي تفاعلت فوراً مع إشعار القسم وقامت بالتدخل لتصحيح الوضع، مع موافاتنا بالصور التوثيقية المرفقة التي تؤكد معالجة هذه النقائص.`,
+        "هذا، ويواصل القسم تكثيف دوريات المراقبة واليقظة الميدانية لضمان الالتزام التام لشركة التدبير المفوض بدفتر التحملات."
+      ].join("\n\n");
+    }
+
+    function resolveNoteState(items) {
+      const ov = getPdfOverrides();
+      ov.note = ov.note || { text: "", manual: false, includeInPrint: true, lastSignature: "" };
+      const sig = getReportSignature(items);
+      const autoText = buildSmartAdminNote(items, { badge: state.badge });
+      const isOutOfSync = !!(ov.note.manual && ov.note.lastSignature && ov.note.lastSignature !== sig);
+      const text = (ov.note.manual && ov.note.text) ? ov.note.text : autoText;
+      return { text, autoText, manual: !!ov.note.manual, includeInPrint: ov.note.includeInPrint !== false, isOutOfSync, sig };
+    }
+
+    function renderNotePanelHtml(items, contextLabel) {
+      const ns = resolveNoteState(items);
+      return `
+        <div class="note-panel" data-note-context="${contextLabel}">
+          <div class="note-panel-head">
+            <div>
+              <strong>مذكرة إخبارية</strong>
+              <div class="note-panel-meta">التقرير: ${contextLabel} · ${items.length} صورة</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+              ${ns.isOutOfSync ? `<span class="note-badge-sync">تقرير محدّث — اضغط ↻</span>` : ""}
+              <button type="button" class="icon-btn" data-note-sync="1">↻ مزامنة</button>
+              <button type="button" class="icon-btn" data-note-copy="1">نسخ</button>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:#334155;line-height:1.5;">
+            المملكة المغربية — وزارة الداخلية — ولاية جهة الدار البيضاء - سطات — عمالة مقاطعات عين السبع الحي المحمدي — الكتابة العامة — قسم البيئة والمصالح المفوضة
+          </div>
+          <textarea class="note-textarea" data-note-editor="1">${ns.text}</textarea>
+        </div>
+      `;
+    }
+
+    function attachNotePanelEvents(container, items) {
+      container.querySelectorAll("[data-note-editor]").forEach((ta) => {
+        ta.addEventListener("input", () => {
+          const cur = getPdfOverrides();
+          cur.note = cur.note || {};
+          cur.note.text = ta.value;
+          cur.note.manual = true;
+          cur.note.lastSignature = getReportSignature(items);
+          savePdfOverrides(cur);
+        });
+      });
+      container.querySelectorAll("[data-note-sync]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const cur = getPdfOverrides();
+          cur.note = { text: "", manual: false, includeInPrint: cur.note?.includeInPrint !== false, lastSignature: getReportSignature(items) };
+          savePdfOverrides(cur);
+          toast("تمت مزامنة المذكرة مع التقرير");
+          if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
+          if ($("drawerReport").classList.contains("open")) await renderReportDrawer();
+        });
+      });
+      container.querySelectorAll("[data-note-copy]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const ns = resolveNoteState(items);
+          const full = `مذكرة إخبارية\n\n${ns.text}`;
+          try { await navigator.clipboard.writeText(full); toast("تم نسخ المذكرة"); }
+          catch { toast("تعذر النسخ التلقائي"); }
+        });
+      });
+    }
+
     async function stampPhoto(imgEl, capturedAt, _mapUrl, _actionText, addressText, coordsText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
       const accent = "#14532d", pad = Math.round(w * 0.032), lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
       const timeSize = Math.max(38, Math.round(h * 0.056)), dSize = Math.max(15, Math.round(h * 0.020)), bottomMargin = Math.max(pad, Math.round(h * 0.045));
       const textMaxW = Math.max(220, w - pad * 2);
-      const extraRows = 0, stampTotalH = badgeH + lineH * (3 + extraRows) + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
+      const stampTotalH = badgeH + lineH * 3 + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
       ctx.save(); ctx.beginPath(); ctx.rect(pad - 2, stampTopY - 2, textMaxW + 4, h - stampTopY + 4); ctx.clip();
       let curY = stampTopY; ctx.font = `900 ${Math.round(badgeH * 0.6)}px system-ui, -apple-system, sans-serif`;
       const badgeW = Math.min(textMaxW, Math.max(104, Math.round(ctx.measureText(state.badge).width + 26)));
@@ -984,14 +1124,11 @@
       const origLon = state.pendingCapture?.origLon ?? state.pendingCapture?.lon ?? liveGeoCache.lon;
       const origCoords = state.pendingCapture?.origCoords || ((origLat != null && origLon != null) ? formatCoordsLabel(origLat, origLon) : state.coords);
       return {
-        timestamp: state.pendingCapture?.timestamp || Date.now(),
-        badge: state.badge,
-        topic: $("reviewTopicSelect").value,
-        stage: state.stage,
+        timestamp: state.pendingCapture?.timestamp || Date.now(), badge: state.badge,
+        topic: $("reviewTopicSelect").value, stage: state.stage,
         address: ($("reviewAddressInput").value || state.address).trim(),
         coords: origCoords, lat: origLat, lon: origLon,
-        actionFr: ($("reviewActionInput").value || "").trim(),
-        extras: "",
+        actionFr: ($("reviewActionInput").value || "").trim(), extras: "",
         photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob
       };
     }
@@ -1001,9 +1138,7 @@
       const lastRecord = all[0] || null;
       const blob = state.pendingCapture?.photoBlob || state.lastStampedBlob || lastRecord?.photoBlob;
       if (!blob) return toast("ما كاينة حتى صورة للتحويل");
-      const currentItem = state.pendingCapture
-        ? getCurrentReviewItem()
-        : (lastRecord || { timestamp: Date.now(), badge: state.badge, topic: "", stage: state.stage, address: state.address, coords: state.coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, actionFr: "", photoBlob: blob });
+      const currentItem = state.pendingCapture ? getCurrentReviewItem() : (lastRecord || { timestamp: Date.now(), badge: state.badge, topic: "", stage: state.stage, address: state.address, coords: state.coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, actionFr: "", photoBlob: blob });
       await shareRecordToWhatsApp({ ...currentItem, photoBlob: blob });
     }
 
@@ -1048,14 +1183,8 @@
       const delRowBtn = e.target.closest("[data-del-cov-row]");
       if (delRowBtn) {
         const idx = Number(delRowBtn.dataset.delCovRow);
-        const cur = getPdfOverrides();
-        cur.cover = cur.cover || {};
-        if (Array.isArray(cur.cover.rows)) {
-          cur.cover.rows.splice(idx, 1);
-          savePdfOverrides(cur);
-          await renderPdfReport();
-          toast("تم حذف السطر");
-        }
+        const cur = getPdfOverrides(); cur.cover = cur.cover || {};
+        if (Array.isArray(cur.cover.rows)) { cur.cover.rows.splice(idx, 1); savePdfOverrides(cur); await renderPdfReport(); toast("تم حذف السطر"); }
         return;
       }
       const repBtn = e.target.closest("[data-replace-id]");
@@ -1084,12 +1213,10 @@
 
         if (activeReplaceRecordId) {
           await dbUpdateRecord(activeReplaceRecordId, { photoBlob: stamped, address: addr, coords, lat, lon });
-          activeReplaceRecordId = null;
-          toast("تم استبدال الصورة");
+          activeReplaceRecordId = null; toast("تم استبدال الصورة");
         } else {
           await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic || "", stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
-          activeEmptySlot = null;
-          toast("تمت إضافة الصورة في الخانة");
+          activeEmptySlot = null; toast("تمت إضافة الصورة في الخانة");
         }
         await refreshCount();
         if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
@@ -1141,10 +1268,13 @@
         }).join("")}</tr>`;
       }));
       $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table"><thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
-      const isSum = state.reportTab === "summary";
-      $("reportSummaryView").style.display = isSum ? "block" : "none";
-      $("reportPhotosView").style.display = isSum ? "none" : "block";
-      $("btnSwitchReportTab").textContent = isSum ? "Photos" : "Résumé";
+      $("reportNoteView").innerHTML = renderNotePanelHtml(chosen, "Excel / Résumé");
+      attachNotePanelEvents($("reportNoteView"), chosen);
+
+      $("reportSummaryView").style.display = state.reportTab === "summary" ? "block" : "none";
+      $("reportPhotosView").style.display = state.reportTab === "photos" ? "block" : "none";
+      $("reportNoteView").style.display = state.reportTab === "note" ? "block" : "none";
+      $("btnSwitchReportTab").textContent = state.reportTab === "summary" ? "Photos" : "Résumé";
     }
 
     function getDefaultCoverRows(chosen, periodRange, cfg) {
@@ -1175,13 +1305,40 @@
 
     function mutateCoverStyle(patchFn) {
       const key = $("coverTargetSel")?.value || "headerAr";
-      const cur = getPdfOverrides();
-      cur.cover = cur.cover || {};
-      cur.cover.styles = cur.cover.styles || {};
+      const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.styles = cur.cover.styles || {};
       const prev = cur.cover.styles[key] || { fontSize: 12, maxWidthMm: 172, x: 0, y: 0 };
       cur.cover.styles[key] = patchFn({ ...prev });
-      savePdfOverrides(cur);
-      renderPdfReport();
+      savePdfOverrides(cur); renderPdfReport();
+    }
+
+    function syncPdfToolbarState() {
+      const ns = resolveNoteState([]);
+      $("btnPdfModelConstats").classList.toggle("pill-dark", pdfModel === "constats" && !pdfShowNoteTab);
+      $("btnPdfModelPairs").classList.toggle("pill-dark", pdfModel === "pairs" && !pdfShowNoteTab);
+      $("btnPdfTabNote").classList.toggle("pill-dark", pdfShowNoteTab);
+      $("btnToggleNoteInPrint").textContent = ns.includeInPrint ? "مذكرة PDF: ON" : "مذكرة PDF: OFF";
+    }
+
+    function buildPairSections(items) {
+      const byTopic = new Map();
+      items.forEach((r) => {
+        const key = r.topic || "Contrôle";
+        if (!byTopic.has(key)) byTopic.set(key, { avant: [], apres: [], autres: [] });
+        const g = byTopic.get(key);
+        if (r.stage === "Avant") g.avant.push(r);
+        else if (r.stage === "Après") g.apres.push(r);
+        else g.autres.push(r);
+      });
+      const sections = [];
+      for (const [topic, g] of byTopic.entries()) {
+        const opTitle = TOPIC_TO_OPERATION_FR[topic] || `Opération — ${topic}`;
+        const pairs = [];
+        const maxLen = Math.max(g.avant.length, g.apres.length);
+        for (let i = 0; i < maxLen; i++) pairs.push({ before: g.avant[i] || null, after: g.apres[i] || null });
+        for (let i = 0; i < g.autres.length; i += 2) pairs.push({ before: g.autres[i] || null, after: g.autres[i + 1] || null });
+        for (let i = 0; i < pairs.length; i += 6) sections.push({ title: opTitle, pairs: pairs.slice(i, i + 6) });
+      }
+      return sections;
     }
 
     async function renderPdfReport() {
@@ -1191,9 +1348,19 @@
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       const periodRange = formatReportDateRange(chosen);
       const showSummary = ov.cover.showSummary !== false;
-      const coverRows = Array.isArray(ov.cover.rows) && ov.cover.rows.length
-        ? ov.cover.rows
-        : getDefaultCoverRows(chosen, periodRange, cfg);
+      const coverRows = Array.isArray(ov.cover.rows) && ov.cover.rows.length ? ov.cover.rows : getDefaultCoverRows(chosen, periodRange, cfg);
+      const noteState = resolveNoteState(chosen);
+
+      syncPdfToolbarState();
+      const noteWrap = $("pdfNotePanelWrap");
+      if (pdfShowNoteTab) {
+        noteWrap.style.display = "block";
+        noteWrap.innerHTML = renderNotePanelHtml(chosen, pdfModel === "pairs" ? "PDF Avant ➔ Après" : "PDF Constats");
+        attachNotePanelEvents(noteWrap, chosen);
+      } else {
+        noteWrap.style.display = "none";
+        noteWrap.innerHTML = "";
+      }
 
       const container = $("pdfPagesContainer");
       container.classList.toggle("pdf-edit-mode", pdfEditMode);
@@ -1226,77 +1393,121 @@
       `;
       container.appendChild(cover);
 
-      const perPage = 8, pages = Math.max(1, Math.ceil(chosen.length / perPage));
-      for (let p = 0; p < pages; p++) {
-        const slice = chosen.slice(p * perPage, (p + 1) * perPage);
-        const pageEl = document.createElement("section");
-        pageEl.className = "pdf-page";
-        const cardsArr = await Promise.all(Array.from({ length: perPage }, async (_, idx) => {
-          const item = slice[idx];
-          const slotNum = p * perPage + idx + 1;
-          if (!item) {
-            return `<div class="pdf-card pdf-card--empty" data-empty-slot="${slotNum}" title="Ajouter une photo depuis la galerie"><div class="pdf-empty-frame"><span class="pdf-plus-icon">+</span><span style="font-size:10px;">Ajouter photo</span></div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
-          }
-          const photoSrc = await blobToDataUrl(item.photoBlob);
-          const subLine = [item.actionFr || item.topic, item.extras].filter(Boolean).join(" • ");
-          return `
-            <div class="pdf-card" data-rec-id="${item.id}">
-              <div class="pdf-photo-frame">
-                <img src="${photoSrc}" alt="Case ${idx + 1}" />
-                ${item.stage ? `<span class="pdf-stage" data-field="stage" ${ce}>${item.stage}</span>` : ""}
-                <div class="pdf-card-tools no-print">
-                  <button type="button" class="pdf-mini-btn" data-replace-id="${item.id}">↻</button>
-                  <button type="button" class="pdf-mini-btn del" data-del-id="${item.id}">✕</button>
+      if (noteState.includeInPrint) {
+        const notePage = document.createElement("section");
+        notePage.className = "pdf-page pdf-page--note";
+        const paras = noteState.text.split(/\n\n+/).filter(Boolean).map((p) => `<p ${ce}>${p}</p>`).join("");
+        notePage.innerHTML = `
+          <div class="note-ar-header">المملكة المغربية<br/>وزارة الداخلية<br/>ولاية جهة الدار البيضاء - سطات<br/>عمالة مقاطعات عين السبع الحي المحمدي<br/>الكتابة العامة<br/>قسم البيئة والمصالح المفوضة</div>
+          <div class="note-ar-title">مذكرة إخبارية</div>
+          ${paras}
+        `;
+        container.appendChild(notePage);
+      }
+
+      if (pdfModel === "pairs") {
+        const sections = buildPairSections(chosen);
+        const pagesList = sections.length ? sections : [{ title: "Opération de contrôle", pairs: [] }];
+        for (let p = 0; p < pagesList.length; p++) {
+          const sec = pagesList[p];
+          const pageEl = document.createElement("section");
+          pageEl.className = "pdf-page pdf-page--pairs";
+          const boxesHtml = await Promise.all(Array.from({ length: 6 }, async (_, idx) => {
+            const pair = sec.pairs[idx];
+            const bSrc = pair?.before?.photoBlob ? await blobToDataUrl(pair.before.photoBlob) : "";
+            const aSrc = pair?.after?.photoBlob ? await blobToDataUrl(pair.after.photoBlob) : "";
+            return `
+              <div class="pair-box">
+                ${bSrc ? `<img src="${bSrc}" alt="Avant" />` : `<div class="pair-slot-empty">Avant</div>`}
+                <div class="pair-arrow">➔</div>
+                ${aSrc ? `<img src="${aSrc}" alt="Après" />` : `<div class="pair-slot-empty">Après</div>`}
+              </div>
+            `;
+          }));
+          pageEl.innerHTML = `
+            <div class="pairs-top">
+              <div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div>
+              <div class="pairs-badge-right">${state.badge || "DESC"}</div>
+            </div>
+            <div class="pairs-title-bar" ${ce}>${sec.title}</div>
+            <div class="pairs-grid">${boxesHtml.join("")}</div>
+            <div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>Page ${p + 1} / ${pagesList.length}</span></div>
+          `;
+          container.appendChild(pageEl);
+        }
+      } else {
+        const perPage = 8, pages = Math.max(1, Math.ceil(chosen.length / perPage));
+        for (let p = 0; p < pages; p++) {
+          const slice = chosen.slice(p * perPage, (p + 1) * perPage);
+          const pageEl = document.createElement("section");
+          pageEl.className = "pdf-page";
+          const cardsArr = await Promise.all(Array.from({ length: perPage }, async (_, idx) => {
+            const item = slice[idx];
+            const slotNum = p * perPage + idx + 1;
+            if (!item) {
+              return `<div class="pdf-card pdf-card--empty" data-empty-slot="${slotNum}" title="Ajouter une photo depuis la galerie"><div class="pdf-empty-frame"><span class="pdf-plus-icon">+</span><span style="font-size:10px;">Ajouter photo</span></div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
+            }
+            const photoSrc = await blobToDataUrl(item.photoBlob);
+            const subLine = [item.actionFr || item.topic, item.extras].filter(Boolean).join(" • ");
+            return `
+              <div class="pdf-card" data-rec-id="${item.id}">
+                <div class="pdf-photo-frame">
+                  <img src="${photoSrc}" alt="Case ${idx + 1}" />
+                  ${item.stage ? `<span class="pdf-stage" data-field="stage" ${ce}>${item.stage}</span>` : ""}
+                  <div class="pdf-card-tools no-print">
+                    <button type="button" class="pdf-mini-btn" data-replace-id="${item.id}">↻</button>
+                    <button type="button" class="pdf-mini-btn del" data-del-id="${item.id}">✕</button>
+                  </div>
+                </div>
+                <div class="pdf-info-card">
+                  <div class="pdf-info-addr" data-field="address" ${ce}>${formatPdfPlaceLabel(item.address)}</div>
+                  <div class="pdf-info-action" data-field="actionFr" ${ce}>${subLine}</div>
                 </div>
               </div>
-              <div class="pdf-info-card">
-                <div class="pdf-info-addr" data-field="address" ${ce}>${formatPdfPlaceLabel(item.address)}</div>
-                <div class="pdf-info-action" data-field="actionFr" ${ce}>${subLine}</div>
-              </div>
+            `;
+          }));
+          pageEl.innerHTML = `
+            <div class="pdf-page-body">
+              <div class="pdf-header"><span>${state.service}</span><span>Page ${p + 1} / ${pages}</span></div>
+              <div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${state.badge || "DESC"}</span></div><span class="pdf-count-pill">${slice.length} / ${perPage}</span></div>
+              <div class="pdf-grid-8">${cardsArr.join("")}</div>
             </div>
+            <div class="pdf-footer"><span data-cov="footerLeft" ${ce}>${ov.cover.footerLeft || cfg.preparedBy || ""}</span><span data-cov="footerRight" ${ce}>${ov.cover.footerRight || cfg.legend || ""}</span></div>
           `;
-        }));
-        pageEl.innerHTML = `
-          <div class="pdf-page-body">
-            <div class="pdf-header"><span>${state.service}</span><span>Page ${p + 1} / ${pages}</span></div>
-            <div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${state.badge || "DESC"}</span></div><span class="pdf-count-pill">${slice.length} / ${perPage}</span></div>
-            <div class="pdf-grid-8">${cardsArr.join("")}</div>
-          </div>
-          <div class="pdf-footer"><span data-cov="footerLeft" ${ce}>${ov.cover.footerLeft || cfg.preparedBy || ""}</span><span data-cov="footerRight" ${ce}>${ov.cover.footerRight || cfg.legend || ""}</span></div>
-        `;
-        container.appendChild(pageEl);
+          container.appendChild(pageEl);
+        }
       }
 
       if (pdfEditMode) {
         container.querySelectorAll("[data-cov]").forEach((el) => {
           el.addEventListener("blur", () => {
-            const cur = getPdfOverrides();
-            cur.cover = cur.cover || {};
+            const cur = getPdfOverrides(); cur.cover = cur.cover || {};
             cur.cover[el.dataset.cov] = ["summary", "headerAr"].includes(el.dataset.cov) ? el.innerHTML : el.textContent.trim();
             savePdfOverrides(cur);
           });
         });
         container.querySelectorAll(".cover-table tr[data-cov-row]").forEach((tr) => {
-          const idx = Number(tr.dataset.covRow);
-          const tds = tr.querySelectorAll("td");
+          const idx = Number(tr.dataset.covRow); const tds = tr.querySelectorAll("td");
           const saveRow = () => {
-            const cur = getPdfOverrides();
-            cur.cover = cur.cover || {};
-            const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length
-              ? [...cur.cover.rows]
-              : getDefaultCoverRows(chosen, periodRange, cfg);
+            const cur = getPdfOverrides(); cur.cover = cur.cover || {};
+            const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length ? [...cur.cover.rows] : getDefaultCoverRows(chosen, periodRange, cfg);
             const valSpan = tds[1]?.querySelector("span");
             rows[idx] = { label: (tds[0]?.textContent || "").trim(), value: (valSpan?.textContent || "").trim() };
-            cur.cover.rows = rows;
-            savePdfOverrides(cur);
+            cur.cover.rows = rows; savePdfOverrides(cur);
           };
-          tds[0]?.addEventListener("blur", saveRow);
-          tds[1]?.querySelector("span")?.addEventListener("blur", saveRow);
+          tds[0]?.addEventListener("blur", saveRow); tds[1]?.querySelector("span")?.addEventListener("blur", saveRow);
+        });
+        container.querySelectorAll(".pdf-page--note p[contenteditable]").forEach((pEl) => {
+          pEl.addEventListener("blur", () => {
+            const allP = [...container.querySelectorAll(".pdf-page--note p")].map((x) => x.textContent.trim()).filter(Boolean).join("\n\n");
+            const cur = getPdfOverrides();
+            cur.note = { text: allP, manual: true, includeInPrint: cur.note?.includeInPrint !== false, lastSignature: getReportSignature(chosen) };
+            savePdfOverrides(cur);
+          });
         });
         container.querySelectorAll(".pdf-card[data-rec-id] [data-field]").forEach((el) => {
           el.addEventListener("blur", async () => {
-            const card = el.closest("[data-rec-id]");
-            const id = Number(card?.dataset.recId); if (!id) return;
+            const card = el.closest("[data-rec-id]"); const id = Number(card?.dataset.recId); if (!id) return;
             const field = el.dataset.field, val = el.textContent.trim();
             if (field === "address") await dbUpdateRecord(id, { address: val });
             if (field === "stage") await dbUpdateRecord(id, { stage: val });
@@ -1308,13 +1519,14 @@
 
     async function exportExcelWithImages() {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
-      if (!all.length) return toast("ما كاينة حتى صورة للتصدير");
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      if (!chosen.length) return toast("ما كاينة حتى صورة للتصدير");
       if (typeof ExcelJS === "undefined") {
-        const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction", "Ajouts"], ...all.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || "", r.extras || ""])];
+        const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction"], ...chosen.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || ""])];
         downloadBlob(new Blob(["\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n")], { type: "text/csv;charset=utf-8;" }), "Rapport_Environnement.csv");
         return;
       }
-      toast("جاري تجهيز ملف Excel مع الصور...");
+      toast("جاري تجهيز ملف Excel مع الصور والمذكرة...");
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement", { views: [{ state: "frozen", ySplit: 1 }] });
       ws.columns = [
         { header: "Photo", key: "photo", width: 22 }, { header: "Date", key: "date", width: 13 }, { header: "Heure", key: "time", width: 11 },
@@ -1323,8 +1535,8 @@
       ];
       const headerRow = ws.getRow(1); headerRow.height = 28;
       headerRow.eachCell((cell) => { cell.font = { bold: true, color: { argb: "FFFFFFFF" }, size: 11 }; cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF14532D" } }; cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
-      for (let i = 0; i < all.length; i++) {
-        const r = all[i], rowIndex = i + 2;
+      for (let i = 0; i < chosen.length; i++) {
+        const r = chosen[i], rowIndex = i + 2;
         const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: r.coords || "", topic: r.topic || "", action: r.actionFr || "", extras: r.extras || "" });
         row.height = 95;
         row.eachCell((cell) => { cell.font = { size: 10, color: { argb: "FF0F172A" } }; if (i % 2 === 1) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7F5" } }; cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
@@ -1332,9 +1544,21 @@
         const imageId = wb.addImage({ buffer, extension: "jpeg" });
         ws.addImage(imageId, { tl: { col: 0.08, row: rowIndex - 1 + 0.08 }, ext: { width: 140, height: 112 } });
       }
+
+      const noteWs = wb.addWorksheet("Note_Info", { views: [{ rightToLeft: true }] });
+      const ns = resolveNoteState(chosen);
+      noteWs.getColumn(1).width = 95;
+      ["المملكة المغربية - وزارة الداخلية - ولاية جهة الدار البيضاء - سطات - عمالة مقاطعات عين السبع الحي المحمدي - الكتابة العامة - قسم البيئة والمصالح المفوضة", "مذكرة إخبارية", ...ns.text.split(/\n\n+/)].forEach((line, idx) => {
+        const cell = noteWs.getCell(`A${idx + 1}`);
+        cell.value = line;
+        cell.alignment = { wrapText: true, horizontal: idx === 1 ? "center" : "right", vertical: "middle" };
+        cell.font = { bold: idx <= 1, size: idx === 1 ? 14 : 11 };
+        noteWs.getRow(idx + 1).height = idx === 0 ? 34 : (idx === 1 ? 28 : 68);
+      });
+
       const outBuffer = await wb.xlsx.writeBuffer();
       downloadBlob(new Blob([outBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_Environnement_${formatYmd(Date.now())}.xlsx`);
-      toast("تم تحميل ملف Excel بالصور!");
+      toast("تم تحميل ملف Excel بالصور والمذكرة!");
     }
 
     // Events
@@ -1368,6 +1592,7 @@
 
     $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
     $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
+    $("btnReportTabNote").addEventListener("click", async () => { state.reportTab = state.reportTab === "note" ? "summary" : "note"; await renderReportDrawer(); });
     $("btnOpenPdfFromReport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnShareReportExcel").addEventListener("click", exportExcelWithImages);
     $("btnPrintReportLandscape").addEventListener("click", async () => {
@@ -1390,37 +1615,31 @@
       saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer();
     });
 
+    $("btnPdfModelConstats").addEventListener("click", async () => { pdfModel = "constats"; pdfShowNoteTab = false; await renderPdfReport(); });
+    $("btnPdfModelPairs").addEventListener("click", async () => { pdfModel = "pairs"; pdfShowNoteTab = false; await renderPdfReport(); });
+    $("btnPdfTabNote").addEventListener("click", async () => { pdfShowNoteTab = !pdfShowNoteTab; await renderPdfReport(); });
+    $("btnToggleNoteInPrint").addEventListener("click", async () => {
+      const cur = getPdfOverrides(); cur.note = cur.note || {};
+      cur.note.includeInPrint = cur.note.includeInPrint === false ? true : false;
+      savePdfOverrides(cur); await renderPdfReport();
+      toast(cur.note.includeInPrint ? "المذكرة مدرجة في PDF" : "المذكرة مخفية من PDF");
+    });
+
     $("btnToggleCoverSynth").addEventListener("click", async () => {
-      const cur = getPdfOverrides();
-      cur.cover = cur.cover || {};
+      const cur = getPdfOverrides(); cur.cover = cur.cover || {};
       cur.cover.showSummary = cur.cover.showSummary === false ? true : false;
-      savePdfOverrides(cur);
-      await renderPdfReport();
-      toast(cur.cover.showSummary ? "تم إظهار Synthèse" : "تم إخفاء Synthèse");
+      savePdfOverrides(cur); await renderPdfReport();
     });
     $("btnAddCoverRow").addEventListener("click", async () => {
-      const cur = getPdfOverrides();
-      cur.cover = cur.cover || {};
-      const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length
-        ? [...cur.cover.rows]
-        : [
-            { label: "Préparé par", value: getReportCfg().preparedBy || "Jaouad El Alami" },
-            { label: "Date d'édition", value: new Date().toLocaleDateString("fr-FR") }
-          ];
+      const cur = getPdfOverrides(); cur.cover = cur.cover || {};
+      const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length ? [...cur.cover.rows] : [{ label: "Préparé par", value: getReportCfg().preparedBy || "Jaouad El Alami" }, { label: "Date d'édition", value: new Date().toLocaleDateString("fr-FR") }];
       rows.push({ label: "Nouveau champ", value: "—" });
-      cur.cover.rows = rows;
-      savePdfOverrides(cur);
-      pdfEditMode = true;
-      $("btnTogglePdfEdit").textContent = "✓ Terminer";
-      $("coverStyleBar").style.display = "flex";
-      await renderPdfReport();
+      cur.cover.rows = rows; savePdfOverrides(cur);
+      pdfEditMode = true; $("btnTogglePdfEdit").textContent = "✓ Terminer"; $("coverStyleBar").style.display = "flex"; await renderPdfReport();
     });
     $("btnResetCover").addEventListener("click", async () => {
-      const cur = getPdfOverrides();
-      cur.cover = { showSummary: false, rows: null, headerAr: DEFAULT_HEADER_AR, styles: {} };
-      savePdfOverrides(cur);
-      await renderPdfReport();
-      toast("تمت إعادة ضبط الغلاف");
+      const cur = getPdfOverrides(); cur.cover = { showSummary: false, rows: null, headerAr: DEFAULT_HEADER_AR, styles: {} };
+      savePdfOverrides(cur); await renderPdfReport(); toast("تمت إعادة ضبط الغلاف");
     });
 
     $("btnFontMinus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, fontSize: Math.max(9, (s.fontSize || 12) - 1) })));
@@ -1440,19 +1659,15 @@
     $("colBorderPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, borderColor: e.target.value })));
     $("btnResetBlockStyle").addEventListener("click", () => {
       const key = $("coverTargetSel")?.value || "headerAr";
-      const cur = getPdfOverrides();
-      if (cur.cover?.styles) { delete cur.cover.styles[key]; savePdfOverrides(cur); }
+      const cur = getPdfOverrides(); if (cur.cover?.styles) { delete cur.cover.styles[key]; savePdfOverrides(cur); }
       renderPdfReport();
     });
 
     $("btnTogglePdfEdit").addEventListener("click", async () => {
-      pdfEditMode = !pdfEditMode;
-      $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
-      $("coverStyleBar").style.display = pdfEditMode ? "flex" : "none";
-      await renderPdfReport();
-      toast(pdfEditMode ? "وضع التعديل مفعّل: اضغط على أي نص" : "تم حفظ التعديلات");
+      pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
+      $("coverStyleBar").style.display = pdfEditMode ? "flex" : "none"; await renderPdfReport();
     });
-    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").style.display = "none"; $("drawerPdfReport").classList.remove("open"); });
+    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; pdfShowNoteTab = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").style.display = "none"; $("drawerPdfReport").classList.remove("open"); });
     $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); window.print(); });
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة أخيرة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
