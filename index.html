@@ -305,37 +305,24 @@
           </span>
           <select id="reviewConstatSelect">
             <option value="">Aucun</option>
-            <option value="Besoin de lavage">Besoin de lavage</option>
-            <option value="Besoin de peinture des bacs">Besoin de peinture des bacs</option>
-            <option value="Besoin de rénovation des bacs">Besoin de rénovation des bacs</option>
-            <option value="Besoin de désinfection des bacs">Besoin de désinfection des bacs</option>
-            <option value="Besoin de nettoyage des abords des mosquées">Besoin de nettoyage des abords des mosquées</option>
-            <option value="Besoin de nettoyage des plages & sable">Besoin de nettoyage des plages &amp; sable</option>
-            <option value="Besoin de piquetage">Besoin de piquetage</option>
-            <option value="Besoin de désherbage">Besoin de désherbage</option>
-            <option value="Besoin de vidage des corbeilles">Besoin de vidage des corbeilles</option>
+            <option value="Absence de balayage">Absence de balayage</option>
+            <option value="Bac dégradé">Bac dégradé</option>
+            <option value="Corbeille dégradée">Corbeille dégradée</option>
+            <option value="Débordement des bacs à ordures">Débordement des bacs à ordures</option>
+            <option value="Débordement des corbeilles">Débordement des corbeilles</option>
+            <option value="Manque de balayage">Manque de balayage</option>
+            <option value="Manque de dessablage">Manque de dessablage</option>
+            <option value="Manque de désherbage">Manque de désherbage</option>
             <option value="Manque de finition">Manque de finition</option>
-            <option value="Reprises de nettoyage">Reprises de nettoyage</option>
-            <option value="Nettoyage incomplet">Nettoyage incomplet</option>
-            <option value="Trottoirs encombrés">Trottoirs encombrés</option>
-            <option value="Trottoirs sales / boueux">Trottoirs sales / boueux</option>
-            <option value="Accotements envahis">Accotements envahis</option>
-            <option value="Débordement des bacs">Débordement des bacs</option>
-            <option value="Bacs cassés / manquants">Bacs cassés / manquants</option>
-            <option value="Bac renversé">Bac renversé</option>
-            <option value="Corbeilles pleines">Corbeilles pleines</option>
-            <option value="Manque de corbeilles">Manque de corbeilles</option>
-            <option value="Point noir">Point noir</option>
-            <option value="Dépôt sauvage">Dépôt sauvage</option>
-            <option value="Déchets de construction / gravats">Déchets de construction / gravats</option>
-            <option value="Encombrants">Encombrants</option>
-            <option value="Déchets verts">Déchets verts</option>
-            <option value="Mauvaises odeurs / lixiviat">Mauvaises odeurs / lixiviat</option>
-            <option value="Eaux stagnantes">Eaux stagnantes</option>
-            <option value="Caniveaux bouchés">Caniveaux bouchés</option>
-            <option value="Affichage sauvage / tags">Affichage sauvage / tags</option>
-            <option value="Ravages / Tahou">Ravages / Tahou</option>
-            <option value="Ravages / Chantier">Ravages / Chantier</option>
+            <option value="Manque de finition autour des bacs">Manque de finition autour des bacs</option>
+            <option value="Manque de lavage des bacs">Manque de lavage des bacs</option>
+            <option value="Manque de passage de balayeuse mécanique">Manque de passage de balayeuse mécanique</option>
+            <option value="Manque de passage de cribleuse">Manque de passage de cribleuse</option>
+            <option value="Manque de piquetage">Manque de piquetage</option>
+            <option value="Présence de déchets divers">Présence de déchets divers</option>
+            <option value="Présence de déchets verts">Présence de déchets verts</option>
+            <option value="Présence de sacs de gravats">Présence de sacs de gravats</option>
+            <option value="Traitement au chlore des emplacements des bacs à ordures">Traitement au chlore des emplacements des bacs à ordures</option>
           </select>
         </label>
 
@@ -381,18 +368,20 @@
         <input id="reviewAddressInput" placeholder="Ex: Roches Noires / Hay Mohammadi / Aïn Sebaâ" />
       </label>
       <div id="addrTypeRow" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-        <select id="reviewAddrTypeSelect" style="width:auto;min-width:165px;padding:7px 10px;font-size:12.5px;font-weight:700;">
+        <select id="reviewAddrTypeSelect" style="width:auto;min-width:175px;padding:7px 10px;font-size:12.5px;font-weight:700;">
           <option value="">Type (Libre)</option>
           <option value="Quartier ">Quartier</option>
           <option value="Hay ">Hay</option>
+          <option value="En face de ">En face de</option>
+          <option value="Devant ">Devant</option>
+          <option value="Près de ">Près de</option>
+          <option value="À côté de ">À côté de</option>
+          <option value="Impasse ">Impasse</option>
           <option value="Rue ">Rue</option>
           <option value="Bd ">Bd</option>
           <option value="Av. ">Av. / Avenue</option>
           <option value="Route ">Route</option>
-          <option value="Roches Noires — ">Roches Noires</option>
-          <option value="Hay Mohammadi — ">Hay Mohammadi</option>
-          <option value="Aïn Sebaâ — ">Aïn Sebaâ</option>
-          <option value="Terrain vague">Terrain vague</option>
+          <option value="Terrain vague — ">Terrain vague</option>
         </select>
         <button type="button" class="icon-btn" id="btnApplyAddrType">Appliquer</button>
       </div>
@@ -767,6 +756,36 @@
       "Ravages / Chantier": "Remise en état — Chantier",
     };
 
+    const CONSTATS_OFFICIELS_18 = {
+      "Absence de balayage": { action: "Balayage requis sur le tronçon constaté", op: "Absence de balayage", pair: "Balayage", ar: "غياب الكنس" },
+      "Bac dégradé": { action: "Réparation ou remplacement du bac requis", op: "Bac dégradé", pair: "Remplacement bacs", ar: "حاوية متدهورة" },
+      "Corbeille dégradée": { action: "Réparation ou remplacement de la corbeille requis", op: "Corbeille dégradée", pair: "Corbeilles", ar: "سلة متدهورة" },
+      "Débordement des bacs à ordures": { action: "Collecte et évacuation urgente des bacs requises", op: "Débordement des bacs à ordures", pair: "Collecte / débordement bacs", ar: "فيضان حاويات الأزبال" },
+      "Débordement des corbeilles": { action: "Vidage urgent des corbeilles requis", op: "Débordement des corbeilles", pair: "Corbeilles", ar: "فيضان السلات" },
+      "Manque de balayage": { action: "Complément de balayage requis", op: "Manque de balayage", pair: "Balayage", ar: "نقص في الكنس" },
+      "Manque de dessablage": { action: "Dessablage de la voirie / trottoir requis", op: "Manque de dessablage", pair: "Plages & sable", ar: "نقص في إزالة الرمال" },
+      "Manque de désherbage": { action: "Désherbage et coupe d'herbes requis", op: "Manque de désherbage", pair: "Désherbage", ar: "نقص في إزالة الأعشاب" },
+      "Manque de finition": { action: "Reprises et finitions de propreté requises", op: "Manque de finition", pair: "Finition / reprises", ar: "نقص في الإنهاء" },
+      "Manque de finition autour des bacs": { action: "Nettoyage et finition autour des bacs requis", op: "Manque de finition autour des bacs", pair: "Finition / reprises", ar: "نقص في الإنهاء حول الحاويات" },
+      "Manque de lavage des bacs": { action: "Lavage et décapage des bacs requis", op: "Manque de lavage des bacs", pair: "Lavage", ar: "نقص في غسل الحاويات" },
+      "Manque de passage de balayeuse mécanique": { action: "Passage de balayeuse mécanique requis", op: "Manque de passage de balayeuse mécanique", pair: "Balayage mécanique", ar: "عدم مرور الكناسة الميكانيكية" },
+      "Manque de passage de cribleuse": { action: "Passage de cribleuse requis", op: "Manque de passage de cribleuse", pair: "Plages & sable", ar: "عدم مرور الغربالة" },
+      "Manque de piquetage": { action: "Piquetage et marquage requis", op: "Manque de piquetage", pair: "Piquetage", ar: "نقص في البيكتاج" },
+      "Présence de déchets divers": { action: "Collecte et évacuation des déchets divers requises", op: "Présence de déchets divers", pair: "Déchets divers", ar: "وجود نفايات متنوعة" },
+      "Présence de déchets verts": { action: "Ramassage et évacuation des déchets verts requis", op: "Présence de déchets verts", pair: "Déchets verts", ar: "وجود نفايات خضراء" },
+      "Présence de sacs de gravats": { action: "Évacuation des sacs de gravats requise", op: "Présence de sacs de gravats", pair: "Gravats", ar: "وجود أكياس الردوم" },
+      "Traitement au chlore des emplacements des bacs à ordures": { action: "Désinfection et traitement au chlore des emplacements requis", op: "Traitement au chlore des emplacements des bacs à ordures", pair: "Désinfection bacs", ar: "المعالجة بالكلور لأماكن الحاويات" },
+    };
+
+    for (const [k, v] of Object.entries(CONSTATS_OFFICIELS_18)) {
+      TOPIC_TO_ACTION[k] = v.action;
+      TOPIC_TO_OPERATION_FR[k] = v.op;
+      TOPIC_TO_PAIR_TITLE_FR[k] = `Opération — ${v.pair}`;
+      TOPIC_ROUTE_MAP[k] = "constats";
+      TOPIC_TO_AR[k] = v.ar;
+      CONSTAT_TO_PAIR_TOPIC[k] = v.pair;
+    }
+
     function detectLetterboxBounds(ctx, w, h) {
       const rowData = ctx.getImageData(0, 0, w, h).data;
       const isDarkRow = (y) => {
@@ -833,16 +852,16 @@
         const clutterRatio = edgeHits / total;
 
         const scores = {
-          "Point noir": darkRatio > 0.52 ? darkRatio * 1.4 : 0,
-          "Besoin de désherbage": greenRatio > 0.24 && clutterRatio < 0.26 ? greenRatio * 1.8 : 0,
-          "Déchets verts": greenRatio > 0.14 && clutterRatio >= 0.14 ? (greenRatio + clutterRatio * 0.6) : 0,
-          "Déchets de construction / gravats": gravatsRatio > 0.34 && bagRatio < 0.07 ? gravatsRatio * 1.5 : 0,
-          "Débordement des bacs": bagRatio > 0.07 && metalRatio > 0.12 && clutterRatio > 0.14 ? (bagRatio * 3.2 + clutterRatio) : 0,
-          "Dépôt sauvage": clutterRatio > 0.17 && (bagRatio > 0.05 || brightRatio > 0.18) ? (clutterRatio * 1.9 + bagRatio) : 0,
-          "Reprises de nettoyage": clutterRatio > 0.12 ? clutterRatio * 1.1 : 0.2,
+          "Manque de désherbage": greenRatio > 0.24 && clutterRatio < 0.26 ? greenRatio * 1.8 : 0,
+          "Présence de déchets verts": greenRatio > 0.14 && clutterRatio >= 0.14 ? (greenRatio + clutterRatio * 0.6) : 0,
+          "Présence de sacs de gravats": gravatsRatio > 0.34 && bagRatio < 0.07 ? gravatsRatio * 1.5 : 0,
+          "Débordement des bacs à ordures": bagRatio > 0.07 && metalRatio > 0.12 && clutterRatio > 0.14 ? (bagRatio * 3.2 + clutterRatio) : 0,
+          "Présence de déchets divers": clutterRatio > 0.17 && (bagRatio > 0.05 || brightRatio > 0.18) ? (clutterRatio * 1.9 + bagRatio) : 0,
+          "Manque de finition": clutterRatio > 0.12 ? clutterRatio * 1.1 : 0.2,
+          "Absence de balayage": darkRatio > 0.52 ? darkRatio * 1.4 : 0,
         };
 
-        let bestLabel = "Reprises de nettoyage";
+        let bestLabel = "Manque de finition";
         let bestScore = -1;
         for (const [label, score] of Object.entries(scores)) {
           if (score > bestScore) {
@@ -852,7 +871,7 @@
         }
         return bestLabel;
       } catch {
-        return "Reprises de nettoyage";
+        return "Manque de finition";
       }
     }
 
@@ -1309,7 +1328,15 @@
       $("hudStage").textContent = state.stage || "Sans étape";
       updatePairTargetHint();
     });
-    $("btnApplyAddrType").addEventListener("click", () => { const p = $("reviewAddrTypeSelect").value; if (p) $("reviewAddressInput").value = `${p}${$("reviewAddressInput").value.trim()}`.trim(); });
+    $("btnApplyAddrType").addEventListener("click", () => {
+      const prefix = ($("reviewAddrTypeSelect")?.value || "").trim();
+      if (!prefix) return;
+      const input = $("reviewAddressInput");
+      const current = (input.value || "").trim();
+      if (current.toLowerCase().startsWith(prefix.toLowerCase())) return;
+      input.value = current ? `${prefix} ${current}` : `${prefix} `;
+      input.focus();
+    });
 
     $("btnShareWhatsappCapture")?.addEventListener("click", async () => {
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
@@ -1373,7 +1400,7 @@
       const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
       const capturedAt = new Date(), stamped = await stampPhoto(imgEl, capturedAt, "", "", state.address, state.coords);
       URL.revokeObjectURL(imgUrl);
-      const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Besoin de lavage");
+      const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Manque de finition");
       const finalStage = activePairStage || (pdfModel === "pairs" ? "Avant" : "");
       await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairTopic: finalTopic, pairStage: finalStage, mirrorToPairs: false, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
       activeEmptySlot = null; activePairStage = ""; activePairTopic = "";
@@ -1500,8 +1527,8 @@
         }
       } else {
         const byTopic = new Map();
-        constatItems.forEach((r) => { const key = (r.topic || "").trim() || "Besoin de lavage"; if (!byTopic.has(key)) byTopic.set(key, []); byTopic.get(key).push(r); });
-        const groups = byTopic.size ? [...byTopic.entries()] : [["Besoin de lavage", []]];
+        constatItems.forEach((r) => { const key = (r.topic || "").trim() || "Manque de finition"; if (!byTopic.has(key)) byTopic.set(key, []); byTopic.get(key).push(r); });
+        const groups = byTopic.size ? [...byTopic.entries()] : [["Manque de finition", []]];
         const perPage = 8, totalPages = groups.reduce((s, [, arr]) => s + Math.max(1, Math.ceil(arr.length / perPage)), 0);
         let pageCounter = 0;
         for (const [topicKey, items] of groups) {
