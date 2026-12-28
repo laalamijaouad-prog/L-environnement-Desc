@@ -70,7 +70,6 @@
     .report-banner { background: var(--green); color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 17px; font-weight: 800; }
     .summary-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .summary-table th, .summary-table td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
-    .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: #f8fafc; cursor: pointer; }
 
     .excel-table-wrap { width: 100%; overflow-x: auto; border: 2px solid #000; border-radius: 8px; background: #fff; }
     .excel-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; color: #0f172a; }
@@ -641,6 +640,13 @@
       return stage === "Avant" || stage === "Après" ? "pairs" : "constats";
     }
 
+    function isIncludedInReport(record, targetRoute) {
+      const primary = getTopicRoute(record.topic, record.stage);
+      if (primary === targetRoute) return true;
+      if (targetRoute === "pairs" && record.mirrorToPairs === true) return true;
+      return false;
+    }
+
     const COMMUNES = [
       { key: "Roches Noires", patterns: [/roches\s*noires/i, /روش\s*نوار/i, /belvédère/i, /20250/i] },
       { key: "Hay Mohammadi", patterns: [/hay\s*mohammadi/i, /الحي\s*المحمدي/i, /carrières?\s*centrales?/i, /al\s*wifak/i, /wifak/i] },
@@ -893,6 +899,38 @@
     function closeReviewModal() { $("drawerReviewPhoto").classList.remove("open"); }
     function renderNearbyChips(suggestions) { const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = ""; if (suggestions?.length) { box.style.display = "flex"; suggestions.slice(0, 5).forEach((item) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`; btn.onclick = () => { $("reviewAddressInput").value = item.value; }; chips.appendChild(btn); }); } else box.style.display = "none"; }
 
+    function buildWhatsAppSosText(rec = {}) {
+      const topic = (rec.topic || state.topic || "DESC").trim();
+      const stage = (rec.stage || state.stage || "").trim();
+      const addr = (rec.address || state.address || "").trim();
+      const coords = (rec.coords || state.coords || "").trim();
+      const lat = rec.lat ?? liveGeoCache.lat;
+      const lon = rec.lon ?? liveGeoCache.lon;
+      const mapUrl = typeof lat === "number" && typeof lon === "number" ? `https://maps.google.com/?q=${lat},${lon}` : "";
+      return [
+        `🚨 *${state.badge || "DESC"} — SOS Terrain*`,
+        topic ? `📌 Catégorie: ${topic}${stage ? ` (${stage})` : ""}` : "",
+        addr ? `📍 Lieu: ${addr}` : "",
+        coords ? `🧭 GPS: ${coords}` : "",
+        mapUrl ? `🗺️ Carte: ${mapUrl}` : "",
+      ].filter(Boolean).join("\n");
+    }
+
+    async function shareWhatsAppSos(rec, blob) {
+      const text = buildWhatsAppSosText(rec);
+      const file = blob instanceof Blob ? new File([blob], `DESC_SOS_${Date.now()}.jpg`, { type: "image/jpeg" }) : null;
+      try {
+        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({ title: "DESC SOS", text, files: [file] });
+          toast("تمت المشاركة");
+          return;
+        }
+      } catch (err) {
+        if (err?.name === "AbortError") return;
+      }
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    }
+
     async function captureFromLiveCamera() {
       const video = $("liveCam"); if (!video.srcObject || !video.videoWidth) await startLiveCamera();
       const capturedAt = new Date(), vw = video.videoWidth || 1280, vh = video.videoHeight || 720, cropW = vw / state.zoom, cropH = vh / state.zoom;
@@ -922,6 +960,16 @@
     });
     $("btnApplyAddrType").addEventListener("click", () => { const p = $("reviewAddrTypeSelect").value; if (p) $("reviewAddressInput").value = `${p}${$("reviewAddressInput").value.trim()}`.trim(); });
 
+    $("btnShareWhatsappCapture")?.addEventListener("click", async () => {
+      const cVal = ($("reviewConstatSelect")?.value || "").trim();
+      const pVal = ($("reviewTopicSelect")?.value || "").trim();
+      const topic = cVal || pVal || state.pendingCapture?.topic || state.topic || "";
+      const stage = cVal ? "" : (state.stage || "Avant");
+      const address = ($("reviewAddressInput")?.value || "").trim() || state.address;
+      const rec = { ...(state.pendingCapture || {}), topic, stage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords };
+      await shareWhatsAppSos(rec, state.pendingCapture?.photoBlob || state.lastStampedBlob);
+    });
+
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
@@ -929,9 +977,11 @@
       const chosenTopic = cVal || pVal || "";
       const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
       const chosenStage = cVal ? "" : (state.stage || "Avant");
+      const mirrorToPairs = Boolean(cVal);
+      const pairStage = cVal ? "Avant" : chosenStage;
       const chosenAddr = ($("reviewAddressInput").value || "").trim();
       const { rawDataUrl, origLat, origLon, origCoords, ...clean } = state.pendingCapture;
-      const item = { ...clean, topic: chosenTopic, stage: chosenStage, actionFr: chosenAction, address: chosenAddr || state.address, coords: origCoords || state.coords, lat: origLat, lon: origLon, photoBlob: state.pendingCapture.photoBlob };
+      const item = { ...clean, topic: chosenTopic, stage: chosenStage, pairStage, mirrorToPairs, actionFr: chosenAction, address: chosenAddr || state.address, coords: origCoords || state.coords, lat: origLat, lon: origLon, photoBlob: state.pendingCapture.photoBlob };
       await dbAdd(item); state.pendingCapture = null;
       $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`;
       closeReviewModal(); await refreshCount(); toast("تم الحفظ");
@@ -957,7 +1007,7 @@
       URL.revokeObjectURL(imgUrl);
       const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Besoin de lavage");
       const finalStage = activePairStage || (pdfModel === "pairs" ? "Avant" : "");
-      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
+      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairStage: finalStage, mirrorToPairs: false, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
       activeEmptySlot = null; activePairStage = ""; activePairTopic = "";
       await refreshCount(); if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
     });
@@ -1010,8 +1060,9 @@
         const key = (r.topic || "").trim() || "Désherbage";
         if (!byTopic.has(key)) byTopic.set(key, { avant: [], apres: [], autres: [] });
         const g = byTopic.get(key);
-        if (r.stage === "Avant") g.avant.push(r);
-        else if (r.stage === "Après") g.apres.push(r);
+        const effectiveStage = r.pairStage || r.stage;
+        if (effectiveStage === "Avant") g.avant.push(r);
+        else if (effectiveStage === "Après") g.apres.push(r);
         else g.autres.push(r);
       });
       const sections = [];
@@ -1032,8 +1083,8 @@
       const cfg = getReportCfg(), ov = getPdfOverrides(); ov.cover = ov.cover || {};
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      const constatItems = chosen.filter((r) => getTopicRoute(r.topic, r.stage) === "constats");
-      const pairItems = chosen.filter((r) => getTopicRoute(r.topic, r.stage) === "pairs");
+      const constatItems = chosen.filter((r) => isIncludedInReport(r, "constats"));
+      const pairItems = chosen.filter((r) => isIncludedInReport(r, "pairs"));
 
       if ($("selPdfModel")) $("selPdfModel").value = pdfModel;
       if ($("selCoverModel")) $("selCoverModel").value = coverModel;
@@ -1138,6 +1189,12 @@
     $("btnClearAllPhotos").addEventListener("click", async () => { if (!confirm("مسح جميع الصور؟")) return; await dbClearAll(); state.selectedIds.clear(); await refreshCount(); await renderExportDrawer(); });
     $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
     $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
+    $("btnShareWhatsAppSos")?.addEventListener("click", async () => {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const latest = chosen[0] || null;
+      await shareWhatsAppSos(latest || state, latest?.photoBlob || state.lastStampedBlob);
+    });
     document.querySelectorAll("#drawerShareTargets [data-target='csv']").forEach((b) => b.addEventListener("click", exportExcelWithImages));
     $("btnSharePdfQuick").addEventListener("click", async () => { $("drawerShareTargets").classList.remove("open"); await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenPdfFromExport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
