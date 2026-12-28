@@ -88,6 +88,11 @@
     .studio-bar { display: none; gap: 5px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px; }
     .studio-bar.open { display: flex; }
 
+    @media (max-width: 420px) {
+      #drawerPdfReport .icon-btn { padding: 0 8px; font-size: 11px; }
+      #selPdfModel { max-width: 132px !important; font-size: 11px !important; }
+    }
+
     @page { size: A4 portrait; margin: 8mm; }
     .pdf-page { width: 100%; max-width: 100%; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
@@ -157,18 +162,17 @@
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 
     @media print {
-      .cover-header-ar, .cover-header-ar *, .pdf-page--pairs, .pdf-page--pairs * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      .pdf-card-tools, .cover-row-del, .studio-bar, .note-panel-head, .note-textarea { display: none !important; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
+      .pdf-card-tools, .cover-row-del, .studio-bar, .note-panel-head, .note-textarea, .no-print { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
-      html, body { width: 194mm !important; height: auto !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
-      body * { visibility: hidden; }
-      body:not(.print-excel-landscape) #drawerPdfReport, body:not(.print-excel-landscape) #drawerPdfReport * { visibility: visible; }
-      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; background: #fff !important; display: block !important; width: 100% !important; height: auto !important; }
-      body:not(.print-excel-landscape) #drawerPdfReport .sheet { max-width: 194mm !important; width: 194mm !important; max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 auto !important; box-shadow: none !important; }
-      body:not(.print-excel-landscape) .no-print { display: none !important; }
-      body:not(.print-excel-landscape) #pdfPagesContainer { display: block !important; width: 194mm !important; margin: 0 auto !important; }
-      body:not(.print-excel-landscape) .pdf-page { box-sizing: border-box !important; width: 194mm !important; max-width: 194mm !important; height: 276mm !important; min-height: 276mm !important; max-height: 276mm !important; margin: 0 auto !important; padding: 5mm 6mm !important; overflow: hidden !important; page-break-after: always; break-after: page; }
-      body:not(.print-excel-landscape) .pdf-page:last-child { page-break-after: auto; break-after: auto; }
+      html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
+      body:not(.print-excel-landscape) > :not(#drawerPdfReport) { display: none !important; }
+      body:not(.print-excel-landscape) #drawerPdfReport { position: static !important; inset: auto !important; display: block !important; width: 100% !important; height: auto !important; background: #ffffff !important; }
+      body:not(.print-excel-landscape) #drawerPdfReport .sheet { position: static !important; width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; display: block !important; }
+      body:not(.print-excel-landscape) #pdfPagesContainer { display: block !important; width: 100% !important; margin: 0 !important; }
+      body:not(.print-excel-landscape) .pdf-page { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; min-height: 274mm !important; height: auto !important; margin: 0 !important; padding: 6mm !important; overflow: hidden !important; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
+      body:not(.print-excel-landscape) .pdf-page--cover { background-color: #14532d !important; background-image: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 12px !important; }
       body:not(.print-excel-landscape) .pdf-page--note { padding: 12mm 13mm !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; }
       body:not(.print-excel-landscape) .pdf-page--note .note-ar-header { float: none !important; align-self: flex-end !important; width: fit-content !important; max-width: 105mm !important; margin: 0 0 6mm 0 !important; font-size: 10px !important; line-height: 1.4 !important; }
       body:not(.print-excel-landscape) .pdf-page--note .note-ar-title { clear: none !important; margin: 2mm 0 7mm !important; font-size: 19px !important; }
@@ -309,7 +313,6 @@
           <option value="Terrain vague">Terrain vague</option>
         </select>
         <button type="button" class="icon-btn" id="btnApplyAddrType">Appliquer</button>
-        <button type="button" class="icon-btn" id="btnSetTerrainVague">+ Terrain vague</button>
       </div>
       <div id="nearbyPlacesBox" style="display:none;gap:6px;flex-direction:column;">
         <small style="font-weight:700;color:#475569;">Suggestions proches (≤5m)</small>
@@ -403,25 +406,25 @@
 
   <div class="drawer" id="drawerPdfReport">
     <div class="sheet" style="max-height:94dvh;">
-      <div class="no-print" style="display:grid;gap:6px;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
-          <strong id="pdfReportTitle">report-DESC</strong>
-          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0;">
-            <select id="selPdfModel" style="width:auto;max-width:155px;padding:6px 9px;border-radius:999px;font-weight:800;font-size:11.5px;">
+      <div class="no-print" style="display:grid;gap:6px;max-width:100%;overflow:hidden;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
+          <strong id="pdfReportTitle" style="flex:0 0 auto;">report-DESC</strong>
+          <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%;">
+            <select id="selPdfModel" style="width:auto;max-width:138px;min-width:0;padding:6px 8px;border-radius:999px;font-weight:800;font-size:11.5px;">
               <option value="constats">1. Constats (8/p)</option>
               <option value="pairs">2. Avant ➔ Après</option>
             </select>
-            <label class="icon-btn" style="cursor:pointer;padding:0 9px;">
-              <input type="checkbox" id="chkIncludeNotePdf" checked style="width:auto;margin:0;" />
-              <span>مذكرة مع PDF</span>
+            <label class="icon-btn" style="cursor:pointer;padding:0 8px;flex:0 1 auto;min-width:0;">
+              <input type="checkbox" id="chkIncludeNotePdf" checked style="width:auto;margin:0;flex:0 0 auto;" />
+              <span style="white-space:nowrap;">مذكرة مع PDF</span>
             </label>
-            <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
+            <button class="icon-btn" id="closeDrawerPdf" type="button" style="flex:0 0 auto;">✕</button>
           </div>
         </div>
-        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;max-width:100%;">
           <button class="icon-btn" id="btnPdfTabNote" type="button">مذكرة</button>
-          <button class="btn-dark" id="btnTogglePdfEdit" type="button" style="padding:7px 11px;font-size:12px;">✎ Éditer</button>
-          <button class="btn-green" id="btnPrintPdf" type="button" style="padding:7px 12px;font-size:12px;margin-left:auto;">PDF / Imprimer</button>
+          <button class="btn-dark" id="btnTogglePdfEdit" type="button" style="padding:7px 10px;font-size:12px;">✎ Éditer</button>
+          <button class="btn-green" id="btnPrintPdf" type="button" style="padding:7px 11px;font-size:12px;margin-inline-start:auto;white-space:nowrap;">PDF / Imprimer</button>
         </div>
       </div>
 
@@ -1084,7 +1087,6 @@
     $("reviewTopicSelect").addEventListener("change", () => { syncActionControls(TOPIC_TO_ACTION[$("reviewTopicSelect").value] ?? ""); });
     $("btnApplyAddrType").addEventListener("click", () => applyAddrPrefixToInput($("reviewAddrTypeSelect").value));
     $("reviewAddrTypeSelect").addEventListener("change", (e) => { if (e.target.value) applyAddrPrefixToInput(e.target.value); });
-    $("btnSetTerrainVague").addEventListener("click", () => applyAddrPrefixToInput("Terrain vague"));
 
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
@@ -1110,29 +1112,40 @@
     $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
-    $("pdfPagesContainer").addEventListener("click", (e) => {
-      const emptyConstats = e.target.closest(".pdf-card--empty");
-      const pairSlot = e.target.closest(".pair-slot-empty");
-      if (!emptyConstats && !pairSlot) return;
-
-      e.preventDefault();
-      e.stopPropagation();
-
-      activeReplaceRecordId = null;
-      if (pairSlot) {
-        activeEmptySlot = null;
-        activePairStage = pairSlot.dataset.pairStage || "Avant";
-        activePairTopic = pairSlot.dataset.pairTopic || state.topic || "";
-      } else {
-        activePairStage = "";
-        activePairTopic = "";
-        activeEmptySlot = Number(emptyConstats.dataset.emptySlot) || Date.now();
-      }
+    function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "", replaceId = null }) {
+      activeReplaceRecordId = replaceId;
+      activeEmptySlot = emptySlot;
+      activePairStage = pairStage;
+      activePairTopic = pairTopic;
 
       const picker = $("gallerySlotInput");
+      if (!picker) return;
       picker.value = "";
-      picker.click();
-    });
+      requestAnimationFrame(() => picker.click());
+    }
+
+    function bindPdfSlotPickers(root) {
+      root.querySelectorAll(".pair-slot-empty").forEach((btn) => {
+        btn.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openGalleryForSlot({
+            pairStage: btn.dataset.pairStage || "Après",
+            pairTopic: btn.dataset.pairTopic || state.topic || ""
+          });
+        });
+      });
+
+      root.querySelectorAll(".pdf-card--empty").forEach((card) => {
+        card.addEventListener("click", (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          openGalleryForSlot({
+            emptySlot: Number(card.dataset.emptySlot) || Date.now()
+          });
+        });
+      });
+    }
 
     $("gallerySlotInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0]; e.target.value = ""; if (!file) return;
@@ -1479,6 +1492,7 @@
         }
       }
 
+      bindPdfSlotPickers(container);
       enableStudioInteractions(container);
 
       if (pdfEditMode) {
