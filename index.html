@@ -141,8 +141,6 @@
     .cover-table td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
     .cover-table tr:last-child td { border-bottom: 0; }
     .cover-table td:first-child { width: 38%; background: #f0fdf4; color: var(--green); font-weight: 800; border-right: 1px solid #dcfce7; }
-    .cover-row-del { display: none; border: 0; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
-    .pdf-edit-mode .cover-row-del { display: inline-block; }
     .cover-summary { width: 100%; max-width: 100%; margin: 0 auto; background: #ffffff; color: #0f172a; border: 2px solid #bbf7d0; border-radius: 12px; padding: 12px 14px; font-size: 11.5px; }
     .cover-summary-title { font-weight: 900; font-size: 12.5px; text-align: center; color: #14532d; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #dcfce7; }
 
@@ -172,22 +170,15 @@
     .pdf-photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .pdf-info-card { margin: 4px; padding: 4px 6px; border-radius: 6px; background: #f0fdf4; border: 1px solid #86efac; border-left: 3px solid var(--green); font-size: 9.5px; line-height: 1.25; }
     .pdf-info-addr { font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pdf-stage { position: absolute; top: 5px; left: 5px; z-index: 2; background: #d97706; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
     .pdf-card--empty { border: 2px dashed #16a34a; background: #f0fdf4; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .pdf-empty-frame { flex: 1; min-height: 0; width: calc(100% - 12px); margin: 6px 6px 0; border-radius: 6px; border: 1.5px dashed #86efac; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--green); font-weight: 800; }
     .pdf-plus-icon { width: 38px; height: 38px; border-radius: 50%; background: #dcfce7; border: 1.5px solid #16a34a; color: #14532d; font-size: 24px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; }
     .pdf-empty-slot-label { margin: 4px 6px 6px; padding: 4px 6px; width: calc(100% - 12px); border-radius: 6px; background: #dcfce7; color: #14532d; font-size: 8.5px; font-weight: 800; text-align: center; }
-
-    .pdf-edit-mode [contenteditable="true"] { outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text; }
-    .pdf-card-tools { position: absolute; top: 5px; right: 5px; z-index: 3; display: none; gap: 4px; }
-    .pdf-edit-mode .pdf-card-tools { display: flex; }
-    .pdf-mini-btn { border: 0; border-radius: 5px; padding: 2px 6px; font-size: 9px; font-weight: 800; color: #fff; background: rgba(15,23,42,.82); cursor: pointer; }
-    .pdf-mini-btn.del { background: #b91c1c; }
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
-      .pdf-card-tools, .cover-row-del, .studio-bar, .no-print { display: none !important; }
+      .studio-bar, .no-print { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
 
@@ -201,59 +192,35 @@
       body.print-note-only .word-sheet-title,
       body.print-note-only #wordNoteMeta,
       body.print-note-only #wordNoteFooter,
-      body.print-note-only .word-doc-body { border: none !important; border-bottom: none !important; outline: none !important; background: transparent !important; box-shadow: none !important; transform: none !important; padding: 0 !important; }
-      body.print-note-only .word-sheet-header { font-size: 10px !important; line-height: 1.45 !important; color: #0f172a !important; }
+      body.print-note-only .word-doc-body { border: none !important; outline: none !important; background: transparent !important; transform: none !important; padding: 0 !important; }
       body.print-note-only #wordNoteEditor { display: none !important; }
-      body.print-note-only #wordNotePrintBody { display: block !important; font-size: 14px !important; line-height: 2.05 !important; color: #0f172a !important; text-align: justify !important; text-align-last: right !important; direction: rtl !important; margin-top: 6px !important; }
+      body.print-note-only #wordNotePrintBody { display: block !important; font-size: 14px !important; line-height: 2.05 !important; color: #0f172a !important; text-align: justify !important; direction: rtl !important; margin-top: 6px !important; }
 
       body.print-excel-landscape { page: landscape; }
       body.print-excel-landscape > :not(#drawerReport) { display: none !important; }
       body.print-excel-landscape #drawerReport { position: static !important; display: block !important; background: #fff !important; }
-      body.print-excel-landscape #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
-      body.print-excel-landscape .no-print,
-      body.print-excel-landscape #drawerReport button,
+      body.print-excel-landscape #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; }
       body.print-excel-landscape #drawerReport .sheet > div:not(#reportPhotosView):not(#excelPrintCover) { display: none !important; }
       body.print-excel-landscape #excelPrintCover {
-        display: flex !important;
-        flex-direction: column;
-        justify-content: space-between;
-        gap: 12px;
-        width: 100% !important;
-        height: calc(210mm - 16mm) !important;
-        min-height: calc(210mm - 16mm) !important;
-        max-height: calc(210mm - 16mm) !important;
-        margin: 0 auto !important;
-        padding: 12mm 14mm !important;
-        box-sizing: border-box !important;
-        background: linear-gradient(155deg, #14532d 0%, #166534 60%, #0f3d21 100%) !important;
-        color: #ffffff !important;
-        border: 3px solid #86efac !important;
-        border-radius: 0 !important;
-        page-break-after: always !important;
-        break-after: page !important;
+        display: flex !important; flex-direction: column; justify-content: space-between; gap: 12px;
+        width: 100% !important; height: calc(210mm - 16mm) !important; margin: 0 auto !important; padding: 12mm 14mm !important;
+        background: linear-gradient(155deg, #14532d 0%, #166534 60%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important;
+        page-break-after: always !important; break-after: page !important;
       }
-      body.print-excel-landscape .excel-cover-top { max-width: 100% !important; font-size: 11px !important; padding: 8px 12px !important; }
-      body.print-excel-landscape .excel-cover-hero { padding: 18px 16px !important; }
-      body.print-excel-landscape .excel-cover-title { font-size: 26px !important; }
-      body.print-excel-landscape .excel-cover-meta td { padding: 10px 14px !important; font-size: 13px !important; }
-      body.print-excel-landscape #reportPhotosView { display: block !important; width: 100% !important; overflow: visible !important; margin: 0 !important; padding: 0 !important; }
-      body.print-excel-landscape .excel-table-wrap { width: 100% !important; max-width: 100% !important; margin: 0 auto !important; overflow: visible !important; border: 1.5px solid #000 !important; border-radius: 0 !important; box-sizing: border-box !important; }
-      body.print-excel-landscape .excel-table { width: 100% !important; min-width: 0 !important; max-width: 100% !important; table-layout: fixed !important; border-collapse: collapse !important; font-size: 8.5px !important; }
+      body.print-excel-landscape #reportPhotosView { display: block !important; width: 100% !important; overflow: visible !important; }
+      body.print-excel-landscape .excel-table-wrap { width: 100% !important; border: 1.5px solid #000 !important; border-radius: 0 !important; }
+      body.print-excel-landscape .excel-table { width: 100% !important; min-width: 0 !important; table-layout: fixed !important; font-size: 8.5px !important; }
       body.print-excel-landscape .excel-table thead { display: table-header-group; }
       body.print-excel-landscape .excel-table tr { break-inside: avoid; page-break-inside: avoid; }
-      body.print-excel-landscape .excel-table th,
-      body.print-excel-landscape .excel-table td { width: auto !important; white-space: normal !important; overflow-wrap: anywhere !important; word-break: break-word !important; padding: 4px 5px !important; border: 1px solid #000 !important; }
-      body.print-excel-landscape .excel-table th:first-child,
-      body.print-excel-landscape .excel-table td:first-child { width: 16% !important; }
-      body.print-excel-landscape .excel-table img { width: 100% !important; max-width: 105px !important; height: 62px !important; object-fit: cover !important; margin: 0 auto !important; }
+      body.print-excel-landscape .excel-table th, body.print-excel-landscape .excel-table td { padding: 4px 5px !important; border: 1px solid #000 !important; }
+      body.print-excel-landscape .excel-table img { width: 100% !important; max-width: 105px !important; height: 62px !important; object-fit: cover !important; }
 
       body:not(.print-excel-landscape):not(.print-note-only) > :not(#drawerPdfReport) { display: none !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport { position: static !important; inset: auto !important; display: block !important; width: 100% !important; height: auto !important; background: #ffffff !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport .sheet { position: static !important; width: 100% !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; border-radius: 0 !important; box-shadow: none !important; display: block !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) #pdfPagesContainer { display: block !important; width: 100% !important; margin: 0 !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; height: 274mm !important; max-height: 274mm !important; margin: 0 !important; padding: 6mm !important; overflow: hidden !important; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page { width: 100% !important; height: 274mm !important; margin: 0 !important; padding: 6mm !important; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 12px !important; height: auto !important; max-height: none !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { height: auto !important; max-height: none !important; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -330,61 +297,44 @@
       <div style="background:#050505;border-radius:12px;overflow:hidden;border:1px solid var(--line);">
         <img id="reviewPhotoImg" alt="Aperçu DESC" style="width:100%;max-height:30dvh;object-fit:contain;display:block;" />
       </div>
-      <label style="font-size:12px;font-weight:700;">Anomalie / Constat / Titre
-        <select id="reviewTopicSelect">
-          <option value="">Aucun</option>
-          <option value="Désherbage">Désherbage (Avant ➔ Après)</option>
-          <option value="Balayage">Balayage (Avant ➔ Après)</option>
-          <option value="Balayage mécanique">Balayage mécanique (Avant ➔ Après)</option>
-          <option value="Déchets verts">Déchets verts (Avant ➔ Après)</option>
-          <option value="Déchets divers">Déchets divers (Avant ➔ Après)</option>
-          <option value="Gravats">Gravats (Avant ➔ Après)</option>
-          <option value="Corbeilles">Corbeilles (Avant ➔ Après)</option>
-          <option value="Lavage">Lavage (Avant ➔ Après)</option>
-          <option value="Peinture bacs">Peinture bacs (Avant ➔ Après)</option>
-          <option value="Rénovation bacs">Rénovation bacs (Avant ➔ Après)</option>
-          <option value="Désinfection bacs">Désinfection bacs (Avant ➔ Après)</option>
-          <option value="Abords mosquées">Abords mosquées (Avant ➔ Après)</option>
-          <option value="Plages & sable">Plages &amp; sable (Avant ➔ Après)</option>
-          <option value="Piquetage">Piquetage (Avant ➔ Après)</option>
-          <option value="Besoin de lavage">Besoin de lavage (Constats)</option>
-          <option value="Besoin de peinture des bacs">Besoin de peinture des bacs (Constats)</option>
-          <option value="Besoin de rénovation des bacs">Besoin de rénovation des bacs (Constats)</option>
-          <option value="Besoin de désinfection des bacs">Besoin de désinfection des bacs (Constats)</option>
-          <option value="Besoin de nettoyage des abords des mosquées">Besoin de nettoyage des abords des mosquées (Constats)</option>
-          <option value="Besoin de nettoyage des plages & sable">Besoin de nettoyage des plages &amp; sable (Constats)</option>
-          <option value="Besoin de piquetage">Besoin de piquetage (Constats)</option>
-          <option value="Besoin de désherbage">Besoin de désherbage (Constats)</option>
-          <option value="Besoin de vidage des corbeilles">Besoin de vidage des corbeilles (Constats)</option>
-        </select>
-      </label>
-      <label style="font-size:12px;font-weight:700;">Instruction / Action requise (FR)
-        <select id="reviewActionSelect">
-          <option value="">Aucune instruction</option>
-          <option value="À désherber / coupe d'herbes requise">À désherber / coupe d'herbes requise</option>
-          <option value="Manque de balayage — à balayer">Manque de balayage — à balayer</option>
-          <option value="Besoin de balayage mécanique">Besoin de balayage mécanique</option>
-          <option value="Déchets verts à ramasser et évacuer">Déchets verts à ramasser et évacuer</option>
-          <option value="Déchets divers à collecter">Déchets divers à collecter</option>
-          <option value="Gravats à évacuer — dépôt sauvage">Gravats à évacuer — dépôt sauvage</option>
-          <option value="Vidage et évacuation des corbeilles">Vidage et évacuation des corbeilles</option>
-          <option value="Lavage et décapage des voiries">Lavage et décapage des voiries</option>
-          <option value="Peinture et remise en état des bacs">Peinture et remise en état des bacs</option>
-          <option value="Rénovation et remplacement des bacs">Rénovation et remplacement des bacs</option>
-          <option value="Désinfection et désodorisation des points de collecte">Désinfection et désodorisation des points de collecte</option>
-          <option value="Nettoyage et lavage des abords des mosquées">Nettoyage et lavage des abords des mosquées</option>
-          <option value="Nettoyage des plages et criblage du sable">Nettoyage des plages et criblage du sable</option>
-          <option value="Piquetage et marquage / signalisation">Piquetage et marquage / signalisation</option>
-          <option value="Lavage et décapage des voiries requis">Lavage et décapage des voiries requis</option>
-          <option value="Peinture et remise en état des bacs requises">Peinture et remise en état des bacs requises</option>
-          <option value="Rénovation et remplacement des bacs requis">Rénovation et remplacement des bacs requis</option>
-          <option value="Désinfection et désodorisation des points de collecte requises">Désinfection et désodorisation des points de collecte requises</option>
-          <option value="Nettoyage et lavage des abords des mosquées requis">Nettoyage et lavage des abords des mosquées requis</option>
-          <option value="Nettoyage des plages et criblage du sable requis">Nettoyage des plages et criblage du sable requis</option>
-          <option value="Piquetage et marquage / signalisation requis">Piquetage et marquage / signalisation requis</option>
-        </select>
-      </label>
-      <input id="reviewActionInput" placeholder="Personnaliser l'instruction (optionnel)" />
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <label style="font-size:11.5px;font-weight:700;">Constat (8/p)
+          <select id="reviewConstatSelect">
+            <option value="">— Constat —</option>
+            <option value="Besoin de lavage">Besoin de lavage</option>
+            <option value="Besoin de peinture des bacs">Besoin de peinture des bacs</option>
+            <option value="Besoin de rénovation des bacs">Besoin de rénovation des bacs</option>
+            <option value="Besoin de désinfection des bacs">Besoin de désinfection des bacs</option>
+            <option value="Besoin de nettoyage des abords des mosquées">Besoin de nettoyage des abords des mosquées</option>
+            <option value="Besoin de nettoyage des plages & sable">Besoin de nettoyage des plages &amp; sable</option>
+            <option value="Besoin de piquetage">Besoin de piquetage</option>
+            <option value="Besoin de désherbage">Besoin de désherbage</option>
+            <option value="Besoin de vidage des corbeilles">Besoin de vidage des corbeilles</option>
+          </select>
+        </label>
+
+        <label style="font-size:11.5px;font-weight:700;">Avant ➔ Après
+          <select id="reviewTopicSelect">
+            <option value="">— Opération —</option>
+            <option value="Désherbage">Désherbage</option>
+            <option value="Balayage">Balayage</option>
+            <option value="Balayage mécanique">Balayage mécanique</option>
+            <option value="Déchets verts">Déchets verts</option>
+            <option value="Déchets divers">Déchets divers</option>
+            <option value="Gravats">Gravats</option>
+            <option value="Corbeilles">Corbeilles</option>
+            <option value="Lavage">Lavage</option>
+            <option value="Peinture bacs">Peinture bacs</option>
+            <option value="Rénovation bacs">Rénovation bacs</option>
+            <option value="Désinfection bacs">Désinfection bacs</option>
+            <option value="Abords mosquées">Abords mosquées</option>
+            <option value="Plages & sable">Plages &amp; sable</option>
+            <option value="Piquetage">Piquetage</option>
+          </select>
+        </label>
+      </div>
+
       <label style="font-size:12px;font-weight:700;">Adresse / Quartier / Lieu (modifiable librement)
         <input id="reviewAddressInput" placeholder="Ex: Roches Noires / Hay Mohammadi / Aïn Sebaâ" />
       </label>
@@ -490,7 +440,6 @@
       <label>Titre du rapport <input id="cfgTitle" /></label>
       <label>Préparé par <input id="cfgPreparedBy" /></label>
       <label>Légende <input id="cfgLegend" placeholder="Votre légende" /></label>
-      <div id="cfgColumnsList" style="display:grid;gap:6px;"></div>
       <button class="btn-green" id="btnSaveReportConfig" type="button">Terminé</button>
     </div>
   </div>
@@ -522,15 +471,6 @@
       </div>
 
       <div class="no-print studio-bar" id="coverStyleBar">
-        <strong style="font-size:11.5px;">Bloc:</strong>
-        <select id="coverTargetSel" style="width:auto;padding:5px 8px;font-size:11.5px;">
-          <option value="headerAr">En-tête FR</option>
-          <option value="hero">Titre (Rapport)</option>
-          <option value="table">Tableau</option>
-          <option value="summary">Synthèse</option>
-          <option value="pairsHeader">En-tête Avant/Après</option>
-          <option value="pairsTitle">Titre Opération</option>
-        </select>
         <button class="icon-btn" id="btnFontMinus" type="button">A-</button>
         <button class="icon-btn" id="btnFontPlus" type="button">A+</button>
         <button class="icon-btn" id="btnToggleCoverSynth" type="button">Sommaire</button>
@@ -683,30 +623,14 @@
     };
 
     const TOPIC_ROUTE_MAP = {
-      "Besoin de lavage": "constats",
-      "Besoin de peinture des bacs": "constats",
-      "Besoin de rénovation des bacs": "constats",
-      "Besoin de désinfection des bacs": "constats",
-      "Besoin de nettoyage des abords des mosquées": "constats",
-      "Besoin de nettoyage des plages & sable": "constats",
-      "Besoin de piquetage": "constats",
-      "Besoin de désherbage": "constats",
-      "Besoin de vidage des corbeilles": "constats",
-      "Désherbage": "pairs",
-      "Balayage": "pairs",
-      "Balayage mécanique": "pairs",
-      "Déchets verts": "pairs",
-      "Déchet verrte": "pairs",
-      "Déchets divers": "pairs",
-      "Gravats": "pairs",
-      "Corbeilles": "pairs",
-      "Lavage": "pairs",
-      "Peinture bacs": "pairs",
-      "Rénovation bacs": "pairs",
-      "Désinfection bacs": "pairs",
-      "Abords mosquées": "pairs",
-      "Plages & sable": "pairs",
-      "Piquetage": "pairs",
+      "Besoin de lavage": "constats", "Besoin de peinture des bacs": "constats", "Besoin de rénovation des bacs": "constats",
+      "Besoin de désinfection des bacs": "constats", "Besoin de nettoyage des abords des mosquées": "constats",
+      "Besoin de nettoyage des plages & sable": "constats", "Besoin de piquetage": "constats",
+      "Besoin de désherbage": "constats", "Besoin de vidage des corbeilles": "constats",
+      "Désherbage": "pairs", "Balayage": "pairs", "Balayage mécanique": "pairs", "Déchets verts": "pairs",
+      "Déchet verrte": "pairs", "Déchets divers": "pairs", "Gravats": "pairs", "Corbeilles": "pairs",
+      "Lavage": "pairs", "Peinture bacs": "pairs", "Rénovation bacs": "pairs", "Désinfection bacs": "pairs",
+      "Abords mosquées": "pairs", "Plages & sable": "pairs", "Piquetage": "pairs",
     };
 
     function getTopicRoute(topic = "", stage = "") {
@@ -725,27 +649,22 @@
 
     function detectCommune(recordOrAddress = "") {
       const raw = typeof recordOrAddress === "string" ? recordOrAddress : `${recordOrAddress?.commune || ""} ${recordOrAddress?.address || ""}`;
-      for (const c of COMMUNES) {
-        if (c.patterns.some((rx) => rx.test(raw))) return c.key;
-      }
+      for (const c of COMMUNES) if (c.patterns.some((rx) => rx.test(raw))) return c.key;
       return "Non précisée";
     }
 
     function buildCommuneSummary(items = []) {
       const map = new Map([
-        ["Roches Noires", { total: 0, avant: 0, apres: 0, topics: new Map() }],
-        ["Hay Mohammadi", { total: 0, avant: 0, apres: 0, topics: new Map() }],
-        ["Aïn Sebaâ", { total: 0, avant: 0, apres: 0, topics: new Map() }],
-        ["Non précisée", { total: 0, avant: 0, apres: 0, topics: new Map() }],
+        ["Roches Noires", { total: 0, avant: 0, apres: 0 }],
+        ["Hay Mohammadi", { total: 0, avant: 0, apres: 0 }],
+        ["Aïn Sebaâ", { total: 0, avant: 0, apres: 0 }],
+        ["Non précisée", { total: 0, avant: 0, apres: 0 }],
       ]);
       for (const r of items) {
-        const com = detectCommune(r);
-        const row = map.get(com) || map.get("Non précisée");
+        const row = map.get(detectCommune(r)) || map.get("Non précisée");
         row.total += 1;
         if (r.stage === "Avant") row.avant += 1;
         if (r.stage === "Après") row.apres += 1;
-        const t = (r.topic || "").trim() || "Sans catégorie";
-        row.topics.set(t, (row.topics.get(t) || 0) + 1);
       }
       return map;
     }
@@ -771,47 +690,45 @@
 
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
-    let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
+    let pdfEditMode = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
     let pdfModel = "constats", coverModel = getPdfOverrides()?.cover?.model || "prefecture";
-    let activeStudioEl = null, dragStudioMode = false, excelEditMode = false, noteDragEnabled = false, activeNoteBlock = null;
+    let activeStudioEl = null, excelEditMode = false, noteDragEnabled = false, activeNoteBlock = null;
 
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
-    function blobToDataUrl(blob) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(blob); }); }
+    function blobToDataUrl(blob) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); }); }
     function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: state.topic, stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
     function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "Jaouad El Alami", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
-    function getPdfOverrides() { return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: { model: "prefecture", showSummary: true }, footer: "", note: { text: "", manual: false, lastSignature: "" } }; }
+    function getPdfOverrides() { return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: { model: "prefecture", showSummary: true }, footer: "", note: { text: "", manual: false } }; }
     function savePdfOverrides(ov) { localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(ov)); }
 
     function loadWordNoteParts() {
       try {
-        const saved = JSON.parse(localStorage.getItem(NOTE_PARTS_KEY) || "null");
-        if (!saved) return;
-        if (saved.header && $("wordNoteHeader")) $("wordNoteHeader").innerHTML = saved.header;
-        if (saved.title && $("wordNoteTitle")) $("wordNoteTitle").textContent = saved.title;
-        if (saved.meta && $("wordNoteMeta")) $("wordNoteMeta").textContent = saved.meta;
-        if (saved.footer && $("wordNoteFooter")) $("wordNoteFooter").textContent = saved.footer;
+        const s = JSON.parse(localStorage.getItem(NOTE_PARTS_KEY) || "null");
+        if (!s) return;
+        if (s.header && $("wordNoteHeader")) $("wordNoteHeader").innerHTML = s.header;
+        if (s.title && $("wordNoteTitle")) $("wordNoteTitle").textContent = s.title;
+        if (s.meta && $("wordNoteMeta")) $("wordNoteMeta").textContent = s.meta;
+        if (s.footer && $("wordNoteFooter")) $("wordNoteFooter").textContent = s.footer;
       } catch {}
     }
     function saveWordNoteParts() { localStorage.setItem(NOTE_PARTS_KEY, JSON.stringify({ header: $("wordNoteHeader")?.innerHTML || "", title: $("wordNoteTitle")?.textContent || "", meta: $("wordNoteMeta")?.textContent || "", footer: $("wordNoteFooter")?.textContent || "" })); }
     function textToDocHtml(txt = "") { return String(txt).split(/\n{2,}/).map((p) => `<p style="margin:0 0 10px 0;">${p.replace(/\n/g, "<br/>")}</p>`).join(""); }
-    function saveWordDocState() { saveWordNoteParts(); const bodyEl = $("wordNoteEditor"); if (bodyEl) localStorage.setItem(NOTE_DOC_HTML_KEY, bodyEl.innerHTML); }
+    function saveWordDocState() { saveWordNoteParts(); if ($("wordNoteEditor")) localStorage.setItem(NOTE_DOC_HTML_KEY, $("wordNoteEditor").innerHTML); }
 
-    function openDB() { return new Promise((resolve, reject) => { const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = (e) => { const db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) { const st = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true }); st.createIndex("timestamp", "timestamp", { unique: false }); } }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
-    async function dbAdd(record) { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); tx.objectStore(STORE_NAME).add(record); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
-    async function dbAll() { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readonly"); const req = tx.objectStore(STORE_NAME).getAll(); req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error); }); }
-    async function dbUpdateRecord(id, patch) { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); const st = tx.objectStore(STORE_NAME); const req = st.get(id); req.onsuccess = () => { if (req.result) st.put({ ...req.result, ...patch }); }; tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
-    async function dbDeleteMany(ids) { if (!ids.length) return; const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); const s = tx.objectStore(STORE_NAME); ids.forEach((id) => s.delete(id)); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
-    async function dbClearAll() { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); tx.objectStore(STORE_NAME).clear(); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
+    function openDB() { return new Promise((resolve, reject) => { const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = (e) => { const db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true }); }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
+    async function dbAdd(rec) { const db = await openDB(); return new Promise((res, rej) => { const tx = db.transaction(STORE_NAME, "readwrite"); tx.objectStore(STORE_NAME).add(rec); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+    async function dbAll() { const db = await openDB(); return new Promise((res, rej) => { const tx = db.transaction(STORE_NAME, "readonly"); const req = tx.objectStore(STORE_NAME).getAll(); req.onsuccess = () => res(req.result || []); req.onerror = () => rej(req.error); }); }
+    async function dbDeleteMany(ids) { if (!ids.length) return; const db = await openDB(); return new Promise((res, rej) => { const tx = db.transaction(STORE_NAME, "readwrite"); const s = tx.objectStore(STORE_NAME); ids.forEach((id) => s.delete(id)); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+    async function dbClearAll() { const db = await openDB(); return new Promise((res, rej) => { const tx = db.transaction(STORE_NAME, "readwrite"); tx.objectStore(STORE_NAME).clear(); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
 
     function formatYmd(ts) { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function formatHms(ts) { const d = new Date(ts); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`; }
     function formatCoordsLabel(lat, lon) { return `${Math.abs(lat).toFixed(6)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(6)}°${lon >= 0 ? "E" : "W"}`; }
-    function toSignedCoords(coordsStr, latVal, lonVal) { if (typeof latVal === "number" && typeof lonVal === "number") return { lat: latVal, lon: lonVal }; const m = (coordsStr || "").match(/([\d.]+)\s*°?\s*([NS])\s*,\s*([\d.]+)\s*°?\s*([EW])/i); if (!m) return { lat: null, lon: null }; return { lat: Number(m[1]) * (m[2].toUpperCase() === "S" ? -1 : 1), lon: Number(m[3]) * (m[4].toUpperCase() === "W" ? -1 : 1) }; }
     function formatCoordsExact(r) { if (r.coords && String(r.coords).trim()) return String(r.coords).trim(); if (typeof r.lat === "number" && typeof r.lon === "number") return formatCoordsLabel(r.lat, r.lon); return "—"; }
-    function distanceMeters(lat1, lon1, lat2, lon2) { const R = 6371000, toRad = (d) => (d * Math.PI) / 180; const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1); const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2; return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))); }
-    function cleanStreetName(raw) { const s = (raw || "").trim(); if (!s || /arrondissement|préfecture|commune/i.test(s)) return ""; return s; }
+    function distanceMeters(lat1, lon1, lat2, lon2) { const R = 6371000, toRad = (d) => (d * Math.PI) / 180; const a = Math.sin(toRad(lat2 - lat1) / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(toRad(lon2 - lon1) / 2) ** 2; return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))); }
+    function cleanStreetName(raw) { const s = (raw || "").trim(); return (!s || /arrondissement|préfecture|commune/i.test(s)) ? "" : s; }
 
     function updateClock() { const now = new Date(); const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"); const dayName = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", ""); const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }); $("stampTime").textContent = `${hh}:${mm}`; $("stampDate").innerHTML = `${dateStr}<br/>${dayName.charAt(0).toUpperCase() + dayName.slice(1)}`; }
     function syncStampUI() { $("inpBadgeCustom").value = state.badge || ""; $("selStage").value = state.stage || ""; $("inpService").value = state.service; $("stampBadge").textContent = state.badge || "—"; $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service; $("hudTopic").textContent = state.topic || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape"; $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF"; }
@@ -849,14 +766,12 @@
           const data = await res.json();
           for (const el of (data.elements || [])) {
             const tags = el.tags || {}, name = (tags.name || "").trim();
-            if (!name) continue;
+            if (!name || seen.has(name.toLowerCase())) continue;
             const pLat = el.lat ?? el.center?.lat, pLon = el.lon ?? el.center?.lon;
             if (typeof pLat !== "number" || typeof pLon !== "number") continue;
             const dist = distanceMeters(lat, lon, pLat, pLon);
             if (dist > NEARBY_RADIUS_M) continue;
-            const key = name.toLowerCase();
-            if (seen.has(key)) continue;
-            seen.add(key);
+            seen.add(name.toLowerCase());
             out.push({ title: name, dist, value: tags.highway ? name : `En face de ${name}` });
           }
         }
@@ -866,7 +781,7 @@
 
     async function fetchLiveGeo() {
       return new Promise((resolve) => {
-        if (!("geolocation" in navigator)) return resolve({ coords: state.coords, address: state.address, lat: null, lon: null, accuracy: null, suggestions: [] });
+        if (!("geolocation" in navigator)) return resolve({ suggestions: [] });
         navigator.geolocation.getCurrentPosition(async (pos) => {
           const { latitude: lat, longitude: lon, accuracy } = pos.coords;
           const coords = formatCoordsLabel(lat, lon);
@@ -874,7 +789,7 @@
           const suggestions = await fetchNearby5m(lat, lon);
           liveGeoCache = { lat, lon, accuracy, address, coords };
           resolve({ coords, address, lat, lon, accuracy, suggestions });
-        }, () => resolve({ coords: state.coords, address: state.address, lat: null, lon: null, accuracy: null, suggestions: [] }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
+        }, () => resolve({ suggestions: [] }), { enableHighAccuracy: true, timeout: 8000, maximumAge: 0 });
       });
     }
 
@@ -884,7 +799,7 @@
       geoWatchId = navigator.geolocation.watchPosition(async (pos) => {
         const { latitude: lat, longitude: lon, accuracy } = pos.coords;
         const coords = formatCoordsLabel(lat, lon);
-        liveGeoCache.lat = lat; liveGeoCache.lon = lon; liveGeoCache.accuracy = accuracy; liveGeoCache.coords = coords;
+        liveGeoCache = { ...liveGeoCache, lat, lon, accuracy, coords };
         state.coords = coords; state.lastGeoAccuracy = accuracy;
         $("stampCoords").textContent = `Coordonnée: ${coords}`;
         const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
@@ -920,7 +835,7 @@
       finally { if (btn) { btn.disabled = false; btn.textContent = "GPS ↻"; } }
     }
 
-    function fitLineText(ctx, text, maxWidth, startSize, minSize, weight = "600") { let size = startSize; ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`; while (size > minSize && ctx.measureText(text).width > maxWidth) { size -= 1; ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`; } return text; }
+    function fitLineText(ctx, text, maxWidth, startSize, minSize) { let size = startSize; ctx.font = `600 ${size}px system-ui, sans-serif`; while (size > minSize && ctx.measureText(text).width > maxWidth) { size -= 1; ctx.font = `600 ${size}px system-ui, sans-serif`; } return text; }
     function drawRoundedRect(ctx, x, y, w, h, r) { const rad = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); }
     function formatPdfPlaceLabel(rawAddress) { return (rawAddress || "").trim() || "Adresse non spécifiée"; }
     function formatReportDateRange(items) {
@@ -930,7 +845,6 @@
       return valid.length === 1 ? fmt(valid[0]) : `${fmt(valid[0])} → ${fmt(valid[valid.length - 1])}`;
     }
 
-    function getReportSignature(items) { return `${state.badge || "DESC"}::${(items || []).map((r) => `${r.id || ""}:${r.timestamp || ""}:${r.topic || ""}:${r.stage || ""}`).join("|")}`; }
     function buildSmartAdminNote(items = [], { badge = "DESC", manualOverride = "" } = {}) {
       if (manualOverride && manualOverride.trim()) return manualOverride.trim();
       const topicMap = new Map();
@@ -938,7 +852,7 @@
       const topicsSummary = topicMap.size ? `، همّت أساساً: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")}` : "";
       return `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض بعمالة مقاطعات عين السبع الحي المحمدي، قامت مصالح قسم البيئة والمصالح المفوضة بزيارات ميدانية مكثفة${topicsSummary}، وتم إشعار الشركة المفوض لها (${badge}) للتدخل الفوري ومعالجة النقائص الموثقة.`;
     }
-    function resolveNoteState(items) { const ov = getPdfOverrides(); ov.note = ov.note || { text: "", manual: false, lastSignature: "" }; const autoText = buildSmartAdminNote(items, { badge: state.badge }); return { text: (ov.note.manual && ov.note.text) ? ov.note.text : autoText, ov }; }
+    function resolveNoteState(items) { const ov = getPdfOverrides(); ov.note = ov.note || { text: "", manual: false }; const autoText = buildSmartAdminNote(items, { badge: state.badge }); return { text: (ov.note.manual && ov.note.text) ? ov.note.text : autoText, ov }; }
 
     function bindNoteBlocks() {
       const sheet = $("wordNoteSheet"); if (!sheet) return;
@@ -977,7 +891,6 @@
 
     function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
     function closeReviewModal() { $("drawerReviewPhoto").classList.remove("open"); }
-    function syncActionControls(val) { const clean = (val || "").trim(); $("reviewActionSelect").value = [...$("reviewActionSelect").options].some((o) => o.value === clean) ? clean : ""; $("reviewActionInput").value = clean; }
     function renderNearbyChips(suggestions) { const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = ""; if (suggestions?.length) { box.style.display = "flex"; suggestions.slice(0, 5).forEach((item) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`; btn.onclick = () => { $("reviewAddressInput").value = item.value; }; chips.appendChild(btn); }); } else box.style.display = "none"; }
 
     async function captureFromLiveCamera() {
@@ -987,7 +900,9 @@
       const frameImg = new Image(); frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95); await frameImg.decode();
       playShutterSound();
       const chosenTopic = state.topic || "";
-      $("reviewTopicSelect").value = chosenTopic; syncActionControls(TOPIC_TO_ACTION[chosenTopic] ?? "");
+      const isConstat = /^besoin\s+de\b/i.test(chosenTopic);
+      $("reviewConstatSelect").value = isConstat ? chosenTopic : "";
+      $("reviewTopicSelect").value = (!isConstat && chosenTopic) ? chosenTopic : "";
       const addr = liveGeoCache.address || state.address, coords = liveGeoCache.coords || state.coords;
       $("reviewAddressInput").value = addr;
       const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, coords);
@@ -997,21 +912,26 @@
       fetchLiveGeo().then((geo) => { if (state.pendingCapture) renderNearbyChips(geo.suggestions); });
     }
 
-    $("reviewTopicSelect").addEventListener("change", () => {
-      const val = $("reviewTopicSelect").value;
-      syncActionControls(TOPIC_TO_ACTION[val] ?? "");
-      const route = getTopicRoute(val, state.stage);
-      if (route === "pairs" && !state.stage) { state.stage = "Avant"; $("selStage").value = "Avant"; syncStampUI(); }
-      if (route === "constats" && state.stage) { state.stage = ""; $("selStage").value = ""; syncStampUI(); }
+    $("reviewConstatSelect")?.addEventListener("change", () => {
+      const v = $("reviewConstatSelect").value;
+      if (v) { $("reviewTopicSelect").value = ""; state.stage = ""; $("selStage").value = ""; syncStampUI(); }
     });
-    $("reviewActionSelect").addEventListener("change", () => { $("reviewActionInput").value = $("reviewActionSelect").value; });
+    $("reviewTopicSelect")?.addEventListener("change", () => {
+      const v = $("reviewTopicSelect").value;
+      if (v) { $("reviewConstatSelect").value = ""; if (!state.stage) { state.stage = "Avant"; $("selStage").value = "Avant"; syncStampUI(); } }
+    });
     $("btnApplyAddrType").addEventListener("click", () => { const p = $("reviewAddrTypeSelect").value; if (p) $("reviewAddressInput").value = `${p}${$("reviewAddressInput").value.trim()}`.trim(); });
 
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
-      const chosenTopic = $("reviewTopicSelect").value, chosenAction = ($("reviewActionInput").value || "").trim(), chosenAddr = ($("reviewAddressInput").value || "").trim();
+      const cVal = ($("reviewConstatSelect")?.value || "").trim();
+      const pVal = ($("reviewTopicSelect")?.value || "").trim();
+      const chosenTopic = cVal || pVal || "";
+      const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
+      const chosenStage = cVal ? "" : (state.stage || "Avant");
+      const chosenAddr = ($("reviewAddressInput").value || "").trim();
       const { rawDataUrl, origLat, origLon, origCoords, ...clean } = state.pendingCapture;
-      const item = { ...clean, topic: chosenTopic, stage: state.stage || "", actionFr: chosenAction, address: chosenAddr || state.address, coords: origCoords || state.coords, lat: origLat, lon: origLon, photoBlob: state.pendingCapture.photoBlob };
+      const item = { ...clean, topic: chosenTopic, stage: chosenStage, actionFr: chosenAction, address: chosenAddr || state.address, coords: origCoords || state.coords, lat: origLat, lon: origLon, photoBlob: state.pendingCapture.photoBlob };
       await dbAdd(item); state.pendingCapture = null;
       $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`;
       closeReviewModal(); await refreshCount(); toast("تم الحفظ");
@@ -1021,8 +941,8 @@
     $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
-    function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "", replaceId = null }) {
-      activeReplaceRecordId = replaceId; activeEmptySlot = emptySlot; activePairStage = pairStage; activePairTopic = pairTopic;
+    function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "" }) {
+      activeEmptySlot = emptySlot; activePairStage = pairStage; activePairTopic = pairTopic;
       $("gallerySlotInput").value = ""; requestAnimationFrame(() => $("gallerySlotInput").click());
     }
     function bindPdfSlotPickers(root) {
