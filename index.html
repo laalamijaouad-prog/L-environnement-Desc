@@ -77,18 +77,6 @@
       pointer-events: none;
       text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.65);
     }
-    .stamp[data-tpl="feuille"] .stamp-left {
-      background: rgba(255,255,255,.92); color: #0f172a;
-      border-radius: 10px; padding: 8px 10px; text-shadow: none;
-      border-left: 4px solid #0f766e;
-    }
-    .stamp[data-tpl="feuille"] .meta-lines,
-    .stamp[data-tpl="feuille"] .dt-row { color: #0f172a; }
-    .stamp[data-tpl="feuille"] .date-sub { border-left-color: #0f766e; }
-    .stamp[data-tpl="bandeau"] {
-      background: rgba(15,23,42,.78); backdrop-filter: blur(6px);
-      border-top: 2px solid rgba(255,255,255,.22);
-    }
     .badge-desc {
       display: inline-block; background: var(--green); color: #fff;
       font-weight: 900; font-size: 18px; letter-spacing: 1px; padding: 2px 10px; border-radius: 6px;
@@ -99,7 +87,6 @@
     .date-sub { font-size: 11.5px; line-height: 1.25; border-left: 2px solid #fff; padding-left: 7px; }
     .meta-lines { color: #f8fafc; font-size: 11.5px; line-height: 1.35; margin-top: 4px; }
     .action-tag { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #fde68a; }
-    .stamp[data-tpl="feuille"] .action-tag { color: #0f766e; }
 
     .map-box {
       width: 124px; height: 98px; border-radius: 8px; overflow: hidden;
@@ -161,7 +148,6 @@
     .summary-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
     .summary-table th, .summary-table td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
     .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: #f8fafc; cursor: pointer; }
-    .col-row.active-tpl { border-color: var(--green); background: var(--green-soft); }
 
     .excel-table-wrap { width: 100%; overflow-x: auto; border: 2px solid #000; border-radius: 8px; background: #fff; }
     .excel-table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 11px; color: #0f172a; }
@@ -238,13 +224,40 @@
     .pdf-info-action { color: #b45309; font-weight: 700; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pdf-stage { position: absolute; top: 5px; left: 5px; background: #d97706; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 6px; border-radius: 5px; }
 
-    .pdf-card--empty { border-style: dashed; border-color: #86efac; background: #f8fafc; justify-content: center; align-items: center; cursor: pointer; }
-    .pdf-empty-frame { flex: 1; min-height: 112px; width: calc(100% - 12px); margin: 6px 6px 0; border-radius: 6px; border: 1.5px dashed #cbd5e1; background: #ffffff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; color: var(--muted); font-size: 10px; font-weight: 700; }
-    .pdf-empty-slot-label { margin: 4px 6px 6px; padding: 4px 6px; width: calc(100% - 12px); border-radius: 6px; background: #f1f5f9; color: var(--muted); font-size: 8.5px; font-weight: 700; text-align: center; }
+    .pdf-card--empty {
+      border: 2px dashed #16a34a; background: #f0fdf4;
+      display: flex; flex-direction: column; justify-content: space-between; cursor: pointer;
+    }
+    .pdf-empty-frame {
+      flex: 1; min-height: 112px; width: calc(100% - 12px); margin: 6px 6px 0;
+      border-radius: 6px; border: 1.5px dashed #86efac; background: #ffffff;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; color: var(--green); font-weight: 800;
+    }
+    .pdf-plus-icon {
+      width: 38px; height: 38px; border-radius: 50%; background: #dcfce7;
+      border: 1.5px solid #16a34a; color: #14532d; font-size: 24px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .pdf-empty-slot-label {
+      margin: 4px 6px 6px; padding: 4px 6px; width: calc(100% - 12px);
+      border-radius: 6px; background: #dcfce7; color: #14532d;
+      font-size: 8.5px; font-weight: 800; text-align: center;
+    }
+
+    .pdf-edit-mode [contenteditable="true"] {
+      outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text;
+    }
+    .pdf-card-tools { position: absolute; top: 5px; right: 5px; z-index: 3; display: none; gap: 4px; }
+    .pdf-edit-mode .pdf-card-tools { display: flex; }
+    .pdf-mini-btn { border: 0; border-radius: 5px; padding: 2px 6px; font-size: 9px; font-weight: 800; color: #fff; background: rgba(15,23,42,.82); cursor: pointer; }
+    .pdf-mini-btn.del { background: #b91c1c; }
 
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 
     @media print {
+      .pdf-card-tools { display: none !important; }
+      [contenteditable="true"] { outline: none !important; }
       html, body { width: 194mm !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
       body * { visibility: hidden; }
       body:not(.print-excel-landscape) #drawerPdfReport,
@@ -288,14 +301,14 @@
       <div style="display:flex;gap:5px;align-items:center;">
         <button class="icon-btn" id="btnAutoSave" type="button">AUTO ✓</button>
         <button class="icon-btn" id="btnEditMeta" type="button">✓ DESC</button>
-        <button class="icon-btn pill-dark" id="btnModelsTop" type="button">✦ Modèles</button>
+        <button class="icon-btn pill-dark" id="btnModelsTop" type="button">✦ Paramètres</button>
       </div>
       <button class="icon-btn" id="btnAudio" type="button">🎙️</button>
     </header>
 
     <main class="viewport" id="viewport">
       <div class="hud-top">
-        <span class="hud-chip" id="hudTopic">Désherbage</span>
+        <span class="hud-chip" id="hudTopic">DESC</span>
         <span class="hud-chip" id="hudStage">Sans étape</span>
       </div>
       <video id="liveCam" autoplay playsinline muted></video>
@@ -337,7 +350,7 @@
     <section class="shutter-row">
       <button class="side-action" id="btnApercu" type="button"><span class="apercu-box" id="apercuBox">DESC</span><span>Aperçu</span></button>
       <button class="shutter" id="btnShutter" type="button" aria-label="Capturer"></button>
-      <button class="side-action" id="btnModels" type="button"><span class="apercu-box" style="background:#f1f5f9;color:#0f172a;border:1px solid var(--line);box-shadow:none;">≡</span><span>Modèles</span></button>
+      <button class="side-action" id="btnModels" type="button"><span class="apercu-box" style="background:#f1f5f9;color:#0f172a;border:1px solid var(--line);box-shadow:none;">≡</span><span>Paramètres</span></button>
     </section>
 
     <nav class="nav">
@@ -451,17 +464,24 @@
       </div>
 
       <div style="display:flex;gap:6px;">
+        <input id="gmapsApiKeyInput" type="password" placeholder="Google Maps API Key (optionnel)" style="flex:1;" />
+        <button class="icon-btn" id="btnSaveGmapsKey" type="button">حفظ</button>
+      </div>
+
+      <div style="display:flex;gap:6px;">
         <input id="pickerSearchInput" placeholder="Rechercher rue, quartier, Casablanca..." style="flex:1;" />
         <button class="icon-btn" id="btnPickerSearch" type="button">🔍</button>
       </div>
 
       <div style="position:relative;width:100%;height:290px;border-radius:14px;overflow:hidden;border:2px solid var(--green);background:#0f172a;">
+        <div id="googlePickerMap" style="display:none;width:100%;height:100%;"></div>
         <div id="leafletPickerMap" style="width:100%;height:100%;"></div>
         <div style="position:absolute;top:10px;right:10px;z-index:500;display:flex;flex-direction:column;gap:5px;">
           <button type="button" class="map-ctl-btn" id="btnPickerZoomIn">+</button>
           <button type="button" class="map-ctl-btn" id="btnPickerZoomOut">−</button>
           <button type="button" class="map-ctl-btn active" id="btnLayerSat">Sat</button>
           <button type="button" class="map-ctl-btn" id="btnLayerPlan">Plan</button>
+          <button type="button" class="map-ctl-btn" id="btnLayerPoi">POI</button>
         </div>
       </div>
 
@@ -503,25 +523,8 @@
 
   <div class="drawer" id="drawerMeta">
     <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Paramètres &amp; Modèles</strong><button class="icon-btn" id="closeDrawerMeta" type="button">✕</button></div>
-      <div id="templateCards" style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-        <button type="button" class="col-row active-tpl" data-tpl="classic" style="border-left:5px solid #14532d;"><span><strong>Classic</strong><br/><small style="color:var(--muted);">DESC • Heure • X/Y</small></span></button>
-        <button type="button" class="col-row" data-tpl="service_top" style="border-left:5px solid #1d4ed8;"><span><strong>Service Top</strong><br/><small style="color:var(--muted);">Service en haut</small></span></button>
-        <button type="button" class="col-row" data-tpl="feuille" style="border-left:5px solid #0f766e;"><span><strong>Feuille</strong><br/><small style="color:var(--muted);">Bloc clair</small></span></button>
-        <button type="button" class="col-row" data-tpl="bandeau" style="border-left:5px solid #b45309;"><span><strong>Bandeau</strong><br/><small style="color:var(--muted);">Barre sombre</small></span></button>
-      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Paramètres</strong><button class="icon-btn" id="closeDrawerMeta" type="button">✕</button></div>
       <label>En-tête / Badge <input id="inpBadgeCustom" /></label>
-      <label>Catégorie / Titre du rapport
-        <select id="selTopic">
-          <option value="">Aucun</option>
-          <option value="Désherbage">Désherbage</option>
-          <option value="Balayage">Balayage</option>
-          <option value="Balayage mécanique">Balayage mécanique</option>
-          <option value="Déchets verts">Déchets verts</option>
-          <option value="Déchets divers">Déchets divers</option>
-          <option value="Gravats">Gravats</option>
-        </select>
-      </label>
       <label>Étape
         <select id="selStage"><option value="">— Aucune —</option><option value="Avant">Avant</option><option value="Après">Après</option></select>
       </label>
@@ -592,6 +595,7 @@
       <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
         <strong id="pdfReportTitle">report-DESC</strong>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn-dark" id="btnTogglePdfEdit" type="button">✎ Éditer</button>
           <button class="btn-green" id="btnPrintPdf" type="button">PDF / Imprimer</button>
           <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
         </div>
@@ -602,7 +606,7 @@
 
   <script type="module">
     const DB_NAME = "desc_environnement_db", DB_VERSION = 1, STORE_NAME = "inspections";
-    const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1";
+    const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1", PDF_OVERRIDES_KEY = "desc_pdf_overrides_v1", GMAPS_KEY_STORAGE = "desc_gmaps_api_key";
     const NEARBY_RADIUS_M = 5;
 
     const DEFAULT_COLUMNS = [
@@ -622,8 +626,6 @@
       "Gravats": "Gravats à évacuer — dépôt sauvage",
     };
 
-    const TPL_COLORS = { classic: "#14532d", service_top: "#1d4ed8", feuille: "#0f766e", bandeau: "#b45309" };
-
     const defaults = {
       badge: "DESC", tpl: "classic", topic: "Désherbage", stage: "",
       service: "Service de l'environnement", actionFr: TOPIC_TO_ACTION["Désherbage"],
@@ -637,14 +639,16 @@
       selectedIds: new Set(), reportTab: "summary",
     };
 
-    let camStream = null;
-    let geoWatchId = null;
-    let lastMapFetchKey = "";
+    let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let cachedNearbyItems = [];
     let pickerCenter = { lat: 33.598320, lon: -7.535311 };
     const pickerZoom = 18;
     let leafletMap = null, leafletMarker = null, satLayer = null, planLayer = null;
+    const poiLayer = L.layerGroup();
+    let poiEnabled = false;
+    let gMap = null, gMarker = null, gAutocomplete = null, gGeocoder = null;
+    let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null;
 
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
@@ -660,7 +664,7 @@
 
     function persistPrefs() {
       localStorage.setItem(PREFS_KEY, JSON.stringify({
-        badge: state.badge, tpl: state.tpl, topic: state.topic, stage: state.stage,
+        badge: state.badge, tpl: "classic", topic: state.topic, stage: state.stage,
         service: state.service, actionFr: state.actionFr, address: state.address, coords: state.coords, autoSave: state.autoSave,
       }));
     }
@@ -672,6 +676,11 @@
       };
     }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
+
+    function getPdfOverrides() {
+      return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: {}, footer: "" };
+    }
+    function savePdfOverrides(ov) { localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(ov)); }
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -688,6 +697,16 @@
     }
     async function dbAdd(record) { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); tx.objectStore(STORE_NAME).add(record); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
     async function dbAll() { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readonly"); const req = tx.objectStore(STORE_NAME).getAll(); req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error); }); }
+    async function dbUpdateRecord(id, patch) {
+      const db = await openDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const st = tx.objectStore(STORE_NAME);
+        const req = st.get(id);
+        req.onsuccess = () => { if (req.result) st.put({ ...req.result, ...patch }); };
+        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
+      });
+    }
     async function dbDeleteMany(ids) { if (!ids.length) return; const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); const s = tx.objectStore(STORE_NAME); ids.forEach((id) => s.delete(id)); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
     async function dbClearAll() { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); tx.objectStore(STORE_NAME).clear(); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
 
@@ -698,19 +717,14 @@
       if (typeof latVal === "number" && typeof lonVal === "number") return { lat: latVal, lon: lonVal };
       const m = (coordsStr || "").match(/([\d.]+)\s*°?\s*([NS])\s*,\s*([\d.]+)\s*°?\s*([EW])/i);
       if (!m) return { lat: null, lon: null };
-      return {
-        lat: Number(m[1]) * (m[2].toUpperCase() === "S" ? -1 : 1),
-        lon: Number(m[3]) * (m[4].toUpperCase() === "W" ? -1 : 1)
-      };
+      return { lat: Number(m[1]) * (m[2].toUpperCase() === "S" ? -1 : 1), lon: Number(m[3]) * (m[4].toUpperCase() === "W" ? -1 : 1) };
     }
-
     function distanceMeters(lat1, lon1, lat2, lon2) {
       const R = 6371000, toRad = (d) => (d * Math.PI) / 180;
       const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
       const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
       return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
     }
-
     function cleanStreetName(raw) {
       const s = (raw || "").trim();
       if (!s || /arrondissement|préfecture|commune/i.test(s)) return "";
@@ -727,15 +741,13 @@
     }
 
     function syncStampUI() {
-      const accent = TPL_COLORS[state.tpl] || "#14532d";
-      $("inpBadgeCustom").value = state.badge || ""; $("selTopic").value = state.topic || ""; $("selStage").value = state.stage || "";
+      $("inpBadgeCustom").value = state.badge || ""; $("selStage").value = state.stage || "";
       $("inpService").value = state.service; $("inpActionFr").value = state.actionFr || "";
-      $("stampOverlay").dataset.tpl = state.tpl || "classic"; $("stampBadge").textContent = state.badge || "—"; $("stampBadge").style.background = accent;
+      $("stampOverlay").dataset.tpl = "classic"; $("stampBadge").textContent = state.badge || "—"; $("stampBadge").style.background = "#14532d";
       $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service;
       $("stampAction").textContent = state.actionFr ? `• ${state.actionFr}` : "";
-      $("hudTopic").textContent = state.topic || "Aucun"; $("hudStage").textContent = state.stage || "Sans étape";
+      $("hudTopic").textContent = state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape";
       $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF";
-      document.querySelectorAll("#templateCards [data-tpl]").forEach((b) => b.classList.toggle("active-tpl", b.dataset.tpl === state.tpl));
       if (state.mapDataUrl) $("mapTilesGrid").innerHTML = `<img src="${state.mapDataUrl}" alt="Satellite" />`;
     }
 
@@ -842,22 +854,13 @@
           liveGeoCache.lat = lat; liveGeoCache.lon = lon; liveGeoCache.accuracy = accuracy; liveGeoCache.coords = coords;
           state.coords = coords; state.lastGeoAccuracy = accuracy;
           $("stampCoords").textContent = `Coordonnée: ${coords}`;
-
           const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
           if (key !== lastMapFetchKey) {
             lastMapFetchKey = key;
             const addr = await reverseGeocodeExact(lat, lon);
-            if (addr) {
-              state.address = addr; liveGeoCache.address = addr;
-              $("stampAddr").textContent = addr;
-              $("mapZoneLabel").textContent = (addr.split(",")[0] || "Casablanca").trim();
-            }
+            if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; $("mapZoneLabel").textContent = (addr.split(",")[0] || "Casablanca").trim(); }
             const mapUrl = await buildSatelliteComposite(lat, lon, pickerZoom);
-            if (mapUrl) {
-              state.mapDataUrl = mapUrl;
-              localStorage.setItem("desc_map_dataurl", mapUrl);
-              $("mapTilesGrid").innerHTML = `<img src="${mapUrl}" alt="Satellite" />`;
-            }
+            if (mapUrl) { state.mapDataUrl = mapUrl; localStorage.setItem("desc_map_dataurl", mapUrl); $("mapTilesGrid").innerHTML = `<img src="${mapUrl}" alt="Satellite" />`; }
             persistPrefs();
           }
         },
@@ -893,10 +896,8 @@
                 if (t === 4 && c === 3) lonRat = readRat(vOff);
               }
               if (latRat && lonRat) {
-                let lat = latRat[0] + latRat[1] / 60 + latRat[2] / 3600;
-                let lon = lonRat[0] + lonRat[1] / 60 + lonRat[2] / 3600;
-                if (latRef === "S") lat = -lat;
-                if (lonRef === "W") lon = -lon;
+                let lat = latRat[0] + latRat[1] / 60 + latRat[2] / 3600, lon = lonRat[0] + lonRat[1] / 60 + lonRat[2] / 3600;
+                if (latRef === "S") lat = -lat; if (lonRef === "W") lon = -lon;
                 return { lat, lon };
               }
             }
@@ -945,31 +946,28 @@
 
     async function stampPhoto(imgEl, capturedAt, mapUrl, actionText, addressText, coordsText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
-      const accent = TPL_COLORS[state.tpl] || "#14532d", pad = Math.round(w * 0.032), gap = Math.round(w * 0.04);
+      const accent = "#14532d", pad = Math.round(w * 0.032), gap = Math.round(w * 0.04);
       const mw = Math.max(150, Math.min(Math.round(w * 0.23), 270)), mh = Math.round(mw * 0.80), lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
       const timeSize = Math.max(38, Math.round(h * 0.056)), dSize = Math.max(15, Math.round(h * 0.020)), bottomMargin = Math.max(pad, Math.round(h * 0.045));
       const mx = w - mw - pad, my = h - bottomMargin - mh, textMaxW = Math.max(140, mx - pad - gap);
-      const extraRows = (state.tpl === "service_top" ? 1 : 0) + (actionText ? 1 : 0), stampTotalH = badgeH + lineH * (3 + extraRows) + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
-      if (state.tpl === "bandeau") { ctx.fillStyle = "rgba(15,23,42,0.78)"; ctx.fillRect(0, h - bottomMargin - Math.max(mh + 20, stampTotalH + 14), w, h); }
+      const extraRows = actionText ? 1 : 0, stampTotalH = badgeH + lineH * (3 + extraRows) + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
       ctx.save(); ctx.beginPath(); ctx.rect(pad - 2, stampTopY - 2, textMaxW + 4, h - stampTopY + 4); ctx.clip();
-      if (state.tpl === "feuille") { drawRoundedRect(ctx, pad - 6, stampTopY - 4, textMaxW + 10, h - bottomMargin - stampTopY + 8, 12); ctx.fillStyle = "rgba(255,255,255,0.92)"; ctx.fill(); }
       let curY = stampTopY; ctx.font = `900 ${Math.round(badgeH * 0.6)}px system-ui, -apple-system, sans-serif`;
       const badgeW = Math.min(textMaxW, Math.max(104, Math.round(ctx.measureText(state.badge).width + 26)));
       drawRoundedRect(ctx, pad, curY, badgeW, badgeH, 6); ctx.fillStyle = accent; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
       ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle"; ctx.fillText(fitLineText(ctx, state.badge, badgeW - 22, Math.round(badgeH * 0.6), 14, "900"), pad + 11, curY + badgeH / 2 + 1); curY += badgeH + 8;
-      if (state.tpl === "service_top") { ctx.font = `700 ${Math.round(h * 0.020)}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = state.tpl === "feuille" ? "#0f172a" : "#ffffff"; ctx.fillText(fitLineText(ctx, state.service, textMaxW, Math.round(h * 0.020), 13, "700"), pad, curY + lineH / 2); curY += lineH + 4; }
       const now = capturedAt || new Date(), timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const dateTop = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }), dayRaw = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", ""), dateBottom = dayRaw.charAt(0).toUpperCase() + dayRaw.slice(1);
-      const isLight = state.tpl === "feuille";
-      ctx.save(); ctx.textBaseline = "top"; ctx.fillStyle = isLight ? "#0f172a" : "#ffffff"; ctx.font = `800 ${timeSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(timeStr, pad, curY);
+      ctx.save(); ctx.textBaseline = "top"; ctx.fillStyle = "#ffffff"; ctx.font = `800 ${timeSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(timeStr, pad, curY);
       const divX = pad + ctx.measureText(timeStr).width + Math.round(w * 0.02);
-      if (divX + 40 < pad + textMaxW) { ctx.fillStyle = isLight ? accent : "#ffffff"; ctx.fillRect(divX, curY + 4, 3, Math.round(timeSize * 0.85)); const dX = divX + 12, dMax = Math.max(40, pad + textMaxW - dX); ctx.fillStyle = isLight ? "#0f172a" : "#ffffff"; ctx.font = `700 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateTop, dMax, dSize, 12, "700"), dX, curY + 3); ctx.font = `600 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateBottom, dMax, dSize, 12, "600"), dX, curY + dSize + 7); }
+      if (divX + 40 < pad + textMaxW) { ctx.fillStyle = "#ffffff"; ctx.fillRect(divX, curY + 4, 3, Math.round(timeSize * 0.85)); const dX = divX + 12, dMax = Math.max(40, pad + textMaxW - dX); ctx.font = `700 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateTop, dMax, dSize, 12, "700"), dX, curY + 3); ctx.font = `600 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateBottom, dMax, dSize, 12, "600"), dX, curY + dSize + 7); }
       ctx.restore(); curY += timeSize + 10;
-      ctx.textBaseline = "middle"; ctx.fillStyle = isLight ? "#0f172a" : "#ffffff"; ctx.fillText(fitLineText(ctx, addressText || state.address, textMaxW, Math.round(h * 0.020), 13, "600"), pad, curY + lineH / 2); curY += lineH + 4;
+      ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff"; ctx.fillText(fitLineText(ctx, addressText || state.address, textMaxW, Math.round(h * 0.020), 13, "600"), pad, curY + lineH / 2); curY += lineH + 4;
       const coordText = fitLineText(ctx, `Coordonnée: ${coordsText || state.coords}`, textMaxW - 16, Math.round(h * 0.018), 12, "600"), cW = Math.min(textMaxW, Math.round(ctx.measureText(coordText).width + 16));
-      drawRoundedRect(ctx, pad, curY, cW, lineH, 5); ctx.fillStyle = isLight ? "#e2e8f0" : "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = isLight ? "#0f172a" : "#f8fafc"; ctx.fillText(coordText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
-      if (state.tpl !== "service_top") { const servText = fitLineText(ctx, state.service, textMaxW - 16, Math.round(h * 0.018), 12, "500"), sW = Math.min(textMaxW, Math.round(ctx.measureText(servText).width + 16)); drawRoundedRect(ctx, pad, curY, sW, lineH, 5); ctx.fillStyle = isLight ? "#e2e8f0" : "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = isLight ? "#0f172a" : "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4; }
-      if (actionText) { ctx.font = `800 ${Math.round(h * 0.018)}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = isLight ? accent : "#fde68a"; ctx.fillText(fitLineText(ctx, `• ${actionText}`, textMaxW, Math.round(h * 0.018), 12, "800"), pad, curY + lineH / 2); }
+      drawRoundedRect(ctx, pad, curY, cW, lineH, 5); ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = "#f8fafc"; ctx.fillText(coordText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
+      const servText = fitLineText(ctx, state.service, textMaxW - 16, Math.round(h * 0.018), 12, "500"), sW = Math.min(textMaxW, Math.round(ctx.measureText(servText).width + 16));
+      drawRoundedRect(ctx, pad, curY, sW, lineH, 5); ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
+      if (actionText) { ctx.font = `800 ${Math.round(h * 0.018)}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = "#fde68a"; ctx.fillText(fitLineText(ctx, `• ${actionText}`, textMaxW, Math.round(h * 0.018), 12, "800"), pad, curY + lineH / 2); }
       ctx.restore();
       const mapToDraw = mapUrl || state.mapDataUrl; ctx.save(); drawRoundedRect(ctx, mx, my, mw, mh, 8); ctx.fillStyle = "#1e293b"; ctx.fill(); ctx.clip();
       if (mapToDraw) { const mImg = new Image(); mImg.src = mapToDraw; await mImg.decode().catch(() => {}); if (mImg.naturalWidth) ctx.drawImage(mImg, mx, my, mw, mh); }
@@ -1009,8 +1007,7 @@
 
       const cached = liveGeoCache;
       const lat = cached.lat, lon = cached.lon, acc = cached.accuracy;
-      const coords = cached.coords || state.coords;
-      const addr = cached.address || state.address;
+      const coords = cached.coords || state.coords, addr = cached.address || state.address;
       state.coords = coords; state.address = addr; state.lastGeoAccuracy = acc;
 
       $("reviewAddressInput").value = addr;
@@ -1041,13 +1038,9 @@
     }
 
     function buildGoogleMapsUrl(lat, lon, addressText, coordsText) {
-      if (typeof lat === "number" && Number.isFinite(lat) && typeof lon === "number" && Number.isFinite(lon)) {
-        return `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
-      }
+      if (typeof lat === "number" && Number.isFinite(lat) && typeof lon === "number" && Number.isFinite(lon)) return `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
       const parsed = toSignedCoords(coordsText, null, null);
-      if (parsed.lat != null && parsed.lon != null) {
-        return `https://www.google.com/maps?q=${parsed.lat.toFixed(6)},${parsed.lon.toFixed(6)}`;
-      }
+      if (parsed.lat != null && parsed.lon != null) return `https://www.google.com/maps?q=${parsed.lat.toFixed(6)},${parsed.lon.toFixed(6)}`;
       return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressText || "Casablanca")}`;
     }
 
@@ -1067,22 +1060,14 @@
     async function shareRecordToWhatsApp(item) {
       if (!item || !item.photoBlob) return toast("ما كاينة حتى صورة للمشاركة");
       const text = buildSosWhatsAppText(item);
-      const mapsUrl = buildGoogleMapsUrl(item.lat, item.lon, item.address, item.coords);
       const file = new File([item.photoBlob], `DESC_${formatYmd(item.timestamp || Date.now())}.jpg`, { type: "image/jpeg" });
-
       if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-        try {
-          await navigator.share({ title: "SOS Propreté", text, files: [file] });
-          toast("تمت المشاركة");
-          return;
-        } catch (err) {
-          if (err && err.name === "AbortError") return;
-        }
+        try { await navigator.share({ title: "SOS Propreté", text, files: [file] }); toast("تمت المشاركة"); return; }
+        catch (err) { if (err && err.name === "AbortError") return; }
       }
-
       downloadBlob(item.photoBlob, file.name);
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-      toast(`تم تحميل الصورة وفتح WhatsApp (${mapsUrl})`);
+      toast("تم تحميل الصورة وفتح WhatsApp");
     }
 
     function getCurrentReviewItem() {
@@ -1092,17 +1077,7 @@
       const lon = hasXY ? lonNum : state.pendingCapture?.lon ?? liveGeoCache.lon;
       const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
       const extras = [...[...document.querySelectorAll(".extra-chk:checked")].map((c) => c.value), ($("reviewExtraNoteInput").value || "").trim()].filter(Boolean).join(" | ");
-      return {
-        timestamp: state.pendingCapture?.timestamp || Date.now(),
-        badge: state.badge,
-        topic: $("reviewTopicSelect").value || state.topic,
-        stage: state.stage,
-        address: ($("reviewAddressInput").value || state.address).trim(),
-        coords, lat, lon,
-        actionFr: ($("reviewActionInput").value || state.actionFr).trim(),
-        extras,
-        photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob
-      };
+      return { timestamp: state.pendingCapture?.timestamp || Date.now(), badge: state.badge, topic: $("reviewTopicSelect").value || state.topic, stage: state.stage, address: ($("reviewAddressInput").value || state.address).trim(), coords, lat, lon, actionFr: ($("reviewActionInput").value || state.actionFr).trim(), extras, photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob };
     }
 
     async function sendLastPhotoToWhatsAppDirect() {
@@ -1110,29 +1085,12 @@
       const lastRecord = all[0] || null;
       const blob = state.pendingCapture?.photoBlob || state.lastStampedBlob || lastRecord?.photoBlob;
       if (!blob) return toast("ما كاينة حتى صورة للتحويل");
-
-      const currentItem = state.pendingCapture
-        ? getCurrentReviewItem()
-        : (lastRecord || {
-            timestamp: Date.now(),
-            badge: state.badge,
-            topic: state.topic,
-            stage: state.stage,
-            address: state.address,
-            coords: state.coords,
-            lat: liveGeoCache.lat,
-            lon: liveGeoCache.lon,
-            actionFr: state.actionFr,
-            photoBlob: blob
-          });
-
+      const currentItem = state.pendingCapture ? getCurrentReviewItem() : (lastRecord || { timestamp: Date.now(), badge: state.badge, topic: state.topic, stage: state.stage, address: state.address, coords: state.coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, actionFr: state.actionFr, photoBlob: blob });
       await shareRecordToWhatsApp({ ...currentItem, photoBlob: blob });
     }
 
     $("btnWhatsAppDirect").addEventListener("click", sendLastPhotoToWhatsAppDirect);
-    $("btnShareWhatsappCapture").addEventListener("click", async () => {
-      await shareRecordToWhatsApp(getCurrentReviewItem());
-    });
+    $("btnShareWhatsappCapture").addEventListener("click", async () => { await shareRecordToWhatsApp(getCurrentReviewItem()); });
     $("btnShareWhatsAppSos").addEventListener("click", async () => {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all.slice(0, 1);
@@ -1140,57 +1098,113 @@
       await shareRecordToWhatsApp(chosen[0]);
     });
 
+    function getGmapsKey() { return (localStorage.getItem(GMAPS_KEY_STORAGE) || "").trim(); }
+    function loadGoogleMapsSdk(apiKey) {
+      if (window.google?.maps) return Promise.resolve(true);
+      if (loadGoogleMapsSdk._promise) return loadGoogleMapsSdk._promise;
+      loadGoogleMapsSdk._promise = new Promise((resolve) => {
+        const s = document.createElement("script");
+        s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(apiKey)}&libraries=places&v=weekly`;
+        s.async = true; s.defer = true;
+        s.onload = () => resolve(!!window.google?.maps); s.onerror = () => resolve(false);
+        document.head.appendChild(s);
+      });
+      return loadGoogleMapsSdk._promise;
+    }
+
     function updatePickerLiveMeta(lat, lon, addr) {
       const now = new Date();
       $("pickerCoordsText").textContent = formatCoordsLabel(lat, lon);
       $("pickerLiveMeta").textContent = `${now.toLocaleDateString("fr-FR")} ${now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })} · ${addr || state.address}`;
     }
 
+    async function syncGooglePosition(lat, lon) {
+      pickerCenter = { lat, lon };
+      let addr = $("pickerAddressInput").value || state.address;
+      if (gGeocoder) {
+        try { const res = await gGeocoder.geocode({ location: { lat, lng: lon } }); if (res.results?.[0]?.formatted_address) addr = res.results[0].formatted_address; } catch {}
+      } else { addr = (await reverseGeocodeExact(lat, lon)) || addr; }
+      if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
+      if ($("chkSyncCoords").checked) { $("reviewLatInput").value = lat.toFixed(6); $("reviewLonInput").value = lon.toFixed(6); }
+      updatePickerLiveMeta(lat, lon, addr);
+    }
+
+    async function initGoogleFullMap(lat, lon) {
+      const key = getGmapsKey();
+      if (!key || !(await loadGoogleMapsSdk(key))) return false;
+      $("leafletPickerMap").style.display = "none"; $("googlePickerMap").style.display = "block";
+      const center = { lat, lng: lon };
+      if (!gMap) {
+        gGeocoder = new google.maps.Geocoder();
+        gMap = new google.maps.Map($("googlePickerMap"), { center, zoom: pickerZoom, mapTypeId: "hybrid", mapTypeControl: true, streetViewControl: true, fullscreenControl: true, zoomControl: true });
+        gMarker = new google.maps.Marker({ position: center, map: gMap, draggable: true });
+        gMap.addListener("click", async (e) => { if ($("chkSyncMapPin").checked) gMarker.setPosition(e.latLng); await syncGooglePosition(e.latLng.lat(), e.latLng.lng()); });
+        gMarker.addListener("dragend", async () => { const p = gMarker.getPosition(); await syncGooglePosition(p.lat(), p.lng()); });
+        const input = $("pickerSearchInput");
+        if (input && google.maps.places?.Autocomplete) {
+          gAutocomplete = new google.maps.places.Autocomplete(input, { componentRestrictions: { country: "ma" }, fields: ["geometry", "formatted_address", "name"] });
+          gAutocomplete.addListener("place_changed", async () => {
+            const place = gAutocomplete.getPlace(), loc = place.geometry?.location; if (!loc) return;
+            const pLat = loc.lat(), pLng = loc.lng();
+            gMap.setCenter({ lat: pLat, lng: pLng }); gMarker.setPosition({ lat: pLat, lng: pLng }); pickerCenter = { lat: pLat, lon: pLng };
+            const label = [place.name, place.formatted_address].filter(Boolean).join(" — ");
+            if ($("chkSyncAddress").checked && label) $("pickerAddressInput").value = label;
+            if ($("chkSyncCoords").checked) { $("reviewLatInput").value = pLat.toFixed(6); $("reviewLonInput").value = pLng.toFixed(6); }
+            updatePickerLiveMeta(pLat, pLng, label || state.address);
+          });
+        }
+      } else { gMap.setCenter(center); gMarker.setPosition(center); }
+      return true;
+    }
+
     function initLeafletPicker(lat, lon) {
       if (typeof L === "undefined") return false;
+      $("googlePickerMap").style.display = "none"; $("leafletPickerMap").style.display = "block";
       if (!leafletMap) {
         leafletMap = L.map("leafletPickerMap", { zoomControl: false, attributionControl: false }).setView([lat, lon], pickerZoom);
         satLayer = L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", { maxZoom: 20 });
         planLayer = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19 });
         satLayer.addTo(leafletMap);
-
-        const pinIcon = L.divIcon({
-          className: "",
-          html: `<div style="width:22px;height:22px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.35),0 3px 10px rgba(0,0,0,.65);transform:translate(-50%,-50%);"></div>`,
-          iconSize: [0, 0]
-        });
+        const pinIcon = L.divIcon({ className: "", html: `<div style="width:22px;height:22px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.35),0 3px 10px rgba(0,0,0,.65);transform:translate(-50%,-50%);"></div>`, iconSize: [0, 0] });
         leafletMarker = L.marker([lat, lon], { draggable: true, icon: pinIcon }).addTo(leafletMap);
-
         const syncFromLatLng = async (ll) => {
           pickerCenter = { lat: ll.lat, lon: ll.lng };
           const addr = (await reverseGeocodeExact(ll.lat, ll.lng)) || $("pickerAddressInput").value || state.address;
           if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
-          if ($("chkSyncCoords").checked) {
-            $("reviewLatInput").value = ll.lat.toFixed(6);
-            $("reviewLonInput").value = ll.lng.toFixed(6);
-          }
+          if ($("chkSyncCoords").checked) { $("reviewLatInput").value = ll.lat.toFixed(6); $("reviewLonInput").value = ll.lng.toFixed(6); }
           updatePickerLiveMeta(ll.lat, ll.lng, addr);
         };
-
-        leafletMap.on("click", async (e) => {
-          if ($("chkSyncMapPin").checked) leafletMarker.setLatLng(e.latlng);
-          await syncFromLatLng(e.latlng);
-        });
+        leafletMap.on("click", async (e) => { if ($("chkSyncMapPin").checked) leafletMarker.setLatLng(e.latlng); await syncFromLatLng(e.latlng); });
         leafletMarker.on("dragend", async () => syncFromLatLng(leafletMarker.getLatLng()));
-      } else {
-        leafletMap.setView([lat, lon], pickerZoom);
-        leafletMarker.setLatLng([lat, lon]);
-      }
+      } else { leafletMap.setView([lat, lon], pickerZoom); leafletMarker.setLatLng([lat, lon]); }
       setTimeout(() => leafletMap.invalidateSize(), 120);
       return true;
     }
 
+    async function loadMapPois() {
+      if (!leafletMap) return;
+      const b = leafletMap.getBounds();
+      const q = `[out:json][timeout:6];(node["amenity"~"cafe|restaurant|fast_food"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});node["shop"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out center 40;`;
+      try {
+        const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: q });
+        const data = await res.json(); poiLayer.clearLayers();
+        for (const el of (data.elements || [])) {
+          const name = el.tags?.name; if (!name || el.lat == null || el.lon == null) continue;
+          const marker = L.circleMarker([el.lat, el.lon], { radius: 6, color: "#fff", weight: 2, fillColor: el.tags?.amenity === "cafe" ? "#d97706" : "#2563eb", fillOpacity: 0.95 });
+          marker.bindTooltip(name, { permanent: true, direction: "top", offset: [0, -6] });
+          marker.on("click", () => { if ($("chkSyncAddress").checked) $("pickerAddressInput").value = name; toast(name); });
+          marker.addTo(poiLayer);
+        }
+      } catch { toast("تعذر جلب أسماء المحلات"); }
+    }
+
     async function refreshPickerMap(lat, lon) {
       pickerCenter = { lat, lon };
+      if ($("gmapsApiKeyInput") && !$("gmapsApiKeyInput").value) $("gmapsApiKeyInput").value = getGmapsKey();
       const addr = (await reverseGeocodeExact(lat, lon)) || $("pickerAddressInput").value || state.address;
       if ($("chkSyncAddress").checked) $("pickerAddressInput").value = addr;
       updatePickerLiveMeta(lat, lon, addr);
-      initLeafletPicker(lat, lon);
+      if (!(await initGoogleFullMap(lat, lon))) initLeafletPicker(lat, lon);
     }
 
     async function openMapPickerFromCurrent() {
@@ -1205,31 +1219,39 @@
 
     $("btnOpenMapPicker").addEventListener("click", openMapPickerFromCurrent);
     $("mapBox").addEventListener("click", openMapPickerFromCurrent);
-
-    $("btnPickerZoomIn").addEventListener("click", () => leafletMap?.zoomIn());
-    $("btnPickerZoomOut").addEventListener("click", () => leafletMap?.zoomOut());
+    $("btnSaveGmapsKey").addEventListener("click", async () => {
+      const val = ($("gmapsApiKeyInput").value || "").trim();
+      localStorage.setItem(GMAPS_KEY_STORAGE, val);
+      toast(val ? "تم حفظ مفتاح Google Maps" : "تم حذف المفتاح");
+      if (!(await initGoogleFullMap(pickerCenter.lat, pickerCenter.lon))) initLeafletPicker(pickerCenter.lat, pickerCenter.lon);
+    });
+    $("btnPickerZoomIn").addEventListener("click", () => gMap ? gMap.setZoom((gMap.getZoom() || 18) + 1) : leafletMap?.zoomIn());
+    $("btnPickerZoomOut").addEventListener("click", () => gMap ? gMap.setZoom((gMap.getZoom() || 18) - 1) : leafletMap?.zoomOut());
     $("btnLayerSat").addEventListener("click", () => {
+      if (gMap) return gMap.setMapTypeId("hybrid");
       if (!leafletMap) return;
       leafletMap.removeLayer(planLayer); satLayer.addTo(leafletMap);
       $("btnLayerSat").classList.add("active"); $("btnLayerPlan").classList.remove("active");
     });
     $("btnLayerPlan").addEventListener("click", () => {
+      if (gMap) return gMap.setMapTypeId("roadmap");
       if (!leafletMap) return;
       leafletMap.removeLayer(satLayer); planLayer.addTo(leafletMap);
       $("btnLayerPlan").classList.add("active"); $("btnLayerSat").classList.remove("active");
     });
-    $("btnPickerOpenExternal").addEventListener("click", () => {
-      const url = buildGoogleMapsUrl(pickerCenter.lat, pickerCenter.lon, $("pickerAddressInput").value, "");
-      window.open(url, "_blank", "noopener,noreferrer");
+    $("btnLayerPoi").addEventListener("click", async () => {
+      if (!leafletMap) return;
+      poiEnabled = !poiEnabled; $("btnLayerPoi").classList.toggle("active", poiEnabled);
+      if (poiEnabled) { poiLayer.addTo(leafletMap); await loadMapPois(); leafletMap.on("moveend", loadMapPois); }
+      else { leafletMap.off("moveend", loadMapPois); leafletMap.removeLayer(poiLayer); }
     });
+    $("btnPickerOpenExternal").addEventListener("click", () => window.open(buildGoogleMapsUrl(pickerCenter.lat, pickerCenter.lon, $("pickerAddressInput").value, ""), "_blank", "noopener,noreferrer"));
 
     async function runPickerSearch() {
-      const q = ($("pickerSearchInput").value || "").trim();
-      if (!q) return;
+      const q = ($("pickerSearchInput").value || "").trim(); if (!q) return;
       try {
         const res = await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q + " Casablanca")}`);
-        const list = await res.json();
-        if (!list?.length) return toast("ما تلقى حتى مكان");
+        const list = await res.json(); if (!list?.length) return toast("ما تلقى حتى مكان");
         const lat = Number(list[0].lat), lon = Number(list[0].lon);
         await refreshPickerMap(lat, lon);
         if ($("chkSyncAddress").checked) $("pickerAddressInput").value = list[0].display_name.split(",").slice(0, 2).join(", ");
@@ -1237,17 +1259,8 @@
     }
     $("btnPickerSearch").addEventListener("click", runPickerSearch);
     $("pickerSearchInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runPickerSearch(); });
-
-    $("btnPickerFetchAddr").addEventListener("click", async () => {
-      const addr = await reverseGeocodeExact(pickerCenter.lat, pickerCenter.lon);
-      if (addr) { $("pickerAddressInput").value = addr; updatePickerLiveMeta(pickerCenter.lat, pickerCenter.lon, addr); toast("تم تحديث العنوان"); }
-    });
-
-    $("btnPickerToGps").addEventListener("click", async () => {
-      const geo = await fetchLiveGeo();
-      if (geo.lat != null && geo.lon != null) { await refreshPickerMap(geo.lat, geo.lon); if (geo.address) $("pickerAddressInput").value = geo.address; }
-    });
-
+    $("btnPickerFetchAddr").addEventListener("click", async () => { const addr = await reverseGeocodeExact(pickerCenter.lat, pickerCenter.lon); if (addr) { $("pickerAddressInput").value = addr; updatePickerLiveMeta(pickerCenter.lat, pickerCenter.lon, addr); toast("تم تحديث العنوان"); } });
+    $("btnPickerToGps").addEventListener("click", async () => { const geo = await fetchLiveGeo(); if (geo.lat != null && geo.lon != null) { await refreshPickerMap(geo.lat, geo.lon); if (geo.address) $("pickerAddressInput").value = geo.address; } });
     $("btnApplyMapPicker").addEventListener("click", async () => {
       const { lat, lon } = pickerCenter, label = formatCoordsLabel(lat, lon), addr = ($("pickerAddressInput").value || state.address).trim();
       if ($("chkSyncCoords").checked) { $("reviewLatInput").value = lat.toFixed(6); $("reviewLonInput").value = lon.toFixed(6); state.coords = label; $("stampCoords").textContent = `Coordonnée: ${label}`; }
@@ -1277,10 +1290,7 @@
         state.coords = geo.coords; state.lastGeoAccuracy = geo.accuracy;
         $("gpsAccuracyLabel").textContent = geo.accuracy ? `Précis jusqu'à ${Math.round(geo.accuracy)}m · ${geo.coords}` : geo.coords;
         renderNearbyChips(geo.suggestions);
-        if (state.pendingCapture) {
-          state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords;
-          state.pendingCapture.liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, pickerZoom);
-        }
+        if (state.pendingCapture) { state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords; state.pendingCapture.liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, pickerZoom); }
       } else { $("gpsAccuracyLabel").textContent = "GPS indisponible — saisie manuelle Y/X"; }
     });
 
@@ -1344,22 +1354,43 @@
     $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
-    document.addEventListener("click", (e) => { if (e.target.closest(".pdf-card--empty")) $("gallerySlotInput").click(); });
+    $("pdfPagesContainer").addEventListener("click", async (e) => {
+      const repBtn = e.target.closest("[data-replace-id]");
+      if (repBtn) { activeReplaceRecordId = Number(repBtn.dataset.replaceId); activeEmptySlot = null; $("gallerySlotInput").click(); return; }
+      const delBtn = e.target.closest("[data-del-id]");
+      if (delBtn) {
+        const id = Number(delBtn.dataset.delId);
+        await dbDeleteMany([id]); state.selectedIds.delete(id);
+        await refreshCount(); await renderPdfReport(); toast("تم حذف الصورة من التقرير"); return;
+      }
+      const emptyCard = e.target.closest(".pdf-card--empty");
+      if (emptyCard) { activeEmptySlot = Number(emptyCard.dataset.emptySlot) || null; activeReplaceRecordId = null; $("gallerySlotInput").click(); }
+    });
+
     $("gallerySlotInput").addEventListener("change", async (e) => {
       const file = e.target.files && e.target.files[0]; e.target.value = ""; if (!file) return;
       try {
-        const exif = await extractExifGps(file);
-        let lat = exif?.lat ?? null, lon = exif?.lon ?? null, coords = state.coords;
-        if (lat != null && lon != null) coords = formatCoordsLabel(lat, lon);
         const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
+        const exif = await extractExifGps(file);
+        const lat = exif?.lat ?? null, lon = exif?.lon ?? null;
+        const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
         const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
         const addr = (lat != null && lon != null ? await reverseGeocodeExact(lat, lon) : "") || state.address;
         const mapUrl = (lat != null && lon != null) ? await buildSatelliteComposite(lat, lon, pickerZoom) : state.mapDataUrl;
         const stamped = await stampPhoto(imgEl, capturedAt, mapUrl, autoAction, addr, coords);
         URL.revokeObjectURL(imgUrl);
-        await dbAdd({ timestamp: capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
-        await refreshCount(); toast("تمت إضافة الصورة من الغالوري للرابور");
-        if ($("drawerPdfReport").classList.contains("open")) renderPdfReport();
+
+        if (activeReplaceRecordId) {
+          await dbUpdateRecord(activeReplaceRecordId, { photoBlob: stamped, address: addr, coords, lat, lon });
+          activeReplaceRecordId = null;
+          toast("تم استبدال الصورة");
+        } else {
+          await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
+          activeEmptySlot = null;
+          toast("تمت إضافة الصورة في الخانة");
+        }
+        await refreshCount();
+        if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
       } catch { toast("تعذر قراءة الصورة من الغالوري"); }
     });
 
@@ -1415,27 +1446,30 @@
     }
 
     async function renderPdfReport() {
-      const cfg = getReportCfg();
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => a.timestamp - a.timestamp);
+      const cfg = getReportCfg(), ov = getPdfOverrides();
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      const container = $("pdfPagesContainer"); container.innerHTML = "";
+      const container = $("pdfPagesContainer");
+      container.classList.toggle("pdf-edit-mode", pdfEditMode);
+      container.innerHTML = "";
 
+      const ce = pdfEditMode ? 'contenteditable="true"' : "";
       const cover = document.createElement("section");
       cover.className = "pdf-page pdf-page--cover";
       cover.innerHTML = `
         <div class="cover-hero">
-          <div class="cover-badge">${state.badge || "DESC"}</div>
-          <div class="cover-title">${cfg.title || "Rapport de contrôle"}</div>
-          <div class="cover-subtitle">${state.service || "Service de l'environnement"}</div>
+          <div class="cover-badge" data-cov="badge" ${ce}>${ov.cover?.badge || state.badge || "DESC"}</div>
+          <div class="cover-title" data-cov="title" ${ce}>${ov.cover?.title || cfg.title || "Rapport de contrôle"}</div>
+          <div class="cover-subtitle" data-cov="subtitle" ${ce}>${ov.cover?.subtitle || state.service || "Service de l'environnement"}</div>
         </div>
         <table class="cover-table">
-          <tr><td>Préparé par</td><td>${cfg.preparedBy || "Jaouad El Alami"}</td></tr>
+          <tr><td>Préparé par</td><td data-cov="preparedBy" ${ce}>${ov.cover?.preparedBy || cfg.preparedBy || "Jaouad El Alami"}</td></tr>
           <tr><td>Nombre de photos</td><td>${chosen.length}</td></tr>
-          <tr><td>Date d'édition</td><td>${new Date().toLocaleDateString("fr-FR")}</td></tr>
+          <tr><td>Date d'édition</td><td data-cov="date" ${ce}>${ov.cover?.date || new Date().toLocaleDateString("fr-FR")}</td></tr>
         </table>
         <div class="cover-summary">
           <div class="cover-summary-title">Synthèse</div>
-          <ul><li>Cliquez sur une case <strong>Emplacement libre</strong> pour importer une photo depuis la galerie.</li></ul>
+          <ul data-cov="summary" ${ce}>${ov.cover?.summary || "<li>Cliquez sur une case <strong>+</strong> pour importer une photo depuis la galerie.</li>"}</ul>
         </div>
       `;
       container.appendChild(cover);
@@ -1447,18 +1481,25 @@
         pageEl.className = "pdf-page";
         const cardsArr = await Promise.all(Array.from({ length: perPage }, async (_, idx) => {
           const item = slice[idx];
-          if (!item) return `<div class="pdf-card pdf-card--empty" title="Ajouter depuis la galerie"><div class="pdf-empty-frame">+ Emplacement libre</div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
+          const slotNum = p * perPage + idx + 1;
+          if (!item) {
+            return `<div class="pdf-card pdf-card--empty" data-empty-slot="${slotNum}" title="Ajouter une photo depuis la galerie"><div class="pdf-empty-frame"><span class="pdf-plus-icon">+</span><span style="font-size:10px;">Ajouter photo</span></div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
+          }
           const photoSrc = await blobToDataUrl(item.photoBlob);
           const subLine = [item.actionFr || item.topic, item.extras].filter(Boolean).join(" • ");
           return `
-            <div class="pdf-card">
+            <div class="pdf-card" data-rec-id="${item.id}">
               <div class="pdf-photo-frame">
                 <img src="${photoSrc}" alt="Case ${idx + 1}" />
-                ${item.stage ? `<span class="pdf-stage">${item.stage}</span>` : ""}
+                ${item.stage ? `<span class="pdf-stage" data-field="stage" ${ce}>${item.stage}</span>` : ""}
+                <div class="pdf-card-tools no-print">
+                  <button type="button" class="pdf-mini-btn" data-replace-id="${item.id}">↻</button>
+                  <button type="button" class="pdf-mini-btn del" data-del-id="${item.id}">✕</button>
+                </div>
               </div>
               <div class="pdf-info-card">
-                <div class="pdf-info-addr">${formatPdfPlaceLabel(item.address)}</div>
-                <div class="pdf-info-action">${subLine}</div>
+                <div class="pdf-info-addr" data-field="address" ${ce}>${formatPdfPlaceLabel(item.address)}</div>
+                <div class="pdf-info-action" data-field="actionFr" ${ce}>${subLine}</div>
               </div>
             </div>
           `;
@@ -1466,57 +1507,58 @@
         pageEl.innerHTML = `
           <div class="pdf-page-body">
             <div class="pdf-header"><span>${state.service}</span><span>Page ${p + 1} / ${pages}</span></div>
-            <div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${state.topic || "Désherbage"}</span></div><span class="pdf-count-pill">${slice.length} / ${perPage}</span></div>
+            <div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${state.badge || "DESC"}</span></div><span class="pdf-count-pill">${slice.length} / ${perPage}</span></div>
             <div class="pdf-grid-8">${cardsArr.join("")}</div>
           </div>
-          <div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>${cfg.legend || ""}</span></div>
+          <div class="pdf-footer"><span data-cov="footerLeft" ${ce}>${ov.cover?.footerLeft || cfg.preparedBy || ""}</span><span data-cov="footerRight" ${ce}>${ov.cover?.footerRight || cfg.legend || ""}</span></div>
         `;
         container.appendChild(pageEl);
+      }
+
+      if (pdfEditMode) {
+        container.querySelectorAll("[data-cov]").forEach((el) => {
+          el.addEventListener("blur", () => {
+            const cur = getPdfOverrides();
+            cur.cover = cur.cover || {};
+            cur.cover[el.dataset.cov] = el.dataset.cov === "summary" ? el.innerHTML : el.textContent.trim();
+            savePdfOverrides(cur);
+          });
+        });
+        container.querySelectorAll(".pdf-card[data-rec-id] [data-field]").forEach((el) => {
+          el.addEventListener("blur", async () => {
+            const card = el.closest("[data-rec-id]");
+            const id = Number(card?.dataset.recId); if (!id) return;
+            const field = el.dataset.field, val = el.textContent.trim();
+            if (field === "address") await dbUpdateRecord(id, { address: val });
+            if (field === "stage") await dbUpdateRecord(id, { stage: val });
+            if (field === "actionFr") await dbUpdateRecord(id, { actionFr: val, extras: "" });
+          });
+        });
       }
     }
 
     async function exportExcelWithImages() {
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => a.timestamp - b.timestamp);
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       if (!all.length) return toast("ما كاينة حتى صورة للتصدير");
-
       if (typeof ExcelJS === "undefined") {
         const rows = [["Date", "Heure", "Emplacement", "Coordonnees", "Categorie", "Instruction", "Ajouts"], ...all.map((r) => [formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", r.coords || "", r.topic || "", r.actionFr || "", r.extras || ""])];
-        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n");
-        downloadBlob(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }), "Rapport_Environnement.csv");
+        downloadBlob(new Blob(["\uFEFF" + rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(";")).join("\n")], { type: "text/csv;charset=utf-8;" }), "Rapport_Environnement.csv");
         return;
       }
-
       toast("جاري تجهيز ملف Excel مع الصور...");
-      const wb = new ExcelJS.Workbook();
-      const ws = wb.addWorksheet("Rapport_Environnement", { views: [{ state: "frozen", ySplit: 1 }] });
+      const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement", { views: [{ state: "frozen", ySplit: 1 }] });
       ws.columns = [
-        { header: "Photo", key: "photo", width: 22 },
-        { header: "Date", key: "date", width: 13 },
-        { header: "Heure", key: "time", width: 11 },
-        { header: "Emplacement", key: "address", width: 32 },
-        { header: "Coordonnées", key: "coords", width: 26 },
-        { header: "Catégorie", key: "topic", width: 18 },
-        { header: "Instruction / Action", key: "action", width: 34 },
-        { header: "Ajouts / Tags", key: "extras", width: 28 }
+        { header: "Photo", key: "photo", width: 22 }, { header: "Date", key: "date", width: 13 }, { header: "Heure", key: "time", width: 11 },
+        { header: "Emplacement", key: "address", width: 32 }, { header: "Coordonnées", key: "coords", width: 26 },
+        { header: "Catégorie", key: "topic", width: 18 }, { header: "Instruction / Action", key: "action", width: 34 }, { header: "Ajouts / Tags", key: "extras", width: 28 }
       ];
-      const headerRow = ws.getRow(1);
-      headerRow.height = 28;
-      headerRow.eachCell((cell) => {
-        cell.font = { bold: true, color: { argb: "FFFFFFFF" }, size: 11 };
-        cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF14532D" } };
-        cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true };
-        cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } };
-      });
+      const headerRow = ws.getRow(1); headerRow.height = 28;
+      headerRow.eachCell((cell) => { cell.font = { bold: true, color: { argb: "FFFFFFFF" }, size: 11 }; cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF14532D" } }; cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
       for (let i = 0; i < all.length; i++) {
         const r = all[i], rowIndex = i + 2;
         const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: r.coords || "", topic: r.topic || "", action: r.actionFr || "", extras: r.extras || "" });
         row.height = 95;
-        row.eachCell((cell) => {
-          cell.font = { size: 10, color: { argb: "FF0F172A" } };
-          if (i % 2 === 1) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7F5" } };
-          cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true };
-          cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } };
-        });
+        row.eachCell((cell) => { cell.font = { size: 10, color: { argb: "FF0F172A" } }; if (i % 2 === 1) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7F5" } }; cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
         const buffer = await r.photoBlob.arrayBuffer();
         const imageId = wb.addImage({ buffer, extension: "jpeg" });
         ws.addImage(imageId, { tl: { col: 0.08, row: rowIndex - 1 + 0.08 }, ext: { width: 140, height: 112 } });
@@ -1534,9 +1576,8 @@
     $("btnModelsTop").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("btnModels").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
-    document.querySelectorAll("#templateCards [data-tpl]").forEach((b) => b.addEventListener("click", () => { state.tpl = b.dataset.tpl; persistPrefs(); syncStampUI(); }));
     $("btnApplyMeta").addEventListener("click", () => {
-      state.badge = $("inpBadgeCustom").value.trim() || "DESC"; state.topic = $("selTopic").value; state.stage = $("selStage").value;
+      state.badge = $("inpBadgeCustom").value.trim() || "DESC"; state.tpl = "classic"; state.stage = $("selStage").value;
       state.service = $("inpService").value.trim() || "Service de l'environnement"; state.actionFr = $("inpActionFr").value.trim();
       persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
     });
@@ -1563,10 +1604,7 @@
     $("btnPrintReportLandscape").addEventListener("click", async () => {
       state.reportTab = "photos"; await renderReportDrawer();
       document.body.classList.add("print-excel-landscape");
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        window.print();
-        setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500);
-      }));
+      requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500); }));
     });
 
     $("btnOpenEditReport").addEventListener("click", () => {
@@ -1583,7 +1621,13 @@
       saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer();
     });
 
-    $("closeDrawerPdf").addEventListener("click", () => $("drawerPdfReport").classList.remove("open"));
+    $("btnTogglePdfEdit").addEventListener("click", async () => {
+      pdfEditMode = !pdfEditMode;
+      $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
+      await renderPdfReport();
+      toast(pdfEditMode ? "وضع التعديل مفعّل: اضغط على أي نص" : "تم حفظ التعديلات");
+    });
+    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("drawerPdfReport").classList.remove("open"); });
     $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); window.print(); });
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة أخيرة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
