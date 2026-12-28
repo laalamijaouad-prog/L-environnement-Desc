@@ -68,8 +68,8 @@
     .photo-tile input { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; accent-color: var(--blue); }
 
     .report-banner { background: var(--green); color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 17px; font-weight: 800; }
-    .summary-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    .summary-table th, .summary-table td { border-bottom: 1px solid var(--line); padding: 8px 6px; text-align: left; }
+    .summary-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    .summary-table th, .summary-table td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
     .col-row { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 12.5px; background: #f8fafc; cursor: pointer; }
 
     .excel-table-wrap { width: 100%; overflow-x: auto; border: 2px solid #000; border-radius: 8px; background: #fff; }
@@ -108,7 +108,7 @@
 
     @media (max-width: 420px) {
       #drawerPdfReport .icon-btn { padding: 0 8px; font-size: 11px; }
-      #selPdfModel { max-width: 155px !important; font-size: 11.5px !important; }
+      #selPdfModel, #selCoverModel { max-width: 145px !important; font-size: 11px !important; }
     }
 
     @page { size: A4 portrait; margin: 8mm; }
@@ -119,7 +119,18 @@
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 
     .pdf-page--cover { position: relative; background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%); color: #ffffff; border: 3px solid #86efac; border-radius: 14px; min-height: 274mm; height: auto; max-height: none; padding: 14px 14px 18px; justify-content: flex-start; align-items: stretch; gap: 12px; }
-    .cover-header-ar { align-self: flex-start; width: auto; max-width: 100%; margin: 0; direction: ltr; text-align: left; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 9px 13px; line-height: 1.45; font-size: 11.5px; font-weight: 700; color: #ffffff; }
+    .pdf-page--cover.cover-theme-prefecture { background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%); color: #ffffff; border: 3px solid #86efac; }
+    .pdf-page--cover.cover-theme-classic { background: #ffffff; color: #0f172a; border: 3px solid #14532d; }
+    .pdf-page--cover.cover-theme-classic .cover-header-ar,
+    .pdf-page--cover.cover-theme-classic .cover-hero,
+    .pdf-page--cover.cover-theme-classic .cover-summary { background: #f8fafc; color: #0f172a; border-color: #14532d; }
+    .pdf-page--cover.cover-theme-classic .cover-badge { background: #14532d; color: #ffffff; }
+    .pdf-page--cover.cover-theme-modern { background: linear-gradient(145deg, #0f172a 0%, #1e293b 62%, #14532d 100%); color: #f8fafc; border: 3px solid #34d399; }
+    .pdf-page--cover.cover-theme-modern .cover-badge { background: #34d399; color: #0f172a; }
+    .pdf-page--cover.cover-theme-urgent { background: linear-gradient(160deg, #7c2d12 0%, #b45309 58%, #451a03 100%); color: #ffffff; border: 3px solid #fde68a; }
+    .pdf-page--cover.cover-theme-urgent .cover-badge { background: #fef3c7; color: #7c2d12; }
+
+    .cover-header-ar { align-self: flex-start; width: auto; max-width: 100%; margin: 0; direction: ltr; text-align: left; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 9px 13px; line-height: 1.45; font-size: 11.5px; font-weight: 700; color: inherit; }
     .cover-header-ar .ar-line-main { font-size: 1.08em; font-weight: 900; }
     .cover-header-ar .ar-sep { text-align: left; opacity: .8; letter-spacing: 2px; font-size: .9em; margin-top: 2px; }
     .cover-hero { width: 100%; max-width: 100%; margin: 0 auto; text-align: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); }
@@ -127,14 +138,13 @@
     .cover-title { font-size: 22px; font-weight: 900; line-height: 1.25; }
     .cover-subtitle { font-size: 12.5px; opacity: .94; margin-top: 6px; font-weight: 600; }
     .cover-table { width: 100%; max-width: 100%; table-layout: fixed; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 12px; overflow: hidden; border: 2px solid #bbf7d0; border-collapse: separate; border-spacing: 0; }
-    .cover-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
+    .cover-table td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
     .cover-table tr:last-child td { border-bottom: 0; }
     .cover-table td:first-child { width: 38%; background: #f0fdf4; color: var(--green); font-weight: 800; border-right: 1px solid #dcfce7; }
     .cover-row-del { display: none; border: 0; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
     .pdf-edit-mode .cover-row-del { display: inline-block; }
-    .cover-summary { width: 100%; max-width: 100%; margin: 0 auto; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 12px; padding: 14px 16px; font-size: 12px; }
-    .cover-summary-title { font-weight: 900; font-size: 12.5px; text-align: center; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.25); }
-    .cover-summary ul { margin: 0 auto; padding-left: 20px; max-width: 100%; line-height: 1.65; }
+    .cover-summary { width: 100%; max-width: 100%; margin: 0 auto; background: #ffffff; color: #0f172a; border: 2px solid #bbf7d0; border-radius: 12px; padding: 12px 14px; font-size: 11.5px; }
+    .cover-summary-title { font-weight: 900; font-size: 12.5px; text-align: center; color: #14532d; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #dcfce7; }
 
     .pdf-page--pairs { border: 2px solid var(--amber); gap: 6px; height: 274mm; max-height: 274mm; overflow: hidden; }
     .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--amber); padding-bottom: 6px; }
@@ -243,7 +253,7 @@
       body:not(.print-excel-landscape):not(.print-note-only) #pdfPagesContainer { display: block !important; width: 100% !important; margin: 0 !important; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page { box-sizing: border-box !important; width: 100% !important; max-width: 100% !important; height: 274mm !important; max-height: 274mm !important; margin: 0 !important; padding: 6mm !important; overflow: hidden !important; break-inside: avoid; page-break-inside: avoid; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { background-color: #14532d !important; background-image: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important; display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 12px !important; height: auto !important; max-height: none !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { display: flex !important; flex-direction: column !important; justify-content: flex-start !important; gap: 12px !important; height: auto !important; max-height: none !important; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -323,27 +333,29 @@
       <label style="font-size:12px;font-weight:700;">Anomalie / Constat / Titre
         <select id="reviewTopicSelect">
           <option value="">Aucun</option>
-          <option value="Désherbage">Désherbage</option>
-          <option value="Balayage">Balayage</option>
-          <option value="Balayage mécanique">Balayage mécanique</option>
-          <option value="Déchets verts">Déchets verts</option>
-          <option value="Déchets divers">Déchets divers</option>
-          <option value="Gravats">Gravats</option>
-          <option value="Corbeilles">Corbeilles</option>
-          <option value="Lavage">Lavage — الغسل والتنظيف</option>
-          <option value="Peinture bacs">Peinture bacs — صباغة الحاويات</option>
-          <option value="Rénovation bacs">Rénovation bacs — تجديد الحاويات</option>
-          <option value="Désinfection bacs">Désinfection bacs — تعقيم أماكن الحاويات</option>
-          <option value="Abords mosquées">Abords mosquées — غسل جوانب المساجد</option>
-          <option value="Plages & sable">Plages &amp; sable — الشواطئ والرمال</option>
-          <option value="Piquetage">Piquetage — البيكتاج والتشوير</option>
-          <option value="Besoin de lavage">Besoin de lavage — حاجة إلى الغسل</option>
-          <option value="Besoin de peinture des bacs">Besoin de peinture des bacs — حاجة إلى صباغة الحاويات</option>
-          <option value="Besoin de rénovation des bacs">Besoin de rénovation des bacs — حاجة إلى تجديد الحاويات</option>
-          <option value="Besoin de désinfection des bacs">Besoin de désinfection des bacs — حاجة إلى تعقيم أماكن الحاويات</option>
-          <option value="Besoin de nettoyage des abords des mosquées">Besoin de nettoyage des abords des mosquées — حاجة إلى غسل جوانب المساجد</option>
-          <option value="Besoin de nettoyage des plages & sable">Besoin de nettoyage des plages &amp; sable — حاجة إلى الشواطئ والرمال</option>
-          <option value="Besoin de piquetage">Besoin de piquetage — حاجة إلى البيكتاج والتشوير</option>
+          <option value="Désherbage">Désherbage (Avant ➔ Après)</option>
+          <option value="Balayage">Balayage (Avant ➔ Après)</option>
+          <option value="Balayage mécanique">Balayage mécanique (Avant ➔ Après)</option>
+          <option value="Déchets verts">Déchets verts (Avant ➔ Après)</option>
+          <option value="Déchets divers">Déchets divers (Avant ➔ Après)</option>
+          <option value="Gravats">Gravats (Avant ➔ Après)</option>
+          <option value="Corbeilles">Corbeilles (Avant ➔ Après)</option>
+          <option value="Lavage">Lavage (Avant ➔ Après)</option>
+          <option value="Peinture bacs">Peinture bacs (Avant ➔ Après)</option>
+          <option value="Rénovation bacs">Rénovation bacs (Avant ➔ Après)</option>
+          <option value="Désinfection bacs">Désinfection bacs (Avant ➔ Après)</option>
+          <option value="Abords mosquées">Abords mosquées (Avant ➔ Après)</option>
+          <option value="Plages & sable">Plages &amp; sable (Avant ➔ Après)</option>
+          <option value="Piquetage">Piquetage (Avant ➔ Après)</option>
+          <option value="Besoin de lavage">Besoin de lavage (Constats)</option>
+          <option value="Besoin de peinture des bacs">Besoin de peinture des bacs (Constats)</option>
+          <option value="Besoin de rénovation des bacs">Besoin de rénovation des bacs (Constats)</option>
+          <option value="Besoin de désinfection des bacs">Besoin de désinfection des bacs (Constats)</option>
+          <option value="Besoin de nettoyage des abords des mosquées">Besoin de nettoyage des abords des mosquées (Constats)</option>
+          <option value="Besoin de nettoyage des plages & sable">Besoin de nettoyage des plages &amp; sable (Constats)</option>
+          <option value="Besoin de piquetage">Besoin de piquetage (Constats)</option>
+          <option value="Besoin de désherbage">Besoin de désherbage (Constats)</option>
+          <option value="Besoin de vidage des corbeilles">Besoin de vidage des corbeilles (Constats)</option>
         </select>
       </label>
       <label style="font-size:12px;font-weight:700;">Instruction / Action requise (FR)
@@ -374,7 +386,7 @@
       </label>
       <input id="reviewActionInput" placeholder="Personnaliser l'instruction (optionnel)" />
       <label style="font-size:12px;font-weight:700;">Adresse / Quartier / Lieu (modifiable librement)
-        <input id="reviewAddressInput" placeholder="Ex: Quartier Al Wifak / Terrain vague" />
+        <input id="reviewAddressInput" placeholder="Ex: Roches Noires / Hay Mohammadi / Aïn Sebaâ" />
       </label>
       <div id="addrTypeRow" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
         <select id="reviewAddrTypeSelect" style="width:auto;min-width:165px;padding:7px 10px;font-size:12.5px;font-weight:700;">
@@ -385,18 +397,9 @@
           <option value="Bd ">Bd</option>
           <option value="Av. ">Av. / Avenue</option>
           <option value="Route ">Route</option>
-          <option value="Impasse ">Impasse</option>
-          <option value="Angle ">Angle</option>
-          <option value="Au niveau de ">Au niveau de</option>
-          <option value="En face de ">En face de</option>
-          <option value="Devant ">Devant</option>
-          <option value="Derrière ">Derrière</option>
-          <option value="À côté de ">À côté de</option>
-          <option value="Près de ">Près de</option>
-          <option value="Sortie ">Sortie</option>
-          <option value="Entrée ">Entrée</option>
-          <option value="Place ">Place</option>
-          <option value="Résidence ">Résidence</option>
+          <option value="Roches Noires — ">Roches Noires</option>
+          <option value="Hay Mohammadi — ">Hay Mohammadi</option>
+          <option value="Aïn Sebaâ — ">Aïn Sebaâ</option>
           <option value="Terrain vague">Terrain vague</option>
         </select>
         <button type="button" class="icon-btn" id="btnApplyAddrType">Appliquer</button>
@@ -495,12 +498,18 @@
   <div class="drawer" id="drawerPdfReport">
     <div class="sheet" style="max-height:94dvh;">
       <div class="no-print" style="display:grid;gap:6px;max-width:100%;overflow:hidden;">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:nowrap;min-width:0;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;">
           <strong id="pdfReportTitle" style="flex:0 0 auto;">report-DESC</strong>
-          <div style="display:flex;gap:6px;align-items:center;min-width:0;">
-            <select id="selPdfModel" style="width:auto;max-width:170px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;min-width:0;">
+            <select id="selPdfModel" style="width:auto;max-width:165px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
               <option value="constats">1. Constats (8/p)</option>
               <option value="pairs">2. Avant ➔ Après</option>
+            </select>
+            <select id="selCoverModel" style="width:auto;max-width:165px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
+              <option value="prefecture">الغلاف: العمالة (أخضر)</option>
+              <option value="classic">الغلاف: كلاسيكي (أبيض)</option>
+              <option value="modern">الغلاف: تقني (عصري)</option>
+              <option value="urgent">الغلاف: إشعار (Amber)</option>
             </select>
             <button class="icon-btn" id="closeDrawerPdf" type="button" style="flex:0 0 auto;">✕</button>
           </div>
@@ -522,36 +531,9 @@
           <option value="pairsHeader">En-tête Avant/Après</option>
           <option value="pairsTitle">Titre Opération</option>
         </select>
-        <select id="studioFontFamily" style="width:auto;padding:5px 8px;font-size:11.5px;">
-          <option value="system-ui, -apple-system, sans-serif">Police: System</option>
-          <option value="Arial, sans-serif">Arial</option>
-          <option value="Tahoma, sans-serif">Tahoma</option>
-          <option value="Georgia, serif">Georgia</option>
-        </select>
         <button class="icon-btn" id="btnFontMinus" type="button">A-</button>
         <button class="icon-btn" id="btnFontPlus" type="button">A+</button>
-        <button class="icon-btn" id="btnBoxMinus" type="button">Cadre -</button>
-        <button class="icon-btn" id="btnBoxPlus" type="button">Cadre +</button>
-        <button class="icon-btn" id="btnAlignLeft" type="button">◧ Gauche</button>
-        <button class="icon-btn" id="btnAlignCenter" type="button">▤ Centre</button>
-        <button class="icon-btn" id="btnAlignRight" type="button">◨ Droite</button>
-        <button class="icon-btn" id="btnMoveLeft" type="button">←</button>
-        <button class="icon-btn" id="btnMoveRight" type="button">→</button>
-        <button class="icon-btn" id="btnMoveUp" type="button">↑</button>
-        <button class="icon-btn" id="btnMoveDown" type="button">↓</button>
-        <button class="icon-btn" id="btnToggleDrag" type="button">⤢ Déplacer</button>
-        <button class="icon-btn" id="btnStyleBold" type="button"><b>G</b></button>
-        <button class="icon-btn" id="btnStyleItalic" type="button"><i>I</i></button>
-        <button class="icon-btn" id="btnStyleUnderline" type="button"><u>S</u></button>
-        <button class="icon-btn" id="btnStyleWordClean" type="button">Word (بلا كادر)</button>
-        <button class="icon-btn" id="btnToggleCoverSynth" type="button">Synthèse</button>
-        <button class="icon-btn" id="btnAddCoverRow" type="button">+ Ligne</button>
-        <button class="icon-btn" id="btnAddStudioPara" type="button">+ Texte</button>
-        <button class="icon-btn" id="btnAddStudioTable" type="button">+ Tableau</button>
-        <button class="icon-btn" id="btnDeleteStudioEl" type="button" style="color:#b91c1c;border-color:#fca5a5;">× Suppr</button>
-        <label class="icon-btn" style="padding:0 7px;">Texte <input type="color" id="colTextPicker" value="#ffffff" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
-        <label class="icon-btn" style="padding:0 7px;">Fond <input type="color" id="colBgPicker" value="#14532d" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
-        <label class="icon-btn" style="padding:0 7px;">Cadre <input type="color" id="colBorderPicker" value="#86efac" style="width:20px;height:20px;border:0;padding:0;background:none;" /></label>
+        <button class="icon-btn" id="btnToggleCoverSynth" type="button">Sommaire</button>
         <button class="icon-btn" id="btnResetCover" type="button">↺ Reset</button>
       </div>
 
@@ -643,156 +625,163 @@
       "Besoin de nettoyage des abords des mosquées": "Nettoyage et lavage des abords des mosquées requis",
       "Besoin de nettoyage des plages & sable": "Nettoyage des plages et criblage du sable requis",
       "Besoin de piquetage": "Piquetage et marquage / signalisation requis",
+      "Besoin de désherbage": "Désherbage et coupe d'herbes requis",
+      "Besoin de vidage des corbeilles": "Vidage et évacuation des corbeilles requis",
     };
 
     const TOPIC_TO_OPERATION_FR = {
-      "Balayage": "Opération de balayage",
-      "Balayage mécanique": "Opération de balayage mécanique",
-      "Désherbage": "Opération de désherbage",
-      "Déchets verts": "Opération d'évacuation de déchets verts",
-      "Déchets divers": "Opération d'évacuation de déchets divers",
-      "Gravats": "Opération d'évacuation de gravats",
-      "Corbeilles": "Opération de vidage et d'évacuation des corbeilles",
-      "Lavage": "Opération — Lavage et nettoyage",
-      "Peinture bacs": "Opération — Peinture des bacs",
-      "Rénovation bacs": "Opération — Rénovation des bacs",
-      "Désinfection bacs": "Opération — Désinfection des points de collecte",
-      "Abords mosquées": "Opération — Nettoyage des abords des mosquées",
-      "Plages & sable": "Opération — Nettoyage des plages et du sable",
-      "Piquetage": "Opération — Piquetage et signalisation",
-      "Besoin de lavage": "Constat — Besoin de lavage",
-      "Besoin de peinture des bacs": "Constat — Besoin de peinture des bacs",
-      "Besoin de rénovation des bacs": "Constat — Besoin de rénovation des bacs",
-      "Besoin de désinfection des bacs": "Constat — Besoin de désinfection des points de collecte",
-      "Besoin de nettoyage des abords des mosquées": "Constat — Besoin de nettoyage des abords des mosquées",
-      "Besoin de nettoyage des plages & sable": "Constat — Besoin de nettoyage des plages et du sable",
-      "Besoin de piquetage": "Constat — Besoin de piquetage et signalisation",
+      "Désherbage": "Besoin de désherbage",
+      "Balayage": "Besoin de balayage",
+      "Balayage mécanique": "Besoin de balayage mécanique",
+      "Déchets verts": "Besoin d'évacuation des déchets verts",
+      "Déchet verrte": "Besoin d'évacuation des déchets verts",
+      "Déchets divers": "Besoin d'évacuation des déchets divers",
+      "Gravats": "Besoin d'évacuation des gravats",
+      "Corbeilles": "Besoin de vidage des corbeilles",
+      "Lavage": "Besoin de lavage",
+      "Peinture bacs": "Besoin de peinture des bacs",
+      "Rénovation bacs": "Besoin de rénovation des bacs",
+      "Désinfection bacs": "Besoin de désinfection des bacs",
+      "Abords mosquées": "Besoin de lavage des abords des mosquées",
+      "Plages & sable": "Besoin de nettoyage des plages & sable",
+      "Piquetage": "Besoin de piquetage",
+      "Besoin de lavage": "Besoin de lavage",
+      "Besoin de peinture des bacs": "Besoin de peinture des bacs",
+      "Besoin de rénovation des bacs": "Besoin de rénovation des bacs",
+      "Besoin de désinfection des bacs": "Besoin de désinfection des bacs",
+      "Besoin de nettoyage des abords des mosquées": "Besoin de lavage des abords des mosquées",
+      "Besoin de nettoyage des plages & sable": "Besoin de nettoyage des plages & sable",
+      "Besoin de piquetage": "Besoin de piquetage",
+      "Besoin de désherbage": "Besoin de désherbage",
+      "Besoin de vidage des corbeilles": "Besoin de vidage des corbeilles",
     };
 
     const TOPIC_TO_PAIR_TITLE_FR = {
-      "Désherbage": "Désherbage",
-      "Besoin de désherbage": "Désherbage",
-      "Déchets verts": "Déchets verts",
-      "Déchet verrte": "Déchets verts",
-      "Déchets divers": "Déchets divers",
-      "Gravats": "Gravats",
-      "Balayage": "Balayage",
-      "Balayage mécanique": "Balayage mécanique",
-      "Corbeilles": "Corbeilles",
-      "Lavage": "Lavage",
-      "Besoin de lavage": "Lavage",
-      "Peinture bacs": "Peinture bacs",
-      "Besoin de peinture des bacs": "Peinture bacs",
-      "Rénovation bacs": "Rénovation bacs",
-      "Besoin de rénovation des bacs": "Rénovation bacs",
-      "Désinfection bacs": "Désinfection bacs",
-      "Besoin de désinfection des bacs": "Désinfection bacs",
-      "Abords mosquées": "Abords mosquées",
-      "Besoin de nettoyage des abords des mosquées": "Abords mosquées",
-      "Plages & sable": "Plages & sable",
-      "Besoin de nettoyage des plages & sable": "Plages & sable",
-      "Piquetage": "Piquetage",
-      "Besoin de piquetage": "Piquetage",
+      "Désherbage": "Opération de désherbage",
+      "Besoin de désherbage": "Opération de désherbage",
+      "Déchets verts": "Opération d'évacuation des déchets verts",
+      "Déchet verrte": "Opération d'évacuation des déchets verts",
+      "Déchets divers": "Opération d'évacuation des déchets divers",
+      "Gravats": "Opération d'évacuation des gravats",
+      "Balayage": "Opération de balayage",
+      "Balayage mécanique": "Opération de balayage mécanique",
+      "Corbeilles": "Opération de vidage des corbeilles",
+      "Lavage": "Opération de lavage",
+      "Besoin de lavage": "Opération de lavage",
+      "Peinture bacs": "Opération de peinture des bacs",
+      "Besoin de peinture des bacs": "Opération de peinture des bacs",
+      "Rénovation bacs": "Opération de rénovation des bacs",
+      "Besoin de rénovation des bacs": "Opération de rénovation des bacs",
+      "Désinfection bacs": "Opération de désinfection des bacs",
+      "Besoin de désinfection des bacs": "Opération de désinfection des bacs",
+      "Abords mosquées": "Opération de lavage des abords des mosquées",
+      "Besoin de nettoyage des abords des mosquées": "Opération de lavage des abords des mosquées",
+      "Plages & sable": "Opération de nettoyage des plages & sable",
+      "Besoin de nettoyage des plages & sable": "Opération de nettoyage des plages & sable",
+      "Piquetage": "Opération de piquetage",
+      "Besoin de piquetage": "Opération de piquetage",
     };
+
+    const TOPIC_ROUTE_MAP = {
+      "Besoin de lavage": "constats",
+      "Besoin de peinture des bacs": "constats",
+      "Besoin de rénovation des bacs": "constats",
+      "Besoin de désinfection des bacs": "constats",
+      "Besoin de nettoyage des abords des mosquées": "constats",
+      "Besoin de nettoyage des plages & sable": "constats",
+      "Besoin de piquetage": "constats",
+      "Besoin de désherbage": "constats",
+      "Besoin de vidage des corbeilles": "constats",
+      "Désherbage": "pairs",
+      "Balayage": "pairs",
+      "Balayage mécanique": "pairs",
+      "Déchets verts": "pairs",
+      "Déchet verrte": "pairs",
+      "Déchets divers": "pairs",
+      "Gravats": "pairs",
+      "Corbeilles": "pairs",
+      "Lavage": "pairs",
+      "Peinture bacs": "pairs",
+      "Rénovation bacs": "pairs",
+      "Désinfection bacs": "pairs",
+      "Abords mosquées": "pairs",
+      "Plages & sable": "pairs",
+      "Piquetage": "pairs",
+    };
+
+    function getTopicRoute(topic = "", stage = "") {
+      const clean = (topic || "").trim();
+      if (/^besoin\s+de\b/i.test(clean)) return "constats";
+      if (/^op[ée]ration\b/i.test(clean)) return "pairs";
+      if (TOPIC_ROUTE_MAP[clean]) return TOPIC_ROUTE_MAP[clean];
+      return stage === "Avant" || stage === "Après" ? "pairs" : "constats";
+    }
+
+    const COMMUNES = [
+      { key: "Roches Noires", patterns: [/roches\s*noires/i, /روش\s*نوار/i, /belvédère/i, /20250/i] },
+      { key: "Hay Mohammadi", patterns: [/hay\s*mohammadi/i, /الحي\s*المحمدي/i, /carrières?\s*centrales?/i, /al\s*wifak/i, /wifak/i] },
+      { key: "Aïn Sebaâ", patterns: [/a[ïi]n\s*seba[âa]/i, /ain\s*sebaa/i, /عين\s*السبع/i, /choux/i, /ciments/i, /bernoussi/i] },
+    ];
+
+    function detectCommune(recordOrAddress = "") {
+      const raw = typeof recordOrAddress === "string" ? recordOrAddress : `${recordOrAddress?.commune || ""} ${recordOrAddress?.address || ""}`;
+      for (const c of COMMUNES) {
+        if (c.patterns.some((rx) => rx.test(raw))) return c.key;
+      }
+      return "Non précisée";
+    }
+
+    function buildCommuneSummary(items = []) {
+      const map = new Map([
+        ["Roches Noires", { total: 0, avant: 0, apres: 0, topics: new Map() }],
+        ["Hay Mohammadi", { total: 0, avant: 0, apres: 0, topics: new Map() }],
+        ["Aïn Sebaâ", { total: 0, avant: 0, apres: 0, topics: new Map() }],
+        ["Non précisée", { total: 0, avant: 0, apres: 0, topics: new Map() }],
+      ]);
+      for (const r of items) {
+        const com = detectCommune(r);
+        const row = map.get(com) || map.get("Non précisée");
+        row.total += 1;
+        if (r.stage === "Avant") row.avant += 1;
+        if (r.stage === "Après") row.apres += 1;
+        const t = (r.topic || "").trim() || "Sans catégorie";
+        row.topics.set(t, (row.topics.get(t) || 0) + 1);
+      }
+      return map;
+    }
 
     const TOPIC_TO_AR = {
-      "Gravats": "النفايات الهامدة",
-      "Déchets verts": "النفايات الخضراء",
-      "Déchets divers": "النفايات المتنوعة",
-      "Désherbage": "إزالة الأعشاب الضارة والتشذيب",
-      "Balayage": "الكنس اليدوي",
-      "Balayage mécanique": "الكنس الميكانيكي",
-      "Corbeilles": "إفراغ وتجميع السلات العمومية",
-      "Lavage": "الغسل والتنظيف",
-      "Peinture bacs": "صباغة الحاويات",
-      "Rénovation bacs": "تجديد الحاويات",
-      "Désinfection bacs": "تعقيم أماكن الحاويات",
-      "Abords mosquées": "غسل جوانب المساجد",
-      "Plages & sable": "تنظيف الشواطئ والرمال",
-      "Piquetage": "البيكتاج والتشوير",
-      "Besoin de lavage": "حاجة إلى الغسل",
-      "Besoin de peinture des bacs": "حاجة إلى صباغة الحاويات",
-      "Besoin de rénovation des bacs": "حاجة إلى تجديد الحاويات",
-      "Besoin de désinfection des bacs": "حاجة إلى تعقيم أماكن الحاويات",
+      "Gravats": "النفايات الهامدة", "Déchets verts": "النفايات الخضراء", "Déchets divers": "النفايات المتنوعة",
+      "Désherbage": "إزالة الأعشاب الضارة والتشذيب", "Balayage": "الكنس اليدوي", "Balayage mécanique": "الكنس الميكانيكي",
+      "Corbeilles": "إفراغ وتجميع السلات العمومية", "Lavage": "الغسل والتنظيف", "Peinture bacs": "صباغة الحاويات",
+      "Rénovation bacs": "تجديد الحاويات", "Désinfection bacs": "تعقيم أماكن الحاويات", "Abords mosquées": "غسل جوانب المساجد",
+      "Plages & sable": "تنظيف الشواطئ والرمال", "Piquetage": "البيكتاج والتشوير",
+      "Besoin de lavage": "حاجة إلى الغسل", "Besoin de peinture des bacs": "حاجة إلى صباغة الحاويات",
+      "Besoin de rénovation des bacs": "حاجة إلى تجديد الحاويات", "Besoin de désinfection des bacs": "حاجة إلى تعقيم أماكن الحاويات",
       "Besoin de nettoyage des abords des mosquées": "حاجة إلى غسل جوانب المساجد",
-      "Besoin de nettoyage des plages & sable": "حاجة إلى تنظيف الشواطئ والرمال",
-      "Besoin de piquetage": "حاجة إلى البيكتاج والتشوير",
+      "Besoin de nettoyage des plages & sable": "حاجة إلى تنظيف الشواطئ والرمال", "Besoin de piquetage": "حاجة إلى البيكتاج والتشوير",
+      "Besoin de désherbage": "حاجة إلى إزالة الأعشاب", "Besoin de vidage des corbeilles": "حاجة إلى إفراغ السلات",
     };
 
-    const DEFAULT_HEADER_AR = `
-      <div class="ar-line-main">Royaume du Maroc</div>
-      <div>Ministère de l'Intérieur</div>
-      <div>Wilaya de la Région de Casablanca-Settat</div>
-      <div>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi</div>
-      <div>Secrétariat Général</div>
-      <div>Division de l'Environnement et des Services Concédés</div>
-      <div class="ar-sep">• • • • • •</div>
-    `;
+    const DEFAULT_HEADER_AR = `<div class="ar-line-main">Royaume du Maroc</div><div>Ministère de l'Intérieur</div><div>Wilaya de la Région de Casablanca-Settat</div><div>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi</div><div>Secrétariat Général</div><div>Division de l'Environnement et des Services Concédés</div><div class="ar-sep">• • • • • •</div>`;
+    const DEFAULT_HEADER_FR = `Royaume du Maroc<br/>Ministère de l'Intérieur<br/>Wilaya de la Région de Casablanca-Settat<br/>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>Secrétariat Général<br/>Division de l'Environnement et des Services Concédés<br/>• • • • • •`;
 
-    const DEFAULT_HEADER_FR = `
-      Royaume du Maroc<br/>
-      Ministère de l'Intérieur<br/>
-      Wilaya de la Région de Casablanca-Settat<br/>
-      Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>
-      Secrétariat Général<br/>
-      Division de l'Environnement et des Services Concédés<br/>
-      • • • • • •
-    `;
-
-    const defaults = {
-      badge: "DESC", tpl: "classic", topic: "", stage: "",
-      service: "Service de l'environnement", actionFr: "",
-      address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W",
-      autoSave: true,
-    };
-
-    const state = {
-      mode: "photo", zoom: 1, ...defaults, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"),
-      lastStampedBlob: null, pendingCapture: null, lastGeoAccuracy: null,
-      selectedIds: new Set(), reportTab: "summary",
-    };
+    const defaults = { badge: "DESC", tpl: "classic", topic: "", stage: "", service: "Service de l'environnement", actionFr: "", address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W", autoSave: true };
+    const state = { mode: "photo", zoom: 1, ...defaults, ...JSON.parse(localStorage.getItem(PREFS_KEY) || "{}"), lastStampedBlob: null, pendingCapture: null, lastGeoAccuracy: null, selectedIds: new Set(), reportTab: "summary" };
 
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
-    let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null;
-    let activePairStage = "", activePairTopic = "";
-    let pdfModel = "constats";
-    let activeStudioEl = null, dragStudioMode = false, excelEditMode = false;
-    let noteDragEnabled = false, activeNoteBlock = null;
-    const NOTE_ALIGN_CYCLE = ["right", "center", "left", "justify"];
+    let pdfEditMode = false, activeReplaceRecordId = null, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
+    let pdfModel = "constats", coverModel = getPdfOverrides()?.cover?.model || "prefecture";
+    let activeStudioEl = null, dragStudioMode = false, excelEditMode = false, noteDragEnabled = false, activeNoteBlock = null;
 
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
-
-    function blobToDataUrl(blob) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(blob);
-      });
-    }
-
-    function persistPrefs() {
-      localStorage.setItem(PREFS_KEY, JSON.stringify({
-        badge: state.badge, tpl: "classic", topic: state.topic, stage: state.stage,
-        service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave,
-      }));
-    }
-
-    function getReportCfg() {
-      return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || {
-        summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "Jaouad El Alami",
-        legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })),
-      };
-    }
+    function blobToDataUrl(blob) { return new Promise((resolve, reject) => { const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.onerror = reject; reader.readAsDataURL(blob); }); }
+    function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: state.topic, stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
+    function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "Jaouad El Alami", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
-
-    function getPdfOverrides() {
-      return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || {
-        cover: {}, footer: "", note: { text: "", manual: false, lastSignature: "" }
-      };
-    }
+    function getPdfOverrides() { return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: { model: "prefecture", showSummary: true }, footer: "", note: { text: "", manual: false, lastSignature: "" } }; }
     function savePdfOverrides(ov) { localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(ov)); }
 
     function loadWordNoteParts() {
@@ -805,103 +794,27 @@
         if (saved.footer && $("wordNoteFooter")) $("wordNoteFooter").textContent = saved.footer;
       } catch {}
     }
+    function saveWordNoteParts() { localStorage.setItem(NOTE_PARTS_KEY, JSON.stringify({ header: $("wordNoteHeader")?.innerHTML || "", title: $("wordNoteTitle")?.textContent || "", meta: $("wordNoteMeta")?.textContent || "", footer: $("wordNoteFooter")?.textContent || "" })); }
+    function textToDocHtml(txt = "") { return String(txt).split(/\n{2,}/).map((p) => `<p style="margin:0 0 10px 0;">${p.replace(/\n/g, "<br/>")}</p>`).join(""); }
+    function saveWordDocState() { saveWordNoteParts(); const bodyEl = $("wordNoteEditor"); if (bodyEl) localStorage.setItem(NOTE_DOC_HTML_KEY, bodyEl.innerHTML); }
 
-    function saveWordNoteParts() {
-      localStorage.setItem(NOTE_PARTS_KEY, JSON.stringify({
-        header: $("wordNoteHeader")?.innerHTML || "",
-        title: $("wordNoteTitle")?.textContent || "",
-        meta: $("wordNoteMeta")?.textContent || "",
-        footer: $("wordNoteFooter")?.textContent || "",
-      }));
-    }
-
-    function textToDocHtml(txt = "") {
-      return String(txt)
-        .split(/\n{2,}/)
-        .map((p) => `<p style="margin:0 0 10px 0;">${p.replace(/\n/g, "<br/>")}</p>`)
-        .join("");
-    }
-
-    function saveWordDocState() {
-      saveWordNoteParts();
-      const bodyEl = $("wordNoteEditor");
-      if (bodyEl) localStorage.setItem(NOTE_DOC_HTML_KEY, bodyEl.innerHTML);
-    }
-
-    function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(STORE_NAME)) {
-            const st = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true });
-            st.createIndex("timestamp", "timestamp", { unique: false });
-          }
-        };
-        req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error);
-      });
-    }
+    function openDB() { return new Promise((resolve, reject) => { const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = (e) => { const db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) { const st = db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true }); st.createIndex("timestamp", "timestamp", { unique: false }); } }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
     async function dbAdd(record) { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); tx.objectStore(STORE_NAME).add(record); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
     async function dbAll() { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readonly"); const req = tx.objectStore(STORE_NAME).getAll(); req.onsuccess = () => resolve(req.result || []); req.onerror = () => reject(req.error); }); }
-    async function dbUpdateRecord(id, patch) {
-      const db = await openDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        const st = tx.objectStore(STORE_NAME);
-        const req = st.get(id);
-        req.onsuccess = () => { if (req.result) st.put({ ...req.result, ...patch }); };
-        tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error);
-      });
-    }
+    async function dbUpdateRecord(id, patch) { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); const st = tx.objectStore(STORE_NAME); const req = st.get(id); req.onsuccess = () => { if (req.result) st.put({ ...req.result, ...patch }); }; tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
     async function dbDeleteMany(ids) { if (!ids.length) return; const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); const s = tx.objectStore(STORE_NAME); ids.forEach((id) => s.delete(id)); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
     async function dbClearAll() { const db = await openDB(); return new Promise((resolve, reject) => { const tx = db.transaction(STORE_NAME, "readwrite"); tx.objectStore(STORE_NAME).clear(); tx.oncomplete = () => resolve(); tx.onerror = () => reject(tx.error); }); }
 
     function formatYmd(ts) { const d = new Date(ts); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; }
     function formatHms(ts) { const d = new Date(ts); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:${String(d.getSeconds()).padStart(2, "0")}`; }
     function formatCoordsLabel(lat, lon) { return `${Math.abs(lat).toFixed(6)}°${lat >= 0 ? "N" : "S"}, ${Math.abs(lon).toFixed(6)}°${lon >= 0 ? "E" : "W"}`; }
-    function toSignedCoords(coordsStr, latVal, lonVal) {
-      if (typeof latVal === "number" && typeof lonVal === "number") return { lat: latVal, lon: lonVal };
-      const m = (coordsStr || "").match(/([\d.]+)\s*°?\s*([NS])\s*,\s*([\d.]+)\s*°?\s*([EW])/i);
-      if (!m) return { lat: null, lon: null };
-      return { lat: Number(m[1]) * (m[2].toUpperCase() === "S" ? -1 : 1), lon: Number(m[3]) * (m[4].toUpperCase() === "W" ? -1 : 1) };
-    }
-    function formatCoordsExact(r) {
-      if (r.coords && String(r.coords).trim()) return String(r.coords).trim();
-      if (typeof r.lat === "number" && typeof r.lon === "number") return formatCoordsLabel(r.lat, r.lon);
-      const parsed = toSignedCoords(r.coords, r.lat, r.lon);
-      if (parsed.lat != null && parsed.lon != null) return formatCoordsLabel(parsed.lat, parsed.lon);
-      return "—";
-    }
-    function distanceMeters(lat1, lon1, lat2, lon2) {
-      const R = 6371000, toRad = (d) => (d * Math.PI) / 180;
-      const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1);
-      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
-      return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
-    }
-    function cleanStreetName(raw) {
-      const s = (raw || "").trim();
-      if (!s || /arrondissement|préfecture|commune/i.test(s)) return "";
-      return s;
-    }
+    function toSignedCoords(coordsStr, latVal, lonVal) { if (typeof latVal === "number" && typeof lonVal === "number") return { lat: latVal, lon: lonVal }; const m = (coordsStr || "").match(/([\d.]+)\s*°?\s*([NS])\s*,\s*([\d.]+)\s*°?\s*([EW])/i); if (!m) return { lat: null, lon: null }; return { lat: Number(m[1]) * (m[2].toUpperCase() === "S" ? -1 : 1), lon: Number(m[3]) * (m[4].toUpperCase() === "W" ? -1 : 1) }; }
+    function formatCoordsExact(r) { if (r.coords && String(r.coords).trim()) return String(r.coords).trim(); if (typeof r.lat === "number" && typeof r.lon === "number") return formatCoordsLabel(r.lat, r.lon); return "—"; }
+    function distanceMeters(lat1, lon1, lat2, lon2) { const R = 6371000, toRad = (d) => (d * Math.PI) / 180; const dLat = toRad(lat2 - lat1), dLon = toRad(lon2 - lon1); const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2; return Math.round(2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a))); }
+    function cleanStreetName(raw) { const s = (raw || "").trim(); if (!s || /arrondissement|préfecture|commune/i.test(s)) return ""; return s; }
 
-    function updateClock() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0");
-      const dayName = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "");
-      const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
-      $("stampTime").textContent = `${hh}:${mm}`;
-      $("stampDate").innerHTML = `${dateStr}<br/>${dayName.charAt(0).toUpperCase() + dayName.slice(1)}`;
-    }
-
-    function syncStampUI() {
-      $("inpBadgeCustom").value = state.badge || ""; $("selStage").value = state.stage || ""; $("inpService").value = state.service;
-      $("stampOverlay").dataset.tpl = "classic"; $("stampBadge").textContent = state.badge || "—"; $("stampBadge").style.background = "#14532d";
-      $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service;
-      $("stampAction").textContent = "";
-      $("hudTopic").textContent = state.topic || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape";
-      $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF";
-    }
-
+    function updateClock() { const now = new Date(); const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"); const dayName = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", ""); const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }); $("stampTime").textContent = `${hh}:${mm}`; $("stampDate").innerHTML = `${dateStr}<br/>${dayName.charAt(0).toUpperCase() + dayName.slice(1)}`; }
+    function syncStampUI() { $("inpBadgeCustom").value = state.badge || ""; $("selStage").value = state.stage || ""; $("inpService").value = state.service; $("stampBadge").textContent = state.badge || "—"; $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service; $("hudTopic").textContent = state.topic || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape"; $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF"; }
     async function refreshCount() { const all = await dbAll().catch(() => []); $("dbCountText").textContent = `${all.length} تسجيل في IndexedDB`; }
 
     async function startLiveCamera() {
@@ -912,15 +825,7 @@
       } catch { toast("تعذر فتح الكاميرا المباشرة"); }
     }
 
-    function playShutterSound() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return;
-        const ctx = new AudioCtx(), now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain();
-        osc.type = "triangle"; osc.frequency.setValueAtTime(1150, now); osc.frequency.exponentialRampToValueAtTime(240, now + 0.055);
-        gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.22, now + 0.008); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065);
-        osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.07); setTimeout(() => ctx.close().catch(() => {}), 200);
-      } catch {}
-    }
+    function playShutterSound() { try { const AudioCtx = window.AudioContext || window.webkitAudioContext; if (!AudioCtx) return; const ctx = new AudioCtx(), now = ctx.currentTime, osc = ctx.createOscillator(), gain = ctx.createGain(); osc.type = "triangle"; osc.frequency.setValueAtTime(1150, now); osc.frequency.exponentialRampToValueAtTime(240, now + 0.055); gain.gain.setValueAtTime(0.001, now); gain.gain.exponentialRampToValueAtTime(0.22, now + 0.008); gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.065); osc.connect(gain); gain.connect(ctx.destination); osc.start(now); osc.stop(now + 0.07); setTimeout(() => ctx.close().catch(() => {}), 200); } catch {} }
 
     async function reverseGeocodeExact(lat, lon) {
       try {
@@ -949,16 +854,14 @@
             if (typeof pLat !== "number" || typeof pLon !== "number") continue;
             const dist = distanceMeters(lat, lon, pLat, pLon);
             if (dist > NEARBY_RADIUS_M) continue;
-            const sub = tags.amenity || tags.shop || (tags.highway ? "Rue" : "Casablanca");
-            const key = `${name.toLowerCase()}|${sub}`;
+            const key = name.toLowerCase();
             if (seen.has(key)) continue;
             seen.add(key);
-            out.push({ title: name, subtitle: `${dist}m · ${sub}`, dist, value: tags.highway ? name : `En face de ${name}` });
+            out.push({ title: name, dist, value: tags.highway ? name : `En face de ${name}` });
           }
         }
       } catch {}
-      out.sort((a, b) => a.dist - b.dist);
-      return out.slice(0, 12);
+      return out.sort((a, b) => a.dist - b.dist).slice(0, 10);
     }
 
     async function fetchLiveGeo() {
@@ -978,240 +881,73 @@
     function startLiveGeoWatcher() {
       if (!("geolocation" in navigator)) return;
       if (geoWatchId !== null) navigator.geolocation.clearWatch(geoWatchId);
-      geoWatchId = navigator.geolocation.watchPosition(
-        async (pos) => {
-          const { latitude: lat, longitude: lon, accuracy } = pos.coords;
-          const coords = formatCoordsLabel(lat, lon);
-          liveGeoCache.lat = lat; liveGeoCache.lon = lon; liveGeoCache.accuracy = accuracy; liveGeoCache.coords = coords;
-          state.coords = coords; state.lastGeoAccuracy = accuracy;
-          $("stampCoords").textContent = `Coordonnée: ${coords}`;
-          const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-          if (key !== lastMapFetchKey) {
-            lastMapFetchKey = key;
-            const addr = await reverseGeocodeExact(lat, lon);
-            if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; }
-            persistPrefs();
-          }
-        },
-        () => {},
-        { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 }
-      );
+      geoWatchId = navigator.geolocation.watchPosition(async (pos) => {
+        const { latitude: lat, longitude: lon, accuracy } = pos.coords;
+        const coords = formatCoordsLabel(lat, lon);
+        liveGeoCache.lat = lat; liveGeoCache.lon = lon; liveGeoCache.accuracy = accuracy; liveGeoCache.coords = coords;
+        state.coords = coords; state.lastGeoAccuracy = accuracy;
+        $("stampCoords").textContent = `Coordonnée: ${coords}`;
+        const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
+        if (key !== lastMapFetchKey) {
+          lastMapFetchKey = key;
+          const addr = await reverseGeocodeExact(lat, lon);
+          if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; }
+          persistPrefs();
+        }
+      }, () => {}, { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 });
     }
 
     async function refreshExactGpsNow(showToast = true) {
       const btn = $("btnRefreshGpsExact");
-      if (!("geolocation" in navigator)) {
-        if (showToast) toast("GPS غير متوفر في المتصفح");
-        return null;
-      }
+      if (!("geolocation" in navigator)) return showToast && toast("GPS غير متوفر");
       if (btn) { btn.disabled = true; btn.textContent = "GPS..."; }
       try {
-        const pos = await new Promise((resolve, reject) => {
-          navigator.geolocation.getCurrentPosition(resolve, reject, {
-            enableHighAccuracy: true, timeout: 12000, maximumAge: 0
-          });
-        });
+        const pos = await new Promise((res, rej) => navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }));
         const { latitude: lat, longitude: lon, accuracy } = pos.coords;
         const coords = formatCoordsLabel(lat, lon);
         const exactAddr = (await reverseGeocodeExact(lat, lon)) || state.address;
-
         liveGeoCache = { lat, lon, accuracy, address: exactAddr, coords };
-        state.coords = coords;
-        state.address = exactAddr;
-        state.lastGeoAccuracy = accuracy;
-        lastMapFetchKey = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-
-        $("stampCoords").textContent = `Coordonnée: ${coords}`;
-        $("stampAddr").textContent = exactAddr;
+        state.coords = coords; state.address = exactAddr; state.lastGeoAccuracy = accuracy;
+        $("stampCoords").textContent = `Coordonnée: ${coords}`; $("stampAddr").textContent = exactAddr;
         if ($("drawerReviewPhoto")?.classList.contains("open") && $("reviewAddressInput")) {
           $("reviewAddressInput").value = exactAddr;
-          if (state.pendingCapture) {
-            state.pendingCapture.lat = lat;
-            state.pendingCapture.lon = lon;
-            state.pendingCapture.coords = coords;
-            state.pendingCapture.origLat = lat;
-            state.pendingCapture.origLon = lon;
-            state.pendingCapture.origCoords = coords;
-            state.pendingCapture.address = exactAddr;
-          }
-          const suggestions = await fetchNearby5m(lat, lon);
-          renderNearbyChips(suggestions);
+          if (state.pendingCapture) Object.assign(state.pendingCapture, { lat, lon, coords, origLat: lat, origLon: lon, origCoords: coords, address: exactAddr });
+          renderNearbyChips(await fetchNearby5m(lat, lon));
         }
-
         persistPrefs();
-        if (showToast) {
-          const accTxt = typeof accuracy === "number" ? ` (±${Math.round(accuracy)}m)` : "";
-          toast(`تم تحديث GPS${accTxt}`);
-        }
-        return { lat, lon, accuracy, coords, address: exactAddr };
-      } catch {
-        if (showToast) toast("تعذر تحديث GPS — تأكد من تفعيل الموقع");
-        return null;
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "GPS ↻"; }
-      }
+        if (showToast) toast(`تم تحديث GPS (±${Math.round(accuracy)}m)`);
+      } catch { if (showToast) toast("تعذر تحديث GPS"); }
+      finally { if (btn) { btn.disabled = false; btn.textContent = "GPS ↻"; } }
     }
 
-    async function extractExifGps(file) {
-      try {
-        const buf = await file.slice(0, 131072).arrayBuffer(), view = new DataView(buf);
-        if (view.getUint16(0, false) !== 0xFFD8) return null;
-        let offset = 2;
-        while (offset < view.byteLength - 4) {
-          const marker = view.getUint16(offset, false), size = view.getUint16(offset + 2, false);
-          if (marker === 0xFFE1) {
-            const tag = String.fromCharCode(view.getUint8(offset + 4), view.getUint8(offset + 5), view.getUint8(offset + 6), view.getUint8(offset + 7));
-            if (tag === "Exif") {
-              const tiffStart = offset + 10, little = view.getUint16(tiffStart, false) === 0x4949;
-              const getU16 = (p) => view.getUint16(p, little), getU32 = (p) => view.getUint32(p, little);
-              const ifd0 = tiffStart + getU32(tiffStart + 4), entries = getU16(ifd0);
-              let gpsIfd = 0;
-              for (let i = 0; i < entries; i++) { const e = ifd0 + 2 + i * 12; if (getU16(e) === 0x8825) gpsIfd = tiffStart + getU32(e + 8); }
-              if (!gpsIfd) return null;
-              const gpsEntries = getU16(gpsIfd);
-              let latRef = "N", lonRef = "W", latRat = null, lonRat = null;
-              const readRat = (ptr) => [0, 1, 2].map((k) => getU32(ptr + k * 8) / (getU32(ptr + k * 8 + 4) || 1));
-              for (let i = 0; i < gpsEntries; i++) {
-                const e = gpsIfd + 2 + i * 12, t = getU16(e), c = getU32(e + 4), vOff = tiffStart + getU32(e + 8);
-                if (t === 1) latRef = String.fromCharCode(view.getUint8(e + 8));
-                if (t === 2 && c === 3) latRat = readRat(vOff);
-                if (t === 3) lonRef = String.fromCharCode(view.getUint8(e + 8));
-                if (t === 4 && c === 3) lonRat = readRat(vOff);
-              }
-              if (latRat && lonRat) {
-                let lat = latRat[0] + latRat[1] / 60 + latRat[2] / 3600, lon = lonRat[0] + lonRat[1] / 60 + lonRat[2] / 3600;
-                if (latRef === "S") lat = -lat; if (lonRef === "W") lon = -lon;
-                return { lat, lon };
-              }
-            }
-          }
-          offset += 2 + size;
-        }
-      } catch {}
-      return null;
-    }
-
-    function analyzePhotoTopic(imgEl) {
-      const size = 96, c = document.createElement("canvas"); c.width = size; c.height = size; const ctx = c.getContext("2d"); ctx.drawImage(imgEl, 0, 0, size, size);
-      const { data } = ctx.getImageData(0, 0, size, size);
-      let gC = 0, oC = 0, rC = 0, grC = 0, edges = 0, satSum = 0, prevLuma = 0; const total = data.length / 4;
-      for (let i = 0; i < data.length; i += 4) {
-        const r = data[i], g = data[i + 1], b = data[i + 2], max = Math.max(r, g, b), min = Math.min(r, g, b), sat = max === 0 ? 0 : (max - min) / max, luma = 0.299 * r + 0.587 * g + 0.114 * b;
-        satSum += sat;
-        if (g > r + 14 && g > b + 8 && sat > 0.18) gC++;
-        if (g >= r - 6 && r > 70 && g > 75 && b < Math.min(r, g) - 10) oC++;
-        if ((max - min) < 28 && luma >= 65 && luma <= 185) grC++;
-        if ((r > 125 && g > 90 && b < 110 && sat > 0.16) || ((max - min) < 28 && luma > 130)) rC++;
-        if (i > 0 && Math.abs(luma - prevLuma) > 48) edges++; prevLuma = luma;
-      }
-      if (gC / total > 0.24 && edges / total > 0.14) return "Désherbage";
-      if ((gC + oC) / total > 0.28) return "Déchets verts";
-      if (rC / total > 0.34 && gC / total < 0.12) return "Gravats";
-      if (satSum / total > 0.30 && edges / total > 0.18) return "Déchets divers";
-      if (grC / total > 0.45 && edges / total < 0.16) return "Balayage mécanique";
-      return "";
-    }
-
-    function fitLineText(ctx, text, maxWidth, startSize, minSize, weight = "600") {
-      let size = startSize; ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`;
-      while (size > minSize && ctx.measureText(text).width > maxWidth) { size -= 1; ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`; }
-      if (ctx.measureText(text).width <= maxWidth) return text;
-      let out = text; while (out.length > 1 && ctx.measureText(`${out}…`).width > maxWidth) out = out.slice(0, -1); return `${out}…`;
-    }
+    function fitLineText(ctx, text, maxWidth, startSize, minSize, weight = "600") { let size = startSize; ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`; while (size > minSize && ctx.measureText(text).width > maxWidth) { size -= 1; ctx.font = `${weight} ${size}px system-ui, -apple-system, sans-serif`; } return text; }
     function drawRoundedRect(ctx, x, y, w, h, r) { const rad = Math.min(r, w / 2, h / 2); ctx.beginPath(); ctx.moveTo(x + rad, y); ctx.arcTo(x + w, y, x + w, y + h, rad); ctx.arcTo(x + w, y + h, x, y + h, rad); ctx.arcTo(x, y + h, x, y, rad); ctx.arcTo(x, y, x + w, y, rad); ctx.closePath(); }
-    function formatPdfPlaceLabel(rawAddress) { const clean = (rawAddress || "").trim(); return clean || "Adresse non spécifiée"; }
+    function formatPdfPlaceLabel(rawAddress) { return (rawAddress || "").trim() || "Adresse non spécifiée"; }
     function formatReportDateRange(items) {
       const valid = (items || []).map((r) => Number(r.timestamp)).filter((t) => Number.isFinite(t) && t > 0).sort((a, b) => a - b);
       if (!valid.length) return "—";
       const fmt = (ts) => { const d = new Date(ts); return `${d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" })} ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`; };
-      const first = fmt(valid[0]), last = fmt(valid[valid.length - 1]);
-      return first === last ? first : `${first} → ${last}`;
+      return valid.length === 1 ? fmt(valid[0]) : `${fmt(valid[0])} → ${fmt(valid[valid.length - 1])}`;
     }
 
-    function translateTopicToAr(rawTopic = "") {
-      const clean = (rawTopic || "").trim();
-      if (!clean) return "";
-      if (TOPIC_TO_AR[clean]) return TOPIC_TO_AR[clean];
-      const lower = clean.toLowerCase();
-      const hit = Object.entries(TOPIC_TO_AR).find(([k]) => k.toLowerCase() === lower);
-      return hit ? hit[1] : clean;
-    }
-
-    function getReportSignature(items) {
-      const ids = (items || []).map((r) => `${r.id || ""}:${r.timestamp || ""}:${r.topic || ""}:${r.stage || ""}`).join("|");
-      return `${state.badge || "DESC"}::${ids}`;
-    }
-
+    function getReportSignature(items) { return `${state.badge || "DESC"}::${(items || []).map((r) => `${r.id || ""}:${r.timestamp || ""}:${r.topic || ""}:${r.stage || ""}`).join("|")}`; }
     function buildSmartAdminNote(items = [], { badge = "DESC", manualOverride = "" } = {}) {
       if (manualOverride && manualOverride.trim()) return manualOverride.trim();
-      const stamps = (items || []).map((r) => Number(r.timestamp)).filter((t) => Number.isFinite(t) && t > 0).sort((a, b) => a - b);
-      const fmtDate = (ts, withYear = false) => new Date(ts).toLocaleDateString("ar-MA", { day: "2-digit", month: "long", ...(withYear ? { year: "numeric" } : {}) });
-      const period = stamps.length
-        ? (new Date(stamps[0]).toDateString() === new Date(stamps[stamps.length - 1]).toDateString()
-            ? `يوم ${fmtDate(stamps[0], true)}`
-            : `من ${fmtDate(stamps[0], false)} إلى ${fmtDate(stamps[stamps.length - 1], true)}`)
-        : "الفترة المحددة";
       const topicMap = new Map();
-      let avantCount = 0, apresCount = 0;
-      (items || []).forEach((r) => {
-        const ar = translateTopicToAr(r.topic);
-        if (ar) topicMap.set(ar, (topicMap.get(ar) || 0) + 1);
-        if (r.stage === "Avant") avantCount++;
-        if (r.stage === "Après") apresCount++;
-      });
+      (items || []).forEach((r) => { const t = TOPIC_TO_AR[(r.topic || "").trim()] || (r.topic || "").trim(); if (t) topicMap.set(t, (topicMap.get(t) || 0) + 1); });
       const topicsSummary = topicMap.size ? `، همّت أساساً: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")}` : "";
-      const stageSummary = (avantCount || apresCount) ? ` (معاينة قبل التدخل: ${avantCount}، وبعد المعالجة: ${apresCount})` : "";
-      const company = (badge || "DESC").trim();
-      return [
-        `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض، قامت مصالح قسم البيئة والمصالح المفوضة خلال الفترة الممتدة ${period}، بزيارات ميدانية مكثفة لتفقد حالة النظافة العامة.`,
-        `وخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات${topicsSummary}${stageSummary}، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${company})، والتي تفاعلت فوراً مع إشعار القسم وقامت بالتدخل لتصحيح الوضع، مع موافاتنا بالصور التوثيقية المرفقة التي تؤكد معالجة هذه النقائص.`,
-        "هذا، ويواصل القسم تكثيف دوريات المراقبة واليقظة الميدانية لضمان الالتزام التام لشركة التدبير المفوض بدفتر التحملات."
-      ].join("\n\n");
+      return `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض بعمالة مقاطعات عين السبع الحي المحمدي، قامت مصالح قسم البيئة والمصالح المفوضة بزيارات ميدانية مكثفة${topicsSummary}، وتم إشعار الشركة المفوض لها (${badge}) للتدخل الفوري ومعالجة النقائص الموثقة.`;
     }
-
-    function resolveNoteState(items) {
-      const ov = getPdfOverrides();
-      ov.note = ov.note || { text: "", manual: false, lastSignature: "" };
-      const autoText = buildSmartAdminNote(items, { badge: state.badge });
-      const text = (ov.note.manual && ov.note.text) ? ov.note.text : autoText;
-      return { text, autoText, manual: !!ov.note.manual, sig: getReportSignature(items), ov };
-    }
+    function resolveNoteState(items) { const ov = getPdfOverrides(); ov.note = ov.note || { text: "", manual: false, lastSignature: "" }; const autoText = buildSmartAdminNote(items, { badge: state.badge }); return { text: (ov.note.manual && ov.note.text) ? ov.note.text : autoText, ov }; }
 
     function bindNoteBlocks() {
-      const sheet = $("wordNoteSheet");
-      if (!sheet) return;
+      const sheet = $("wordNoteSheet"); if (!sheet) return;
       sheet.querySelectorAll(".note-block").forEach((el) => {
-        if (el.dataset.boundNote) return;
-        el.dataset.boundNote = "1";
-
-        el.addEventListener("click", (e) => {
-          e.stopPropagation();
-          sheet.querySelectorAll(".note-block").forEach((b) => b.classList.remove("is-selected"));
-          el.classList.add("is-selected");
-          activeNoteBlock = el;
-        });
-
+        if (el.dataset.boundNote) return; el.dataset.boundNote = "1";
+        el.addEventListener("click", (e) => { e.stopPropagation(); sheet.querySelectorAll(".note-block").forEach((b) => b.classList.remove("is-selected")); el.classList.add("is-selected"); activeNoteBlock = el; });
         let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
-        el.addEventListener("pointerdown", (e) => {
-          if (!noteDragEnabled) return;
-          dragging = true;
-          activeNoteBlock = el;
-          el.setPointerCapture(e.pointerId);
-          const m = (el.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
-          baseX = m ? Number(m[1]) : 0;
-          baseY = m ? Number(m[2]) : 0;
-          startX = e.clientX;
-          startY = e.clientY;
-          e.preventDefault();
-        });
-
-        el.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          const dx = Math.round(baseX + (e.clientX - startX));
-          const dy = Math.round(baseY + (e.clientY - startY));
-          el.style.transform = `translate(${dx}px, ${dy}px)`;
-        });
-
+        el.addEventListener("pointerdown", (e) => { if (!noteDragEnabled) return; dragging = true; activeNoteBlock = el; el.setPointerCapture(e.pointerId); const m = (el.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/); baseX = m ? Number(m[1]) : 0; baseY = m ? Number(m[2]) : 0; startX = e.clientX; startY = e.clientY; e.preventDefault(); });
+        el.addEventListener("pointermove", (e) => { if (!dragging) return; el.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`; });
         el.addEventListener("pointerup", () => { dragging = false; });
       });
     }
@@ -1223,279 +959,108 @@
       $("wordNoteMeta").textContent = `الفترة: ${formatReportDateRange(chosen)} · عدد الصور: ${chosen.length}`;
       const savedHtml = localStorage.getItem(NOTE_DOC_HTML_KEY);
       $("wordNoteEditor").innerHTML = (ns.ov?.note?.manual && savedHtml) ? savedHtml : textToDocHtml(ns.text);
-      loadWordNoteParts();
-      bindNoteBlocks();
-      $("drawerNoteWord").classList.add("open");
+      loadWordNoteParts(); bindNoteBlocks(); $("drawerNoteWord").classList.add("open");
     }
 
-    async function stampPhoto(imgEl, capturedAt, _mapUrl, _actionText, addressText, coordsText) {
+    async function stampPhoto(imgEl, capturedAt, _m, _a, addressText, coordsText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
-      const accent = "#14532d", pad = Math.round(w * 0.032), lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
-      const timeSize = Math.max(38, Math.round(h * 0.056)), dSize = Math.max(15, Math.round(h * 0.020)), bottomMargin = Math.max(pad, Math.round(h * 0.045));
-      const textMaxW = Math.max(220, w - pad * 2);
-      const stampTotalH = badgeH + lineH * 3 + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
-      ctx.save(); ctx.beginPath(); ctx.rect(pad - 2, stampTopY - 2, textMaxW + 4, h - stampTopY + 4); ctx.clip();
-      let curY = stampTopY; ctx.font = `900 ${Math.round(badgeH * 0.6)}px system-ui, -apple-system, sans-serif`;
-      const badgeW = Math.min(textMaxW, Math.max(104, Math.round(ctx.measureText(state.badge).width + 26)));
-      drawRoundedRect(ctx, pad, curY, badgeW, badgeH, 6); ctx.fillStyle = accent; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.stroke();
-      ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle"; ctx.fillText(fitLineText(ctx, state.badge, badgeW - 22, Math.round(badgeH * 0.6), 14, "900"), pad + 11, curY + badgeH / 2 + 1); curY += badgeH + 8;
-      const now = capturedAt || new Date(), timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
-      const dateTop = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }), dayRaw = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", ""), dateBottom = dayRaw.charAt(0).toUpperCase() + dayRaw.slice(1);
-      ctx.save(); ctx.textBaseline = "top"; ctx.fillStyle = "#ffffff"; ctx.font = `800 ${timeSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(timeStr, pad, curY);
-      const divX = pad + ctx.measureText(timeStr).width + Math.round(w * 0.02);
-      if (divX + 40 < pad + textMaxW) { ctx.fillStyle = "#ffffff"; ctx.fillRect(divX, curY + 4, 3, Math.round(timeSize * 0.85)); const dX = divX + 12, dMax = Math.max(40, pad + textMaxW - dX); ctx.font = `700 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateTop, dMax, dSize, 12, "700"), dX, curY + 3); ctx.font = `600 ${dSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(fitLineText(ctx, dateBottom, dMax, dSize, 12, "600"), dX, curY + dSize + 7); }
-      ctx.restore(); curY += timeSize + 10;
-      ctx.textBaseline = "middle"; ctx.fillStyle = "#ffffff"; ctx.fillText(fitLineText(ctx, addressText || state.address, textMaxW, Math.round(h * 0.020), 13, "600"), pad, curY + lineH / 2); curY += lineH + 4;
-      const coordText = fitLineText(ctx, `Coordonnée: ${coordsText || state.coords}`, textMaxW - 16, Math.round(h * 0.018), 12, "600"), cW = Math.min(textMaxW, Math.round(ctx.measureText(coordText).width + 16));
-      drawRoundedRect(ctx, pad, curY, cW, lineH, 5); ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = "#f8fafc"; ctx.fillText(coordText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
-      const servText = fitLineText(ctx, state.service, textMaxW - 16, Math.round(h * 0.018), 12, "500"), sW = Math.min(textMaxW, Math.round(ctx.measureText(servText).width + 16));
-      drawRoundedRect(ctx, pad, curY, sW, lineH, 5); ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1);
-      ctx.restore();
+      const pad = Math.round(w * 0.032), badgeH = Math.max(38, Math.round(h * 0.042)), timeSize = Math.max(38, Math.round(h * 0.056)), lineH = Math.max(25, Math.round(h * 0.031));
+      const y0 = Math.max(pad, h - Math.max(pad, Math.round(h * 0.045)) - (badgeH + lineH * 3 + timeSize + 36));
+      drawRoundedRect(ctx, pad, y0, 120, badgeH, 6); ctx.fillStyle = "#14532d"; ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.font = "900 22px system-ui, sans-serif"; ctx.fillText(state.badge || "DESC", pad + 12, y0 + 27);
+      const now = capturedAt || new Date();
+      ctx.font = `800 ${timeSize}px system-ui, sans-serif`; ctx.fillText(`${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`, pad, y0 + badgeH + timeSize);
+      ctx.font = "600 20px system-ui, sans-serif"; ctx.fillText(fitLineText(ctx, addressText || state.address, w - pad * 2, 20, 13), pad, y0 + badgeH + timeSize + 32);
+      ctx.fillText(`Coordonnée: ${coordsText || state.coords}`, pad, y0 + badgeH + timeSize + 60);
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
     }
 
     function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
-    function closeReviewModal() { $("drawerReviewPhoto").classList.remove("open"); if ($("reviewPhotoImg").src.startsWith("blob:")) { URL.revokeObjectURL($("reviewPhotoImg").src); $("reviewPhotoImg").src = ""; } }
-    function syncActionControls(val) { const clean = (val || "").trim(), sel = $("reviewActionSelect"), inp = $("reviewActionInput"); sel.value = [...sel.options].some((o) => o.value === clean) ? clean : ""; inp.value = clean; }
-
-    function renderNearbyChips(suggestions) {
-      const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = "";
-      if (suggestions && suggestions.length) {
-        box.style.display = "flex";
-        suggestions.slice(0, 5).forEach((item) => {
-          const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`;
-          btn.onclick = () => { $("reviewAddressInput").value = item.value; $("reviewAddressInput").focus(); };
-          chips.appendChild(btn);
-        });
-      } else { box.style.display = "none"; }
-    }
-
-    function applyAddrPrefixToInput(prefix) {
-      const inp = $("reviewAddressInput"); if (!inp) return;
-      if (prefix === "Terrain vague") {
-        const cur = inp.value.trim();
-        inp.value = cur ? `Terrain vague — ${cur}` : "Terrain vague";
-        inp.focus(); return;
-      }
-      if (!prefix) { inp.focus(); return; }
-      const stripped = inp.value.trim().replace(/^(quartier|hay|rue|bd|av\.?|avenue|route|impasse|angle|au niveau de|en face de|en face|devant|derrière|à côté de|près de|sortie|entrée|place|résidence|terrain vague)\s+/i, "");
-      inp.value = `${prefix}${stripped}`.trim(); inp.focus();
-    }
+    function closeReviewModal() { $("drawerReviewPhoto").classList.remove("open"); }
+    function syncActionControls(val) { const clean = (val || "").trim(); $("reviewActionSelect").value = [...$("reviewActionSelect").options].some((o) => o.value === clean) ? clean : ""; $("reviewActionInput").value = clean; }
+    function renderNearbyChips(suggestions) { const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = ""; if (suggestions?.length) { box.style.display = "flex"; suggestions.slice(0, 5).forEach((item) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`; btn.onclick = () => { $("reviewAddressInput").value = item.value; }; chips.appendChild(btn); }); } else box.style.display = "none"; }
 
     async function captureFromLiveCamera() {
       const video = $("liveCam"); if (!video.srcObject || !video.videoWidth) await startLiveCamera();
       const capturedAt = new Date(), vw = video.videoWidth || 1280, vh = video.videoHeight || 720, cropW = vw / state.zoom, cropH = vh / state.zoom;
       const rawCanvas = document.createElement("canvas"); rawCanvas.width = vw; rawCanvas.height = vh; rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
-      const rawDataUrl = rawCanvas.toDataURL("image/jpeg", 0.95), frameImg = new Image(); frameImg.src = rawDataUrl; await frameImg.decode();
-      playShutterSound(); if (navigator.vibrate) navigator.vibrate(25);
-
-      const detectedTopic = analyzePhotoTopic(frameImg);
-      const chosenTopic = state.topic === "" ? "" : (state.topic || detectedTopic || "");
-      const autoAction = chosenTopic ? (TOPIC_TO_ACTION[chosenTopic] ?? "") : "";
-      $("reviewTopicSelect").value = chosenTopic; syncActionControls(autoAction);
-
-      const cached = liveGeoCache;
-      const origLat = cached.lat, origLon = cached.lon, acc = cached.accuracy;
-      const origCoords = cached.coords || state.coords, addr = cached.address || state.address;
-      state.coords = origCoords; state.address = addr; state.lastGeoAccuracy = acc;
-
+      const frameImg = new Image(); frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95); await frameImg.decode();
+      playShutterSound();
+      const chosenTopic = state.topic || "";
+      $("reviewTopicSelect").value = chosenTopic; syncActionControls(TOPIC_TO_ACTION[chosenTopic] ?? "");
+      const addr = liveGeoCache.address || state.address, coords = liveGeoCache.coords || state.coords;
       $("reviewAddressInput").value = addr;
-      persistPrefs(); syncStampUI();
-
-      const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, origCoords);
+      const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, coords);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = {
-        timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl: "", kind: "photo",
-        badge: state.badge, topic: chosenTopic, stage: state.stage || "", service: state.service,
-        actionFr: autoAction, address: addr, coords: origCoords, lat: origLat, lon: origLon,
-        origCoords, origLat, origLon, extras: "", photoBlob: stamped
-      };
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl: frameImg.src, kind: "photo", badge: state.badge, topic: chosenTopic, stage: state.stage || "", service: state.service, actionFr: TOPIC_TO_ACTION[chosenTopic] ?? "", address: addr, coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, origLat: liveGeoCache.lat, origLon: liveGeoCache.lon, origCoords: coords, extras: "", photoBlob: stamped };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
-
-      fetchLiveGeo().then((geo) => {
-        if (!state.pendingCapture) return;
-        renderNearbyChips(geo.suggestions);
-        if (geo.address && $("reviewAddressInput").value === addr) {
-          state.pendingCapture.address = geo.address; $("reviewAddressInput").value = geo.address;
-        }
-      });
+      fetchLiveGeo().then((geo) => { if (state.pendingCapture) renderNearbyChips(geo.suggestions); });
     }
 
-    function buildGoogleMapsUrl(lat, lon, addressText, coordsText) {
-      if (typeof lat === "number" && Number.isFinite(lat) && typeof lon === "number" && Number.isFinite(lon)) return `https://www.google.com/maps?q=${lat.toFixed(6)},${lon.toFixed(6)}`;
-      const parsed = toSignedCoords(coordsText, null, null);
-      if (parsed.lat != null && parsed.lon != null) return `https://www.google.com/maps?q=${parsed.lat.toFixed(6)},${parsed.lon.toFixed(6)}`;
-      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addressText || "Casablanca")}`;
-    }
-
-    function buildSosWhatsAppText(item) {
-      const mapsUrl = buildGoogleMapsUrl(item.lat, item.lon, item.address, item.coords);
-      const cat = (item.topic || "").trim();
-      const badge = (item.badge || "DESC").trim();
-      const service = (state.service || "Service de l'environnement").trim();
-      return [
-        `🚨 *${badge} — ${service}*`,
-        cat ? `📌 Catégorie: ${cat}` : "",
-        item.address ? `📍 Adresse: ${item.address}` : "",
-        item.coords ? `🧭 X, Y: ${item.coords}` : "",
-        item.actionFr ? `🛠️ Action: ${item.actionFr}` : "",
-        `🗺️ Google Maps: ${mapsUrl}`
-      ].filter(Boolean).join("\n");
-    }
-
-    async function shareRecordToWhatsApp(item) {
-      if (!item || !item.photoBlob) return toast("ما كاينة حتى صورة للمشاركة");
-      const text = buildSosWhatsAppText(item);
-      const file = new File([item.photoBlob], `DESC_${formatYmd(item.timestamp || Date.now())}.jpg`, { type: "image/jpeg" });
-      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
-        try { await navigator.share({ title: "DESC", text, files: [file] }); toast("تمت المشاركة"); return; }
-        catch (err) { if (err && err.name === "AbortError") return; }
-      }
-      downloadBlob(item.photoBlob, file.name);
-      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
-      toast("تم تحميل الصورة وفتح WhatsApp");
-    }
-
-    function getCurrentReviewItem() {
-      const origLat = state.pendingCapture?.origLat ?? state.pendingCapture?.lat ?? liveGeoCache.lat;
-      const origLon = state.pendingCapture?.origLon ?? state.pendingCapture?.lon ?? liveGeoCache.lon;
-      const origCoords = state.pendingCapture?.origCoords || ((origLat != null && origLon != null) ? formatCoordsLabel(origLat, origLon) : state.coords);
-      return {
-        timestamp: state.pendingCapture?.timestamp || Date.now(), badge: state.badge,
-        topic: $("reviewTopicSelect").value, stage: state.stage,
-        address: ($("reviewAddressInput").value || "").trim(),
-        coords: origCoords, lat: origLat, lon: origLon,
-        actionFr: ($("reviewActionInput").value || "").trim(), extras: "",
-        photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob
-      };
-    }
-
-    $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
-    $("btnShareWhatsappCapture").addEventListener("click", async () => { await shareRecordToWhatsApp(getCurrentReviewItem()); });
-    $("btnShareWhatsAppSos").addEventListener("click", async () => {
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
-      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all.slice(0, 1);
-      if (!chosen.length) return toast("ما كاينة حتى صورة");
-      await shareRecordToWhatsApp(chosen[0]);
+    $("reviewTopicSelect").addEventListener("change", () => {
+      const val = $("reviewTopicSelect").value;
+      syncActionControls(TOPIC_TO_ACTION[val] ?? "");
+      const route = getTopicRoute(val, state.stage);
+      if (route === "pairs" && !state.stage) { state.stage = "Avant"; $("selStage").value = "Avant"; syncStampUI(); }
+      if (route === "constats" && state.stage) { state.stage = ""; $("selStage").value = ""; syncStampUI(); }
     });
-
     $("reviewActionSelect").addEventListener("change", () => { $("reviewActionInput").value = $("reviewActionSelect").value; });
-    $("reviewTopicSelect").addEventListener("change", () => { syncActionControls(TOPIC_TO_ACTION[$("reviewTopicSelect").value] ?? ""); });
-    $("btnApplyAddrType").addEventListener("click", () => applyAddrPrefixToInput($("reviewAddrTypeSelect").value));
-    $("reviewAddrTypeSelect").addEventListener("change", (e) => { if (e.target.value) applyAddrPrefixToInput(e.target.value); });
+    $("btnApplyAddrType").addEventListener("click", () => { const p = $("reviewAddrTypeSelect").value; if (p) $("reviewAddressInput").value = `${p}${$("reviewAddressInput").value.trim()}`.trim(); });
 
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
       const chosenTopic = $("reviewTopicSelect").value, chosenAction = ($("reviewActionInput").value || "").trim(), chosenAddr = ($("reviewAddressInput").value || "").trim();
-      const origLat = state.pendingCapture.origLat ?? state.pendingCapture.lat ?? liveGeoCache.lat;
-      const origLon = state.pendingCapture.origLon ?? state.pendingCapture.lon ?? liveGeoCache.lon;
-      const origCoords = state.pendingCapture.origCoords || ((origLat != null && origLon != null) ? formatCoordsLabel(origLat, origLon) : state.coords);
-
-      let finalBlob = state.pendingCapture.photoBlob;
-      if (state.pendingCapture.rawDataUrl) {
-        const rawImg = new Image(); rawImg.src = state.pendingCapture.rawDataUrl; await rawImg.decode().catch(() => {});
-        if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), "", "", chosenAddr || state.address, origCoords);
-      }
-      state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr || state.address; state.coords = origCoords; state.lastStampedBlob = finalBlob;
-      persistPrefs(); syncStampUI();
-      const { rawDataUrl, liveMapUrl, origLat: _ol, origLon: _on, origCoords: _oc, ...cleanCapture } = state.pendingCapture;
-      const item = { ...cleanCapture, topic: chosenTopic, actionFr: chosenAction, address: chosenAddr, coords: origCoords, lat: origLat, lon: origLon, extras: "", photoBlob: finalBlob };
+      const { rawDataUrl, origLat, origLon, origCoords, ...clean } = state.pendingCapture;
+      const item = { ...clean, topic: chosenTopic, stage: state.stage || "", actionFr: chosenAction, address: chosenAddr || state.address, coords: origCoords || state.coords, lat: origLat, lon: origLon, photoBlob: state.pendingCapture.photoBlob };
       await dbAdd(item); state.pendingCapture = null;
-      $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`; closeReviewModal(); await refreshCount(); toast("تم حفظ الصورة في IndexedDB");
+      $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`;
+      closeReviewModal(); await refreshCount(); toast("تم الحفظ");
     });
 
-    const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); toast("تم إلغاء الصورة"); };
+    const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); };
     $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
     function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "", replaceId = null }) {
       activeReplaceRecordId = replaceId; activeEmptySlot = emptySlot; activePairStage = pairStage; activePairTopic = pairTopic;
-      const picker = $("gallerySlotInput"); if (!picker) return; picker.value = ""; requestAnimationFrame(() => picker.click());
+      $("gallerySlotInput").value = ""; requestAnimationFrame(() => $("gallerySlotInput").click());
     }
-
     function bindPdfSlotPickers(root) {
-      root.querySelectorAll(".pair-slot-empty").forEach((btn) => {
-        btn.addEventListener("click", (e) => {
-          e.preventDefault(); e.stopPropagation();
-          openGalleryForSlot({ pairStage: btn.dataset.pairStage || "Après", pairTopic: btn.dataset.pairTopic || state.topic || "" });
-        });
-      });
-      root.querySelectorAll(".pdf-card--empty").forEach((card) => {
-        card.addEventListener("click", (e) => {
-          e.preventDefault(); e.stopPropagation();
-          openGalleryForSlot({ emptySlot: Number(card.dataset.emptySlot) || Date.now() });
-        });
-      });
+      root.querySelectorAll(".pair-slot-empty").forEach((btn) => btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ pairStage: btn.dataset.pairStage || "Après", pairTopic: btn.dataset.pairTopic || "Désherbage" }); }));
+      root.querySelectorAll(".pdf-card--empty").forEach((card) => card.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ emptySlot: Number(card.dataset.emptySlot) || Date.now() }); }));
     }
 
     $("gallerySlotInput").addEventListener("change", async (e) => {
-      const file = e.target.files && e.target.files[0]; e.target.value = ""; if (!file) return;
-      try {
-        const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
-        const exif = await extractExifGps(file);
-        const lat = exif?.lat ?? null, lon = exif?.lon ?? null;
-        const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
-        const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = detectedTopic ? (TOPIC_TO_ACTION[detectedTopic] ?? "") : "";
-        const addr = (lat != null && lon != null ? await reverseGeocodeExact(lat, lon) : "") || state.address;
-        const stamped = await stampPhoto(imgEl, capturedAt, "", "", addr, coords);
-        URL.revokeObjectURL(imgUrl);
-
-        if (activeReplaceRecordId) {
-          await dbUpdateRecord(activeReplaceRecordId, { photoBlob: stamped, address: addr, coords, lat, lon });
-          activeReplaceRecordId = null; toast("تم استبدال الصورة");
-        } else {
-          const finalStage = activePairStage || state.stage || "";
-          const finalTopic = activePairTopic || state.topic || detectedTopic || "";
-          await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
-          activeEmptySlot = null; activePairStage = ""; activePairTopic = ""; toast("تمت إضافة الصورة");
-        }
-        await refreshCount();
-        if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
-      } catch { toast("تعذر قراءة الصورة من الغالوري"); }
+      const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
+      const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
+      const capturedAt = new Date(), stamped = await stampPhoto(imgEl, capturedAt, "", "", state.address, state.coords);
+      URL.revokeObjectURL(imgUrl);
+      const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Besoin de lavage");
+      const finalStage = activePairStage || (pdfModel === "pairs" ? "Avant" : "");
+      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
+      activeEmptySlot = null; activePairStage = ""; activePairTopic = "";
+      await refreshCount(); if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
     });
 
     async function renderExportDrawer() {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
-      const groups = new Map();
-      all.forEach((r) => { const k = formatYmd(r.timestamp); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
+      const groups = new Map(); all.forEach((r) => { const k = formatYmd(r.timestamp); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
       const wrap = $("exportGroups"); wrap.innerHTML = "";
       for (const [day, items] of groups.entries()) {
-        const sec = document.createElement("div");
-        sec.innerHTML = `<div class="date-group-title"><span>${day} (${items.length})</span></div>`;
+        const sec = document.createElement("div"); sec.innerHTML = `<div class="date-group-title"><span>${day} (${items.length})</span></div>`;
         const grid = document.createElement("div"); grid.className = "photo-grid";
-        for (const r of items) {
-          const src = await blobToDataUrl(r.photoBlob);
-          const tile = document.createElement("label"); tile.className = "photo-tile";
-          tile.innerHTML = `<img src="${src}" alt="Photo" /><input type="checkbox" ${state.selectedIds.has(r.id) ? "checked" : ""} data-id="${r.id}" />`;
-          grid.appendChild(tile);
-        }
+        for (const r of items) { const src = await blobToDataUrl(r.photoBlob); const tile = document.createElement("label"); tile.className = "photo-tile"; tile.innerHTML = `<img src="${src}" alt="Photo" /><input type="checkbox" ${state.selectedIds.has(r.id) ? "checked" : ""} data-id="${r.id}" />`; grid.appendChild(tile); }
         sec.appendChild(grid); wrap.appendChild(sec);
       }
       $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`;
     }
 
     function renderExcelPrintCover(chosen, cfg) {
-      const box = $("excelPrintCover");
-      if (!box) return;
-      const period = formatReportDateRange(chosen);
+      const box = $("excelPrintCover"); if (!box) return;
       box.innerHTML = `
-        <div class="excel-cover-top">
-          Royaume du Maroc — Ministère de l'Intérieur<br/>
-          Wilaya de la Région de Casablanca-Settat<br/>
-          Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>
-          Division de l'Environnement et des Services Concédés
-        </div>
-        <div class="excel-cover-hero">
-          <div class="excel-cover-badge">${state.badge || "DESC"} — EXCEL</div>
-          <div class="excel-cover-title">${cfg.title || "Rapport de contrôle — Tableau"}</div>
-          <div style="margin-top:6px;font-size:13px;opacity:.95;">${state.service || "Service de l'environnement"}</div>
-        </div>
-        <table class="excel-cover-meta">
-          <tr><td>Préparé par</td><td>${cfg.preparedBy || "Jaouad El Alami"}</td></tr>
-          <tr><td>Nombre de photos</td><td>${chosen.length}</td></tr>
-          <tr><td>Période du rapport</td><td>${period}</td></tr>
-          <tr><td>Date d'édition</td><td>${new Date().toLocaleDateString("fr-FR")}</td></tr>
-        </table>
+        <div class="excel-cover-top">Royaume du Maroc — Préfecture d'Aïn Sebaâ Hay Mohammadi — Division de l'Environnement</div>
+        <div class="excel-cover-hero"><div class="excel-cover-badge">${state.badge || "DESC"}</div><div class="excel-cover-title">${cfg.title || "Rapport Excel"}</div></div>
+        <table class="excel-cover-meta"><tr><td>Préparé par</td><td>${cfg.preparedBy || "Jaouad El Alami"}</td></tr><tr><td>Photos</td><td>${chosen.length}</td></tr><tr><td>Période</td><td>${formatReportDateRange(chosen)}</td></tr></table>
       `;
     }
 
@@ -1504,128 +1069,25 @@
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       const byTopic = new Map(); chosen.forEach((r) => { const t = r.topic || "Sans catégorie"; byTopic.set(t, (byTopic.get(t) || 0) + 1); });
+      const comRows = [...buildCommuneSummary(chosen).entries()].filter(([k, v]) => k !== "Non précisée" || v.total > 0).map(([k, v]) => `<tr><td>${k}</td><td>${v.total}</td><td>${v.avant}</td><td>${v.apres}</td></tr>`).join("");
       $("reportSummaryView").innerHTML = `
         <div class="report-banner">${cfg.title || "Rapport de contrôle"}</div>
-        <div style="font-size:12px;color:var(--muted);margin:6px 0;">Préparé par: <strong>${cfg.preparedBy || ""}</strong> • Total: <strong>${chosen.length}</strong></div>
         <table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table>
+        <div style="font-weight:800;font-size:13px;margin:10px 0 4px;color:var(--green);">Sommaire par commune</div>
+        <table class="summary-table"><thead><tr><th>Commune</th><th>Total</th><th>Avant</th><th>Après</th></tr></thead><tbody>${comRows || "<tr><td colspan='4'>—</td></tr>"}</tbody></table>
       `;
-      const cols = [
-        { key: "photo", label: "Photo" },
-        { key: "date", label: "Date" },
-        { key: "time", label: "Heure" },
-        { key: "address", label: "Emplacement" },
-        { key: "coords", label: "Coordonnée (X, Y)" },
-        { key: "topic", label: "Catégorie" },
-        { key: "actionFr", label: "Action" },
-        { key: "extras", label: "Tags" }
-      ];
       const ce = excelEditMode ? 'contenteditable="true"' : "";
-      const rowsHtml = await Promise.all(chosen.map(async (r) => {
-        const photoSrc = r.photoBlob ? await blobToDataUrl(r.photoBlob) : "";
-        const exactCoords = formatCoordsExact(r);
-        const cleanAddr = (r.address || "").replace(/Arrondissement d'Aïn Sebaâ,\s*/i, "").trim() || "—";
-        return `<tr>
-          <td>${photoSrc ? `<img src="${photoSrc}" alt="Photo" />` : "—"}</td>
-          <td ${ce}>${formatYmd(r.timestamp)}</td>
-          <td ${ce}>${formatHms(r.timestamp)}</td>
-          <td ${ce}>${cleanAddr}</td>
-          <td ${ce}>${exactCoords}</td>
-          <td ${ce}>${r.topic || "—"}</td>
-          <td ${ce}>${r.actionFr || "—"}</td>
-          <td ${ce}>${r.extras || "—"}</td>
-        </tr>`;
-      }));
-      $("reportPhotosView").innerHTML = `
-        <div class="excel-table-wrap">
-          <table class="excel-table" id="excelPreviewTable" style="min-width:860px;">
-            <thead><tr>${cols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead>
-            <tbody>${rowsHtml.join("")}</tbody>
-          </table>
-        </div>
-      `;
-
+      const rowsHtml = await Promise.all(chosen.map(async (r) => `<tr><td><img src="${await blobToDataUrl(r.photoBlob)}" alt="Photo" /></td><td ${ce}>${formatYmd(r.timestamp)}</td><td ${ce}>${formatHms(r.timestamp)}</td><td ${ce}>${r.address || "—"}</td><td ${ce}>${formatCoordsExact(r)}</td><td ${ce}>${r.topic || "—"}</td><td ${ce}>${r.actionFr || "—"}</td><td ${ce}>${r.extras || "—"}</td></tr>`));
+      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table" id="excelPreviewTable" style="min-width:860px;"><thead><tr><th>Photo</th><th>Date</th><th>Heure</th><th>Emplacement</th><th>Coordonnée (X, Y)</th><th>Catégorie</th><th>Action</th><th>Tags</th></tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
       $("reportSummaryView").style.display = state.reportTab === "summary" ? "block" : "none";
       $("reportPhotosView").style.display = state.reportTab === "photos" ? "block" : "none";
       $("btnSwitchReportTab").textContent = state.reportTab === "summary" ? "Photos" : "Résumé";
     }
 
-    function getDefaultCoverRows(chosen, periodRange, cfg) {
-      return [
-        { label: "Préparé par", value: cfg.preparedBy || "Jaouad El Alami" },
-        { label: "Nombre de photos", value: String(chosen.length) },
-        { label: "Période du rapport", value: periodRange },
-        { label: "Date d'édition", value: new Date().toLocaleDateString("fr-FR") }
-      ];
-    }
-
-    function getBlockStyleAttr(key) {
-      const st = getPdfOverrides()?.cover?.styles?.[key] || {};
-      const parts = [];
-      if (st.fontSize) parts.push(`font-size:${st.fontSize}px`);
-      if (st.maxWidthMm) parts.push(`max-width:${st.maxWidthMm}mm`);
-      if (st.color) parts.push(`color:${st.color}`);
-      if (st.bg) parts.push(`background:${st.bg}`);
-      if (st.borderColor) parts.push(`border-color:${st.borderColor}`);
-      if (st.borderWidth !== undefined) parts.push(`border-width:${st.borderWidth}px`);
-      if (st.bold) parts.push(`font-weight:900`);
-      if (st.italic) parts.push(`font-style:italic`);
-      if (st.underline) parts.push(`text-decoration:underline`);
-      if (st.textAlign) parts.push(`text-align:${st.textAlign}`);
-      if (st.fontFamily) parts.push(`font-family:${st.fontFamily}`);
-      const tx = st.x || 0, ty = st.y || 0;
-      if (tx || ty) parts.push(`transform:translate(${tx}px,${ty}px)`);
-      return parts.length ? `style="${parts.join(";")}"` : "";
-    }
-
-    function mutateCoverStyle(patchFn) {
-      if (activeStudioEl && activeStudioEl.dataset?.studioBlock) {
-        const prev = { fontSize: parseFloat(activeStudioEl.style.fontSize) || 12, x: 0, y: 0 };
-        const m = (activeStudioEl.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
-        if (m) { prev.x = Number(m[1]); prev.y = Number(m[2]); }
-        const next = patchFn(prev);
-        if (next.fontSize) activeStudioEl.style.fontSize = `${next.fontSize}px`;
-        if (next.color) activeStudioEl.style.color = next.color;
-        if (next.bg !== undefined) activeStudioEl.style.background = next.bg;
-        if (next.borderColor !== undefined) activeStudioEl.style.borderColor = next.borderColor;
-        if (next.borderWidth !== undefined) activeStudioEl.style.borderWidth = `${next.borderWidth}px`;
-        if (next.bold !== undefined) activeStudioEl.style.fontWeight = next.bold ? "900" : "600";
-        if (next.italic !== undefined) activeStudioEl.style.fontStyle = next.italic ? "italic" : "normal";
-        if (next.underline !== undefined) activeStudioEl.style.textDecoration = next.underline ? "underline" : "none";
-        if (next.textAlign) activeStudioEl.style.textAlign = next.textAlign;
-        if (next.fontFamily) activeStudioEl.style.fontFamily = next.fontFamily;
-        activeStudioEl.style.transform = `translate(${next.x || 0}px, ${next.y || 0}px)`;
-        return;
-      }
-      const key = $("coverTargetSel")?.value || "headerAr";
-      const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.styles = cur.cover.styles || {};
-      const prev = cur.cover.styles[key] || { fontSize: 12, maxWidthMm: 172, x: 0, y: 0 };
-      cur.cover.styles[key] = patchFn({ ...prev });
-      savePdfOverrides(cur); renderPdfReport();
-    }
-
-    function enableStudioInteractions(root) {
-      root.querySelectorAll("[data-studio-block], .cover-header-ar, .cover-hero, .cover-summary, table").forEach((box) => {
-        box.addEventListener("click", (e) => { activeStudioEl = box; e.stopPropagation(); });
-        let startX = 0, startY = 0, baseX = 0, baseY = 0, dragging = false;
-        box.addEventListener("pointerdown", (e) => {
-          if (!dragStudioMode || e.target.closest("button,input,select,textarea")) return;
-          dragging = true; box.setPointerCapture(e.pointerId);
-          const m = (box.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
-          baseX = m ? Number(m[1]) : 0; baseY = m ? Number(m[2]) : 0;
-          startX = e.clientX; startY = e.clientY;
-        });
-        box.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          box.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`;
-        });
-        box.addEventListener("pointerup", () => { dragging = false; });
-      });
-    }
-
     function buildPairSections(items) {
       const byTopic = new Map();
       items.forEach((r) => {
-        const key = (r.topic || "").trim() || (state.badge || "DESC");
+        const key = (r.topic || "").trim() || "Désherbage";
         if (!byTopic.has(key)) byTopic.set(key, { avant: [], apres: [], autres: [] });
         const g = byTopic.get(key);
         if (r.stage === "Avant") g.avant.push(r);
@@ -1634,216 +1096,109 @@
       });
       const sections = [];
       for (const [topicKey, g] of byTopic.entries()) {
-        const normalizedKey = topicKey === "Déchet verrte" ? "Déchets verts" : topicKey;
-        const opTitle = TOPIC_TO_PAIR_TITLE_FR[normalizedKey] || normalizedKey;
+        const norm = topicKey === "Déchet verrte" ? "Déchets verts" : topicKey;
+        const opTitle = TOPIC_TO_PAIR_TITLE_FR[norm] || `Opération — ${norm}`;
         const pairs = [];
         const maxLen = Math.max(g.avant.length, g.apres.length);
         for (let i = 0; i < maxLen; i++) pairs.push({ before: g.avant[i] || null, after: g.apres[i] || null });
         for (let i = 0; i < g.autres.length; i += 2) pairs.push({ before: g.autres[i] || null, after: g.autres[i + 1] || null });
         if (!pairs.length) continue;
-        for (let i = 0; i < pairs.length; i += 6) sections.push({ topicKey, title: opTitle, pairs: pairs.slice(i, i + 6) });
+        for (let i = 0; i < pairs.length; i += 6) sections.push({ topicKey: norm, title: opTitle, pairs: pairs.slice(i, i + 6) });
       }
       return sections;
     }
 
     async function renderPdfReport() {
-      const cfg = getReportCfg(), ov = getPdfOverrides();
-      ov.cover = ov.cover || {};
+      const cfg = getReportCfg(), ov = getPdfOverrides(); ov.cover = ov.cover || {};
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      const periodRange = formatReportDateRange(chosen);
-      const showSummary = ov.cover.showSummary !== false;
-      const coverRows = Array.isArray(ov.cover.rows) && ov.cover.rows.length ? ov.cover.rows : getDefaultCoverRows(chosen, periodRange, cfg);
+      const constatItems = chosen.filter((r) => getTopicRoute(r.topic, r.stage) === "constats");
+      const pairItems = chosen.filter((r) => getTopicRoute(r.topic, r.stage) === "pairs");
+
       if ($("selPdfModel")) $("selPdfModel").value = pdfModel;
+      if ($("selCoverModel")) $("selCoverModel").value = coverModel;
 
       const container = $("pdfPagesContainer");
       container.classList.toggle("pdf-edit-mode", pdfEditMode);
       container.innerHTML = "";
       const ce = pdfEditMode ? 'contenteditable="true"' : "";
 
+      const comSummary = buildCommuneSummary(chosen);
+      const sommaireHtml = [...comSummary.entries()].filter(([k, v]) => k !== "Non précisée" || v.total > 0).map(([commune, v]) => `<tr><td><strong>${commune}</strong></td><td style="text-align:center;">${v.total}</td><td style="text-align:center;">${v.avant} / ${v.apres}</td></tr>`).join("");
+      const showSummary = ov.cover.showSummary !== false;
+
       const cover = document.createElement("section");
-      cover.className = "pdf-page pdf-page--cover";
+      cover.className = `pdf-page pdf-page--cover cover-theme-${coverModel}`;
       cover.innerHTML = `
-        <div class="cover-header-ar" data-cov="headerAr" ${ce} ${getBlockStyleAttr("headerAr")}>${ov.cover.headerAr || DEFAULT_HEADER_AR}</div>
-        <div class="cover-hero" ${getBlockStyleAttr("hero")}>
-          <div class="cover-badge" data-cov="badge" ${ce}>${ov.cover.badge || state.badge || "DESC"}</div>
-          <div class="cover-title" data-cov="title" ${ce}>${ov.cover.title || cfg.title || "Rapport de contrôle"}</div>
-          <div class="cover-subtitle" data-cov="subtitle" ${ce}>${ov.cover.subtitle || state.service || "Service de l'environnement"}</div>
+        <div class="cover-header-ar" ${ce}>${ov.cover.headerAr || DEFAULT_HEADER_AR}</div>
+        <div class="cover-hero">
+          <div class="cover-badge">${state.badge || "DESC"}</div>
+          <div class="cover-title" ${ce}>${ov.cover.title || cfg.title || "Rapport de contrôle"}</div>
+          <div class="cover-subtitle" ${ce}>${state.service || "Service de l'environnement"}</div>
         </div>
-        <table class="cover-table" ${getBlockStyleAttr("table")}>
-          ${coverRows.map((row, idx) => `
-            <tr data-cov-row="${idx}">
-              <td ${ce}>${row.label}</td>
-              <td><span ${ce}>${row.value}</span> <button type="button" class="cover-row-del no-print" data-del-cov-row="${idx}">✕</button></td>
-            </tr>
-          `).join("")}
+        <table class="cover-table">
+          <tr><td>Préparé par</td><td ${ce}>${cfg.preparedBy || "Jaouad El Alami"}</td></tr>
+          <tr><td>Total photos</td><td>${chosen.length} (Constats: ${constatItems.length} · Avant/Après: ${pairItems.length})</td></tr>
+          <tr><td>Période</td><td>${formatReportDateRange(chosen)}</td></tr>
         </table>
-        ${showSummary ? `
-          <div class="cover-summary" data-cov-block="summary" ${getBlockStyleAttr("summary")}>
-            <div class="cover-summary-title" ${ce}>Synthèse</div>
-            <ul data-cov="summary" ${ce}>${ov.cover.summary || "<li>Cliquez sur une case <strong>+</strong> pour importer une photo depuis la galerie.</li>"}</ul>
-          </div>
-        ` : ""}
+        ${showSummary ? `<div class="cover-summary"><div class="cover-summary-title">Sommaire par commune</div><table class="summary-table"><thead><tr><th>Commune</th><th style="text-align:center;">Total</th><th style="text-align:center;">Avant / Après</th></tr></thead><tbody>${sommaireHtml || "<tr><td colspan='3'>—</td></tr>"}</tbody></table></div>` : ""}
       `;
       container.appendChild(cover);
 
       if (pdfModel === "pairs") {
-        const sections = buildPairSections(chosen);
-        const pagesList = sections.length ? sections : [{ topicKey: state.topic || "Balayage", title: TOPIC_TO_PAIR_TITLE_FR[state.topic] || "Balayage", pairs: [] }];
+        const sections = buildPairSections(pairItems);
+        const pagesList = sections.length ? sections : [{ topicKey: "Désherbage", title: "Opération de désherbage", pairs: [] }];
         for (let p = 0; p < pagesList.length; p++) {
-          const sec = pagesList[p];
-          const pageEl = document.createElement("section");
+          const sec = pagesList[p], pageEl = document.createElement("section");
           pageEl.className = "pdf-page pdf-page--pairs";
           const boxesHtml = await Promise.all(Array.from({ length: 6 }, async (_, idx) => {
-            const pair = sec.pairs[idx];
-            const bRec = pair?.before || null, aRec = pair?.after || null;
-            const bSrc = bRec?.photoBlob ? await blobToDataUrl(bRec.photoBlob) : "";
-            const aSrc = aRec?.photoBlob ? await blobToDataUrl(aRec.photoBlob) : "";
-            const bAddr = bRec ? formatPdfPlaceLabel(bRec.address) : "Avant";
-            const aAddr = aRec ? formatPdfPlaceLabel(aRec.address) : "Après";
-            return `
-              <div class="pair-box" data-studio-block="1">
-                <div class="pair-slot">
-                  <div class="pair-slot-media">
-                    ${bSrc ? `<img src="${bSrc}" alt="Avant" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Avant" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Avant</span></button>`}
-                  </div>
-                  <div class="pair-slot-addr" ${bRec ? `data-rec-id="${bRec.id}" data-field="address" ${ce}` : ""}>${bAddr}</div>
-                </div>
-                <div class="pair-arrow">➔</div>
-                <div class="pair-slot">
-                  <div class="pair-slot-media">
-                    ${aSrc ? `<img src="${aSrc}" alt="Après" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Après" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Après</span></button>`}
-                  </div>
-                  <div class="pair-slot-addr" ${aRec ? `data-rec-id="${aRec.id}" data-field="address" ${ce}` : ""}>${aAddr}</div>
-                </div>
-              </div>
-            `;
+            const pair = sec.pairs[idx], bRec = pair?.before || null, aRec = pair?.after || null;
+            const bSrc = bRec?.photoBlob ? await blobToDataUrl(bRec.photoBlob) : "", aSrc = aRec?.photoBlob ? await blobToDataUrl(aRec.photoBlob) : "";
+            return `<div class="pair-box"><div class="pair-slot"><div class="pair-slot-media">${bSrc ? `<img src="${bSrc}" alt="Avant" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Avant" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Avant</span></button>`}</div><div class="pair-slot-addr">${bRec ? formatPdfPlaceLabel(bRec.address) : "Avant"}</div></div><div class="pair-arrow">➔</div><div class="pair-slot"><div class="pair-slot-media">${aSrc ? `<img src="${aSrc}" alt="Après" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Après" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Après</span></button>`}</div><div class="pair-slot-addr">${aRec ? formatPdfPlaceLabel(aRec.address) : "Après"}</div></div></div>`;
           }));
-          pageEl.innerHTML = `
-            <div class="pairs-top" ${getBlockStyleAttr("pairsHeader")}>
-              <div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div>
-              <div class="pairs-badge-right">${state.badge || "DESC"}</div>
-            </div>
-            <div class="pairs-title-bar" ${ce} ${getBlockStyleAttr("pairsTitle")}>${sec.title}</div>
-            <div class="pairs-grid">${boxesHtml.join("")}</div>
-            <div class="pdf-footer"><span ${ce}>${cfg.preparedBy || ""}</span><span>Page ${p + 1} / ${pagesList.length}</span></div>
-          `;
+          pageEl.innerHTML = `<div class="pairs-top"><div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div><div class="pairs-badge-right">${state.badge || "DESC"}</div></div><div class="pairs-title-bar" ${ce}>${sec.title}</div><div class="pairs-grid">${boxesHtml.join("")}</div><div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>Page ${p + 1} / ${pagesList.length}</span></div>`;
           container.appendChild(pageEl);
         }
       } else {
         const byTopic = new Map();
-        chosen.forEach((r) => { const key = (r.topic || "").trim() || (state.badge || "DESC"); if (!byTopic.has(key)) byTopic.set(key, []); byTopic.get(key).push(r); });
-        const groups = byTopic.size ? [...byTopic.entries()] : [[state.badge || "DESC", []]];
-        const perPage = 8;
-        const totalPages = groups.reduce((sum, [, arr]) => sum + Math.max(1, Math.ceil(arr.length / perPage)), 0);
+        constatItems.forEach((r) => { const key = (r.topic || "").trim() || "Besoin de lavage"; if (!byTopic.has(key)) byTopic.set(key, []); byTopic.get(key).push(r); });
+        const groups = byTopic.size ? [...byTopic.entries()] : [["Besoin de lavage", []]];
+        const perPage = 8, totalPages = groups.reduce((s, [, arr]) => s + Math.max(1, Math.ceil(arr.length / perPage)), 0);
         let pageCounter = 0;
-
         for (const [topicKey, items] of groups) {
           const pages = Math.max(1, Math.ceil(items.length / perPage));
           const headingLabel = TOPIC_TO_OPERATION_FR[topicKey] || topicKey;
           for (let p = 0; p < pages; p++) {
             pageCounter += 1;
-            const slice = items.slice(p * perPage, (p + 1) * perPage);
-            const pageEl = document.createElement("section");
+            const slice = items.slice(p * perPage, (p + 1) * perPage), pageEl = document.createElement("section");
             pageEl.className = "pdf-page";
             const cardsArr = await Promise.all(Array.from({ length: perPage }, async (_, idx) => {
               const item = slice[idx];
-              const slotNum = pageCounter * perPage + idx + 1;
-              if (!item) {
-                return `<div class="pdf-card pdf-card--empty" data-empty-slot="${slotNum}" title="Ajouter une photo depuis la galerie"><div class="pdf-empty-frame"><span class="pdf-plus-icon">+</span><span style="font-size:10px;">Ajouter photo</span></div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
-              }
-              const photoSrc = await blobToDataUrl(item.photoBlob);
-              return `
-                <div class="pdf-card" data-rec-id="${item.id}">
-                  <div class="pdf-photo-frame">
-                    <img src="${photoSrc}" alt="Case ${idx + 1}" />
-                    ${item.stage ? `<span class="pdf-stage" data-field="stage" ${ce}>${item.stage}</span>` : ""}
-                    <div class="pdf-card-tools no-print">
-                      <button type="button" class="pdf-mini-btn" data-replace-id="${item.id}">↻</button>
-                      <button type="button" class="pdf-mini-btn del" data-del-id="${item.id}">✕</button>
-                    </div>
-                  </div>
-                  <div class="pdf-info-card">
-                    <div class="pdf-info-addr" data-field="address" ${ce}>${formatPdfPlaceLabel(item.address)}</div>
-                  </div>
-                </div>
-              `;
+              if (!item) return `<div class="pdf-card pdf-card--empty" data-empty-slot="${pageCounter * perPage + idx + 1}"><div class="pdf-empty-frame"><span class="pdf-plus-icon">+</span><span style="font-size:10px;">Ajouter photo</span></div><div class="pdf-empty-slot-label">Case ${idx + 1}/${perPage}</div></div>`;
+              return `<div class="pdf-card"><div class="pdf-photo-frame"><img src="${await blobToDataUrl(item.photoBlob)}" alt="Photo" /></div><div class="pdf-info-card"><div class="pdf-info-addr">${formatPdfPlaceLabel(item.address)}</div></div></div>`;
             }));
-            pageEl.innerHTML = `
-              <div class="pdf-page-body">
-                <div class="pdf-header"><span>${state.service}</span><span>Page ${pageCounter} / ${totalPages}</span></div>
-                <div class="pdf-topic-row">
-                  <div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span data-field="topicHeading" ${ce}>${headingLabel}</span></div>
-                  <span class="pdf-count-pill">${items.length} photo${items.length > 1 ? "s" : ""} · ${p + 1}/${pages}</span>
-                </div>
-                <div class="pdf-grid-8">${cardsArr.join("")}</div>
-              </div>
-              <div class="pdf-footer"><span data-cov="footerLeft" ${ce}>${ov.cover.footerLeft || cfg.preparedBy || ""}</span><span data-cov="footerRight" ${ce}>${ov.cover.footerRight || cfg.legend || ""}</span></div>
-            `;
+            pageEl.innerHTML = `<div class="pdf-page-body"><div class="pdf-header"><span>${state.service}</span><span>Page ${pageCounter} / ${totalPages}</span></div><div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${headingLabel}</span></div><span class="pdf-count-pill">${items.length} photo(s)</span></div><div class="pdf-grid-8">${cardsArr.join("")}</div></div><div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>${cfg.legend || ""}</span></div>`;
             container.appendChild(pageEl);
           }
         }
       }
-
       bindPdfSlotPickers(container);
-      enableStudioInteractions(container);
-
-      if (pdfEditMode) {
-        container.querySelectorAll("[data-cov]").forEach((el) => {
-          el.addEventListener("blur", () => {
-            const cur = getPdfOverrides(); cur.cover = cur.cover || {};
-            cur.cover[el.dataset.cov] = ["summary", "headerAr"].includes(el.dataset.cov) ? el.innerHTML : el.textContent.trim();
-            savePdfOverrides(cur);
-          });
-        });
-        container.querySelectorAll(".cover-table tr[data-cov-row]").forEach((tr) => {
-          const idx = Number(tr.dataset.covRow); const tds = tr.querySelectorAll("td");
-          const saveRow = () => {
-            const cur = getPdfOverrides(); cur.cover = cur.cover || {};
-            const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length ? [...cur.cover.rows] : getDefaultCoverRows(chosen, periodRange, cfg);
-            const valSpan = tds[1]?.querySelector("span");
-            rows[idx] = { label: (tds[0]?.textContent || "").trim(), value: (valSpan?.textContent || "").trim() };
-            cur.cover.rows = rows; savePdfOverrides(cur);
-          };
-          tds[0]?.addEventListener("blur", saveRow); tds[1]?.querySelector("span")?.addEventListener("blur", saveRow);
-        });
-        container.querySelectorAll("[data-rec-id][data-field]").forEach((el) => {
-          el.addEventListener("blur", async () => {
-            const id = Number(el.dataset.recId); if (!id) return;
-            const field = el.dataset.field, val = el.textContent.trim();
-            if (field === "address") await dbUpdateRecord(id, { address: val });
-            if (field === "stage") await dbUpdateRecord(id, { stage: val });
-          });
-        });
-      }
     }
 
     async function exportExcelWithImages() {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      if (!chosen.length) return toast("ما كاينة حتى صورة للتصدير");
-      if (typeof ExcelJS === "undefined") return toast("مكتبة Excel غير متوفرة");
-      toast("جاري تجهيز ملف Excel مع الصور...");
-      const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement", { views: [{ state: "frozen", ySplit: 1 }] });
-      ws.columns = [
-        { header: "Photo", key: "photo", width: 24 }, { header: "Date", key: "date", width: 13 }, { header: "Heure", key: "time", width: 11 },
-        { header: "Emplacement", key: "address", width: 32 }, { header: "Coordonnée (X, Y)", key: "coords", width: 26 },
-        { header: "Catégorie", key: "topic", width: 18 }, { header: "Action", key: "action", width: 34 }, { header: "Tags", key: "extras", width: 28 }
-      ];
-      const headerRow = ws.getRow(1); headerRow.height = 28;
-      headerRow.eachCell((cell) => { cell.font = { bold: true, color: { argb: "FFFFFFFF" }, size: 11 }; cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF14532D" } }; cell.alignment = { vertical: "middle", horizontal: "center", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
+      if (!chosen.length || typeof ExcelJS === "undefined") return toast("لا توجد صور أو ExcelJS غير متوفر");
+      const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement");
+      ws.columns = [{ header: "Photo", width: 24 }, { header: "Date", width: 13 }, { header: "Heure", width: 11 }, { header: "Commune", width: 18 }, { header: "Emplacement", width: 30 }, { header: "Catégorie", width: 22 }, { header: "Action", width: 32 }];
       for (let i = 0; i < chosen.length; i++) {
-        const r = chosen[i], rowIndex = i + 2;
-        const row = ws.addRow({ photo: "", date: formatYmd(r.timestamp), time: formatHms(r.timestamp), address: r.address || "", coords: formatCoordsExact(r), topic: r.topic || "", action: r.actionFr || "", extras: r.extras || "" });
-        row.height = 105;
-        row.eachCell((cell) => { cell.font = { size: 10, color: { argb: "FF0F172A" } }; if (i % 2 === 1) cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FFF4F7F5" } }; cell.alignment = { vertical: "middle", horizontal: "left", wrapText: true }; cell.border = { top: { style: "thin" }, bottom: { style: "thin" }, left: { style: "thin" }, right: { style: "thin" } }; });
-        const buffer = await r.photoBlob.arrayBuffer();
-        const imageId = wb.addImage({ buffer, extension: "jpeg" });
-        ws.addImage(imageId, { tl: { col: 0.08, row: rowIndex - 1 + 0.08 }, ext: { width: 156, height: 124 } });
+        const r = chosen[i], row = ws.addRow(["", formatYmd(r.timestamp), formatHms(r.timestamp), detectCommune(r), r.address || "", r.topic || "", r.actionFr || ""]);
+        row.height = 100;
+        const imageId = wb.addImage({ buffer: await r.photoBlob.arrayBuffer(), extension: "jpeg" });
+        ws.addImage(imageId, { tl: { col: 0.08, row: i + 1 + 0.08 }, ext: { width: 150, height: 118 } });
       }
-      const outBuffer = await wb.xlsx.writeBuffer();
-      downloadBlob(new Blob([outBuffer], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_Environnement_${formatYmd(Date.now())}.xlsx`);
-      toast("تم تحميل ملف Excel بالصور!");
+      downloadBlob(new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_DESC_${formatYmd(Date.now())}.xlsx`);
+      toast("تم تحميل Excel");
     }
 
     // Events
@@ -1854,18 +1209,11 @@
     $("btnModelsTop").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("btnModels").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
-    $("btnApplyMeta").addEventListener("click", () => {
-      state.badge = $("inpBadgeCustom").value.trim() || "DESC"; state.tpl = "classic"; state.stage = $("selStage").value;
-      state.service = $("inpService").value.trim() || "Service de l'environnement"; state.actionFr = "";
-      persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
-    });
+    $("btnApplyMeta").addEventListener("click", () => { state.badge = $("inpBadgeCustom").value.trim() || "DESC"; state.stage = $("selStage").value; state.service = $("inpService").value.trim() || "Service de l'environnement"; persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ"); });
 
     $("btnOpenShareExport").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
     $("closeDrawerExport").addEventListener("click", () => $("drawerExport").classList.remove("open"));
-    $("drawerExport").addEventListener("change", (e) => {
-      const id = Number(e.target.dataset.id);
-      if (id) { e.target.checked ? state.selectedIds.add(id) : state.selectedIds.delete(id); $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`; }
-    });
+    $("drawerExport").addEventListener("change", (e) => { const id = Number(e.target.dataset.id); if (id) { e.target.checked ? state.selectedIds.add(id) : state.selectedIds.delete(id); $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`; } });
     $("btnDeleteSelected").addEventListener("click", async () => { await dbDeleteMany([...state.selectedIds]); state.selectedIds.clear(); await refreshCount(); await renderExportDrawer(); });
     $("btnClearAllPhotos").addEventListener("click", async () => { if (!confirm("مسح جميع الصور؟")) return; await dbClearAll(); state.selectedIds.clear(); await refreshCount(); await renderExportDrawer(); });
     $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
@@ -1879,279 +1227,73 @@
     $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
     $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
     $("btnOpenWordFromExcel").addEventListener("click", openWordNoteDrawer);
-    $("btnToggleExcelEdit").addEventListener("click", async () => { excelEditMode = !excelEditMode; state.reportTab = "photos"; await renderReportDrawer(); toast(excelEditMode ? "تعديل الجدول مفعّل" : "تم إيقاف تعديل الجدول"); });
-    $("btnAddExcelRow").addEventListener("click", () => {
-      const tb = document.querySelector("#excelPreviewTable tbody"); if (!tb) return;
-      const colsCount = document.querySelectorAll("#excelPreviewTable thead th").length || 8;
-      const tr = document.createElement("tr"); tr.innerHTML = Array.from({ length: colsCount }, () => `<td contenteditable="true">...</td>`).join("");
-      tb.appendChild(tr);
-    });
+    $("btnToggleExcelEdit").addEventListener("click", async () => { excelEditMode = !excelEditMode; state.reportTab = "photos"; await renderReportDrawer(); });
+    $("btnAddExcelRow").addEventListener("click", () => { const tb = document.querySelector("#excelPreviewTable tbody"); if (tb) tb.insertAdjacentHTML("beforeend", "<tr><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td></tr>"); });
     $("btnOpenPdfFromReport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnShareReportExcel").addEventListener("click", exportExcelWithImages);
     $("btnPrintReportLandscape").addEventListener("click", async () => {
-      const cfg = getReportCfg();
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
-      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      renderExcelPrintCover(chosen, cfg);
+      const cfg = getReportCfg(), all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      renderExcelPrintCover(state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all, cfg);
       state.reportTab = "photos"; await renderReportDrawer();
-      document.body.classList.remove("print-note-only");
-      document.body.classList.add("print-excel-landscape");
+      document.body.classList.remove("print-note-only"); document.body.classList.add("print-excel-landscape");
       requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500); }));
     });
 
-    $("btnOpenEditReport").addEventListener("click", () => {
-      const cfg = getReportCfg();
-      $("cfgSummaryPage").checked = !!cfg.summaryPage; $("cfgTitle").value = cfg.title || ""; $("cfgPreparedBy").value = cfg.preparedBy || ""; $("cfgLegend").value = cfg.legend || "";
-      $("cfgColumnsList").innerHTML = (cfg.columns || DEFAULT_COLUMNS).map((c, i) => `<label class="col-row"><input type="checkbox" data-col-idx="${i}" ${c.enabled ? "checked" : ""} style="width:auto;" /><span>${c.label}</span></label>`).join("");
-      $("drawerEditReport").classList.add("open");
-    });
+    $("btnOpenEditReport").addEventListener("click", () => { const cfg = getReportCfg(); $("cfgSummaryPage").checked = !!cfg.summaryPage; $("cfgTitle").value = cfg.title || ""; $("cfgPreparedBy").value = cfg.preparedBy || ""; $("cfgLegend").value = cfg.legend || ""; $("drawerEditReport").classList.add("open"); });
     $("closeDrawerEditReport").addEventListener("click", () => $("drawerEditReport").classList.remove("open"));
-    $("btnSaveReportConfig").addEventListener("click", async () => {
-      const cfg = getReportCfg();
-      cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim(); cfg.preparedBy = $("cfgPreparedBy").value.trim(); cfg.legend = $("cfgLegend").value.trim();
-      document.querySelectorAll("#cfgColumnsList [data-col-idx]").forEach((cb) => { cfg.columns[Number(cb.dataset.colIdx)].enabled = cb.checked; });
-      saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer();
-    });
+    $("btnSaveReportConfig").addEventListener("click", async () => { const cfg = getReportCfg(); cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim(); cfg.preparedBy = $("cfgPreparedBy").value.trim(); cfg.legend = $("cfgLegend").value.trim(); saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer(); });
 
     $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; await renderPdfReport(); });
+    $("selCoverModel").addEventListener("change", async (e) => {
+      const allowed = ["prefecture", "classic", "modern", "urgent"];
+      coverModel = allowed.includes(e.target.value) ? e.target.value : "prefecture";
+      const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.model = coverModel; savePdfOverrides(cur);
+      await renderPdfReport();
+    });
+
     $("btnOpenWordNoteDrawer").addEventListener("click", openWordNoteDrawer);
     $("closeDrawerNoteWord").addEventListener("click", () => $("drawerNoteWord").classList.remove("open"));
-
-    ["wordNoteHeader", "wordNoteTitle", "wordNoteMeta", "wordNoteFooter"].forEach((id) => {
-      $(id)?.addEventListener("input", saveWordNoteParts);
-    });
-
-    document.querySelectorAll("#drawerNoteWord [data-cmd]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.execCommand(btn.dataset.cmd, false, null);
-        saveWordDocState();
-      });
-    });
-
-    $("wordNoteEditor")?.addEventListener("input", async () => {
-      saveWordDocState();
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob);
-      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      const cur = getPdfOverrides();
-      cur.note = { text: $("wordNoteEditor").innerText.trim(), manual: true, lastSignature: getReportSignature(chosen) };
-      savePdfOverrides(cur);
-    });
-
-    $("btnNoteUndo")?.addEventListener("click", () => {
-      document.execCommand("undo", false, null);
-    });
-
-    $("btnNoteResetPos")?.addEventListener("click", () => {
-      $("wordNoteSheet")?.querySelectorAll(".note-block").forEach((b) => {
-        b.style.transform = "";
-        b.style.fontSize = "";
-        b.style.textAlign = "";
-      });
-      toast("تمت إعادة ترتيب الكتل");
-    });
-
-    $("btnNoteDragMode")?.addEventListener("click", () => {
-      noteDragEnabled = !noteDragEnabled;
-      $("btnNoteDragMode").classList.toggle("pill-dark", noteDragEnabled);
-      $("wordNoteSheet")?.querySelectorAll(".note-block").forEach((b) => {
-        b.classList.toggle("drag-ready", noteDragEnabled);
-        b.contentEditable = noteDragEnabled ? "false" : "true";
-      });
-      toast(noteDragEnabled ? "وضع التحريك مفعّل — جرّ أي كتلة" : "وضع الكتابة والتعديل مفعّل");
-    });
-
-    $("btnNoteFontMinus")?.addEventListener("click", () => {
-      if (!activeNoteBlock) return toast("اختر كتلة أولاً");
-      const cur = parseFloat(getComputedStyle(activeNoteBlock).fontSize) || 14;
-      activeNoteBlock.style.fontSize = `${Math.max(10, cur - 1)}px`;
-    });
-
-    $("btnNoteFontPlus")?.addEventListener("click", () => {
-      if (!activeNoteBlock) return toast("اختر كتلة أولاً");
-      const cur = parseFloat(getComputedStyle(activeNoteBlock).fontSize) || 14;
-      activeNoteBlock.style.fontSize = `${Math.min(32, cur + 1)}px`;
-    });
-
-    $("btnNoteAlign")?.addEventListener("click", () => {
-      if (!activeNoteBlock) return toast("اختر كتلة أولاً");
-      const cur = activeNoteBlock.style.textAlign || "right";
-      const next = NOTE_ALIGN_CYCLE[(NOTE_ALIGN_CYCLE.indexOf(cur) + 1) % NOTE_ALIGN_CYCLE.length];
-      activeNoteBlock.style.textAlign = next;
-      toast(`المحاذاة: ${next}`);
-    });
-
-    $("btnNoteAddText")?.addEventListener("click", () => {
-      const p = document.createElement("div");
-      p.className = "note-block";
-      p.contentEditable = "true";
-      p.style.cssText = "font-size:14px;line-height:1.8;";
-      p.textContent = "فقرة جديدة...";
-      $("wordNoteSheet")?.insertBefore(p, $("wordNoteFooter"));
-      bindNoteBlocks();
-      activeNoteBlock = p;
-    });
-
-    $("btnNoteAddTable")?.addEventListener("click", () => {
-      const tbl = document.createElement("table");
-      tbl.className = "note-block";
-      tbl.style.cssText = "width:100%;border-collapse:collapse;font-size:12.5px;";
-      tbl.innerHTML = `
-        <tr><td contenteditable="true" style="border:1px solid var(--green);padding:6px;">البيان</td><td contenteditable="true" style="border:1px solid var(--green);padding:6px;">العدد</td></tr>
-        <tr><td contenteditable="true" style="border:1px solid var(--green);padding:6px;">...</td><td contenteditable="true" style="border:1px solid var(--green);padding:6px;">...</td></tr>
-      `;
-      $("wordNoteSheet")?.insertBefore(tbl, $("wordNoteFooter"));
-      bindNoteBlocks();
-      activeNoteBlock = tbl;
-    });
-
-    $("btnNoteDelBlock")?.addEventListener("click", () => {
-      if (!activeNoteBlock || activeNoteBlock.id === "wordNoteEditor") return toast("اختر كتلة إضافية لحذفها");
-      activeNoteBlock.remove();
-      activeNoteBlock = null;
-      toast("تم حذف الكتلة");
-    });
-
-    $("btnSyncWordNote").addEventListener("click", async () => {
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob);
-      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      const autoText = buildSmartAdminNote(chosen, { badge: state.badge });
-      const cur = getPdfOverrides();
-      cur.note = { text: autoText, manual: false, lastSignature: getReportSignature(chosen) };
-      savePdfOverrides(cur);
-      localStorage.removeItem(NOTE_DOC_HTML_KEY);
-      $("wordNoteMeta").textContent = `الفترة: ${formatReportDateRange(chosen)} · عدد الصور: ${chosen.length}`;
-      $("wordNoteEditor").innerHTML = textToDocHtml(autoText);
-      toast("تم تجديد تحليل المذكرة حسب التقريرين");
-    });
-
-    $("btnCopyWordNote").addEventListener("click", async () => {
-      try { await navigator.clipboard.writeText(`مذكرة إخبارية\n\n${$("wordNoteEditor").innerText}`); toast("تم نسخ المذكرة"); }
-      catch { toast("تعذر النسخ التلقائي"); }
-    });
-
+    ["wordNoteHeader", "wordNoteTitle", "wordNoteMeta", "wordNoteFooter"].forEach((id) => $(id)?.addEventListener("input", saveWordNoteParts));
+    document.querySelectorAll("#drawerNoteWord [data-cmd]").forEach((btn) => btn.addEventListener("click", () => { document.execCommand(btn.dataset.cmd, false, null); saveWordDocState(); }));
+    $("wordNoteEditor")?.addEventListener("input", async () => { saveWordDocState(); const cur = getPdfOverrides(); cur.note = { text: $("wordNoteEditor").innerText.trim(), manual: true }; savePdfOverrides(cur); });
+    $("btnNoteUndo")?.addEventListener("click", () => document.execCommand("undo", false, null));
+    $("btnNoteResetPos")?.addEventListener("click", () => $("wordNoteSheet")?.querySelectorAll(".note-block").forEach((b) => { b.style.transform = ""; b.style.fontSize = ""; }));
+    $("btnNoteDragMode")?.addEventListener("click", () => { noteDragEnabled = !noteDragEnabled; $("btnNoteDragMode").classList.toggle("pill-dark", noteDragEnabled); $("wordNoteSheet")?.querySelectorAll(".note-block").forEach((b) => { b.classList.toggle("drag-ready", noteDragEnabled); b.contentEditable = noteDragEnabled ? "false" : "true"; }); });
+    $("btnNoteFontMinus")?.addEventListener("click", () => { if (activeNoteBlock) activeNoteBlock.style.fontSize = `${Math.max(10, (parseFloat(getComputedStyle(activeNoteBlock).fontSize) || 14) - 1)}px`; });
+    $("btnNoteFontPlus")?.addEventListener("click", () => { if (activeNoteBlock) activeNoteBlock.style.fontSize = `${Math.min(32, (parseFloat(getComputedStyle(activeNoteBlock).fontSize) || 14) + 1)}px`; });
+    $("btnNoteAddText")?.addEventListener("click", () => { const p = document.createElement("div"); p.className = "note-block"; p.contentEditable = "true"; p.textContent = "فقرة جديدة..."; $("wordNoteSheet")?.insertBefore(p, $("wordNoteFooter")); bindNoteBlocks(); });
+    $("btnNoteAddTable")?.addEventListener("click", () => { const tbl = document.createElement("table"); tbl.className = "note-block"; tbl.style.cssText = "width:100%;border-collapse:collapse;"; tbl.innerHTML = "<tr><td contenteditable='true' style='border:1px solid #14532d;padding:6px;'>البيان</td><td contenteditable='true' style='border:1px solid #14532d;padding:6px;'>العدد</td></tr>"; $("wordNoteSheet")?.insertBefore(tbl, $("wordNoteFooter")); bindNoteBlocks(); });
+    $("btnNoteDelBlock")?.addEventListener("click", () => { if (activeNoteBlock && activeNoteBlock.id !== "wordNoteEditor") { activeNoteBlock.remove(); activeNoteBlock = null; } });
+    $("btnSyncWordNote").addEventListener("click", async () => { const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob); const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; const t = buildSmartAdminNote(chosen, { badge: state.badge }); localStorage.removeItem(NOTE_DOC_HTML_KEY); $("wordNoteEditor").innerHTML = textToDocHtml(t); toast("تم التحديث"); });
+    $("btnCopyWordNote").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("wordNoteEditor").innerText); toast("تم النسخ"); } catch {} });
     $("btnDownloadWordDoc")?.addEventListener("click", () => {
-      const header = $("wordNoteHeader")?.innerHTML || "";
-      const title = $("wordNoteTitle")?.innerHTML || "مذكرة إخبارية";
-      const meta = $("wordNoteMeta")?.innerHTML || "";
-      const body = $("wordNoteEditor")?.innerHTML || "";
-      const footer = $("wordNoteFooter")?.innerHTML || "";
-
-      const html = `<!DOCTYPE html>
-<html dir="rtl" lang="ar">
-<head>
-<meta charset="utf-8" />
-<style>
-  body { font-family: "Tahoma", "Arial", sans-serif; direction: rtl; text-align: right; margin: 24mm; color: #0f172a; }
-  .hdr { font-size: 11pt; line-height: 1.5; text-align: center; margin-bottom: 14pt; }
-  .ttl { font-size: 18pt; font-weight: bold; text-align: center; margin: 12pt 0 8pt; }
-  .meta { font-size: 10.5pt; color: #475569; text-align: center; margin-bottom: 14pt; }
-  .body { font-size: 13.5pt; line-height: 2; text-align: justify; }
-  .ftr { margin-top: 28pt; font-size: 12pt; font-weight: bold; text-align: left; }
-</style>
-</head>
-<body>
-  <div class="hdr">${header}</div>
-  <div class="ttl">${title}</div>
-  <div class="meta">${meta}</div>
-  <div class="body">${body}</div>
-  <div class="ftr">${footer}</div>
-</body>
-</html>`;
-
-      const blob = new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" });
-      downloadBlob(blob, `Mudakkira_${formatYmd(Date.now())}.doc`);
-      toast("تم تحميل ملف Word (.doc)");
+      const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/></head><body><div>${$("wordNoteHeader")?.innerHTML || ""}</div><h2>${$("wordNoteTitle")?.innerHTML || ""}</h2><div>${$("wordNoteMeta")?.innerHTML || ""}</div><div>${$("wordNoteEditor")?.innerHTML || ""}</div><div>${$("wordNoteFooter")?.innerHTML || ""}</div></body></html>`;
+      downloadBlob(new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" }), `Mudakkira_${formatYmd(Date.now())}.doc`);
     });
-
     $("btnPrintWordNote").addEventListener("click", () => {
-      const editor = $("wordNoteEditor");
-      const printBody = $("wordNotePrintBody");
-      if (printBody && editor) {
-        printBody.innerHTML = editor.innerHTML || "";
-        printBody.style.fontSize = getComputedStyle(editor).fontSize || "14px";
-        printBody.style.textAlign = editor.style.textAlign || "justify";
-      }
-      document.body.classList.remove("print-excel-landscape");
-      document.body.classList.add("print-note-only");
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-        window.print();
-        setTimeout(() => document.body.classList.remove("print-note-only"), 500);
-      }));
+      const pb = $("wordNotePrintBody"), ed = $("wordNoteEditor");
+      if (pb && ed) pb.innerHTML = ed.innerHTML || "";
+      document.body.classList.remove("print-excel-landscape"); document.body.classList.add("print-note-only");
+      requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); }));
     });
 
-    $("btnToggleCoverSynth").addEventListener("click", async () => {
-      const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.showSummary = cur.cover.showSummary === false ? true : false;
-      savePdfOverrides(cur); await renderPdfReport();
-    });
-    $("btnAddCoverRow").addEventListener("click", async () => {
-      const cur = getPdfOverrides(); cur.cover = cur.cover || {};
-      const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length ? [...cur.cover.rows] : [{ label: "Préparé par", value: getReportCfg().preparedBy || "Jaouad El Alami" }, { label: "Date d'édition", value: new Date().toLocaleDateString("fr-FR") }];
-      rows.push({ label: "Nouveau champ", value: "—" }); cur.cover.rows = rows; savePdfOverrides(cur);
-      pdfEditMode = true; $("btnTogglePdfEdit").textContent = "✓ Terminer"; $("coverStyleBar").classList.add("open"); await renderPdfReport();
-    });
-    $("btnResetCover").addEventListener("click", async () => {
-      const cur = getPdfOverrides(); cur.cover = { showSummary: false, rows: null, headerAr: DEFAULT_HEADER_AR, styles: {} };
-      savePdfOverrides(cur); await renderPdfReport(); toast("تمت إعادة ضبط الغلاف");
-    });
+    $("btnToggleCoverSynth").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.showSummary = cur.cover.showSummary === false; savePdfOverrides(cur); await renderPdfReport(); });
+    $("btnResetCover").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = { model: "prefecture", showSummary: true }; savePdfOverrides(cur); coverModel = "prefecture"; await renderPdfReport(); });
+    $("btnFontMinus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.max(9, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 12) - 1)}px`; });
+    $("btnFontPlus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.min(34, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 12) + 1)}px`; });
 
-    $("studioFontFamily").addEventListener("change", (e) => mutateCoverStyle((s) => ({ ...s, fontFamily: e.target.value })));
-    $("btnFontMinus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, fontSize: Math.max(9, (s.fontSize || 12) - 1) })));
-    $("btnFontPlus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, fontSize: Math.min(34, (s.fontSize || 12) + 1) })));
-    $("btnBoxMinus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, maxWidthMm: Math.max(60, (s.maxWidthMm || 172) - 12) })));
-    $("btnBoxPlus").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, maxWidthMm: Math.min(182, (s.maxWidthMm || 172) + 12) })));
-    $("btnAlignLeft").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, textAlign: "left" })));
-    $("btnAlignCenter").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, textAlign: "center" })));
-    $("btnAlignRight").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, textAlign: "right" })));
-    $("btnMoveLeft").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, x: (s.x || 0) - 8 })));
-    $("btnMoveRight").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, x: (s.x || 0) + 8 })));
-    $("btnMoveUp").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, y: (s.y || 0) - 8 })));
-    $("btnMoveDown").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, y: (s.y || 0) + 8 })));
-    $("btnToggleDrag").addEventListener("click", () => { dragStudioMode = !dragStudioMode; $("btnToggleDrag").classList.toggle("pill-dark", dragStudioMode); toast(dragStudioMode ? "السحب مفعّل" : "تم إيقاف السحب"); });
-    $("btnStyleBold").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, bold: !s.bold })));
-    $("btnStyleItalic").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, italic: !s.italic })));
-    $("btnStyleUnderline").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, underline: !s.underline })));
-    $("btnStyleWordClean").addEventListener("click", () => mutateCoverStyle((s) => ({ ...s, bg: "transparent", borderColor: "transparent", borderWidth: 0 })));
-    $("btnAddStudioPara").addEventListener("click", () => {
-      const page = activeStudioEl?.closest(".pdf-page") || document.querySelector("#pdfPagesContainer .pdf-page"); if (!page) return;
-      const p = document.createElement("p"); p.dataset.studioBlock = "1"; p.contentEditable = "true"; p.style.cssText = "margin:6px 0;padding:6px;font-size:13px;"; p.textContent = "نص إضافي...";
-      page.appendChild(p); activeStudioEl = p;
-    });
-    $("btnAddStudioTable").addEventListener("click", () => {
-      const page = activeStudioEl?.closest(".pdf-page") || document.querySelector("#pdfPagesContainer .pdf-page"); if (!page) return;
-      const tbl = document.createElement("table"); tbl.dataset.studioBlock = "1"; tbl.style.cssText = "width:100%;border-collapse:collapse;margin:8px 0;background:#fff;color:#0f172a;font-size:12px;";
-      tbl.innerHTML = `<tr><td contenteditable="true" style="border:1.5px solid #14532d;padding:6px;">...</td><td contenteditable="true" style="border:1.5px solid #14532d;padding:6px;">...</td></tr><tr><td contenteditable="true" style="border:1.5px solid #14532d;padding:6px;">...</td><td contenteditable="true" style="border:1.5px solid #14532d;padding:6px;">...</td></tr>`;
-      page.appendChild(tbl); activeStudioEl = tbl;
-    });
-    $("btnDeleteStudioEl").addEventListener("click", () => {
-      if (!activeStudioEl || activeStudioEl.classList?.contains("pdf-page")) return toast("اختر عنصراً أو جدولاً لحذفه");
-      activeStudioEl.remove(); activeStudioEl = null; toast("تم حذف العنصر");
-    });
-    $("colTextPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, color: e.target.value })));
-    $("colBgPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, bg: e.target.value })));
-    $("colBorderPicker").addEventListener("input", (e) => mutateCoverStyle((s) => ({ ...s, borderColor: e.target.value })));
-
-    $("btnTogglePdfEdit").addEventListener("click", async () => {
-      pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
-      $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
-    });
-    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; dragStudioMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
-    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape"); document.body.classList.remove("print-note-only"); window.print(); });
-    $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة أخيرة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
+    $("btnTogglePdfEdit").addEventListener("click", async () => { pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer"; $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport(); });
+    $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
+    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape", "print-note-only"); window.print(); });
+    $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
+    $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("tabPhoto").addEventListener("click", () => startLiveCamera());
     $("tabVideo").addEventListener("click", () => $("videoInput").click());
 
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
-    }
-
-    updateClock();
-    setInterval(updateClock, 15000);
-    syncStampUI();
-    refreshCount();
-    startLiveCamera();
-    startLiveGeoWatcher();
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera(); startLiveGeoWatcher();
   </script>
 </body>
 </html>
