@@ -73,7 +73,7 @@
     .stamp {
       position: absolute; left: 0; right: 0; bottom: 0; z-index: 3;
       padding: 10px 12px 12px;
-      display: grid; grid-template-columns: 1fr 124px; gap: 10px; align-items: end;
+      display: block;
       pointer-events: none;
       text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.65);
     }
@@ -88,26 +88,7 @@
     .meta-lines { color: #f8fafc; font-size: 11.5px; line-height: 1.35; margin-top: 4px; }
     .action-tag { display: inline-block; margin-top: 4px; font-size: 10.5px; font-weight: 800; color: #fde68a; }
 
-    .map-box {
-      width: 124px; height: 98px; border-radius: 8px; overflow: hidden;
-      border: 2px solid rgba(255,255,255,.96); background: #1e293b; position: relative;
-      box-shadow: 0 6px 18px rgba(0,0,0,.48); pointer-events: auto; cursor: pointer;
-    }
-    .map-tiles { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .map-tiles img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .map-vignette { position: absolute; inset: 0; background: radial-gradient(circle at 50% 48%, rgba(255,255,255,0) 48%, rgba(15,23,42,.28) 100%); pointer-events: none; }
-    .map-pin {
-      position: absolute; left: 50%; top: 48%; width: 20px; height: 20px; border-radius: 50%;
-      background: #1a73e8; border: 3px solid #fff;
-      box-shadow: 0 0 0 6px rgba(255,255,255,.32), 0 0 0 9px rgba(26,115,232,.25), 0 3px 8px rgba(0,0,0,.65);
-      transform: translate(-50%,-50%);
-    }
-    .map-pin::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); }
-    .map-roads-tag { position: absolute; left: 50%; top: 20%; transform: translate(-50%,-50%); font-size: 8px; font-weight: 700; color: rgba(255,255,255,.9); text-shadow: 0 1px 2px rgba(0,0,0,.95); white-space: nowrap; pointer-events: none; }
-    .map-label { position: absolute; left: 7px; bottom: 6px; font-size: 12.5px; font-weight: 700; letter-spacing: -0.4px; color: #fff; line-height: 1; text-shadow: 0 1px 3px rgba(0,0,0,.95); }
-    .map-label::after { content: ""; display: block; width: 34px; height: 2px; margin-top: 2px; background: rgba(255,255,255,.85); border-radius: 2px; }
-    .map-target { position: absolute; right: 6px; bottom: 6px; width: 16px; height: 16px; border-radius: 50%; border: 1.6px solid rgba(255,255,255,.95); background: rgba(15,23,42,.55); }
-    .map-target::after { content: ""; position: absolute; left: 50%; top: 50%; width: 5px; height: 5px; border-radius: 50%; background: #fff; transform: translate(-50%,-50%); }
+    .map-box { display: none !important; }
 
     .strip-wrap { padding: 8px 12px 4px; background: var(--panel); display: flex; align-items: center; gap: 8px; }
     .strip-btn { flex: 1; height: 40px; border: 1px solid #bfdbfe; border-radius: 11px; background: var(--ice); color: #0f172a; font-weight: 800; font-size: 12.5px; cursor: pointer; }
@@ -172,13 +153,22 @@
     .pdf-page--cover {
       background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%);
       color: #ffffff; border: 3px solid #86efac; border-radius: 14px;
-      min-height: 255mm; padding: 20px 18px;
-      justify-content: center; align-items: center; gap: 16px;
+      min-height: 255mm; padding: 18px 16px;
+      justify-content: center; align-items: center; gap: 14px;
       box-shadow: inset 0 0 0 3px rgba(255,255,255,.22);
     }
+    .cover-header-ar {
+      width: 100%; max-width: 172mm; margin: 0 auto;
+      direction: rtl; text-align: right;
+      background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
+      border-radius: 12px; padding: 12px 16px; line-height: 1.55;
+      font-size: 12.5px; font-weight: 700; color: #ffffff;
+    }
+    .cover-header-ar .ar-line-main { font-size: 13.5px; font-weight: 900; }
+    .cover-header-ar .ar-sep { text-align: center; opacity: .8; letter-spacing: 2px; font-size: 11px; margin-top: 2px; }
     .cover-hero {
       width: 100%; max-width: 172mm; margin: 0 auto; text-align: center;
-      padding: 16px 14px; border-radius: 12px;
+      padding: 14px; border-radius: 12px;
       background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35);
     }
     .cover-badge {
@@ -186,7 +176,7 @@
       background: #dcfce7; color: var(--green); font-size: 11px; font-weight: 900;
       letter-spacing: 1.4px; text-transform: uppercase; margin-bottom: 8px;
     }
-    .cover-title { font-size: 23px; font-weight: 900; letter-spacing: 1px; line-height: 1.25; }
+    .cover-title { font-size: 22px; font-weight: 900; letter-spacing: 1px; line-height: 1.25; }
     .cover-subtitle { font-size: 12.5px; opacity: .94; margin-top: 6px; font-weight: 600; }
     .cover-table {
       width: 100%; max-width: 172mm; margin: 0 auto;
@@ -196,6 +186,7 @@
     .cover-table td { padding: 10px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; overflow-wrap: anywhere; font-size: 12px; }
     .cover-table tr:last-child td { border-bottom: 0; }
     .cover-table td:first-child { width: 38%; background: #f0fdf4; color: var(--green); font-weight: 800; border-right: 1px solid #dcfce7; }
+    .cover-row-del { border: 0; background: #fee2e2; color: #b91c1c; border-radius: 6px; padding: 2px 6px; font-size: 10px; font-weight: 800; cursor: pointer; margin-left: 6px; }
     .cover-summary {
       width: 100%; max-width: 172mm; margin: 0 auto;
       background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35);
@@ -252,6 +243,8 @@
     .pdf-edit-mode [contenteditable="true"] {
       outline: 1.5px dashed #f59e0b; outline-offset: 2px; border-radius: 4px; cursor: text;
     }
+    .cover-row-del { display: none; }
+    .pdf-edit-mode .cover-row-del { display: inline-block; }
     .pdf-card-tools { position: absolute; top: 5px; right: 5px; z-index: 3; display: none; gap: 4px; }
     .pdf-edit-mode .pdf-card-tools { display: flex; }
     .pdf-mini-btn { border: 0; border-radius: 5px; padding: 2px 6px; font-size: 9px; font-weight: 800; color: #fff; background: rgba(15,23,42,.82); cursor: pointer; }
@@ -260,7 +253,7 @@
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
 
     @media print {
-      .pdf-card-tools { display: none !important; }
+      .pdf-card-tools, .cover-row-del { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 194mm !important; height: auto !important; min-height: 0 !important; margin: 0 auto !important; padding: 0 !important; overflow: visible !important; background: #fff !important; }
       body * { visibility: hidden; }
@@ -279,7 +272,7 @@
         page-break-after: always; break-after: page;
         -webkit-print-color-adjust: exact; print-color-adjust: exact;
       }
-      body:not(.print-excel-landscape) .pdf-page--cover { justify-content: center !important; align-items: center !important; gap: 14px !important; padding: 10mm 9mm !important; }
+      body:not(.print-excel-landscape) .pdf-page--cover { justify-content: center !important; align-items: center !important; gap: 12px !important; padding: 10mm 9mm !important; }
       body:not(.print-excel-landscape) .pdf-page:last-child { page-break-after: auto; break-after: auto; }
 
       @page landscape { size: A4 landscape; margin: 8mm; }
@@ -335,13 +328,9 @@
             <div class="action-tag" id="stampAction"></div>
           </div>
         </div>
-        <div class="map-box" id="mapBox" title="Cliquer pour choisir le point sur la carte">
+        <div class="map-box" id="mapBox">
           <div class="map-tiles" id="mapTilesGrid"></div>
-          <div class="map-vignette"></div>
           <div class="map-roads-tag" id="mapZoneLabel">Casablanca</div>
-          <div class="map-pin"></div>
-          <div class="map-label">Google</div>
-          <div class="map-target"></div>
         </div>
       </div>
     </main>
@@ -596,9 +585,12 @@
 
   <div class="drawer" id="drawerPdfReport">
     <div class="sheet" style="max-height:94dvh;">
-      <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      <div class="no-print" style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
         <strong id="pdfReportTitle">report-DESC</strong>
-        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <div style="display:flex;gap:5px;flex-wrap:wrap;">
+          <button class="icon-btn" id="btnToggleCoverSynth" type="button">Synthèse: ON/OFF</button>
+          <button class="icon-btn" id="btnAddCoverRow" type="button">+ Ligne</button>
+          <button class="icon-btn" id="btnResetCover" type="button">↺ Reset</button>
           <button class="btn-dark" id="btnTogglePdfEdit" type="button">✎ Éditer</button>
           <button class="btn-green" id="btnPrintPdf" type="button">PDF / Imprimer</button>
           <button class="icon-btn" id="closeDrawerPdf" type="button">✕</button>
@@ -629,6 +621,16 @@
       "Déchets divers": "Déchets divers à collecter",
       "Gravats": "Gravats à évacuer — dépôt sauvage",
     };
+
+    const DEFAULT_HEADER_AR = `
+      <div class="ar-line-main">المملكة المغربية</div>
+      <div>وزارة الداخلية</div>
+      <div>ولاية جهة الدار البيضاء - سطات</div>
+      <div>عمالة مقاطعات عين السبع الحي المحمدي</div>
+      <div>الكتابة العامة</div>
+      <div>قسم البيئة والمصالح المفوضة</div>
+      <div class="ar-sep">*_*_*_*_*_*_*_*</div>
+    `;
 
     const defaults = {
       badge: "DESC", tpl: "classic", topic: "", stage: "",
@@ -788,8 +790,6 @@
       let ok = false;
       for (const { dx, dy, img } of tiles) { if (!img) continue; ok = true; ctx.drawImage(img, offsetX + (dx + 1) * tilePx - tilePx, offsetY + (dy + 1) * tilePx - tilePx, tilePx, tilePx); URL.revokeObjectURL(img.src); }
       if (!ok && state.mapDataUrl) { const fb = new Image(); fb.src = state.mapDataUrl; await fb.decode().catch(() => {}); if (fb.naturalWidth) ctx.drawImage(fb, 0, 0, outW, outH); }
-      const grad = ctx.createRadialGradient(outW / 2, outH * 0.48, outW * 0.14, outW / 2, outH * 0.48, outW * 0.68);
-      grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(15,23,42,0.34)"); ctx.fillStyle = grad; ctx.fillRect(0, 0, outW, outH);
       return c.toDataURL("image/jpeg", 0.9);
     }
 
@@ -863,8 +863,6 @@
             lastMapFetchKey = key;
             const addr = await reverseGeocodeExact(lat, lon);
             if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; $("mapZoneLabel").textContent = (addr.split(",")[0] || "Casablanca").trim(); }
-            const mapUrl = await buildSatelliteComposite(lat, lon, pickerZoom);
-            if (mapUrl) { state.mapDataUrl = mapUrl; localStorage.setItem("desc_map_dataurl", mapUrl); $("mapTilesGrid").innerHTML = `<img src="${mapUrl}" alt="Satellite" />`; }
             persistPrefs();
           }
         },
@@ -958,12 +956,11 @@
       return first === last ? first : `${first} → ${last}`;
     }
 
-    async function stampPhoto(imgEl, capturedAt, mapUrl, actionText, addressText, coordsText) {
+    async function stampPhoto(imgEl, capturedAt, _mapUrl, actionText, addressText, coordsText) {
       const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
-      const accent = "#14532d", pad = Math.round(w * 0.032), gap = Math.round(w * 0.04);
-      const mw = Math.max(150, Math.min(Math.round(w * 0.23), 270)), mh = Math.round(mw * 0.80), lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
+      const accent = "#14532d", pad = Math.round(w * 0.032), lineH = Math.max(25, Math.round(h * 0.031)), badgeH = Math.max(38, Math.round(h * 0.042));
       const timeSize = Math.max(38, Math.round(h * 0.056)), dSize = Math.max(15, Math.round(h * 0.020)), bottomMargin = Math.max(pad, Math.round(h * 0.045));
-      const mx = w - mw - pad, my = h - bottomMargin - mh, textMaxW = Math.max(140, mx - pad - gap);
+      const textMaxW = Math.max(220, w - pad * 2);
       const extraRows = actionText ? 1 : 0, stampTotalH = badgeH + lineH * (3 + extraRows) + timeSize + 36, stampTopY = Math.max(pad, h - bottomMargin - stampTotalH);
       ctx.save(); ctx.beginPath(); ctx.rect(pad - 2, stampTopY - 2, textMaxW + 4, h - stampTopY + 4); ctx.clip();
       let curY = stampTopY; ctx.font = `900 ${Math.round(badgeH * 0.6)}px system-ui, -apple-system, sans-serif`;
@@ -983,13 +980,6 @@
       drawRoundedRect(ctx, pad, curY, sW, lineH, 5); ctx.fillStyle = "rgba(15,23,42,0.72)"; ctx.fill(); ctx.fillStyle = "#f1f5f9"; ctx.fillText(servText, pad + 8, curY + lineH / 2 + 1); curY += lineH + 4;
       if (actionText) { ctx.font = `800 ${Math.round(h * 0.018)}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = "#fde68a"; ctx.fillText(fitLineText(ctx, `• ${actionText}`, textMaxW, Math.round(h * 0.018), 12, "800"), pad, curY + lineH / 2); }
       ctx.restore();
-      const mapToDraw = mapUrl || state.mapDataUrl; ctx.save(); drawRoundedRect(ctx, mx, my, mw, mh, 8); ctx.fillStyle = "#1e293b"; ctx.fill(); ctx.clip();
-      if (mapToDraw) { const mImg = new Image(); mImg.src = mapToDraw; await mImg.decode().catch(() => {}); if (mImg.naturalWidth) ctx.drawImage(mImg, mx, my, mw, mh); }
-      const cx = mx + mw / 2, cy = my + mh * 0.48, pr = Math.max(10, Math.round(mw * 0.072));
-      ctx.beginPath(); ctx.arc(cx, cy, pr + 8, 0, Math.PI * 2); ctx.fillStyle = "rgba(255,255,255,0.32)"; ctx.fill(); ctx.beginPath(); ctx.arc(cx, cy, pr, 0, Math.PI * 2); ctx.fillStyle = "#1a73e8"; ctx.fill(); ctx.lineWidth = 3.5; ctx.strokeStyle = "#ffffff"; ctx.stroke(); ctx.beginPath(); ctx.arc(cx, cy, Math.max(3, pr * 0.28), 0, Math.PI * 2); ctx.fillStyle = "#ffffff"; ctx.fill();
-      const lblSize = Math.max(15, Math.round(mw * 0.12)); ctx.font = `700 ${lblSize}px system-ui, -apple-system, sans-serif`; ctx.fillStyle = "#ffffff"; ctx.shadowColor = "rgba(0,0,0,0.95)"; ctx.shadowBlur = 4; ctx.fillText("Google", mx + 9, my + mh - 15); ctx.shadowBlur = 0; ctx.fillRect(mx + 9, my + mh - 10, Math.round(lblSize * 2.4), 2.5);
-      const tR = Math.max(8, Math.round(mw * 0.062)), tX = mx + mw - tR - 7, tY = my + mh - tR - 7; ctx.beginPath(); ctx.arc(tX, tY, tR, 0, Math.PI * 2); ctx.fillStyle = "rgba(15,23,42,0.6)"; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.stroke(); ctx.restore();
-      ctx.save(); drawRoundedRect(ctx, mx, my, mw, mh, 8); ctx.lineWidth = 3; ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.stroke(); ctx.restore();
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
     }
 
@@ -1034,13 +1024,11 @@
       document.querySelectorAll(".extra-chk").forEach((c) => { c.checked = false; });
       $("reviewExtraNoteInput").value = "";
 
-      const liveMapUrl = state.mapDataUrl || (lat != null && lon != null ? await buildSatelliteComposite(lat, lon, pickerZoom) : "");
-      if (liveMapUrl) { state.mapDataUrl = liveMapUrl; localStorage.setItem("desc_map_dataurl", liveMapUrl); }
       persistPrefs(); syncStampUI();
 
-      const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, addr, coords);
+      const stamped = await stampPhoto(frameImg, capturedAt, "", autoAction, addr, coords);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: chosenTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "", photoBlob: stamped };
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl: "", kind: "photo", badge: state.badge, topic: chosenTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "", photoBlob: stamped };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
 
       fetchLiveGeo().then((geo) => {
@@ -1251,7 +1239,6 @@
     }
 
     $("btnOpenMapPicker").addEventListener("click", openMapPickerFromCurrent);
-    $("mapBox").addEventListener("click", openMapPickerFromCurrent);
     $("btnSaveGmapsKey").addEventListener("click", async () => {
       const val = ($("gmapsApiKeyInput").value || "").trim();
       localStorage.setItem(GMAPS_KEY_STORAGE, val);
@@ -1298,13 +1285,10 @@
       const { lat, lon } = pickerCenter, label = formatCoordsLabel(lat, lon), addr = ($("pickerAddressInput").value || state.address).trim();
       if ($("chkSyncCoords").checked) { $("reviewLatInput").value = lat.toFixed(6); $("reviewLonInput").value = lon.toFixed(6); state.coords = label; $("stampCoords").textContent = `Coordonnée: ${label}`; }
       if ($("chkSyncAddress").checked) { $("reviewAddressInput").value = addr; state.address = addr; $("stampAddr").textContent = addr; }
-      const newMapUrl = await buildSatelliteComposite(lat, lon, pickerZoom);
-      if (newMapUrl) { state.mapDataUrl = newMapUrl; localStorage.setItem("desc_map_dataurl", newMapUrl); $("mapTilesGrid").innerHTML = `<img src="${newMapUrl}" alt="Satellite" />`; }
       if (state.pendingCapture) {
         if ($("chkSyncDateTime").checked) state.pendingCapture.timestamp = Date.now();
         if ($("chkSyncCoords").checked) { state.pendingCapture.lat = lat; state.pendingCapture.lon = lon; state.pendingCapture.coords = label; }
         if ($("chkSyncAddress").checked) state.pendingCapture.address = addr;
-        state.pendingCapture.liveMapUrl = newMapUrl;
       }
       persistPrefs(); $("drawerMapPicker").classList.remove("open"); toast("تم تثبيت X, Y والعنوان");
     });
@@ -1323,7 +1307,7 @@
         state.coords = geo.coords; state.lastGeoAccuracy = geo.accuracy;
         $("gpsAccuracyLabel").textContent = geo.accuracy ? `Précis jusqu'à ${Math.round(geo.accuracy)}m · ${geo.coords}` : geo.coords;
         renderNearbyChips(geo.suggestions);
-        if (state.pendingCapture) { state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords; state.pendingCapture.liveMapUrl = await buildSatelliteComposite(geo.lat, geo.lon, pickerZoom); }
+        if (state.pendingCapture) { state.pendingCapture.lat = geo.lat; state.pendingCapture.lon = geo.lon; state.pendingCapture.coords = geo.coords; }
       } else { $("gpsAccuracyLabel").textContent = "GPS indisponible — saisie manuelle Y/X"; }
     });
 
@@ -1373,7 +1357,7 @@
       let finalBlob = state.pendingCapture.photoBlob;
       if (state.pendingCapture.rawDataUrl) {
         const rawImg = new Image(); rawImg.src = state.pendingCapture.rawDataUrl; await rawImg.decode().catch(() => {});
-        if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), state.pendingCapture.liveMapUrl, chosenAction, chosenAddr, finalCoords);
+        if (rawImg.naturalWidth) finalBlob = await stampPhoto(rawImg, new Date(state.pendingCapture.timestamp), "", chosenAction, chosenAddr, finalCoords);
       }
       state.topic = chosenTopic; state.actionFr = chosenAction; state.address = chosenAddr; state.coords = finalCoords; state.lastStampedBlob = finalBlob;
       persistPrefs(); syncStampUI();
@@ -1388,6 +1372,19 @@
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
     $("pdfPagesContainer").addEventListener("click", async (e) => {
+      const delRowBtn = e.target.closest("[data-del-cov-row]");
+      if (delRowBtn) {
+        const idx = Number(delRowBtn.dataset.delCovRow);
+        const cur = getPdfOverrides();
+        cur.cover = cur.cover || {};
+        if (Array.isArray(cur.cover.rows)) {
+          cur.cover.rows.splice(idx, 1);
+          savePdfOverrides(cur);
+          await renderPdfReport();
+          toast("تم حذف السطر");
+        }
+        return;
+      }
       const repBtn = e.target.closest("[data-replace-id]");
       if (repBtn) { activeReplaceRecordId = Number(repBtn.dataset.replaceId); activeEmptySlot = null; $("gallerySlotInput").click(); return; }
       const delBtn = e.target.closest("[data-del-id]");
@@ -1409,8 +1406,7 @@
         const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
         const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = detectedTopic ? (TOPIC_TO_ACTION[detectedTopic] ?? "") : "";
         const addr = (lat != null && lon != null ? await reverseGeocodeExact(lat, lon) : "") || state.address;
-        const mapUrl = (lat != null && lon != null) ? await buildSatelliteComposite(lat, lon, pickerZoom) : state.mapDataUrl;
-        const stamped = await stampPhoto(imgEl, capturedAt, mapUrl, autoAction, addr, coords);
+        const stamped = await stampPhoto(imgEl, capturedAt, "", autoAction, addr, coords);
         URL.revokeObjectURL(imgUrl);
 
         if (activeReplaceRecordId) {
@@ -1478,11 +1474,26 @@
       $("btnSwitchReportTab").textContent = isSum ? "Photos" : "Résumé";
     }
 
+    function getDefaultCoverRows(chosen, periodRange, cfg) {
+      return [
+        { label: "Préparé par", value: cfg.preparedBy || "Jaouad El Alami" },
+        { label: "Nombre de photos", value: String(chosen.length) },
+        { label: "Période du rapport", value: periodRange },
+        { label: "Date d'édition", value: new Date().toLocaleDateString("fr-FR") }
+      ];
+    }
+
     async function renderPdfReport() {
       const cfg = getReportCfg(), ov = getPdfOverrides();
+      ov.cover = ov.cover || {};
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       const periodRange = formatReportDateRange(chosen);
+      const showSummary = ov.cover.showSummary !== false;
+      const coverRows = Array.isArray(ov.cover.rows) && ov.cover.rows.length
+        ? ov.cover.rows
+        : getDefaultCoverRows(chosen, periodRange, cfg);
+
       const container = $("pdfPagesContainer");
       container.classList.toggle("pdf-edit-mode", pdfEditMode);
       container.innerHTML = "";
@@ -1491,21 +1502,26 @@
       const cover = document.createElement("section");
       cover.className = "pdf-page pdf-page--cover";
       cover.innerHTML = `
+        <div class="cover-header-ar" data-cov="headerAr" ${ce}>${ov.cover.headerAr || DEFAULT_HEADER_AR}</div>
         <div class="cover-hero">
-          <div class="cover-badge" data-cov="badge" ${ce}>${ov.cover?.badge || state.badge || "DESC"}</div>
-          <div class="cover-title" data-cov="title" ${ce}>${ov.cover?.title || cfg.title || "Rapport de contrôle"}</div>
-          <div class="cover-subtitle" data-cov="subtitle" ${ce}>${ov.cover?.subtitle || state.service || "Service de l'environnement"}</div>
+          <div class="cover-badge" data-cov="badge" ${ce}>${ov.cover.badge || state.badge || "DESC"}</div>
+          <div class="cover-title" data-cov="title" ${ce}>${ov.cover.title || cfg.title || "Rapport de contrôle"}</div>
+          <div class="cover-subtitle" data-cov="subtitle" ${ce}>${ov.cover.subtitle || state.service || "Service de l'environnement"}</div>
         </div>
         <table class="cover-table">
-          <tr><td>Préparé par</td><td data-cov="preparedBy" ${ce}>${ov.cover?.preparedBy || cfg.preparedBy || "Jaouad El Alami"}</td></tr>
-          <tr><td>Nombre de photos</td><td>${chosen.length}</td></tr>
-          <tr><td>Période du rapport</td><td data-cov="period" ${ce}>${ov.cover?.period || periodRange}</td></tr>
-          <tr><td>Date d'édition</td><td data-cov="date" ${ce}>${ov.cover?.date || new Date().toLocaleDateString("fr-FR")}</td></tr>
+          ${coverRows.map((row, idx) => `
+            <tr data-cov-row="${idx}">
+              <td ${ce}>${row.label}</td>
+              <td><span ${ce}>${row.value}</span> <button type="button" class="cover-row-del no-print" data-del-cov-row="${idx}">✕</button></td>
+            </tr>
+          `).join("")}
         </table>
-        <div class="cover-summary">
-          <div class="cover-summary-title">Synthèse</div>
-          <ul data-cov="summary" ${ce}>${ov.cover?.summary || "<li>Cliquez sur une case <strong>+</strong> pour importer une photo depuis la galerie.</li>"}</ul>
-        </div>
+        ${showSummary ? `
+          <div class="cover-summary" data-cov-block="summary">
+            <div class="cover-summary-title" ${ce}>Synthèse</div>
+            <ul data-cov="summary" ${ce}>${ov.cover.summary || "<li>Cliquez sur une case <strong>+</strong> pour importer une photo depuis la galerie.</li>"}</ul>
+          </div>
+        ` : ""}
       `;
       container.appendChild(cover);
 
@@ -1545,7 +1561,7 @@
             <div class="pdf-topic-row"><div class="pdf-topic"><span class="pdf-topic-dot">✓</span><span>${state.badge || "DESC"}</span></div><span class="pdf-count-pill">${slice.length} / ${perPage}</span></div>
             <div class="pdf-grid-8">${cardsArr.join("")}</div>
           </div>
-          <div class="pdf-footer"><span data-cov="footerLeft" ${ce}>${ov.cover?.footerLeft || cfg.preparedBy || ""}</span><span data-cov="footerRight" ${ce}>${ov.cover?.footerRight || cfg.legend || ""}</span></div>
+          <div class="pdf-footer"><span data-cov="footerLeft" ${ce}>${ov.cover.footerLeft || cfg.preparedBy || ""}</span><span data-cov="footerRight" ${ce}>${ov.cover.footerRight || cfg.legend || ""}</span></div>
         `;
         container.appendChild(pageEl);
       }
@@ -1555,9 +1571,26 @@
           el.addEventListener("blur", () => {
             const cur = getPdfOverrides();
             cur.cover = cur.cover || {};
-            cur.cover[el.dataset.cov] = el.dataset.cov === "summary" ? el.innerHTML : el.textContent.trim();
+            cur.cover[el.dataset.cov] = ["summary", "headerAr"].includes(el.dataset.cov) ? el.innerHTML : el.textContent.trim();
             savePdfOverrides(cur);
           });
+        });
+        container.querySelectorAll(".cover-table tr[data-cov-row]").forEach((tr) => {
+          const idx = Number(tr.dataset.covRow);
+          const tds = tr.querySelectorAll("td");
+          const saveRow = () => {
+            const cur = getPdfOverrides();
+            cur.cover = cur.cover || {};
+            const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length
+              ? [...cur.cover.rows]
+              : getDefaultCoverRows(chosen, periodRange, cfg);
+            const valSpan = tds[1]?.querySelector("span");
+            rows[idx] = { label: (tds[0]?.textContent || "").trim(), value: (valSpan?.textContent || "").trim() };
+            cur.cover.rows = rows;
+            savePdfOverrides(cur);
+          };
+          tds[0]?.addEventListener("blur", saveRow);
+          tds[1]?.querySelector("span")?.addEventListener("blur", saveRow);
         });
         container.querySelectorAll(".pdf-card[data-rec-id] [data-field]").forEach((el) => {
           el.addEventListener("blur", async () => {
@@ -1654,6 +1687,38 @@
       cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim(); cfg.preparedBy = $("cfgPreparedBy").value.trim(); cfg.legend = $("cfgLegend").value.trim();
       document.querySelectorAll("#cfgColumnsList [data-col-idx]").forEach((cb) => { cfg.columns[Number(cb.dataset.colIdx)].enabled = cb.checked; });
       saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer();
+    });
+
+    $("btnToggleCoverSynth").addEventListener("click", async () => {
+      const cur = getPdfOverrides();
+      cur.cover = cur.cover || {};
+      cur.cover.showSummary = cur.cover.showSummary === false ? true : false;
+      savePdfOverrides(cur);
+      await renderPdfReport();
+      toast(cur.cover.showSummary ? "تم إظهار Synthèse" : "تم إخفاء Synthèse");
+    });
+    $("btnAddCoverRow").addEventListener("click", async () => {
+      const cur = getPdfOverrides();
+      cur.cover = cur.cover || {};
+      const rows = Array.isArray(cur.cover.rows) && cur.cover.rows.length
+        ? [...cur.cover.rows]
+        : [
+            { label: "Préparé par", value: getReportCfg().preparedBy || "Jaouad El Alami" },
+            { label: "Date d'édition", value: new Date().toLocaleDateString("fr-FR") }
+          ];
+      rows.push({ label: "Nouveau champ", value: "—" });
+      cur.cover.rows = rows;
+      savePdfOverrides(cur);
+      pdfEditMode = true;
+      $("btnTogglePdfEdit").textContent = "✓ Terminer";
+      await renderPdfReport();
+    });
+    $("btnResetCover").addEventListener("click", async () => {
+      const cur = getPdfOverrides();
+      cur.cover = { showSummary: false, rows: null, headerAr: DEFAULT_HEADER_AR };
+      savePdfOverrides(cur);
+      await renderPdfReport();
+      toast("تمت إعادة ضبط الغلاف");
     });
 
     $("btnTogglePdfEdit").addEventListener("click", async () => {
