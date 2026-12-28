@@ -137,6 +137,10 @@
       border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
     }
     .map-ctl-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+    .leaflet-tooltip.poi-tip {
+      background: rgba(15,23,42,.88); color: #fff; border: 1px solid rgba(255,255,255,.5);
+      border-radius: 6px; padding: 1px 5px; font-size: 9px; font-weight: 700; box-shadow: none;
+    }
 
     .date-group-title { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 12.5px; padding: 8px 0 4px; border-bottom: 1px solid var(--line); }
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
@@ -627,8 +631,8 @@
     };
 
     const defaults = {
-      badge: "DESC", tpl: "classic", topic: "Désherbage", stage: "",
-      service: "Service de l'environnement", actionFr: TOPIC_TO_ACTION["Désherbage"],
+      badge: "DESC", tpl: "classic", topic: "", stage: "",
+      service: "Service de l'environnement", actionFr: "",
       address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W",
       autoSave: true, mapDataUrl: localStorage.getItem("desc_map_dataurl") || "",
     };
@@ -746,7 +750,7 @@
       $("stampOverlay").dataset.tpl = "classic"; $("stampBadge").textContent = state.badge || "—"; $("stampBadge").style.background = "#14532d";
       $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service;
       $("stampAction").textContent = state.actionFr ? `• ${state.actionFr}` : "";
-      $("hudTopic").textContent = state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape";
+      $("hudTopic").textContent = state.topic || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape";
       $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF";
       if (state.mapDataUrl) $("mapTilesGrid").innerHTML = `<img src="${state.mapDataUrl}" alt="Satellite" />`;
     }
@@ -926,7 +930,7 @@
       if (rC / total > 0.34 && gC / total < 0.12) return "Gravats";
       if (satSum / total > 0.30 && edges / total > 0.18) return "Déchets divers";
       if (grC / total > 0.45 && edges / total < 0.16) return "Balayage mécanique";
-      return "Balayage";
+      return "";
     }
 
     function fitLineText(ctx, text, maxWidth, startSize, minSize, weight = "600") {
@@ -942,6 +946,16 @@
       if (/^(angle|en face|café|bd|rue|av\.?|avenue|quartier|hay)\b/i.test(clean)) return clean;
       const parts = clean.split(/,|—|-/).map((s) => s.trim()).filter((s) => s && !/^\d{4,5}$/.test(s) && !/^casablanca$/i.test(s));
       return `Rue ${(parts[0] || clean).replace(/^route\s+des\s+/i, "Axe / Route ")}`;
+    }
+    function formatReportDateRange(items) {
+      const valid = (items || []).map((r) => Number(r.timestamp)).filter((t) => Number.isFinite(t) && t > 0).sort((a, b) => a - b);
+      if (!valid.length) return "—";
+      const fmt = (ts) => {
+        const d = new Date(ts);
+        return `${d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", year: "numeric" })} ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+      };
+      const first = fmt(valid[0]), last = fmt(valid[valid.length - 1]);
+      return first === last ? first : `${first} → ${last}`;
     }
 
     async function stampPhoto(imgEl, capturedAt, mapUrl, actionText, addressText, coordsText) {
@@ -1002,8 +1016,11 @@
       const rawDataUrl = rawCanvas.toDataURL("image/jpeg", 0.95), frameImg = new Image(); frameImg.src = rawDataUrl; await frameImg.decode();
       playShutterSound(); if (navigator.vibrate) navigator.vibrate(25);
 
-      const detectedTopic = analyzePhotoTopic(frameImg), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
-      state.topic = detectedTopic; $("reviewTopicSelect").value = detectedTopic; syncActionControls(autoAction);
+      const detectedTopic = analyzePhotoTopic(frameImg);
+      const chosenTopic = state.topic === "" ? "" : (state.topic || detectedTopic || "");
+      const autoAction = chosenTopic ? (TOPIC_TO_ACTION[chosenTopic] ?? state.actionFr ?? "") : "";
+      $("reviewTopicSelect").value = chosenTopic;
+      syncActionControls(autoAction);
 
       const cached = liveGeoCache;
       const lat = cached.lat, lon = cached.lon, acc = cached.accuracy;
@@ -1023,7 +1040,7 @@
 
       const stamped = await stampPhoto(frameImg, capturedAt, liveMapUrl, autoAction, addr, coords);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: state.topic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "", photoBlob: stamped };
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl, liveMapUrl, kind: "photo", badge: state.badge, topic: chosenTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "", photoBlob: stamped };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
 
       fetchLiveGeo().then((geo) => {
@@ -1046,9 +1063,10 @@
 
     function buildSosWhatsAppText(item) {
       const mapsUrl = buildGoogleMapsUrl(item.lat, item.lon, item.address, item.coords);
+      const cat = (item.topic || "").trim();
       return [
         `🚨 *SOS Propreté — ${item.badge || "DESC"}*`,
-        item.topic ? `📌 Catégorie: ${item.topic}${item.stage ? ` (${item.stage})` : ""}` : "",
+        cat ? `📌 Catégorie: ${cat}${item.stage ? ` (${item.stage})` : ""}` : "",
         item.address ? `📍 Adresse: ${item.address}` : "",
         item.coords ? `🧭 X, Y: ${item.coords}` : "",
         item.actionFr ? `🛠️ Action: ${item.actionFr}` : "",
@@ -1077,7 +1095,17 @@
       const lon = hasXY ? lonNum : state.pendingCapture?.lon ?? liveGeoCache.lon;
       const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
       const extras = [...[...document.querySelectorAll(".extra-chk:checked")].map((c) => c.value), ($("reviewExtraNoteInput").value || "").trim()].filter(Boolean).join(" | ");
-      return { timestamp: state.pendingCapture?.timestamp || Date.now(), badge: state.badge, topic: $("reviewTopicSelect").value || state.topic, stage: state.stage, address: ($("reviewAddressInput").value || state.address).trim(), coords, lat, lon, actionFr: ($("reviewActionInput").value || state.actionFr).trim(), extras, photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob };
+      return {
+        timestamp: state.pendingCapture?.timestamp || Date.now(),
+        badge: state.badge,
+        topic: $("reviewTopicSelect").value,
+        stage: state.stage,
+        address: ($("reviewAddressInput").value || state.address).trim(),
+        coords, lat, lon,
+        actionFr: ($("reviewActionInput").value || "").trim(),
+        extras,
+        photoBlob: state.pendingCapture?.photoBlob || state.lastStampedBlob
+      };
     }
 
     async function sendLastPhotoToWhatsAppDirect() {
@@ -1085,7 +1113,9 @@
       const lastRecord = all[0] || null;
       const blob = state.pendingCapture?.photoBlob || state.lastStampedBlob || lastRecord?.photoBlob;
       if (!blob) return toast("ما كاينة حتى صورة للتحويل");
-      const currentItem = state.pendingCapture ? getCurrentReviewItem() : (lastRecord || { timestamp: Date.now(), badge: state.badge, topic: state.topic, stage: state.stage, address: state.address, coords: state.coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, actionFr: state.actionFr, photoBlob: blob });
+      const currentItem = state.pendingCapture
+        ? getCurrentReviewItem()
+        : (lastRecord || { timestamp: Date.now(), badge: state.badge, topic: "", stage: state.stage, address: state.address, coords: state.coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, actionFr: "", photoBlob: blob });
       await shareRecordToWhatsApp({ ...currentItem, photoBlob: blob });
     }
 
@@ -1184,18 +1214,21 @@
     async function loadMapPois() {
       if (!leafletMap) return;
       const b = leafletMap.getBounds();
-      const q = `[out:json][timeout:6];(node["amenity"~"cafe|restaurant|fast_food"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});node["shop"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out center 40;`;
+      const q = `[out:json][timeout:6];(node["amenity"~"cafe|restaurant|fast_food|school|college|university"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});way["amenity"~"school|college|university"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()});node["shop"](${b.getSouth()},${b.getWest()},${b.getNorth()},${b.getEast()}););out center 50;`;
       try {
         const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: q });
         const data = await res.json(); poiLayer.clearLayers();
         for (const el of (data.elements || [])) {
-          const name = el.tags?.name; if (!name || el.lat == null || el.lon == null) continue;
-          const marker = L.circleMarker([el.lat, el.lon], { radius: 6, color: "#fff", weight: 2, fillColor: el.tags?.amenity === "cafe" ? "#d97706" : "#2563eb", fillOpacity: 0.95 });
-          marker.bindTooltip(name, { permanent: true, direction: "top", offset: [0, -6] });
+          const name = el.tags?.name, lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon;
+          if (!name || lat == null || lon == null) continue;
+          const isSchool = /school|college|university/.test(el.tags?.amenity || "");
+          const isCafe = el.tags?.amenity === "cafe";
+          const marker = L.circleMarker([lat, lon], { radius: 6, color: "#fff", weight: 2, fillColor: isSchool ? "#15803d" : (isCafe ? "#d97706" : "#2563eb"), fillOpacity: 0.95 });
+          marker.bindTooltip(name, { permanent: true, direction: "top", offset: [0, -6], className: "poi-tip" });
           marker.on("click", () => { if ($("chkSyncAddress").checked) $("pickerAddressInput").value = name; toast(name); });
           marker.addTo(poiLayer);
         }
-      } catch { toast("تعذر جلب أسماء المحلات"); }
+      } catch { toast("تعذر جلب الأسماء"); }
     }
 
     async function refreshPickerMap(lat, lon) {
@@ -1374,7 +1407,7 @@
         const exif = await extractExifGps(file);
         const lat = exif?.lat ?? null, lon = exif?.lon ?? null;
         const coords = (lat != null && lon != null) ? formatCoordsLabel(lat, lon) : state.coords;
-        const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = TOPIC_TO_ACTION[detectedTopic] ?? "";
+        const capturedAt = new Date(), detectedTopic = analyzePhotoTopic(imgEl), autoAction = detectedTopic ? (TOPIC_TO_ACTION[detectedTopic] ?? "") : "";
         const addr = (lat != null && lon != null ? await reverseGeocodeExact(lat, lon) : "") || state.address;
         const mapUrl = (lat != null && lon != null) ? await buildSatelliteComposite(lat, lon, pickerZoom) : state.mapDataUrl;
         const stamped = await stampPhoto(imgEl, capturedAt, mapUrl, autoAction, addr, coords);
@@ -1385,7 +1418,7 @@
           activeReplaceRecordId = null;
           toast("تم استبدال الصورة");
         } else {
-          await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic, stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
+          await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: state.topic || detectedTopic || "", stage: state.stage || "", service: state.service, actionFr: autoAction, address: addr, coords, lat, lon, extras: "Galerie", photoBlob: stamped });
           activeEmptySlot = null;
           toast("تمت إضافة الصورة في الخانة");
         }
@@ -1449,6 +1482,7 @@
       const cfg = getReportCfg(), ov = getPdfOverrides();
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const periodRange = formatReportDateRange(chosen);
       const container = $("pdfPagesContainer");
       container.classList.toggle("pdf-edit-mode", pdfEditMode);
       container.innerHTML = "";
@@ -1465,6 +1499,7 @@
         <table class="cover-table">
           <tr><td>Préparé par</td><td data-cov="preparedBy" ${ce}>${ov.cover?.preparedBy || cfg.preparedBy || "Jaouad El Alami"}</td></tr>
           <tr><td>Nombre de photos</td><td>${chosen.length}</td></tr>
+          <tr><td>Période du rapport</td><td data-cov="period" ${ce}>${ov.cover?.period || periodRange}</td></tr>
           <tr><td>Date d'édition</td><td data-cov="date" ${ce}>${ov.cover?.date || new Date().toLocaleDateString("fr-FR")}</td></tr>
         </table>
         <div class="cover-summary">
