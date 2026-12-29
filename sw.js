@@ -1,12 +1,12 @@
-const CACHE_NAME = "desc-cache-v187";
+const CACHE_NAME = "desc-cache-v188";
 const PRECACHE_URLS = [
   "./",
-  "./index.html?v=187",
-  "./manifest.json?v=187",
-  "./garde-p1.png?v=187",
-  "./garde-p2.png?v=187",
-  "./garde-l1.png?v=187",
-  "./garde-l2.png?v=187",
+  "./index.html?v=188",
+  "./manifest.json?v=188",
+  "./garde-p1.png?v=188",
+  "./garde-p2.png?v=188",
+  "./garde-l1.png?v=188",
+  "./garde-l2.png?v=188",
 ];
 
 self.addEventListener("install", (event) => {
@@ -44,7 +44,7 @@ self.addEventListener("fetch", (event) => {
           caches.open(CACHE_NAME).then((c) => c.put(req, copy));
           return res;
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html?v=187")))
+        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html?v=188")))
     );
     return;
   }
