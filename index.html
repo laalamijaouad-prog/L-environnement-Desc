@@ -10,7 +10,8 @@
   <style>
     :root {
       --bg: #f1f5f9; --panel: #ffffff; --ink: #0f172a; --muted: #64748b;
-      --green: #14532d; --green-soft: #dcfce7; --amber: #d97706; --amber-soft: #fff7ed;
+      --green: #14532d; --green-mid: #166534; --green-soft: #dcfce7; --green-tint: #f0fdf4; --green-line: #86efac;
+      --amber: #14532d; --amber-soft: #f0fdf4;
       --blue: #2563eb; --ice: #eff6ff; --line: #e2e8f0;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
@@ -21,7 +22,7 @@
     .topbar::-webkit-scrollbar { display: none; }
     .icon-btn { background: #f8fafc; border: 1px solid var(--line); border-radius: 999px; height: 34px; min-width: 34px; padding: 0 11px; display: inline-flex; align-items: center; gap: 5px; font-weight: 700; font-size: 11.5px; color: var(--ink); cursor: pointer; white-space: nowrap; }
     .icon-btn:active { transform: scale(.96); }
-    .icon-btn.is-active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .icon-btn.is-active { background: var(--green); color: #fff; border-color: var(--green); }
     .pill-dark { background: var(--green); color: #fff; border-color: var(--green); }
 
     .viewport { position: relative; margin: 10px 12px 2px; border-radius: 18px; background: #0b1120; overflow: hidden; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(15,23,42,.14); }
@@ -129,7 +130,7 @@
     .garde-editable-layer::before,
     .garde-editable-layer::after { content: none !important; display: none !important; }
 
-    /* أغلفة التقارير المعزولة (Garde 1 / Garde 2 / Garde 3) */
+    /* أغلفة التقارير المعزولة (Garde 1 / Garde 2 / Garde 3) — نفس الخلفية بلا تراكب تلقائي */
     .pdf-page--cover.garde-photo-cover {
       position: relative;
       min-height: 274mm;
@@ -154,7 +155,8 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
+      gap: 10px;
       padding: 18mm 14mm 14mm;
     }
     .garde-header-fr {
@@ -170,29 +172,30 @@
     }
     .garde-header-fr.is-hidden { display: none; }
     .garde-custom-title {
-      margin-top: 44mm;
+      margin-top: 52mm;
       text-align: center;
-      font-size: 18px;
+      font-size: 20px;
       font-weight: 900;
       color: #0f3d21;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: transparent;
+      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
     }
-    .garde-custom-title.is-hidden { display: none; }
-    .garde-custom-title:empty,
-    .garde-overlay-fields.is-hidden { display: none; }
+    .garde-custom-title.is-hidden,
+    .garde-custom-title:empty { display: none; }
     .pdf-edit-mode .garde-custom-title:not(.is-hidden):empty {
       display: block;
       min-height: 28px;
       border: 1px dashed var(--cover-accent, #14532d);
       border-radius: 8px;
-      background: rgba(255, 255, 255, 0.65);
+      background: rgba(255, 255, 255, 0.72);
     }
-    .garde-overlay-fields {
+    .garde-overlay-fields { display: none; }
+    .garde-overlay-fields.is-active-manual {
       margin-top: auto;
       display: grid;
       gap: 5px;
-      background: rgba(255, 255, 255, 0.92);
-      color: #0f172a;
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--green);
       border: 1.5px solid var(--cover-accent, #14532d);
       border-radius: 12px;
       padding: 8px 12px;
@@ -206,49 +209,59 @@
       border-radius: 10px;
       padding: 7px 11px;
       font-size: 12px;
-      font-weight: 700;
-      color: #0f172a;
+      font-weight: 800;
+      color: var(--green);
     }
     .pdf-edit-mode [data-studio-target] { cursor: text; }
     .pdf-edit-mode [data-studio-target].is-selected { outline: 2px solid var(--blue); outline-offset: 2px; }
     .pdf-edit-mode [data-studio-target].drag-ready { cursor: grab; touch-action: none; }
 
-    /* Avant ➔ Après (محافظ عليه بـ contain بلا تقطيع) */
-    .pdf-page--pairs { border: 2px solid var(--amber); gap: 6px; height: 274mm; max-height: 274mm; overflow: hidden; }
-    .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--amber); padding-bottom: 6px; }
-    .pairs-header-fr { width: fit-content; max-width: 75%; text-align: center; font-size: 8.8px; line-height: 1.35; color: #0f172a; font-weight: 700; }
-    .pairs-badge-right { font-size: 16px; font-weight: 900; color: var(--amber); letter-spacing: 2px; }
-    .pairs-title-bar { background: var(--amber-soft); border: 1.5px solid var(--amber); color: #0f172a; font-weight: 900; font-size: 13.5px; text-align: center; padding: 6px 10px; border-radius: 6px; }
-    .pairs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 7px; }
-    .pair-box { border: 1.5px solid var(--amber); border-radius: 6px; padding: 5px; display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); align-items: stretch; gap: 4px; background: #fff; min-height: 0; overflow: hidden; }
+    /* Avant ➔ Après — Vert royal متناسق مع الغلاف + توازن A4 */
+    .pdf-page--pairs {
+      border: 2px solid var(--green);
+      gap: 7px;
+      height: 274mm;
+      max-height: 274mm;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+    .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--green); padding-bottom: 6px; }
+    .pairs-header-fr { width: fit-content; max-width: 78%; text-align: center; font-size: 8.8px; line-height: 1.35; color: var(--green); font-weight: 700; }
+    .pairs-badge-right { font-size: 16px; font-weight: 900; color: #fff; background: var(--green); padding: 3px 10px; border-radius: 7px; letter-spacing: 1.5px; }
+    .pairs-title-bar { background: var(--green-tint); border: 1.5px solid var(--green); color: #0f3d21; font-weight: 900; font-size: 13.5px; text-align: center; padding: 6px 10px; border-radius: 6px; }
+    .pairs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .pair-box { border: 1.5px solid var(--green); border-radius: 6px; padding: 5px; display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); align-items: stretch; gap: 4px; background: #fff; min-height: 0; height: 100%; overflow: hidden; }
     .pair-slot { display: flex; flex-direction: column; min-height: 0; gap: 3px; }
-    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; background: #f8fafc; display: flex; align-items: center; justify-content: center; }
-    .pair-slot-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-    .pair-stage-tag { position: absolute; top: 5px; left: 5px; z-index: 3; background: #facc15; color: #0f172a; border: 1px solid #ca8a04; border-radius: 5px; padding: 1px 6px; font-size: 9px; font-weight: 900; line-height: 1.25; pointer-events: none; }
-    .pair-slot-empty { width: 100%; height: 100%; min-height: 0; border: 1.5px dashed #d97706; background: #fffdf9; cursor: pointer; display: block; }
+    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; background: var(--green-tint); border: 1px solid var(--green-line); display: flex; align-items: center; justify-content: center; }
+    .pair-slot-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+    .pair-stage-tag { position: absolute; top: 5px; left: 5px; z-index: 3; background: var(--green); color: #ffffff; border: 1px solid rgba(255,255,255,0.65); border-radius: 5px; padding: 1px 7px; font-size: 9px; font-weight: 900; line-height: 1.25; pointer-events: none; }
+    .pair-slot-empty { width: 100%; height: 100%; min-height: 0; border: 1.5px dashed var(--green-mid); background: #f7fef9; cursor: pointer; display: block; }
     .pair-slot-empty .pair-plus,
     .pair-slot-empty span:not(.pair-plus) { display: none; }
-    .pair-slot-addr { padding: 2px 5px; border-radius: 4px; background: #fff7ed; border: 1px solid #fdba74; color: #9a3412; font-size: 8.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+    .pair-slot-addr { padding: 2px 6px; border-radius: 4px; background: var(--green-tint); border: 1px solid var(--green-line); color: var(--green); font-size: 8.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
     .pair-slot-addr:empty { display: none; }
-    .pair-arrow { display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: var(--amber); }
+    .pair-arrow { display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; color: var(--green); }
 
-    /* Constats (8/p) — صور cover باش تعمّر الكادر */
+    /* Constats (8/p) */
     .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; }
     .pdf-topic-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .pdf-topic { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; }
-    .pdf-topic-dot { width: 20px; height: 20px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
-    .pdf-count-pill { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .pdf-topic { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: #0f3d21; }
+    .pdf-topic-dot { width: 20px; height: 20px; border-radius: 50%; background: var(--green); color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
+    .pdf-count-pill { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
     .pdf-grid-8 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
     .pdf-card { border-radius: 8px; overflow: hidden; border: 1.5px solid var(--green); background: #ffffff; display: flex; flex-direction: column; min-height: 0; height: 100%; break-inside: avoid; page-break-inside: avoid; }
-    .pdf-photo-frame { position: relative; flex: 1 1 auto; min-height: 0; height: 100%; width: 100%; background: #0f172a; overflow: hidden; border-bottom: 1.5px solid #16a34a; display: flex; align-items: center; justify-content: center; padding: 0; }
+    .pdf-photo-frame { position: relative; flex: 1 1 auto; min-height: 0; height: 100%; width: 100%; background: #0f172a; overflow: hidden; border-bottom: 1.5px solid var(--green-mid); display: flex; align-items: center; justify-content: center; padding: 0; }
     .pdf-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-    .pdf-info-card { flex: 0 0 24px; margin: 3px 4px 4px; padding: 3px 6px; border-radius: 6px; background: #f0fdf4; border: 1px solid #86efac; border-left: 3px solid var(--green); font-size: 9.2px; line-height: 1.2; display: flex; align-items: center; }
+    .pdf-info-card { flex: 0 0 24px; margin: 3px 4px 4px; padding: 3px 6px; border-radius: 6px; background: var(--green-tint); border: 1px solid var(--green-line); border-left: 3px solid var(--green); font-size: 9.2px; line-height: 1.2; display: flex; align-items: center; }
     .pdf-info-addr { width: 100%; font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pdf-card--empty { border: 1.5px dashed #86efac; background: #ffffff; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
+    .pdf-card--empty { border: 1.5px dashed var(--green-line); background: #ffffff; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .pdf-card--empty .pdf-empty-frame,
     .pdf-card--empty .pdf-plus-icon,
     .pdf-card--empty .pdf-empty-slot-label { display: none; }
-    .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--muted); margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
+    .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--green); font-weight: 700; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--green-line); }
     .pdf-footer span:first-child { display: none; }
 
     @media print {
@@ -258,16 +271,16 @@
       html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
 
       .pairs-top { display: flex !important; justify-content: space-between !important; align-items: flex-start !important; }
-      .pairs-header-fr { width: fit-content !important; max-width: 75% !important; text-align: center !important; }
+      .pairs-header-fr { width: fit-content !important; max-width: 78% !important; text-align: center !important; }
       .pdf-footer span:first-child { display: none !important; }
       .pair-slot-empty, .pair-slot-empty * { display: none !important; }
-      .pair-slot-media { border: 1px dashed #d97706 !important; background: #fffdf9 !important; }
+      .pair-slot-media { border: 1px dashed var(--green-mid) !important; background: #f7fef9 !important; }
       .pair-slot-addr:empty { display: none !important; }
       .pdf-card--empty .pdf-empty-frame,
       .pdf-card--empty .pdf-plus-icon,
       .pdf-card--empty .pdf-empty-slot-label,
       .pdf-card--empty * { display: none !important; }
-      .pdf-card--empty { border: 1.5px dashed #86efac !important; background: #ffffff !important; box-shadow: none !important; }
+      .pdf-card--empty { border: 1.5px dashed var(--green-line) !important; background: #ffffff !important; box-shadow: none !important; }
 
       body.print-note-only { page: noteA4; }
       body.print-note-only > :not(#drawerNoteWord) { display: none !important; }
@@ -967,7 +980,7 @@
       return map;
     }
 
-    const DEFAULT_HEADER_FR = `Royaume du Maroc<br/>Ministère de l'Intérieur<br/>Wilaya de la Région de Casablanca-Settat<br/>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>Secrétariat Général<br/>Division de l'Environnement et des Services Concédés<br/>• • • • • •`;
+    const DEFAULT_HEADER_FR = `Royaume du Maroc<br/>Ministère de l'Intérieur<br/>Wilaya de la Région de Casablanca-Settat<br/>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>Secrétariat Général<br/>Division de l'Environnement et des Services Concédés<br/>Service de l'environnement<br/>• • • • • •`;
 
     const defaults = { badge: "DESC", tpl: "classic", topic: "", stage: "", service: "Service de l'environnement", actionFr: "", address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W", autoSave: true };
     const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
@@ -986,7 +999,7 @@
           model: cleanModel,
           showHeader: raw?.cover?.showHeader === true,
           showTitle: raw?.cover?.showTitle !== false,
-          showMeta: raw?.cover?.showMeta !== false,
+          showMeta: raw?.cover?.showMeta === true,
           showSummary: raw?.cover?.showSummary === true,
           title: typeof raw?.cover?.title === "string" ? raw.cover.title : "",
           customBlocks: Array.isArray(raw?.cover?.customBlocks) ? raw.cover.customBlocks : [],
@@ -1001,7 +1014,7 @@
           model: sanitizeCoverModel(ov?.cover?.model),
           showHeader: ov?.cover?.showHeader === true,
           showTitle: ov?.cover?.showTitle !== false,
-          showMeta: ov?.cover?.showMeta !== false,
+          showMeta: ov?.cover?.showMeta === true,
           showSummary: ov?.cover?.showSummary === true,
           title: typeof ov?.cover?.title === "string" ? ov.cover.title : "",
           customBlocks: Array.isArray(ov?.cover?.customBlocks) ? ov.cover.customBlocks : [],
@@ -1556,7 +1569,7 @@
     function syncCoverChecklistUI(ov) {
       if ($("chkCoverHeader")) $("chkCoverHeader").checked = ov.cover.showHeader === true;
       if ($("chkCoverTitle")) $("chkCoverTitle").checked = ov.cover.showTitle !== false;
-      if ($("chkCoverMeta")) $("chkCoverMeta").checked = ov.cover.showMeta !== false;
+      if ($("chkCoverMeta")) $("chkCoverMeta").checked = ov.cover.showMeta === true;
       if ($("chkCoverSynth")) $("chkCoverSynth").checked = ov.cover.showSummary === true;
     }
 
@@ -1586,7 +1599,7 @@
       const dateOnlyLabel = chosen.length ? formatYmd(chosen[chosen.length - 1].timestamp) : formatYmd(Date.now());
       const showHeader = ov.cover.showHeader === true;
       const showTitle = ov.cover.showTitle !== false;
-      const showMetaOverlay = ov.cover.showSummary === true || ov.cover.showMeta !== false;
+      const showMetaOverlay = ov.cover.showSummary === true || ov.cover.showMeta === true;
       const customTitleText = ov.cover.title || "";
       const customBlocksHtml = (ov.cover.customBlocks || []).map((txt, idx) =>
         `<div class="garde-extra-block ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="customBlock-${idx}" ${ce}>${txt}</div>`
@@ -1598,7 +1611,7 @@
         <div class="garde-editable-layer">
           <div class="garde-header-fr ${showHeader ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverHeader" ${ce}>${DEFAULT_HEADER_FR}</div>
           <div class="garde-custom-title ${showTitle ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverTitle" ${ce}>${customTitleText}</div>
-          <div class="garde-overlay-fields ${showMetaOverlay ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverMeta">
+          <div class="garde-overlay-fields ${showMetaOverlay ? "is-active-manual" : ""} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverMeta">
             <div class="garde-overlay-row"><span>Rapport :</span><span ${ce}>${pdfModel === "pairs" ? "Avant ➔ Après" : "Constats (8/p)"}</span></div>
             <div class="garde-overlay-row"><span>Période :</span><span ${ce}>${formatReportDateRange(chosen)}</span></div>
             <div class="garde-overlay-row"><span>Secteur :</span><span ${ce}>${secteurLabel}</span></div>
@@ -1776,7 +1789,6 @@
       requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); }));
     });
 
-    // أحداث ستوديو PowerPoint للغلاف
     const updateCoverFlag = async (key, checked) => {
       const cur = getPdfOverrides();
       cur.cover = { ...cur.cover, [key]: checked };
@@ -1832,7 +1844,7 @@
       coverModel = "garde-1";
       coverDragEnabled = false;
       $("btnCoverDragMode")?.classList.remove("is-active");
-      savePdfOverrides({ cover: { model: "garde-1", showHeader: false, showTitle: true, showMeta: true, showSummary: false, title: "", customBlocks: [] }, footer: "", note: { text: "", manual: false } });
+      savePdfOverrides({ cover: { model: "garde-1", showHeader: false, showTitle: true, showMeta: false, showSummary: false, title: "", customBlocks: [] }, footer: "", note: { text: "", manual: false } });
       activeStudioEl = null;
       await renderPdfReport();
     });
