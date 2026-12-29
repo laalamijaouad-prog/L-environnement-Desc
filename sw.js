@@ -1,10 +1,13 @@
-const CACHE_NAME = "desc-v173";
+const CACHE_NAME = "desc-v179";
 const ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./Icon-192x192.png",
-  "./Icon-512x512.png"
+  "./Icon-512x512.png",
+  "./garde-1.png",
+  "./garde-2.png",
+  "./garde-3.png"
 ];
 
 self.addEventListener("install", (event) => {
