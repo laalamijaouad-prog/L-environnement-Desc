@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DESC — Caméra &amp; Rapport Terrain</title>
-  <link rel="manifest" href="./manifest.json?v=185" />
+  <link rel="manifest" href="./manifest.json?v=186" />
   <meta name="theme-color" content="#14532d" />
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
@@ -104,7 +104,6 @@
     .word-doc-body { flex: 1; min-height: 300px; font-size: 14px; line-height: 2.05; color: #0f172a; white-space: pre-line; border: 1px solid #e2e8f0 !important; border-radius: 8px; padding: 12px 14px; background: #ffffff; }
     #wordNotePrintBody { display: none; }
 
-    /* Studio PowerPoint الغلاف */
     .studio-bar { display: none; gap: 6px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
     .studio-bar.open { display: grid; }
     .studio-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
@@ -124,29 +123,34 @@
     .pdf-page { width: 100%; max-width: 100%; height: 274mm; max-height: 274mm; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 
-    /* إزالة أي ::before / ::after دخيل على الغلاف */
     .pdf-page--cover::before,
     .pdf-page--cover::after,
     .garde-editable-layer::before,
     .garde-editable-layer::after { content: none !important; display: none !important; }
 
-    /* أغلفة التقارير المعزولة (Garde 1 / Garde 2 / Garde 3) — نفس الخلفية بلا تراكب تلقائي */
     .pdf-page--cover.garde-photo-cover {
       position: relative;
-      min-height: 274mm;
       height: 274mm;
       max-height: 274mm;
       padding: 0;
       border-radius: 12px;
       overflow: hidden;
-      background-color: #0b5d2b;
-      background-position: center;
-      background-size: cover;
+      background-color: #ffffff;
+      background-position: center center;
+      background-size: 100% 100%;
       background-repeat: no-repeat;
+      border: 2px solid var(--green);
     }
-    .pdf-page--cover.cover-theme-garde-1 { background-image: url("./garde-1.png?v=185"); border: 2px solid #14532d; --cover-accent: #14532d; }
-    .pdf-page--cover.cover-theme-garde-2 { background-image: url("./garde-2.png?v=185"); border: 2px solid #166534; --cover-accent: #166534; }
-    .pdf-page--cover.cover-theme-garde-3 { background-image: url("./garde-3.png?v=185"); border: 2px solid #15803d; --cover-accent: #15803d; }
+    .pdf-page--cover.cover-theme-garde-p1 { background-image: url("./garde-p1.png?v=186"); --cover-accent: #14532d; }
+    .pdf-page--cover.cover-theme-garde-p2 { background-image: url("./garde-p2.png?v=186"); --cover-accent: #166534; }
+    .pdf-page--cover.cover-theme-garde-l1 { background-image: url("./garde-l1.png?v=186"); --cover-accent: #14532d; }
+    .pdf-page--cover.cover-theme-garde-l2 { background-image: url("./garde-l2.png?v=186"); --cover-accent: #166534; }
+
+    .pdf-page--cover.is-landscape,
+    .pdf-page--pairs {
+      height: 194mm;
+      max-height: 194mm;
+    }
 
     .garde-editable-layer {
       position: relative;
@@ -157,7 +161,7 @@
       flex-direction: column;
       justify-content: flex-start;
       gap: 10px;
-      padding: 18mm 14mm 14mm;
+      padding: 16mm 14mm 14mm;
     }
     .garde-header-fr {
       text-align: center;
@@ -172,7 +176,7 @@
     }
     .garde-header-fr.is-hidden { display: none; }
     .garde-custom-title {
-      margin-top: 52mm;
+      margin-top: 42mm;
       text-align: center;
       font-size: 20px;
       font-weight: 900;
@@ -216,12 +220,10 @@
     .pdf-edit-mode [data-studio-target].is-selected { outline: 2px solid var(--blue); outline-offset: 2px; }
     .pdf-edit-mode [data-studio-target].drag-ready { cursor: grab; touch-action: none; }
 
-    /* Avant ➔ Après — Vert royal متناسق مع الغلاف + توازن A4 */
+    /* Avant ➔ Après — Paysage */
     .pdf-page--pairs {
       border: 2px solid var(--green);
       gap: 7px;
-      height: 274mm;
-      max-height: 274mm;
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
@@ -315,17 +317,24 @@
       body.print-excel-landscape .excel-table th, body.print-excel-landscape .excel-table td { padding: 4px 5px !important; border: 1px solid #000 !important; }
       body.print-excel-landscape .excel-table img { width: 100% !important; max-width: 105px !important; height: 62px !important; object-fit: contain !important; background: #0f172a !important; }
 
-      body:not(.print-excel-landscape):not(.print-note-only) > :not(#drawerPdfReport) { display: none !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page { width: 100% !important; height: 274mm !important; margin: 0 !important; padding: 6mm !important; break-after: page; page-break-after: always; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover.garde-photo-cover { height: 274mm !important; max-height: 274mm !important; padding: 0 !important; background-size: cover !important; background-position: center !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-grid-8 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-card { height: 100% !important; min-height: 0 !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-photo-frame { background: #0f172a !important; padding: 0 !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-info-card { flex: 0 0 22px !important; }
+      body.print-pairs-landscape { page: landscape; }
+      body.print-pairs-landscape > :not(#drawerPdfReport) { display: none !important; }
+      body.print-pairs-landscape #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
+      body.print-pairs-landscape #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
+      body.print-pairs-landscape .pdf-page { width: 100% !important; height: 194mm !important; max-height: 194mm !important; margin: 0 !important; break-after: page; page-break-after: always; }
+      body.print-pairs-landscape .pdf-page:last-child { break-after: auto; page-break-after: auto; }
+
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) > :not(#drawerPdfReport) { display: none !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page { width: 100% !important; height: 274mm !important; margin: 0 !important; padding: 6mm !important; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { height: 274mm !important; max-height: 274mm !important; padding: 0 !important; background-size: 100% 100% !important; background-position: center !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-grid-8 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-card { height: 100% !important; min-height: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame { background: #0f172a !important; padding: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-info-card { flex: 0 0 22px !important; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -587,10 +596,9 @@
               <option value="constats">1. Constats (8/p)</option>
               <option value="pairs">2. Avant ➔ Après</option>
             </select>
-            <select id="selCoverModel" style="width:auto;max-width:195px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
-              <option value="garde-1">Garde 1</option>
-              <option value="garde-2">Garde 2</option>
-              <option value="garde-3">Garde 3</option>
+            <select id="selCoverModel" style="width:auto;max-width:205px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
+              <option value="garde-p1">Garde Portrait 1 (Bac)</option>
+              <option value="garde-p2">Garde Portrait 2 (Terre)</option>
             </select>
             <button class="icon-btn" id="closeDrawerPdf" type="button" style="flex:0 0 auto;">✕</button>
           </div>
@@ -675,18 +683,20 @@
 
   <script type="module">
     const DB_NAME = "desc_environnement_db", DB_VERSION = 1, STORE_NAME = "inspections";
-    const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1", PDF_OVERRIDES_KEY = "desc_pdf_overrides_v1", NOTE_PARTS_KEY = "desc_word_note_parts_v1", NOTE_DOC_HTML_KEY = "desc_word_note_html_v1";
+    const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1", PDF_OVERRIDES_KEY = "desc_pdf_overrides_v2", NOTE_PARTS_KEY = "desc_word_note_parts_v1", NOTE_DOC_HTML_KEY = "desc_word_note_html_v1";
     const NEARBY_RADIUS_M = 5;
 
-    const COVER_DEFS = {
-      "garde-1": { label: "Garde 1", cls: "cover-theme-garde-1" },
-      "garde-2": { label: "Garde 2", cls: "cover-theme-garde-2" },
-      "garde-3": { label: "Garde 3", cls: "cover-theme-garde-3" },
+    const COVER_PORTRAIT = {
+      "garde-p1": { label: "Garde Portrait 1 (Bac)", cls: "cover-theme-garde-p1" },
+      "garde-p2": { label: "Garde Portrait 2 (Terre)", cls: "cover-theme-garde-p2" },
+    };
+    const COVER_LANDSCAPE = {
+      "garde-l1": { label: "Garde Paysage 1 (Terre)", cls: "cover-theme-garde-l1" },
+      "garde-l2": { label: "Garde Paysage 2 (Bac)", cls: "cover-theme-garde-l2" },
     };
 
-    function sanitizeCoverModel(val) {
-      return Object.prototype.hasOwnProperty.call(COVER_DEFS, val) ? val : "garde-1";
-    }
+    function sanitizePortraitCover(val) { return Object.prototype.hasOwnProperty.call(COVER_PORTRAIT, val) ? val : "garde-p1"; }
+    function sanitizeLandscapeCover(val) { return Object.prototype.hasOwnProperty.call(COVER_LANDSCAPE, val) ? val : "garde-l1"; }
 
     const DEFAULT_COLUMNS = [
       { key: "photo", label: "Photo", enabled: true }, { key: "date", label: "Date", enabled: true },
@@ -889,10 +899,7 @@
         let bestLabel = "Manque de finition";
         let bestScore = -1;
         for (const [label, score] of Object.entries(scores)) {
-          if (score > bestScore) {
-            bestScore = score;
-            bestLabel = label;
-          }
+          if (score > bestScore) { bestScore = score; bestLabel = label; }
         }
         return bestLabel;
       } catch {
@@ -905,29 +912,16 @@
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
       const hint = $("pairTargetHint");
       if (!hint) return;
-
       const activeStage = normalizeStage(state.stage);
       const hasStage = activeStage === "Avant" || activeStage === "Après";
-
-      if (hasStage) {
-        const base = pVal || cVal || "Désherbage";
-        hint.textContent = `Constats + Avant ➔ Après : ${constatToOperationTitle(base)} (${activeStage})`;
-        return;
-      }
-      if (pVal) {
-        hint.textContent = `Cible Avant ➔ Après : ${constatToOperationTitle(pVal)} (Avant)`;
-        return;
-      }
-      if (cVal) {
-        hint.textContent = `Auto Constats (8/p) : ${cVal}`;
-        return;
-      }
+      if (hasStage) { hint.textContent = `Constats + Avant ➔ Après : ${constatToOperationTitle(pVal || cVal || "Désherbage")} (${activeStage})`; return; }
+      if (pVal) { hint.textContent = `Cible Avant ➔ Après : ${constatToOperationTitle(pVal)} (Avant)`; return; }
+      if (cVal) { hint.textContent = `Auto Constats (8/p) : ${cVal}`; return; }
       hint.textContent = "Cible Avant ➔ Après : Aucun";
     }
 
     function applyConstatSelection(constatValue, { keepPair = false } = {}) {
-      const cSel = $("reviewConstatSelect");
-      const pSel = $("reviewTopicSelect");
+      const cSel = $("reviewConstatSelect"), pSel = $("reviewTopicSelect");
       if (!cSel || !pSel) return;
       cSel.value = constatValue || "";
       if (!keepPair) pSel.value = "";
@@ -938,18 +932,14 @@
     function getTopicRoute(topic = "", stage = "") {
       const st = normalizeStage(stage);
       if (st === "Avant" || st === "Après") return "pairs";
-      const clean = (topic || "").trim();
-      if (/^op[ée]ration\b/i.test(clean)) return "pairs";
+      if (/^op[ée]ration\b/i.test((topic || "").trim())) return "pairs";
       return "constats";
     }
 
     function isIncludedInReport(record, targetRoute) {
       const st = normalizeStage(record?.stage || record?.pairStage);
-      if (targetRoute === "pairs") {
-        return st === "Avant" || st === "Après" || getTopicRoute(record?.topic, st) === "pairs";
-      }
-      if (targetRoute === "constats") return true;
-      return false;
+      if (targetRoute === "pairs") return st === "Avant" || st === "Après" || getTopicRoute(record?.topic, st) === "pairs";
+      return targetRoute === "constats";
     }
 
     const COMMUNES = [
@@ -957,26 +947,14 @@
       { key: "Hay Mohammadi", patterns: [/hay\s*mohammadi/i, /الحي\s*المحمدي/i, /carrières?\s*centrales?/i, /al\s*wifak/i, /wifak/i] },
       { key: "Aïn Sebaâ", patterns: [/a[ïi]n\s*seba[âa]/i, /ain\s*sebaa/i, /عين\s*السبع/i, /choux/i, /ciments/i, /bernoussi/i] },
     ];
-
     function detectCommune(recordOrAddress = "") {
       const raw = typeof recordOrAddress === "string" ? recordOrAddress : `${recordOrAddress?.commune || ""} ${recordOrAddress?.address || ""}`;
       for (const c of COMMUNES) if (c.patterns.some((rx) => rx.test(raw))) return c.key;
       return "Non précisée";
     }
-
     function buildCommuneSummary(items = []) {
-      const map = new Map([
-        ["Roches Noires", { total: 0, avant: 0, apres: 0 }],
-        ["Hay Mohammadi", { total: 0, avant: 0, apres: 0 }],
-        ["Aïn Sebaâ", { total: 0, avant: 0, apres: 0 }],
-        ["Non précisée", { total: 0, avant: 0, apres: 0 }],
-      ]);
-      for (const r of items) {
-        const row = map.get(detectCommune(r)) || map.get("Non précisée");
-        row.total += 1;
-        if (r.stage === "Avant") row.avant += 1;
-        if (r.stage === "Après") row.apres += 1;
-      }
+      const map = new Map([["Roches Noires", { total: 0, avant: 0, apres: 0 }], ["Hay Mohammadi", { total: 0, avant: 0, apres: 0 }], ["Aïn Sebaâ", { total: 0, avant: 0, apres: 0 }], ["Non précisée", { total: 0, avant: 0, apres: 0 }]]);
+      for (const r of items) { const row = map.get(detectCommune(r)) || map.get("Non précisée"); row.total += 1; if (r.stage === "Avant") row.avant += 1; if (r.stage === "Après") row.apres += 1; }
       return map;
     }
 
@@ -993,10 +971,10 @@
 
     function getPdfOverrides() {
       const raw = JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || {};
-      const cleanModel = sanitizeCoverModel(raw?.cover?.model);
       return {
         cover: {
-          model: cleanModel,
+          portraitModel: sanitizePortraitCover(raw?.cover?.portraitModel),
+          landscapeModel: sanitizeLandscapeCover(raw?.cover?.landscapeModel),
           showHeader: raw?.cover?.showHeader === true,
           showTitle: raw?.cover?.showTitle !== false,
           showMeta: raw?.cover?.showMeta === true,
@@ -1011,7 +989,8 @@
     function savePdfOverrides(ov) {
       const safe = {
         cover: {
-          model: sanitizeCoverModel(ov?.cover?.model),
+          portraitModel: sanitizePortraitCover(ov?.cover?.portraitModel),
+          landscapeModel: sanitizeLandscapeCover(ov?.cover?.landscapeModel),
           showHeader: ov?.cover?.showHeader === true,
           showTitle: ov?.cover?.showTitle !== false,
           showMeta: ov?.cover?.showMeta === true,
@@ -1025,7 +1004,8 @@
       localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(safe));
     }
 
-    let coverModel = getPdfOverrides().cover.model;
+    let coverPortraitModel = getPdfOverrides().cover.portraitModel;
+    let coverLandscapeModel = getPdfOverrides().cover.landscapeModel;
     let activeStudioEl = null, excelEditMode = false, noteDragEnabled = false, activeNoteBlock = null;
 
     const $ = (id) => document.getElementById(id);
@@ -1067,26 +1047,13 @@
     async function refreshCount() { const all = await dbAll().catch(() => []); $("dbCountText").textContent = `${all.length} تسجيل في IndexedDB`; }
 
     async function applyCameraZoom(zoomLevel = 1) {
-      const z = Number(zoomLevel) || 1;
-      state.zoom = z;
-      if ($("btnZoom")) $("btnZoom").textContent = `${z.toFixed(1)}x`;
-      const video = $("liveCam");
-      const track = camStream?.getVideoTracks?.()[0];
+      const z = Number(zoomLevel) || 1; state.zoom = z; if ($("btnZoom")) $("btnZoom").textContent = `${z.toFixed(1)}x`;
+      const video = $("liveCam"), track = camStream?.getVideoTracks?.()[0];
       let hardwareZoomApplied = false;
       if (track && typeof track.getCapabilities === "function" && typeof track.applyConstraints === "function") {
-        try {
-          const caps = track.getCapabilities();
-          if (caps && typeof caps.zoom === "object") {
-            const clamped = Math.min(caps.zoom.max ?? z, Math.max(caps.zoom.min ?? 1, z));
-            await track.applyConstraints({ advanced: [{ zoom: clamped }] });
-            hardwareZoomApplied = true;
-          }
-        } catch { hardwareZoomApplied = false; }
+        try { const caps = track.getCapabilities(); if (caps && typeof caps.zoom === "object") { const clamped = Math.min(caps.zoom.max ?? z, Math.max(caps.zoom.min ?? 1, z)); await track.applyConstraints({ advanced: [{ zoom: clamped }] }); hardwareZoomApplied = true; } } catch {}
       }
-      if (video) {
-        video.style.transformOrigin = "center center";
-        video.style.transform = hardwareZoomApplied ? "none" : `scale(${z})`;
-      }
+      if (video) { video.style.transformOrigin = "center center"; video.style.transform = hardwareZoomApplied ? "none" : `scale(${z})`; }
     }
 
     async function startLiveCamera() {
@@ -1159,12 +1126,7 @@
         state.coords = coords; state.lastGeoAccuracy = accuracy;
         $("stampCoords").textContent = `Coordonnée: ${coords}`;
         const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-        if (key !== lastMapFetchKey) {
-          lastMapFetchKey = key;
-          const addr = await reverseGeocodeExact(lat, lon);
-          if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; }
-          persistPrefs();
-        }
+        if (key !== lastMapFetchKey) { lastMapFetchKey = key; const addr = await reverseGeocodeExact(lat, lon); if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; } persistPrefs(); }
       }, () => {}, { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 });
     }
 
@@ -1233,98 +1195,42 @@
     }
 
     async function stampPhoto(imgEl, capturedAt, _m, _a, addressText, coordsText) {
-      const w = imgEl.naturalWidth || 1280;
-      const h = imgEl.naturalHeight || 720;
-      const canvas = document.createElement("canvas");
-      canvas.width = w; canvas.height = h;
-      const ctx = canvas.getContext("2d");
-      ctx.drawImage(imgEl, 0, 0, w, h);
-
-      const minDim = Math.min(w, h);
-      const pad = Math.round(minDim * 0.036);
+      const w = imgEl.naturalWidth || 1280, h = imgEl.naturalHeight || 720;
+      const canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext("2d"); ctx.drawImage(imgEl, 0, 0, w, h);
+      const minDim = Math.min(w, h), pad = Math.round(minDim * 0.036);
       const badgeText = (state.badge || "DESC").trim();
-      const badgeFontSize = Math.max(24, Math.round(minDim * 0.034));
-      const badgePadX = Math.round(badgeFontSize * 0.55);
-      const badgeH = Math.round(badgeFontSize * 1.45);
-      const timeFontSize = Math.max(44, Math.round(minDim * 0.068));
-      const dateFontSize = Math.max(20, Math.round(minDim * 0.028));
-      const metaFontSize = Math.max(19, Math.round(minDim * 0.026));
-      const lineGap = Math.round(metaFontSize * 1.38);
-
+      const badgeFontSize = Math.max(24, Math.round(minDim * 0.034)), badgePadX = Math.round(badgeFontSize * 0.55), badgeH = Math.round(badgeFontSize * 1.45);
+      const timeFontSize = Math.max(44, Math.round(minDim * 0.068)), dateFontSize = Math.max(20, Math.round(minDim * 0.028)), metaFontSize = Math.max(19, Math.round(minDim * 0.026)), lineGap = Math.round(metaFontSize * 1.38);
       const now = capturedAt || new Date();
-      const hh = String(now.getHours()).padStart(2, "0");
-      const mm = String(now.getMinutes()).padStart(2, "0");
-      const timeStr = `${hh}:${mm}`;
+      const timeStr = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
       const dayName = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", "");
       const dayCap = dayName.charAt(0).toUpperCase() + dayName.slice(1);
       const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" });
-
-      const addrStr = (addressText || state.address || "").trim();
-      const coordsStr = `Coordonnée: ${(coordsText || state.coords || "").trim()}`;
-      const serviceStr = (state.service || "Service de l'environnement").trim();
-
-      const gradH = Math.round(h * 0.34);
-      const grad = ctx.createLinearGradient(0, h - gradH, 0, h);
-      grad.addColorStop(0, "rgba(0,0,0,0)");
-      grad.addColorStop(1, "rgba(0,0,0,0.68)");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, h - gradH, w, gradH);
-
+      const addrStr = (addressText || state.address || "").trim(), coordsStr = `Coordonnée: ${(coordsText || state.coords || "").trim()}`, serviceStr = (state.service || "Service de l'environnement").trim();
+      const gradH = Math.round(h * 0.34), grad = ctx.createLinearGradient(0, h - gradH, 0, h);
+      grad.addColorStop(0, "rgba(0,0,0,0)"); grad.addColorStop(1, "rgba(0,0,0,0.68)"); ctx.fillStyle = grad; ctx.fillRect(0, h - gradH, w, gradH);
       const metaCount = (addrStr ? 1 : 0) + 1 + (serviceStr ? 1 : 0);
       const blockH = badgeH + Math.round(badgeFontSize * 0.35) + Math.max(timeFontSize, dateFontSize * 2.2) + Math.round(metaFontSize * 0.5) + metaCount * lineGap;
       let y = Math.max(pad, h - pad - blockH);
-
-      ctx.save();
-      ctx.font = `900 ${badgeFontSize}px system-ui, -apple-system, sans-serif`;
+      ctx.save(); ctx.font = `900 ${badgeFontSize}px system-ui, -apple-system, sans-serif`;
       const badgeW = Math.ceil(ctx.measureText(badgeText).width + badgePadX * 2);
-      drawRoundedRect(ctx, pad, y, badgeW, badgeH, Math.round(badgeH * 0.28));
-      ctx.fillStyle = "#14532d";
-      ctx.fill();
-      ctx.lineWidth = Math.max(2, Math.round(minDim * 0.003));
-      ctx.strokeStyle = "rgba(255,255,255,0.92)";
-      ctx.stroke();
-      ctx.fillStyle = "#ffffff";
-      ctx.textBaseline = "middle";
-      ctx.fillText(badgeText, pad + badgePadX, y + badgeH / 2 + 1);
-      ctx.restore();
-
+      drawRoundedRect(ctx, pad, y, badgeW, badgeH, Math.round(badgeH * 0.28)); ctx.fillStyle = "#14532d"; ctx.fill();
+      ctx.lineWidth = Math.max(2, Math.round(minDim * 0.003)); ctx.strokeStyle = "rgba(255,255,255,0.92)"; ctx.stroke();
+      ctx.fillStyle = "#ffffff"; ctx.textBaseline = "middle"; ctx.fillText(badgeText, pad + badgePadX, y + badgeH / 2 + 1); ctx.restore();
       y += badgeH + Math.round(badgeFontSize * 0.35);
-
-      ctx.save();
-      ctx.shadowColor = "rgba(0,0,0,0.92)";
-      ctx.shadowBlur = Math.max(6, Math.round(minDim * 0.012));
-      ctx.shadowOffsetX = 0;
-      ctx.shadowOffsetY = 2;
-      ctx.fillStyle = "#ffffff";
-      ctx.textBaseline = "top";
-      ctx.font = `800 ${timeFontSize}px system-ui, -apple-system, sans-serif`;
-      ctx.fillText(timeStr, pad, y);
-      const timeW = ctx.measureText(timeStr).width;
-
-      const divX = pad + timeW + Math.round(pad * 0.45);
-      const divTop = y + Math.round(timeFontSize * 0.14);
-      const divH = Math.round(timeFontSize * 0.72);
+      ctx.save(); ctx.shadowColor = "rgba(0,0,0,0.92)"; ctx.shadowBlur = Math.max(6, Math.round(minDim * 0.012)); ctx.shadowOffsetY = 2; ctx.fillStyle = "#ffffff"; ctx.textBaseline = "top";
+      ctx.font = `800 ${timeFontSize}px system-ui, -apple-system, sans-serif`; ctx.fillText(timeStr, pad, y);
+      const divX = pad + ctx.measureText(timeStr).width + Math.round(pad * 0.45), divTop = y + Math.round(timeFontSize * 0.14), divH = Math.round(timeFontSize * 0.72);
       ctx.fillRect(divX, divTop, Math.max(2.5, Math.round(minDim * 0.0035)), divH);
-
-      const dtX = divX + Math.round(pad * 0.42);
-      ctx.font = `700 ${dateFontSize}px system-ui, -apple-system, sans-serif`;
-      ctx.fillText(dateStr, dtX, divTop);
-      ctx.fillText(dayCap, dtX, divTop + Math.round(dateFontSize * 1.22));
-
+      const dtX = divX + Math.round(pad * 0.42); ctx.font = `700 ${dateFontSize}px system-ui, -apple-system, sans-serif`;
+      ctx.fillText(dateStr, dtX, divTop); ctx.fillText(dayCap, dtX, divTop + Math.round(dateFontSize * 1.22));
       y += Math.max(timeFontSize, Math.round(dateFontSize * 2.35)) + Math.round(metaFontSize * 0.45);
-      const maxTextW = w - pad * 2;
-      ctx.font = `600 ${metaFontSize}px system-ui, -apple-system, sans-serif`;
-      if (addrStr) {
-        ctx.fillText(fitLineText(ctx, addrStr, maxTextW, metaFontSize, 14), pad, y);
-        y += lineGap;
-      }
-      ctx.fillText(fitLineText(ctx, coordsStr, maxTextW, metaFontSize, 14), pad, y);
-      y += lineGap;
-      if (serviceStr) {
-        ctx.fillText(fitLineText(ctx, serviceStr, maxTextW, metaFontSize, 14), pad, y);
-      }
+      const maxTextW = w - pad * 2; ctx.font = `600 ${metaFontSize}px system-ui, -apple-system, sans-serif`;
+      if (addrStr) { ctx.fillText(fitLineText(ctx, addrStr, maxTextW, metaFontSize, 14), pad, y); y += lineGap; }
+      ctx.fillText(fitLineText(ctx, coordsStr, maxTextW, metaFontSize, 14), pad, y); y += lineGap;
+      if (serviceStr) ctx.fillText(fitLineText(ctx, serviceStr, maxTextW, metaFontSize, 14), pad, y);
       ctx.restore();
-
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.92));
     }
 
@@ -1333,48 +1239,29 @@
     function renderNearbyChips(suggestions) { const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = ""; if (suggestions?.length) { box.style.display = "flex"; suggestions.slice(0, 5).forEach((item) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`; btn.onclick = () => { $("reviewAddressInput").value = item.value; }; chips.appendChild(btn); }); } else box.style.display = "none"; }
 
     function buildWhatsAppSosText(rec = {}) {
-      const addr = (rec.address || state.address || "").trim();
-      const lat = rec.lat ?? liveGeoCache.lat;
-      const lon = rec.lon ?? liveGeoCache.lon;
+      const addr = (rec.address || state.address || "").trim(), lat = rec.lat ?? liveGeoCache.lat, lon = rec.lon ?? liveGeoCache.lon;
       const mapUrl = typeof lat === "number" && typeof lon === "number" ? `https://maps.google.com/?q=${lat},${lon}` : "";
-      return [
-        addr ? `📍 Lieu: ${addr}` : "",
-        mapUrl ? `🗺️ Carte: ${mapUrl}` : "",
-      ].filter(Boolean).join("\n");
+      return [addr ? `📍 Lieu: ${addr}` : "", mapUrl ? `🗺️ Carte: ${mapUrl}` : ""].filter(Boolean).join("\n");
     }
-
     async function shareWhatsAppSos(rec, blob) {
-      const text = buildWhatsAppSosText(rec);
-      const file = blob instanceof Blob ? new File([blob], `DESC_SOS_${Date.now()}.jpg`, { type: "image/jpeg" }) : null;
-      try {
-        if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ title: "DESC SOS", text, files: [file] });
-          toast("تمت المشاركة");
-          return;
-        }
-      } catch (err) {
-        if (err?.name === "AbortError") return;
-      }
+      const text = buildWhatsAppSosText(rec), file = blob instanceof Blob ? new File([blob], `DESC_SOS_${Date.now()}.jpg`, { type: "image/jpeg" }) : null;
+      try { if (file && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title: "DESC SOS", text, files: [file] }); toast("تمت المشاركة"); return; } } catch (err) { if (err?.name === "AbortError") return; }
       window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
     }
 
     async function captureFromLiveCamera() {
       const video = $("liveCam"); if (!video.srcObject || !video.videoWidth) await startLiveCamera();
       const capturedAt = new Date(), vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
-      const track = camStream?.getVideoTracks?.()[0];
-      const hwZoom = track?.getSettings?.()?.zoom;
+      const track = camStream?.getVideoTracks?.()[0], hwZoom = track?.getSettings?.()?.zoom;
       const effectiveZoom = (hwZoom && Math.abs(hwZoom - state.zoom) < 0.05) ? 1 : (state.zoom || 1);
       const cropW = vw / effectiveZoom, cropH = vh / effectiveZoom;
       const rawCanvas = document.createElement("canvas"); rawCanvas.width = vw; rawCanvas.height = vh;
       rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
       const frameImg = new Image(); frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95); await frameImg.decode();
       playShutterSound();
-
       const detectedConstat = analyzeImageForConstat(frameImg);
       applyConstatSelection(detectedConstat, { keepPair: false });
-
-      const chosenTopic = ($("reviewConstatSelect").value || "").trim();
-      const addr = liveGeoCache.address || state.address, coords = liveGeoCache.coords || state.coords;
+      const chosenTopic = ($("reviewConstatSelect").value || "").trim(), addr = liveGeoCache.address || state.address, coords = liveGeoCache.coords || state.coords;
       $("reviewAddressInput").value = addr;
       const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, coords);
       state.lastStampedBlob = stamped;
@@ -1384,105 +1271,35 @@
     }
 
     $("btnReanalyzeConstat")?.addEventListener("click", async () => {
-      const btn = $("btnReanalyzeConstat");
-      const src = state.pendingCapture?.rawDataUrl || $("reviewPhotoImg")?.src || "";
+      const btn = $("btnReanalyzeConstat"), src = state.pendingCapture?.rawDataUrl || $("reviewPhotoImg")?.src || "";
       if (!src) return toast("لا توجد صورة للتحليل");
       if (btn) { btn.disabled = true; btn.textContent = "…"; }
-      try {
-        const img = new Image(); img.src = src; await img.decode();
-        const detected = analyzeImageForConstat(img);
-        applyConstatSelection(detected, { keepPair: false });
-        if (state.pendingCapture) { state.pendingCapture.topic = detected; state.pendingCapture.actionFr = TOPIC_TO_ACTION[detected] ?? ""; }
-        toast(`Constat: ${detected}`);
-      } catch { toast("تعذر إعادة التحليل"); }
-      finally { if (btn) { btn.disabled = false; btn.textContent = "↻"; } }
+      try { const img = new Image(); img.src = src; await img.decode(); const detected = analyzeImageForConstat(img); applyConstatSelection(detected, { keepPair: false }); if (state.pendingCapture) { state.pendingCapture.topic = detected; state.pendingCapture.actionFr = TOPIC_TO_ACTION[detected] ?? ""; } toast(`Constat: ${detected}`); } catch { toast("تعذر إعادة التحليل"); } finally { if (btn) { btn.disabled = false; btn.textContent = "↻"; } }
     });
-
     $("reviewConstatSelect")?.addEventListener("change", () => applyConstatSelection(($("reviewConstatSelect").value || "").trim(), { keepPair: true }));
-    $("reviewTopicSelect")?.addEventListener("change", () => {
-      const v = ($("reviewTopicSelect").value || "").trim();
-      if (v && !state.stage) { state.stage = "Avant"; if ($("selStage")) $("selStage").value = "Avant"; }
-      $("hudTopic").textContent = v || ($("reviewConstatSelect")?.value || "").trim() || state.badge || "DESC";
-      $("hudStage").textContent = state.stage || "Sans étape";
-      updatePairTargetHint();
-    });
-    $("btnApplyAddrType").addEventListener("click", () => {
-      const prefix = ($("reviewAddrTypeSelect")?.value || "").trim();
-      if (!prefix) return;
-      const input = $("reviewAddressInput");
-      const current = (input.value || "").trim();
-      if (current.toLowerCase().startsWith(prefix.toLowerCase())) return;
-      input.value = current ? `${prefix} ${current}` : `${prefix} `;
-      input.focus();
-    });
-
-    $("btnShareWhatsappCapture")?.addEventListener("click", async () => {
-      const cVal = ($("reviewConstatSelect")?.value || "").trim();
-      const pVal = ($("reviewTopicSelect")?.value || "").trim();
-      const activeStage = normalizeStage(state.stage || $("selStage")?.value || "");
-      const hasStage = activeStage === "Avant" || activeStage === "Après";
-      const topic = cVal || pVal || (hasStage ? "Désherbage" : "");
-      const address = ($("reviewAddressInput")?.value || "").trim() || state.address;
-      const rec = { ...(state.pendingCapture || {}), topic, stage: activeStage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords };
-      await shareWhatsAppSos(rec, state.pendingCapture?.photoBlob || state.lastStampedBlob);
-    });
-
+    $("reviewTopicSelect")?.addEventListener("change", () => { const v = ($("reviewTopicSelect").value || "").trim(); if (v && !state.stage) { state.stage = "Avant"; if ($("selStage")) $("selStage").value = "Avant"; } $("hudTopic").textContent = v || ($("reviewConstatSelect")?.value || "").trim() || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape"; updatePairTargetHint(); });
+    $("btnApplyAddrType").addEventListener("click", () => { const prefix = ($("reviewAddrTypeSelect")?.value || "").trim(); if (!prefix) return; const input = $("reviewAddressInput"), current = (input.value || "").trim(); if (current.toLowerCase().startsWith(prefix.toLowerCase())) return; input.value = current ? `${prefix} ${current}` : `${prefix} `; input.focus(); });
+    $("btnShareWhatsappCapture")?.addEventListener("click", async () => { const cVal = ($("reviewConstatSelect")?.value || "").trim(), pVal = ($("reviewTopicSelect")?.value || "").trim(), activeStage = normalizeStage(state.stage || $("selStage")?.value || ""), hasStage = activeStage === "Avant" || activeStage === "Après", topic = cVal || pVal || (hasStage ? "Désherbage" : ""), address = ($("reviewAddressInput")?.value || "").trim() || state.address; await shareWhatsAppSos({ ...(state.pendingCapture || {}), topic, stage: activeStage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords }, state.pendingCapture?.photoBlob || state.lastStampedBlob); });
     $("btnConfirmSavePhoto").addEventListener("click", async () => {
       if (!state.pendingCapture) return;
-      const cVal = ($("reviewConstatSelect")?.value || "").trim();
-      const pVal = ($("reviewTopicSelect")?.value || "").trim();
-      const activeStage = normalizeStage(state.stage || $("selStage")?.value || "");
-      const hasStage = activeStage === "Avant" || activeStage === "Après";
-      const chosenTopic = cVal || pVal || (hasStage ? "Désherbage" : "");
-      const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
-      const pairTopic = hasStage ? (pVal || cVal || "Désherbage") : "";
-      const pairStage = hasStage ? activeStage : "";
-      const chosenAddr = ($("reviewAddressInput").value || "").trim();
+      const cVal = ($("reviewConstatSelect")?.value || "").trim(), pVal = ($("reviewTopicSelect")?.value || "").trim(), activeStage = normalizeStage(state.stage || $("selStage")?.value || ""), hasStage = activeStage === "Avant" || activeStage === "Après", chosenTopic = cVal || pVal || (hasStage ? "Désherbage" : ""), chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "", pairTopic = hasStage ? (pVal || cVal || "Désherbage") : "", pairStage = hasStage ? activeStage : "", chosenAddr = ($("reviewAddressInput").value || "").trim();
       const { rawDataUrl, origLat, origLon, origCoords, ...clean } = state.pendingCapture;
       const item = { ...clean, topic: chosenTopic, stage: activeStage, pairTopic, pairStage, mirrorToPairs: hasStage, actionFr: chosenAction, address: chosenAddr || state.address, coords: origCoords || state.coords, lat: origLat, lon: origLon, photoBlob: state.pendingCapture.photoBlob };
-      await dbAdd(item);
-      state.pendingCapture = null;
-      $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`;
-      closeReviewModal();
-      await refreshCount();
-      toast(hasStage ? `تم الحفظ (Constats + ${activeStage})` : "تم الحفظ في Constats");
+      await dbAdd(item); state.pendingCapture = null; $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`; closeReviewModal(); await refreshCount(); toast(hasStage ? `تم الحفظ (Constats + ${activeStage})` : "تم الحفظ في Constats");
     });
-
     const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); };
-    $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
-    $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
+    $("btnDiscardPhoto").addEventListener("click", discardPendingCapture); $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
     function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "" }) { activeEmptySlot = emptySlot; activePairStage = pairStage; activePairTopic = pairTopic; $("gallerySlotInput").value = ""; requestAnimationFrame(() => $("gallerySlotInput").click()); }
     function bindPdfSlotPickers(root) {
       root.querySelectorAll(".pair-slot-empty").forEach((btn) => btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ pairStage: btn.dataset.pairStage || "Après", pairTopic: btn.dataset.pairTopic || "Désherbage" }); }));
       root.querySelectorAll(".pdf-card--empty").forEach((card) => card.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ emptySlot: Number(card.dataset.emptySlot) || Date.now() }); }));
       root.querySelectorAll("[data-studio-target]").forEach((el) => {
-        if (el.dataset.boundStudio) return;
-        el.dataset.boundStudio = "1";
-        el.addEventListener("click", (e) => {
-          if (!pdfEditMode) return;
-          e.stopPropagation();
-          root.querySelectorAll("[data-studio-target]").forEach((x) => x.classList.remove("is-selected"));
-          el.classList.add("is-selected");
-          activeStudioEl = el;
-        });
+        if (el.dataset.boundStudio) return; el.dataset.boundStudio = "1";
+        el.addEventListener("click", (e) => { if (!pdfEditMode) return; e.stopPropagation(); root.querySelectorAll("[data-studio-target]").forEach((x) => x.classList.remove("is-selected")); el.classList.add("is-selected"); activeStudioEl = el; });
         let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
-        el.addEventListener("pointerdown", (e) => {
-          if (!pdfEditMode || !coverDragEnabled) return;
-          dragging = true;
-          root.querySelectorAll("[data-studio-target]").forEach((x) => x.classList.remove("is-selected"));
-          el.classList.add("is-selected");
-          activeStudioEl = el;
-          el.setPointerCapture(e.pointerId);
-          const m = (el.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
-          baseX = m ? Number(m[1]) : 0; baseY = m ? Number(m[2]) : 0;
-          startX = e.clientX; startY = e.clientY;
-          e.preventDefault();
-        });
-        el.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          el.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`;
-        });
+        el.addEventListener("pointerdown", (e) => { if (!pdfEditMode || !coverDragEnabled) return; dragging = true; root.querySelectorAll("[data-studio-target]").forEach((x) => x.classList.remove("is-selected")); el.classList.add("is-selected"); activeStudioEl = el; el.setPointerCapture(e.pointerId); const m = (el.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/); baseX = m ? Number(m[1]) : 0; baseY = m ? Number(m[2]) : 0; startX = e.clientX; startY = e.clientY; e.preventDefault(); });
+        el.addEventListener("pointermove", (e) => { if (!dragging) return; el.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`; });
         el.addEventListener("pointerup", () => { dragging = false; });
       });
     }
@@ -1490,49 +1307,31 @@
     $("gallerySlotInput").addEventListener("change", async (e) => {
       const file = e.target.files?.[0]; e.target.value = ""; if (!file) return;
       const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
-      const capturedAt = new Date(), stamped = await stampPhoto(imgEl, capturedAt, "", "", state.address, state.coords);
-      URL.revokeObjectURL(imgUrl);
-      const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Manque de finition");
-      const finalStage = activePairStage || (pdfModel === "pairs" ? "Avant" : "");
+      const capturedAt = new Date(), stamped = await stampPhoto(imgEl, capturedAt, "", "", state.address, state.coords); URL.revokeObjectURL(imgUrl);
+      const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Manque de finition"), finalStage = activePairStage || (pdfModel === "pairs" ? "Avant" : "");
       await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairTopic: finalTopic, pairStage: finalStage, mirrorToPairs: Boolean(finalStage), service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
-      activeEmptySlot = null; activePairStage = ""; activePairTopic = "";
-      await refreshCount(); if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
+      activeEmptySlot = null; activePairStage = ""; activePairTopic = ""; await refreshCount(); if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
     });
 
     async function renderExportDrawer() {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const groups = new Map(); all.forEach((r) => { const k = formatYmd(r.timestamp); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); });
       const wrap = $("exportGroups"); wrap.innerHTML = "";
-      for (const [day, items] of groups.entries()) {
-        const sec = document.createElement("div"); sec.innerHTML = `<div class="date-group-title"><span>${day} (${items.length})</span></div>`;
-        const grid = document.createElement("div"); grid.className = "photo-grid";
-        for (const r of items) { const src = await blobToDataUrl(r.photoBlob); const tile = document.createElement("label"); tile.className = "photo-tile"; tile.innerHTML = `<img src="${src}" alt="Photo" /><input type="checkbox" ${state.selectedIds.has(r.id) ? "checked" : ""} data-id="${r.id}" />`; grid.appendChild(tile); }
-        sec.appendChild(grid); wrap.appendChild(sec);
-      }
+      for (const [day, items] of groups.entries()) { const sec = document.createElement("div"); sec.innerHTML = `<div class="date-group-title"><span>${day} (${items.length})</span></div>`; const grid = document.createElement("div"); grid.className = "photo-grid"; for (const r of items) { const src = await blobToDataUrl(r.photoBlob); const tile = document.createElement("label"); tile.className = "photo-tile"; tile.innerHTML = `<img src="${src}" alt="Photo" /><input type="checkbox" ${state.selectedIds.has(r.id) ? "checked" : ""} data-id="${r.id}" />`; grid.appendChild(tile); } sec.appendChild(grid); wrap.appendChild(sec); }
       $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`;
     }
 
     function renderExcelPrintCover(chosen, cfg) {
       const box = $("excelPrintCover"); if (!box) return;
-      box.innerHTML = `
-        <div class="excel-cover-top">Royaume du Maroc — Préfecture d'Aïn Sebaâ Hay Mohammadi — Division de l'Environnement</div>
-        <div class="excel-cover-hero"><div class="excel-cover-badge">${state.badge || "DESC"}</div><div class="excel-cover-title">${cfg.title || "Rapport Excel"}</div></div>
-        <table class="excel-cover-meta"><tr><td>Photos</td><td>${chosen.length}</td></tr><tr><td>Période</td><td>${formatReportDateRange(chosen)}</td></tr></table>
-      `;
+      box.innerHTML = `<div class="excel-cover-top">Royaume du Maroc — Préfecture d'Aïn Sebaâ Hay Mohammadi — Division de l'Environnement</div><div class="excel-cover-hero"><div class="excel-cover-badge">${state.badge || "DESC"}</div><div class="excel-cover-title">${cfg.title || "Rapport Excel"}</div></div><table class="excel-cover-meta"><tr><td>Photos</td><td>${chosen.length}</td></tr><tr><td>Période</td><td>${formatReportDateRange(chosen)}</td></tr></table>`;
     }
 
     async function renderReportDrawer() {
-      const cfg = getReportCfg();
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
+      const cfg = getReportCfg(), all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       const byTopic = new Map(); chosen.forEach((r) => { const t = r.topic || "Sans catégorie"; byTopic.set(t, (byTopic.get(t) || 0) + 1); });
       const comRows = [...buildCommuneSummary(chosen).entries()].filter(([k, v]) => k !== "Non précisée" || v.total > 0).map(([k, v]) => `<tr><td>${k}</td><td>${v.total}</td><td>${v.avant}</td><td>${v.apres}</td></tr>`).join("");
-      $("reportSummaryView").innerHTML = `
-        <div class="report-banner">${cfg.title || "Rapport de contrôle"}</div>
-        <table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table>
-        <div style="font-weight:800;font-size:13px;margin:10px 0 4px;color:var(--green);">Sommaire par commune</div>
-        <table class="summary-table"><thead><tr><th>Commune</th><th>Total</th><th>Avant</th><th>Après</th></tr></thead><tbody>${comRows || "<tr><td colspan='4'>—</td></tr>"}</tbody></table>
-      `;
+      $("reportSummaryView").innerHTML = `<div class="report-banner">${cfg.title || "Rapport de contrôle"}</div><table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table><div style="font-weight:800;font-size:13px;margin:10px 0 4px;color:var(--green);">Sommaire par commune</div><table class="summary-table"><thead><tr><th>Commune</th><th>Total</th><th>Avant</th><th>Après</th></tr></thead><tbody>${comRows || "<tr><td colspan='4'>—</td></tr>"}</tbody></table>`;
       const ce = excelEditMode ? 'contenteditable="true"' : "";
       const rowsHtml = await Promise.all(chosen.map(async (r) => `<tr><td><img src="${await blobToDataUrl(r.photoBlob)}" alt="Photo" /></td><td ${ce}>${formatYmd(r.timestamp)}</td><td ${ce}>${formatHms(r.timestamp)}</td><td ${ce}>${r.address || "—"}</td><td ${ce}>${formatCoordsExact(r)}</td><td ${ce}>${r.topic || "—"}</td><td ${ce}>${r.actionFr || "—"}</td><td ${ce}>${r.extras || "—"}</td></tr>`));
       $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table" id="excelPreviewTable" style="min-width:860px;"><thead><tr><th>Photo</th><th>Date</th><th>Heure</th><th>Emplacement</th><th>Coordonnée (X, Y)</th><th>Catégorie</th><th>Action</th><th>Tags</th></tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
@@ -1543,20 +1342,10 @@
 
     function buildPairSections(items) {
       const byTopic = new Map();
-      items.forEach((r) => {
-        const key = (r.pairTopic || r.topic || "").trim() || "Désherbage";
-        if (!byTopic.has(key)) byTopic.set(key, { avant: [], apres: [], autres: [] });
-        const g = byTopic.get(key);
-        const effectiveStage = normalizeStage(r.pairStage || r.stage);
-        if (effectiveStage === "Avant") g.avant.push(r);
-        else if (effectiveStage === "Après") g.apres.push(r);
-        else g.autres.push(r);
-      });
+      items.forEach((r) => { const key = (r.pairTopic || r.topic || "").trim() || "Désherbage"; if (!byTopic.has(key)) byTopic.set(key, { avant: [], apres: [], autres: [] }); const g = byTopic.get(key); const effectiveStage = normalizeStage(r.pairStage || r.stage); if (effectiveStage === "Avant") g.avant.push(r); else if (effectiveStage === "Après") g.apres.push(r); else g.autres.push(r); });
       const sections = [];
       for (const [topicKey, g] of byTopic.entries()) {
-        const norm = topicKey === "Déchet verrte" ? "Déchets verts" : topicKey;
-        const opTitle = constatToOperationTitle(norm);
-        const pairs = [];
+        const norm = topicKey === "Déchet verrte" ? "Déchets verts" : topicKey, opTitle = constatToOperationTitle(norm), pairs = [];
         const maxLen = Math.max(g.avant.length, g.apres.length);
         for (let i = 0; i < maxLen; i++) pairs.push({ before: g.avant[i] || null, after: g.apres[i] || null });
         for (let i = 0; i < g.autres.length; i += 2) pairs.push({ before: g.autres[i] || null, after: g.autres[i + 1] || null });
@@ -1573,10 +1362,21 @@
       if ($("chkCoverSynth")) $("chkCoverSynth").checked = ov.cover.showSummary === true;
     }
 
+    function syncCoverDropdown() {
+      const sel = $("selCoverModel");
+      if (!sel) return;
+      const isLandscape = pdfModel === "pairs";
+      const map = isLandscape ? COVER_LANDSCAPE : COVER_PORTRAIT;
+      const cur = isLandscape ? coverLandscapeModel : coverPortraitModel;
+      sel.innerHTML = Object.entries(map).map(([k, v]) => `<option value="${k}" ${k === cur ? "selected" : ""}>${v.label}</option>`).join("");
+    }
+
     async function renderPdfReport() {
       const cfg = getReportCfg(), ov = getPdfOverrides();
-      coverModel = sanitizeCoverModel(coverModel || ov.cover.model);
-      ov.cover.model = coverModel;
+      coverPortraitModel = sanitizePortraitCover(coverPortraitModel || ov.cover.portraitModel);
+      coverLandscapeModel = sanitizeLandscapeCover(coverLandscapeModel || ov.cover.landscapeModel);
+      ov.cover.portraitModel = coverPortraitModel;
+      ov.cover.landscapeModel = coverLandscapeModel;
       savePdfOverrides(ov);
       syncCoverChecklistUI(ov);
 
@@ -1586,44 +1386,28 @@
       const pairItems = chosen.filter((r) => isIncludedInReport(r, "pairs"));
 
       if ($("selPdfModel")) $("selPdfModel").value = pdfModel;
-      if ($("selCoverModel")) $("selCoverModel").value = coverModel;
+      syncCoverDropdown();
 
       const container = $("pdfPagesContainer");
       container.classList.toggle("pdf-edit-mode", pdfEditMode);
       container.innerHTML = "";
       const ce = pdfEditMode ? 'contenteditable="true"' : "";
 
-      const activeDef = COVER_DEFS[coverModel];
+      const isLandscape = pdfModel === "pairs";
+      const activeDef = isLandscape ? COVER_LANDSCAPE[coverLandscapeModel] : COVER_PORTRAIT[coverPortraitModel];
       const communesDetected = [...new Set(chosen.map((r) => detectCommune(r)).filter((c) => c !== "Non précisée"))];
       const secteurLabel = communesDetected.length ? communesDetected.join(" / ") : "Aïn Sebaâ – Hay Mohammadi";
       const dateOnlyLabel = chosen.length ? formatYmd(chosen[chosen.length - 1].timestamp) : formatYmd(Date.now());
-      const showHeader = ov.cover.showHeader === true;
-      const showTitle = ov.cover.showTitle !== false;
-      const showMetaOverlay = ov.cover.showSummary === true || ov.cover.showMeta === true;
+      const showHeader = ov.cover.showHeader === true, showTitle = ov.cover.showTitle !== false, showMetaOverlay = ov.cover.showSummary === true || ov.cover.showMeta === true;
       const customTitleText = ov.cover.title || "";
-      const customBlocksHtml = (ov.cover.customBlocks || []).map((txt, idx) =>
-        `<div class="garde-extra-block ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="customBlock-${idx}" ${ce}>${txt}</div>`
-      ).join("");
+      const customBlocksHtml = (ov.cover.customBlocks || []).map((txt, idx) => `<div class="garde-extra-block ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="customBlock-${idx}" ${ce}>${txt}</div>`).join("");
 
       const cover = document.createElement("section");
-      cover.className = `pdf-page pdf-page--cover garde-photo-cover ${activeDef.cls}`;
-      cover.innerHTML = `
-        <div class="garde-editable-layer">
-          <div class="garde-header-fr ${showHeader ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverHeader" ${ce}>${DEFAULT_HEADER_FR}</div>
-          <div class="garde-custom-title ${showTitle ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverTitle" ${ce}>${customTitleText}</div>
-          <div class="garde-overlay-fields ${showMetaOverlay ? "is-active-manual" : ""} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverMeta">
-            <div class="garde-overlay-row"><span>Rapport :</span><span ${ce}>${pdfModel === "pairs" ? "Avant ➔ Après" : "Constats (8/p)"}</span></div>
-            <div class="garde-overlay-row"><span>Période :</span><span ${ce}>${formatReportDateRange(chosen)}</span></div>
-            <div class="garde-overlay-row"><span>Secteur :</span><span ${ce}>${secteurLabel}</span></div>
-            <div class="garde-overlay-row"><span>Prestataire :</span><span ${ce}>${state.badge || "DESC"}</span></div>
-            <div class="garde-overlay-row"><span>Date :</span><span ${ce}>${dateOnlyLabel}</span></div>
-          </div>
-          ${customBlocksHtml}
-        </div>
-      `;
+      cover.className = `pdf-page pdf-page--cover garde-photo-cover ${activeDef.cls} ${isLandscape ? "is-landscape" : ""}`;
+      cover.innerHTML = `<div class="garde-editable-layer"><div class="garde-header-fr ${showHeader ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverHeader" ${ce}>${DEFAULT_HEADER_FR}</div><div class="garde-custom-title ${showTitle ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverTitle" ${ce}>${customTitleText}</div><div class="garde-overlay-fields ${showMetaOverlay ? "is-active-manual" : ""} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverMeta"><div class="garde-overlay-row"><span>Rapport :</span><span ${ce}>${isLandscape ? "Avant ➔ Après" : "Constats (8/p)"}</span></div><div class="garde-overlay-row"><span>Période :</span><span ${ce}>${formatReportDateRange(chosen)}</span></div><div class="garde-overlay-row"><span>Secteur :</span><span ${ce}>${secteurLabel}</span></div><div class="garde-overlay-row"><span>Prestataire :</span><span ${ce}>${state.badge || "DESC"}</span></div><div class="garde-overlay-row"><span>Date :</span><span ${ce}>${dateOnlyLabel}</span></div></div>${customBlocksHtml}</div>`;
       container.appendChild(cover);
 
-      if (pdfModel === "pairs") {
+      if (isLandscape) {
         const sections = buildPairSections(pairItems);
         const pagesList = sections.length ? sections : [{ topicKey: "Désherbage", title: "Opération de désherbage", stage: "", pairs: [] }];
         for (let p = 0; p < pagesList.length; p++) {
@@ -1632,27 +1416,7 @@
           const boxesHtml = await Promise.all(Array.from({ length: 6 }, async (_, idx) => {
             const pair = sec.pairs[idx], bRec = pair?.before || null, aRec = pair?.after || null;
             const bSrc = bRec?.photoBlob ? await blobToDataUrl(bRec.photoBlob) : "", aSrc = aRec?.photoBlob ? await blobToDataUrl(aRec.photoBlob) : "";
-            return `
-              <div class="pair-box">
-                <div class="pair-slot">
-                  <div class="pair-slot-media">
-                    ${bSrc
-                      ? `<span class="pair-stage-tag">Avant</span><img src="${bSrc}" alt="Avant" />`
-                      : `<button type="button" class="pair-slot-empty" data-pair-stage="Avant" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Avant</span></button>`}
-                  </div>
-                  <div class="pair-slot-addr">${bRec ? formatPdfPlaceLabel(bRec.address) : ""}</div>
-                </div>
-                <div class="pair-arrow">➔</div>
-                <div class="pair-slot">
-                  <div class="pair-slot-media">
-                    ${aSrc
-                      ? `<span class="pair-stage-tag">Après</span><img src="${aSrc}" alt="Après" />`
-                      : `<button type="button" class="pair-slot-empty" data-pair-stage="Après" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Après</span></button>`}
-                  </div>
-                  <div class="pair-slot-addr">${aRec ? formatPdfPlaceLabel(aRec.address) : ""}</div>
-                </div>
-              </div>
-            `;
+            return `<div class="pair-box"><div class="pair-slot"><div class="pair-slot-media">${bSrc ? `<span class="pair-stage-tag">Avant</span><img src="${bSrc}" alt="Avant" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Avant" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Avant</span></button>`}</div><div class="pair-slot-addr">${bRec ? formatPdfPlaceLabel(bRec.address) : ""}</div></div><div class="pair-arrow">➔</div><div class="pair-slot"><div class="pair-slot-media">${aSrc ? `<span class="pair-stage-tag">Après</span><img src="${aSrc}" alt="Après" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Après" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Après</span></button>`}</div><div class="pair-slot-addr">${aRec ? formatPdfPlaceLabel(aRec.address) : ""}</div></div></div>`;
           }));
           pageEl.innerHTML = `<div class="pairs-top"><div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div><div class="pairs-badge-right">${state.badge || "DESC"}</div></div><div class="pairs-title-bar" ${ce}>${sec.title}</div><div class="pairs-grid">${boxesHtml.join("")}</div><div class="pdf-footer"><span></span><span>Page ${p + 1} / ${pagesList.length}</span></div>`;
           container.appendChild(pageEl);
@@ -1664,8 +1428,7 @@
         const perPage = 8, totalPages = groups.reduce((s, [, arr]) => s + Math.max(1, Math.ceil(arr.length / perPage)), 0);
         let pageCounter = 0;
         for (const [topicKey, items] of groups) {
-          const pages = Math.max(1, Math.ceil(items.length / perPage));
-          const headingLabel = TOPIC_TO_OPERATION_FR[topicKey] || topicKey;
+          const pages = Math.max(1, Math.ceil(items.length / perPage)), headingLabel = TOPIC_TO_OPERATION_FR[topicKey] || topicKey;
           for (let p = 0; p < pages; p++) {
             pageCounter += 1;
             const slice = items.slice(p * perPage, (p + 1) * perPage), pageEl = document.createElement("section");
@@ -1689,33 +1452,19 @@
       if (!chosen.length || typeof ExcelJS === "undefined") return toast("لا توجد صور أو ExcelJS غير متوفر");
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement");
       ws.columns = [{ header: "Photo", width: 24 }, { header: "Date", width: 13 }, { header: "Heure", width: 11 }, { header: "Commune", width: 18 }, { header: "Emplacement", width: 30 }, { header: "Catégorie", width: 22 }, { header: "Action", width: 32 }];
-      for (let i = 0; i < chosen.length; i++) {
-        const r = chosen[i], row = ws.addRow(["", formatYmd(r.timestamp), formatHms(r.timestamp), detectCommune(r), r.address || "", r.topic || "", r.actionFr || ""]);
-        row.height = 100;
-        const imageId = wb.addImage({ buffer: await r.photoBlob.arrayBuffer(), extension: "jpeg" });
-        ws.addImage(imageId, { tl: { col: 0.08, row: i + 1 + 0.08 }, ext: { width: 150, height: 118 } });
-      }
+      for (let i = 0; i < chosen.length; i++) { const r = chosen[i], row = ws.addRow(["", formatYmd(r.timestamp), formatHms(r.timestamp), detectCommune(r), r.address || "", r.topic || "", r.actionFr || ""]); row.height = 100; const imageId = wb.addImage({ buffer: await r.photoBlob.arrayBuffer(), extension: "jpeg" }); ws.addImage(imageId, { tl: { col: 0.08, row: i + 1 + 0.08 }, ext: { width: 150, height: 118 } }); }
       downloadBlob(new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_DESC_${formatYmd(Date.now())}.xlsx`);
       toast("تم تحميل Excel");
     }
 
     $("btnShutter").addEventListener("click", captureFromLiveCamera);
-    $("btnZoom")?.addEventListener("click", async () => {
-      const next = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1;
-      await applyCameraZoom(next);
-      toast(`Zoom ${next.toFixed(1)}x`);
-    });
+    $("btnZoom")?.addEventListener("click", async () => { const next = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1; await applyCameraZoom(next); toast(`Zoom ${next.toFixed(1)}x`); });
     $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); });
     $("btnEditMeta").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("btnModelsTop").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("btnModels").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
-    $("btnApplyMeta").addEventListener("click", () => {
-      state.badge = $("inpBadgeCustom").value.trim() || "DESC";
-      state.stage = normalizeStage($("selStage").value);
-      state.service = $("inpService").value.trim() || "Service de l'environnement";
-      persistPrefs(); syncStampUI(); updatePairTargetHint(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
-    });
+    $("btnApplyMeta").addEventListener("click", () => { state.badge = $("inpBadgeCustom").value.trim() || "DESC"; state.stage = normalizeStage($("selStage").value); state.service = $("inpService").value.trim() || "Service de l'environnement"; persistPrefs(); syncStampUI(); updatePairTargetHint(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ"); });
 
     $("closeDrawerExport").addEventListener("click", () => $("drawerExport").classList.remove("open"));
     $("drawerExport").addEventListener("change", (e) => { const id = Number(e.target.dataset.id); if (id) { e.target.checked ? state.selectedIds.add(id) : state.selectedIds.delete(id); $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`; } });
@@ -1723,12 +1472,7 @@
     $("btnClearAllPhotos").addEventListener("click", async () => { if (!confirm("مسح جميع الصور؟")) return; await dbClearAll(); state.selectedIds.clear(); await refreshCount(); await renderExportDrawer(); });
     $("btnOpenShareTargets").addEventListener("click", () => $("drawerShareTargets").classList.add("open"));
     $("closeDrawerShare").addEventListener("click", () => $("drawerShareTargets").classList.remove("open"));
-    $("btnShareWhatsAppSos")?.addEventListener("click", async () => {
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
-      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      const latest = chosen[0] || null;
-      await shareWhatsAppSos(latest || state, latest?.photoBlob || state.lastStampedBlob);
-    });
+    $("btnShareWhatsAppSos")?.addEventListener("click", async () => { const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp); const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; const latest = chosen[0] || null; await shareWhatsAppSos(latest || state, latest?.photoBlob || state.lastStampedBlob); });
     document.querySelectorAll("#drawerShareTargets [data-target='csv']").forEach((b) => b.addEventListener("click", exportExcelWithImages));
     $("btnSharePdfQuick").addEventListener("click", async () => { $("drawerShareTargets").classList.remove("open"); await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenPdfFromExport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
@@ -1746,7 +1490,7 @@
       const cfg = getReportCfg(), all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       renderExcelPrintCover(state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all, cfg);
       state.reportTab = "photos"; await renderReportDrawer();
-      document.body.classList.remove("print-note-only"); document.body.classList.add("print-excel-landscape");
+      document.body.classList.remove("print-note-only", "print-pairs-landscape"); document.body.classList.add("print-excel-landscape");
       requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500); }));
     });
 
@@ -1756,9 +1500,14 @@
 
     $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; await renderPdfReport(); });
     $("selCoverModel").addEventListener("change", async (e) => {
-      coverModel = sanitizeCoverModel(e.target.value);
       const cur = getPdfOverrides();
-      cur.cover = { ...cur.cover, model: coverModel };
+      if (pdfModel === "pairs") {
+        coverLandscapeModel = sanitizeLandscapeCover(e.target.value);
+        cur.cover = { ...cur.cover, landscapeModel: coverLandscapeModel };
+      } else {
+        coverPortraitModel = sanitizePortraitCover(e.target.value);
+        cur.cover = { ...cur.cover, portraitModel: coverPortraitModel };
+      }
       savePdfOverrides(cur);
       await renderPdfReport();
     });
@@ -1778,108 +1527,50 @@
     $("btnNoteDelBlock")?.addEventListener("click", () => { if (activeNoteBlock && activeNoteBlock.id !== "wordNoteEditor") { activeNoteBlock.remove(); activeNoteBlock = null; } });
     $("btnSyncWordNote").addEventListener("click", async () => { const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob); const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; const t = buildSmartAdminNote(chosen, { badge: state.badge }); localStorage.removeItem(NOTE_DOC_HTML_KEY); $("wordNoteEditor").innerHTML = textToDocHtml(t); toast("تم التحديث"); });
     $("btnCopyWordNote").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("wordNoteEditor").innerText); toast("تم النسخ"); } catch {} });
-    $("btnDownloadWordDoc")?.addEventListener("click", () => {
-      const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/></head><body><div>${$("wordNoteHeader")?.innerHTML || ""}</div><h2>${$("wordNoteTitle")?.innerHTML || ""}</h2><div>${$("wordNoteMeta")?.innerHTML || ""}</div><div>${$("wordNoteEditor")?.innerHTML || ""}</div><div>${$("wordNoteFooter")?.innerHTML || ""}</div></body></html>`;
-      downloadBlob(new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" }), `Mudakkira_${formatYmd(Date.now())}.doc`);
-    });
-    $("btnPrintWordNote").addEventListener("click", () => {
-      const pb = $("wordNotePrintBody"), ed = $("wordNoteEditor");
-      if (pb && ed) pb.innerHTML = ed.innerHTML || "";
-      document.body.classList.remove("print-excel-landscape"); document.body.classList.add("print-note-only");
-      requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); }));
-    });
+    $("btnDownloadWordDoc")?.addEventListener("click", () => { const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/></head><body><div>${$("wordNoteHeader")?.innerHTML || ""}</div><h2>${$("wordNoteTitle")?.innerHTML || ""}</h2><div>${$("wordNoteMeta")?.innerHTML || ""}</div><div>${$("wordNoteEditor")?.innerHTML || ""}</div><div>${$("wordNoteFooter")?.innerHTML || ""}</div></body></html>`; downloadBlob(new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" }), `Mudakkira_${formatYmd(Date.now())}.doc`); });
+    $("btnPrintWordNote").addEventListener("click", () => { const pb = $("wordNotePrintBody"), ed = $("wordNoteEditor"); if (pb && ed) pb.innerHTML = ed.innerHTML || ""; document.body.classList.remove("print-excel-landscape", "print-pairs-landscape"); document.body.classList.add("print-note-only"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); })); });
 
-    const updateCoverFlag = async (key, checked) => {
-      const cur = getPdfOverrides();
-      cur.cover = { ...cur.cover, [key]: checked };
-      savePdfOverrides(cur);
-      await renderPdfReport();
-    };
+    const updateCoverFlag = async (key, checked) => { const cur = getPdfOverrides(); cur.cover = { ...cur.cover, [key]: checked }; savePdfOverrides(cur); await renderPdfReport(); };
     $("chkCoverHeader")?.addEventListener("change", (e) => updateCoverFlag("showHeader", e.target.checked));
     $("chkCoverTitle")?.addEventListener("change", (e) => updateCoverFlag("showTitle", e.target.checked));
     $("chkCoverMeta")?.addEventListener("change", (e) => updateCoverFlag("showMeta", e.target.checked));
     $("chkCoverSynth")?.addEventListener("change", (e) => updateCoverFlag("showSummary", e.target.checked));
 
-    $("btnCoverAddTitle")?.addEventListener("click", async () => {
-      const cur = getPdfOverrides();
-      cur.cover = { ...cur.cover, showTitle: true, title: cur.cover.title || "Rapport de contrôle terrain" };
-      savePdfOverrides(cur);
-      await renderPdfReport();
-    });
-    $("btnCoverAddField")?.addEventListener("click", async () => {
-      const cur = getPdfOverrides();
-      const blocks = Array.isArray(cur.cover.customBlocks) ? [...cur.cover.customBlocks] : [];
-      blocks.push("Observation / Référence...");
-      cur.cover = { ...cur.cover, customBlocks: blocks };
-      savePdfOverrides(cur);
-      await renderPdfReport();
-    });
-    $("btnCoverDragMode")?.addEventListener("click", async () => {
-      coverDragEnabled = !coverDragEnabled;
-      $("btnCoverDragMode")?.classList.toggle("is-active", coverDragEnabled);
-      await renderPdfReport();
-    });
+    $("btnCoverAddTitle")?.addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = { ...cur.cover, showTitle: true, title: cur.cover.title || "Rapport de contrôle terrain" }; savePdfOverrides(cur); await renderPdfReport(); });
+    $("btnCoverAddField")?.addEventListener("click", async () => { const cur = getPdfOverrides(); const blocks = Array.isArray(cur.cover.customBlocks) ? [...cur.cover.customBlocks] : []; blocks.push("Observation / Référence..."); cur.cover = { ...cur.cover, customBlocks: blocks }; savePdfOverrides(cur); await renderPdfReport(); });
+    $("btnCoverDragMode")?.addEventListener("click", async () => { coverDragEnabled = !coverDragEnabled; $("btnCoverDragMode")?.classList.toggle("is-active", coverDragEnabled); await renderPdfReport(); });
     $("btnCoverDelBlock")?.addEventListener("click", async () => {
       if (!activeStudioEl) return toast("اختر عنصراً أولاً");
-      const target = activeStudioEl.dataset.studioTarget || "";
-      const cur = getPdfOverrides();
-      if (target.startsWith("customBlock-")) {
-        const idx = Number(target.replace("customBlock-", ""));
-        const blocks = [...(cur.cover.customBlocks || [])];
-        blocks.splice(idx, 1);
-        cur.cover = { ...cur.cover, customBlocks: blocks };
-      } else if (target === "coverTitle") {
-        cur.cover = { ...cur.cover, showTitle: false, title: "" };
-      } else if (target === "coverHeader") {
-        cur.cover = { ...cur.cover, showHeader: false };
-      } else if (target === "coverMeta") {
-        cur.cover = { ...cur.cover, showMeta: false, showSummary: false };
-      }
-      savePdfOverrides(cur);
-      activeStudioEl = null;
-      await renderPdfReport();
+      const target = activeStudioEl.dataset.studioTarget || "", cur = getPdfOverrides();
+      if (target.startsWith("customBlock-")) { const idx = Number(target.replace("customBlock-", "")); const blocks = [...(cur.cover.customBlocks || [])]; blocks.splice(idx, 1); cur.cover = { ...cur.cover, customBlocks: blocks }; }
+      else if (target === "coverTitle") cur.cover = { ...cur.cover, showTitle: false, title: "" };
+      else if (target === "coverHeader") cur.cover = { ...cur.cover, showHeader: false };
+      else if (target === "coverMeta") cur.cover = { ...cur.cover, showMeta: false, showSummary: false };
+      savePdfOverrides(cur); activeStudioEl = null; await renderPdfReport();
     });
 
-    $("btnResetCover").addEventListener("click", async () => {
-      coverModel = "garde-1";
-      coverDragEnabled = false;
-      $("btnCoverDragMode")?.classList.remove("is-active");
-      savePdfOverrides({ cover: { model: "garde-1", showHeader: false, showTitle: true, showMeta: false, showSummary: false, title: "", customBlocks: [] }, footer: "", note: { text: "", manual: false } });
-      activeStudioEl = null;
-      await renderPdfReport();
-    });
+    $("btnResetCover").addEventListener("click", async () => { coverPortraitModel = "garde-p1"; coverLandscapeModel = "garde-l1"; coverDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active"); savePdfOverrides({ cover: { portraitModel: "garde-p1", landscapeModel: "garde-l1", showHeader: false, showTitle: true, showMeta: false, showSummary: false, title: "", customBlocks: [] }, footer: "", note: { text: "", manual: false } }); activeStudioEl = null; await renderPdfReport(); });
     $("btnFontMinus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.max(9, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) - 1)}px`; });
     $("btnFontPlus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.min(34, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) + 1)}px`; });
 
     $("btnTogglePdfEdit").addEventListener("click", async () => {
       if (pdfEditMode) {
-        const container = $("pdfPagesContainer");
-        const titleEl = container?.querySelector(".garde-custom-title");
-        const blockEls = [...(container?.querySelectorAll("[data-studio-target^='customBlock-']") || [])];
+        const container = $("pdfPagesContainer"), titleEl = container?.querySelector(".garde-custom-title"), blockEls = [...(container?.querySelectorAll("[data-studio-target^='customBlock-']") || [])];
         const cur = getPdfOverrides();
-        cur.cover = {
-          ...cur.cover,
-          title: titleEl ? titleEl.textContent.trim() : cur.cover.title,
-          customBlocks: blockEls.map((el) => el.textContent.trim()),
-        };
-        savePdfOverrides(cur);
-        coverDragEnabled = false;
-        $("btnCoverDragMode")?.classList.remove("is-active");
+        cur.cover = { ...cur.cover, title: titleEl ? titleEl.textContent.trim() : cur.cover.title, customBlocks: blockEls.map((el) => el.textContent.trim()) };
+        savePdfOverrides(cur); coverDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active");
       }
-      pdfEditMode = !pdfEditMode;
-      $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
-      $("coverStyleBar").classList.toggle("open", pdfEditMode);
-      await renderPdfReport();
+      pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer"; $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
     });
     $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; coverDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active"); $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
-    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape", "print-note-only"); window.print(); });
+    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape", "print-note-only"); document.body.classList.toggle("print-pairs-landscape", pdfModel === "pairs"); window.print(); setTimeout(() => document.body.classList.remove("print-pairs-landscape"), 500); });
     $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("tabPhoto").addEventListener("click", () => startLiveCamera());
 
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=185").catch(() => {}));
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=186").catch(() => {}));
     updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera(); startLiveGeoWatcher();
   </script>
 </body>
