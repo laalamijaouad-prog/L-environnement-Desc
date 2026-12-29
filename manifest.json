@@ -1,26 +1,15 @@
 {
   "name": "DESC — Caméra & Rapport Terrain",
   "short_name": "DESC",
-  "id": "./?v=186",
-  "start_url": "./index.html?v=186",
-  "scope": "./",
+  "start_url": "./index.html",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#f1f5f9",
+  "background_color": "#ffffff",
   "theme_color": "#14532d",
-  "description": "Application terrain DESC pour capture horodatée/géolocalisée, rapports Constats (8/p) et Avant ➔ Après, Excel XLSX et note A4.",
   "icons": [
     {
-      "src": "./garde-p1.png?v=186",
+      "src": "./garde-p1.png?v=190",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./garde-p2.png?v=186",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     }
   ]
 }
