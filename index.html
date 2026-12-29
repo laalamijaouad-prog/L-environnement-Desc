@@ -4,15 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DESC — Caméra &amp; Rapport Terrain</title>
-  <link rel="manifest" href="./manifest.json?v=191" />
+  <link rel="manifest" href="./manifest.json?v=192" />
   <meta name="theme-color" content="#14532d" />
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <style>
     :root {
       --bg: #f1f5f9; --panel: #ffffff; --ink: #0f172a; --muted: #64748b;
       --green: #14532d; --green-mid: #166534; --green-soft: #dcfce7; --green-tint: #f0fdf4; --green-line: #86efac;
-      --amber: #14532d; --amber-soft: #f0fdf4;
       --blue: #2563eb; --ice: #eff6ff; --line: #e2e8f0;
       --frame-scale: 1; --cover-scale: 1; --cover-offset-y: 0px;
     }
@@ -67,7 +65,7 @@
 
     .date-group-title { display: flex; justify-content: space-between; align-items: center; font-weight: 800; font-size: 12.5px; padding: 8px 0 4px; border-bottom: 1px solid var(--line); }
     .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
-    .photo-tile { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1 / 1; background: #0f172a; }
+    .photo-tile { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 1 / 1; background: #ffffff; }
     .photo-tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .photo-tile input { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; accent-color: var(--blue); }
 
@@ -80,7 +78,7 @@
     .excel-table th, .excel-table td { border: 1.5px solid #000; padding: 6px 7px; vertical-align: middle; overflow-wrap: anywhere; }
     .excel-table thead th { background: #14532d; color: #fff; font-weight: 800; text-align: center; }
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
-    .excel-table img { width: 140px; height: 98px; object-fit: contain; background: #0f172a; border-radius: 5px; border: 1px solid #0f172a; display: block; margin: 0 auto; }
+    .excel-table img { width: 140px; height: 98px; object-fit: cover; background: #ffffff; border-radius: 5px; border: 1px solid #0f172a; display: block; margin: 0 auto; }
     .excel-table th:first-child, .excel-table td:first-child { width: 165px; }
     .excel-table th:nth-child(2), .excel-table td:nth-child(2) { width: 98px; white-space: nowrap; }
     .excel-table th:nth-child(3), .excel-table td:nth-child(3) { width: 84px; white-space: nowrap; }
@@ -106,12 +104,10 @@
     .word-doc-body { flex: 1; min-height: 300px; font-size: 14px; line-height: 2.05; color: #0f172a; white-space: pre-line; border: 1px solid #e2e8f0 !important; border-radius: 8px; padding: 12px 14px; background: #ffffff; }
     #wordNotePrintBody { display: none; }
 
+    /* شريط تحرير مبسّط: أداة نص حرة واحدة فقط */
     .studio-bar { display: none; gap: 6px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
-    .studio-bar.open { display: grid; }
-    .studio-row { display: flex; gap: 5px; flex-wrap: wrap; align-items: center; }
-    .studio-checks { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; font-size: 11.5px; font-weight: 700; color: var(--ink); }
-    .studio-checks label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; }
-    .studio-checks input { width: auto; margin: 0; }
+    .studio-bar.open { display: flex; }
+    .studio-color { width: 34px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
 
     /* خانات قابلة للتحريك فوق خطي Du و au في صورة الغلاف */
     .garde-inline-dates {
@@ -167,36 +163,29 @@
     .garde-editable-layer::before,
     .garde-editable-layer::after { content: none !important; display: none !important; }
 
+    /* صفحة الغلاف بدون إطار أخضر نهائياً في التقريرين بجوج */
     .pdf-page--cover.garde-photo-cover {
       position: relative; width: 100%; height: 282mm; max-height: 282mm; padding: 0; margin: 0 auto;
-      border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center;
-      background-color: #ffffff; border: 2px solid var(--green); box-sizing: border-box;
+      border-radius: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      background-color: #ffffff; border: 0; box-sizing: border-box;
     }
     .garde-bg-frame {
       position: absolute; inset: 0; z-index: 1;
       background-position: center center;
-      background-size: calc(100% * var(--cover-scale)) calc(100% * var(--cover-scale));
+      background-size: cover;
       background-repeat: no-repeat;
-      transform: translateY(var(--cover-offset-y));
+      transform: scale(var(--cover-scale)) translateY(var(--cover-offset-y));
     }
-    .garde-bg-frame.cover-theme-garde-p1 { background-image: url("./garde-p1.png?v=191"); --cover-accent: #14532d; }
-    .garde-bg-frame.cover-theme-garde-p2 { background-image: url("./garde-p2.png?v=191"); --cover-accent: #166534; }
-    .garde-bg-frame.cover-theme-garde-l1 { background-image: url("./garde-l1.png?v=191"); --cover-accent: #14532d; }
-    .garde-bg-frame.cover-theme-garde-l2 { background-image: url("./garde-l2.png?v=191"); --cover-accent: #166534; }
+    .garde-bg-frame.cover-theme-garde-p1 { background-image: url("./garde-p1.png?v=192"); --cover-accent: #14532d; }
+    .garde-bg-frame.cover-theme-garde-p2 { background-image: url("./garde-p2.png?v=192"); --cover-accent: #166534; }
+    .garde-bg-frame.cover-theme-garde-l1 { background-image: url("./garde-l1.png?v=192"); --cover-accent: #14532d; }
+    .garde-bg-frame.cover-theme-garde-l2 { background-image: url("./garde-l2.png?v=192"); --cover-accent: #166534; }
 
     .pdf-page--cover.is-landscape, .pdf-page--pairs { height: 198mm; max-height: 198mm; }
 
-    .garde-editable-layer { position: relative; z-index: 3; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; padding: 14mm; box-sizing: border-box; }
-    .garde-header-fr { text-align: center; font-size: 10.5px; font-weight: 800; line-height: 1.4; color: #0f3d21; background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(20, 83, 45, 0.25); border-radius: 10px; padding: 8px 12px; width: 100%; }
-    .garde-header-fr.is-hidden { display: none; }
-    .garde-custom-title { margin: auto 0; text-align: center; font-size: 20px; font-weight: 900; color: #0f3d21; background: transparent; text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95); }
-    .garde-custom-title.is-hidden, .garde-custom-title:empty { display: none; }
-    .pdf-edit-mode .garde-custom-title:not(.is-hidden):empty { display: block; min-height: 28px; border: 1px dashed var(--cover-accent, #14532d); border-radius: 8px; background: rgba(255, 255, 255, 0.72); }
-    .garde-overlay-fields { display: none; }
-    .garde-overlay-fields.is-active-manual { margin-top: auto; width: 100%; display: grid; gap: 5px; background: rgba(255, 255, 255, 0.88); color: var(--green); border: 1.5px solid var(--cover-accent, #14532d); border-radius: 12px; padding: 8px 12px; font-size: 11px; font-weight: 800; }
-    .garde-overlay-row { display: flex; justify-content: space-between; gap: 8px; }
-    .garde-extra-block { background: rgba(255, 255, 255, 0.9); border: 1px dashed var(--cover-accent, #14532d); border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800; color: var(--green); }
-    .pdf-edit-mode [data-studio-target] { cursor: text; }
+    .garde-editable-layer { position: relative; z-index: 3; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; padding: 14mm; box-sizing: border-box; pointer-events: none; }
+    .garde-extra-block { pointer-events: auto; background: transparent; border: 1px dashed rgba(20, 83, 45, 0.35); border-radius: 8px; padding: 6px 10px; font-size: 16px; color: #0f172a; }
+    .pdf-edit-mode [data-studio-target] { cursor: text; pointer-events: auto; }
     .pdf-edit-mode [data-studio-target].is-selected { outline: 2px solid var(--blue); outline-offset: 2px; }
     .pdf-edit-mode [data-studio-target].drag-ready { cursor: grab; touch-action: none; }
 
@@ -208,10 +197,10 @@
     .pairs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: calc(6px * var(--frame-scale)); }
     .pair-box { border: 1.5px solid var(--green); border-radius: 6px; padding: calc(4px * var(--frame-scale)); display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); align-items: stretch; gap: 4px; background: #fff; min-height: 0; height: 100%; overflow: hidden; }
     .pair-slot { display: flex; flex-direction: column; min-height: 0; gap: 2px; }
-    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; background: #0f172a; border: 1px solid var(--green-line); display: flex; align-items: center; justify-content: center; }
-    .pair-slot-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; background: #ffffff; border: 1px solid var(--green-line); display: flex; align-items: center; justify-content: center; }
+    .pair-slot-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .pair-stage-tag { position: absolute; top: 4px; left: 4px; z-index: 3; background: var(--green); color: #ffffff; border: 1px solid rgba(255,255,255,0.65); border-radius: 5px; padding: 1px 6px; font-size: 8.5px; font-weight: 900; line-height: 1.2; pointer-events: none; }
-    .pair-slot-empty { width: 100%; height: 100%; min-height: 0; border: 1.5px dashed var(--green-mid); background: #f7fef9; cursor: pointer; display: block; }
+    .pair-slot-empty { width: 100%; height: 100%; min-height: 0; border: 1.5px dashed var(--green-mid); background: #ffffff; cursor: pointer; display: block; }
     .pair-slot-empty .pair-plus, .pair-slot-empty span:not(.pair-plus) { display: none; }
     .pair-slot-addr { padding: 2px 5px; border-radius: 4px; background: var(--green-tint); border: 1px solid var(--green-line); color: var(--green); font-size: 8.2px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
     .pair-slot-addr:empty { display: none; }
@@ -226,8 +215,8 @@
     /* شبكة 10 صور (2 أعمدة × 5 صفوف) في صفحة Constats */
     .pdf-grid-10 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: calc(4px * var(--frame-scale)); align-items: stretch; }
     .pdf-card { border-radius: 7px; overflow: hidden; border: 1.5px solid var(--green); background: #ffffff; display: flex; flex-direction: column; min-height: 0; height: 100%; break-inside: avoid; page-break-inside: avoid; }
-    .pdf-photo-frame { position: relative; flex: 1 1 auto; min-height: 0; height: 100%; width: 100%; background: #0f172a; overflow: hidden; border-bottom: 1.2px solid var(--green-mid); display: flex; align-items: center; justify-content: center; padding: 0; }
-    .pdf-photo-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    .pdf-photo-frame { position: relative; flex: 1 1 auto; min-height: 0; height: 100%; width: 100%; background: #ffffff; overflow: hidden; border-bottom: 1.2px solid var(--green-mid); display: flex; align-items: center; justify-content: center; padding: 0; }
+    .pdf-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .pdf-info-card { flex: 0 0 19px; margin: 2px 3px 2px; padding: 1px 5px; border-radius: 5px; background: var(--green-tint); border: 1px solid var(--green-line); border-left: 3px solid var(--green); font-size: 8.4px; line-height: 1.15; display: flex; align-items: center; }
     .pdf-info-addr { width: 100%; font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pdf-card--empty { border: 1.5px dashed var(--green-line); background: #ffffff; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
@@ -239,13 +228,14 @@
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
       .studio-bar, .no-print { display: none !important; }
       .garde-date-input { background: transparent !important; border: 0 !important; }
+      .garde-extra-block { border: 0 !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
       .pairs-top { display: flex !important; justify-content: space-between !important; align-items: flex-start !important; }
       .pairs-header-fr { width: fit-content !important; max-width: 78% !important; text-align: center !important; }
       .pdf-footer span:first-child { display: none !important; }
       .pair-slot-empty, .pair-slot-empty * { display: none !important; }
-      .pair-slot-media { border: 1px dashed var(--green-mid) !important; background: #0f172a !important; }
+      .pair-slot-media { border: 1px dashed var(--green-mid) !important; background: #ffffff !important; }
       .pair-slot-addr:empty { display: none !important; }
       .pdf-card--empty .pdf-empty-frame, .pdf-card--empty .pdf-plus-icon, .pdf-card--empty .pdf-empty-slot-label, .pdf-card--empty * { display: none !important; }
       .pdf-card--empty { border: 1.5px dashed var(--green-line) !important; background: #ffffff !important; box-shadow: none !important; }
@@ -271,27 +261,27 @@
       body.print-excel-landscape .excel-table thead { display: table-header-group; }
       body.print-excel-landscape .excel-table tr { break-inside: avoid; page-break-inside: avoid; }
       body.print-excel-landscape .excel-table th, body.print-excel-landscape .excel-table td { padding: 4px 5px !important; border: 1px solid #000 !important; }
-      body.print-excel-landscape .excel-table img { width: 100% !important; max-width: 105px !important; height: 62px !important; object-fit: contain !important; background: #0f172a !important; }
+      body.print-excel-landscape .excel-table img { width: 100% !important; max-width: 105px !important; height: 62px !important; object-fit: cover !important; background: #ffffff !important; }
 
       body.print-pairs-landscape { page: landscape; }
       body.print-pairs-landscape > :not(#drawerPdfReport) { display: none !important; }
       body.print-pairs-landscape #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
       body.print-pairs-landscape #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
       body.print-pairs-landscape .pdf-page { width: 100% !important; height: 198mm !important; max-height: 198mm !important; margin: 0 !important; break-after: page; page-break-after: always; }
-      body.print-pairs-landscape .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 198mm !important; max-height: 198mm !important; padding: 0 !important; break-after: page; page-break-after: always; }
+      body.print-pairs-landscape .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 198mm !important; max-height: 198mm !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; break-after: page; page-break-after: always; }
       body.print-pairs-landscape .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body.print-pairs-landscape .pair-slot-media img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
+      body.print-pairs-landscape .pair-slot-media img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
 
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) > :not(#drawerPdfReport) { display: none !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:not(.garde-photo-cover) { width: 100% !important; height: 282mm !important; margin: 0 !important; padding: 4mm !important; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 282mm !important; max-height: 282mm !important; margin: 0 !important; padding: 0 !important; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 282mm !important; max-height: 282mm !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-grid-10 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(5, minmax(0, 1fr)) !important; gap: calc(4px * var(--frame-scale)) !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-card { height: 100% !important; min-height: 0 !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame { background: #0f172a !important; padding: 0 !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame { background: #ffffff !important; padding: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-info-card { flex: 0 0 18px !important; }
     }
 
@@ -502,11 +492,10 @@
   <div class="drawer" id="drawerShareTargets">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Partager sur</strong><button class="icon-btn" id="closeDrawerShare" type="button">✕</button></div>
-      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;">
         <button class="side-action" id="btnShareWhatsAppSos" type="button"><span class="apercu-box" style="background:#16a34a;">WA</span><span>WhatsApp + Map</span></button>
         <button class="side-action" data-target="csv" type="button"><span class="apercu-box" style="background:#0f766e;">XLS</span><span>Excel XLSX</span></button>
         <button class="side-action" id="btnSharePdfQuick" type="button"><span class="apercu-box" style="background:#14532d;">PDF</span><span>Rapport PDF</span></button>
-        <button class="side-action" id="btnSharePptxQuick" type="button"><span class="apercu-box" style="background:#c2410c;">PPT</span><span>PowerPoint</span></button>
       </div>
     </div>
   </div>
@@ -564,36 +553,20 @@
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-width:0;">
           <button class="btn-dark" id="btnTogglePdfEdit" type="button" style="padding:7px 10px;font-size:12px;">✎ Éditer</button>
-          <button class="btn-blue" id="btnExportPptx" type="button" style="padding:7px 11px;font-size:12px;white-space:nowrap;">Partager PPTX ↗</button>
           <button class="btn-green" id="btnPrintPdf" type="button" style="padding:7px 12px;font-size:12px;margin-inline-start:auto;white-space:nowrap;">PDF / Imprimer</button>
         </div>
       </div>
 
       <div class="no-print studio-bar" id="coverStyleBar">
-        <div class="studio-checks">
-          <label><input type="checkbox" id="chkCoverHeader" /> En-tête</label>
-          <label><input type="checkbox" id="chkCoverTitle" /> Titre</label>
-          <label><input type="checkbox" id="chkCoverMeta" /> Métadonnées</label>
-          <label><input type="checkbox" id="chkCoverSynth" /> Sommaire</label>
-        </div>
-        <div class="studio-row">
-          <button class="icon-btn" id="btnFrameMinus" type="button">Kadr-</button>
-          <button class="icon-btn" id="btnFramePlus" type="button">Kadr+</button>
-          <button class="icon-btn" id="btnCoverUp" type="button">↑ Garde</button>
-          <button class="icon-btn" id="btnCoverDown" type="button">↓ Garde</button>
-          <button class="icon-btn" id="btnCoverZoomMinus" type="button">G-</button>
-          <button class="icon-btn" id="btnCoverZoomPlus" type="button">G+</button>
-          <button class="icon-btn" id="btnDatesDragMode" type="button">⤢ Du/au</button>
-        </div>
-        <div class="studio-row">
-          <button class="icon-btn" id="btnCoverAddTitle" type="button">+ Titre</button>
-          <button class="icon-btn" id="btnCoverAddField" type="button">+ Bloc</button>
-          <button class="icon-btn" id="btnCoverDragMode" type="button">⤢ Déplacer</button>
-          <button class="icon-btn" id="btnFontMinus" type="button">A-</button>
-          <button class="icon-btn" id="btnFontPlus" type="button">A+</button>
-          <button class="icon-btn" id="btnCoverDelBlock" type="button" style="color:#b91c1c;border-color:#fca5a5;">× Bloc</button>
-          <button class="icon-btn" id="btnResetCover" type="button">↺ Reset</button>
-        </div>
+        <button class="icon-btn" id="btnAddFreeText" type="button">+ Texte</button>
+        <button class="icon-btn" id="btnTextDragMode" type="button">⤢ Déplacer</button>
+        <button class="icon-btn" id="btnTextBold" type="button"><b>B</b></button>
+        <button class="icon-btn" id="btnTextItalic" type="button"><i>I</i></button>
+        <button class="icon-btn" id="btnTextUnderline" type="button"><u>U</u></button>
+        <button class="icon-btn" id="btnTextMinus" type="button">A-</button>
+        <button class="icon-btn" id="btnTextPlus" type="button">A+</button>
+        <input type="color" id="inpTextColor" class="studio-color" value="#0f172a" title="Couleur du texte" />
+        <button class="icon-btn" id="btnTextDelete" type="button" style="color:#b91c1c;border-color:#fca5a5;">×</button>
       </div>
 
       <div id="pdfPagesContainer"></div>
@@ -673,73 +646,11 @@
       { key: "actionFr", label: "Action", enabled: true }, { key: "extras", label: "Tags", enabled: true },
     ];
 
-    const TOPIC_TO_ACTION = {
-      "": "",
-      "Désherbage": "À désherber / coupe d'herbes requise",
-      "Balayage": "Manque de balayage — à balayer",
-      "Balayage mécanique": "Besoin de balayage mécanique",
-      "Déchets verts": "Déchets verts à ramasser et évacuer",
-      "Déchets divers": "Déchets divers à collecter",
-      "Gravats": "Gravats à évacuer — dépôt sauvage",
-      "Corbeilles": "Vidage et évacuation des corbeilles",
-      "Lavage": "Lavage et décapage des voiries",
-      "Peinture bacs": "Peinture et remise en état des bacs",
-      "Rénovation bacs": "Rénovation et remplacement des bacs",
-      "Désinfection bacs": "Désinfection et désodorisation des points de collecte",
-      "Abords mosquées": "Nettoyage et lavage des abords des mosquées",
-      "Plages & sable": "Nettoyage des plages et criblage du sable",
-      "Piquetage": "Piquetage et marquage / signalisation",
-    };
-
-    const TOPIC_TO_OPERATION_FR = {
-      "Désherbage": "Besoin de désherbage",
-      "Balayage": "Besoin de balayage",
-      "Balayage mécanique": "Besoin de balayage mécanique",
-      "Déchets verts": "Besoin d'évacuation des déchets verts",
-      "Déchets divers": "Besoin d'évacuation des déchets divers",
-      "Gravats": "Besoin d'évacuation des gravats",
-      "Corbeilles": "Besoin de vidage des corbeilles",
-      "Lavage": "Besoin de lavage",
-      "Peinture bacs": "Besoin de peinture des bacs",
-      "Rénovation bacs": "Besoin de rénovation des bacs",
-      "Désinfection bacs": "Besoin de désinfection des bacs",
-      "Abords mosquées": "Besoin de lavage des abords des mosquées",
-      "Plages & sable": "Besoin de nettoyage des plages & sable",
-      "Piquetage": "Besoin de piquetage",
-    };
-
-    const TOPIC_TO_PAIR_TITLE_FR = {
-      "Désherbage": "Opération de désherbage",
-      "Déchets verts": "Opération d'évacuation des déchets verts",
-      "Déchets divers": "Opération d'évacuation des déchets divers",
-      "Gravats": "Opération d'évacuation des gravats",
-      "Balayage": "Opération de balayage",
-      "Balayage mécanique": "Opération de balayage mécanique",
-      "Corbeilles": "Opération de vidage des corbeilles",
-      "Lavage": "Opération de délavage",
-      "Peinture bacs": "Opération de peinture des bacs",
-      "Rénovation bacs": "Opération de rénovation des bacs",
-      "Désinfection bacs": "Opération de traitement au chlore et désinfection",
-      "Abords mosquées": "Opération de lavage des abords des mosquées",
-      "Plages & sable": "Opération de nettoyage des plages & sable",
-      "Piquetage": "Opération de piquetage",
-    };
-
-    const TOPIC_ROUTE_MAP = {
-      "Désherbage": "pairs", "Balayage": "pairs", "Balayage mécanique": "pairs", "Déchets verts": "pairs",
-      "Déchets divers": "pairs", "Gravats": "pairs", "Corbeilles": "pairs", "Lavage": "pairs",
-      "Peinture bacs": "pairs", "Rénovation bacs": "pairs", "Désinfection bacs": "pairs",
-      "Abords mosquées": "pairs", "Plages & sable": "pairs", "Piquetage": "pairs",
-    };
-
-    const TOPIC_TO_AR = {
-      "Gravats": "النفايات الهامدة", "Déchets verts": "النفايات الخضراء", "Déchets divers": "النفايات المتنوعة",
-      "Désherbage": "إزالة الأعشاب الضارة والتشذيب", "Balayage": "الكنس اليدوي", "Balayage mécanique": "الكنس الميكانيكي",
-      "Corbeilles": "إفراغ وتجميع السلات العمومية", "Lavage": "الغسل والتنظيف", "Peinture bacs": "صباغة الحاويات",
-      "Rénovation bacs": "تجديد الحاويات", "Désinfection bacs": "تعقيم أماكن الحاويات", "Abords mosquées": "غسل جوانب المساجد",
-      "Plages & sable": "تنظيف الشواطئ والرمال", "Piquetage": "البيكتاج والتشوير",
-    };
-
+    const TOPIC_TO_ACTION = { "": "" };
+    const TOPIC_TO_OPERATION_FR = {};
+    const TOPIC_TO_PAIR_TITLE_FR = {};
+    const TOPIC_ROUTE_MAP = {};
+    const TOPIC_TO_AR = {};
     const CONSTAT_TO_PAIR_TOPIC = {};
 
     const CONSTATS_OFFICIELS_18 = {
@@ -819,23 +730,17 @@
         c.width = w; c.height = h;
         const ctx = c.getContext("2d");
         ctx.drawImage(imgEl, 0, 0, w, h);
-
         const { top, bottom } = detectLetterboxBounds(ctx, w, h);
         const activeH = Math.max(16, bottom - top);
         const { data } = ctx.getImageData(0, top, w, activeH);
-
         let greenPx = 0, darkPx = 0, brightPx = 0, gravatsPx = 0, bagColorPx = 0, grayMetalPx = 0, edgeHits = 0;
         const lumGrid = new Float32Array(w * activeH);
         const total = w * activeH;
-
         for (let i = 0, p = 0; i < data.length; i += 4, p++) {
           const r = data[i], g = data[i + 1], b = data[i + 2];
-          const maxC = Math.max(r, g, b);
-          const minC = Math.min(r, g, b);
-          const sat = maxC - minC;
+          const maxC = Math.max(r, g, b), minC = Math.min(r, g, b), sat = maxC - minC;
           const lum = 0.299 * r + 0.587 * g + 0.114 * b;
           lumGrid[p] = lum;
-
           if (lum < 38) darkPx++;
           if (lum > 205) brightPx++;
           if (g > r + 18 && g > b + 12) greenPx++;
@@ -843,19 +748,14 @@
           if (sat < 26 && lum >= 85 && lum <= 185) grayMetalPx++;
           if (sat > 55 && lum > 68 && !(g > r + 18 && g > b + 12)) bagColorPx++;
         }
-
         for (let y = 1; y < activeH - 1; y++) {
           for (let x = 1; x < w - 1; x++) {
             const idx = y * w + x;
-            const gx = Math.abs(lumGrid[idx + 1] - lumGrid[idx - 1]);
-            const gy = Math.abs(lumGrid[idx + w] - lumGrid[idx - w]);
-            if (gx + gy > 60) edgeHits++;
+            if (Math.abs(lumGrid[idx + 1] - lumGrid[idx - 1]) + Math.abs(lumGrid[idx + w] - lumGrid[idx - w]) > 60) edgeHits++;
           }
         }
-
         const greenRatio = greenPx / total, darkRatio = darkPx / total, brightRatio = brightPx / total;
         const gravatsRatio = gravatsPx / total, metalRatio = grayMetalPx / total, bagRatio = bagColorPx / total, clutterRatio = edgeHits / total;
-
         const scores = {
           "Manque de désherbage": greenRatio > 0.24 && clutterRatio < 0.26 ? greenRatio * 1.8 : 0,
           "Présence de déchets verts": greenRatio > 0.14 && clutterRatio >= 0.14 ? (greenRatio + clutterRatio * 0.6) : 0,
@@ -865,25 +765,17 @@
           "Manque de finition": clutterRatio > 0.12 ? clutterRatio * 1.1 : 0.2,
           "Absence de balayage": darkRatio > 0.52 ? darkRatio * 1.4 : 0,
         };
-
         let bestLabel = "Manque de finition", bestScore = -1;
-        for (const [label, score] of Object.entries(scores)) {
-          if (score > bestScore) { bestScore = score; bestLabel = label; }
-        }
+        for (const [label, score] of Object.entries(scores)) { if (score > bestScore) { bestScore = score; bestLabel = label; } }
         return bestLabel;
-      } catch {
-        return "Manque de finition";
-      }
+      } catch { return "Manque de finition"; }
     }
 
     function updatePairTargetHint() {
-      const cVal = ($("reviewConstatSelect")?.value || "").trim();
-      const pVal = ($("reviewTopicSelect")?.value || "").trim();
-      const hint = $("pairTargetHint");
+      const cVal = ($("reviewConstatSelect")?.value || "").trim(), pVal = ($("reviewTopicSelect")?.value || "").trim(), hint = $("pairTargetHint");
       if (!hint) return;
       const activeStage = normalizeStage(state.stage);
-      const hasStage = activeStage === "Avant" || activeStage === "Après";
-      if (hasStage) { hint.textContent = `Constats + Avant ➔ Après : ${constatToOperationTitle(pVal || cVal || "Désherbage")} (${activeStage})`; return; }
+      if (activeStage === "Avant" || activeStage === "Après") { hint.textContent = `Constats + Avant ➔ Après : ${constatToOperationTitle(pVal || cVal || "Désherbage")} (${activeStage})`; return; }
       if (pVal) { hint.textContent = `Cible Avant ➔ Après : ${constatToOperationTitle(pVal)} (Avant)`; return; }
       if (cVal) { hint.textContent = `Auto Constats (10/p) : ${cVal}`; return; }
       hint.textContent = "Cible Avant ➔ Après : Aucun";
@@ -935,7 +827,7 @@
 
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
-    let pdfEditMode = false, coverDragEnabled = false, datesDragEnabled = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
+    let pdfEditMode = false, textDragEnabled = false, datesDragEnabled = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
     let pdfModel = "constats", reviewObjectUrl = "";
 
     function getPdfOverrides() {
@@ -945,11 +837,6 @@
         cover: {
           portraitModel: sanitizePortraitCover(raw?.cover?.portraitModel),
           landscapeModel: sanitizeLandscapeCover(raw?.cover?.landscapeModel),
-          showHeader: raw?.cover?.showHeader === true,
-          showTitle: raw?.cover?.showTitle !== false,
-          showMeta: raw?.cover?.showMeta === true,
-          showSummary: raw?.cover?.showSummary === true,
-          title: typeof raw?.cover?.title === "string" ? raw.cover.title : "",
           dateDuText: typeof raw?.cover?.dateDuText === "string" ? raw.cover.dateDuText : "",
           dateAuText: typeof raw?.cover?.dateAuText === "string" ? raw.cover.dateAuText : "",
           datesX: Number.isFinite(Number(raw?.cover?.datesX)) ? Number(raw.cover.datesX) : 0,
@@ -971,11 +858,6 @@
         cover: {
           portraitModel: sanitizePortraitCover(ov?.cover?.portraitModel),
           landscapeModel: sanitizeLandscapeCover(ov?.cover?.landscapeModel),
-          showHeader: ov?.cover?.showHeader === true,
-          showTitle: ov?.cover?.showTitle !== false,
-          showMeta: ov?.cover?.showMeta === true,
-          showSummary: ov?.cover?.showSummary === true,
-          title: typeof ov?.cover?.title === "string" ? ov.cover.title : "",
           dateDuText: typeof ov?.cover?.dateDuText === "string" ? ov.cover.dateDuText : "",
           dateAuText: typeof ov?.cover?.dateAuText === "string" ? ov.cover.dateAuText : "",
           datesX: Number.isFinite(Number(ov?.cover?.datesX)) ? Number(ov.cover.datesX) : 0,
@@ -1007,7 +889,6 @@
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
     function blobToDataUrl(blob) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); }); }
-    async function blobToBase64(blob) { const dataUrl = await blobToDataUrl(blob); return String(dataUrl).split(",")[1] || ""; }
     function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: "", stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
     function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
@@ -1259,9 +1140,7 @@
       const text = buildWhatsAppSosText(rec);
       let outBlob = blob instanceof Blob ? blob : null;
       if (!outBlob && state.pendingCapture?.rawDataUrl) {
-        const imgEl = new Image();
-        imgEl.src = state.pendingCapture.rawDataUrl;
-        await imgEl.decode().catch(() => {});
+        const imgEl = new Image(); imgEl.src = state.pendingCapture.rawDataUrl; await imgEl.decode().catch(() => {});
         outBlob = await stampPhoto(imgEl, new Date(rec?.timestamp || Date.now()), "", "", rec?.address || state.address, rec?.coords || state.coords);
       }
       const file = outBlob ? new File([outBlob], `DESC_SOS_${Date.now()}.jpg`, { type: "image/jpeg" }) : null;
@@ -1314,20 +1193,20 @@
 
     function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "" }) { activeEmptySlot = emptySlot; activePairStage = pairStage; activePairTopic = pairTopic; $("gallerySlotInput").value = ""; requestAnimationFrame(() => $("gallerySlotInput").click()); }
 
+    function rgbToHex(rgb = "") {
+      const m = rgb.match(/^rgba?\((\d+),\s*(\d+),\s*(\d+)/i);
+      if (!m) return "#0f172a";
+      return "#" + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, "0")).join("");
+    }
+
     function persistInlineEditsFromDom() {
       const container = $("pdfPagesContainer");
       if (!container) return;
       const cur = getPdfOverrides();
 
-      const titleEl = container.querySelector(".garde-custom-title");
       const blockEls = [...container.querySelectorAll("[data-studio-target^='customBlock-']")];
-      const duInp = container.querySelector("#gardeDateDu");
-      const auInp = container.querySelector("#gardeDateAu");
       cur.cover = {
         ...cur.cover,
-        title: titleEl ? titleEl.textContent.trim() : cur.cover.title,
-        dateDuText: duInp ? duInp.value.trim() : cur.cover.dateDuText,
-        dateAuText: auInp ? auInp.value.trim() : cur.cover.dateAuText,
         customBlocks: blockEls.map((el) => el.textContent.trim()),
       };
 
@@ -1358,12 +1237,34 @@
     function bindPdfSlotPickers(root) {
       root.querySelectorAll(".pair-slot-empty").forEach((btn) => btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ pairStage: btn.dataset.pairStage || "Après", pairTopic: btn.dataset.pairTopic || "Désherbage" }); }));
       root.querySelectorAll(".pdf-card--empty").forEach((card) => card.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ emptySlot: Number(card.dataset.emptySlot) || Date.now() }); }));
+
       root.querySelectorAll("[data-studio-target]").forEach((el) => {
         if (el.dataset.boundStudio) return; el.dataset.boundStudio = "1";
-        el.addEventListener("click", (e) => { if (!pdfEditMode) return; e.stopPropagation(); root.querySelectorAll("[data-studio-target]").forEach((x) => x.classList.remove("is-selected")); el.classList.add("is-selected"); activeStudioEl = el; });
+        el.addEventListener("click", (e) => {
+          if (!pdfEditMode) return;
+          e.stopPropagation();
+          root.querySelectorAll("[data-studio-target]").forEach((x) => x.classList.remove("is-selected"));
+          el.classList.add("is-selected");
+          activeStudioEl = el;
+          if ($("inpTextColor")) $("inpTextColor").value = rgbToHex(getComputedStyle(el).color);
+        });
         let dragging = false, startX = 0, startY = 0, baseX = 0, baseY = 0;
-        el.addEventListener("pointerdown", (e) => { if (!pdfEditMode || !coverDragEnabled) return; dragging = true; root.querySelectorAll("[data-studio-target]").forEach((x) => x.classList.remove("is-selected")); el.classList.add("is-selected"); activeStudioEl = el; el.setPointerCapture(e.pointerId); const m = (el.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/); baseX = m ? Number(m[1]) : 0; baseY = m ? Number(m[2]) : 0; startX = e.clientX; startY = e.clientY; e.preventDefault(); });
-        el.addEventListener("pointermove", (e) => { if (!dragging) return; el.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`; });
+        el.addEventListener("pointerdown", (e) => {
+          if (!pdfEditMode || !textDragEnabled) return;
+          dragging = true;
+          root.querySelectorAll("[data-studio-target]").forEach((x) => x.classList.remove("is-selected"));
+          el.classList.add("is-selected");
+          activeStudioEl = el;
+          el.setPointerCapture(e.pointerId);
+          const m = (el.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+          baseX = m ? Number(m[1]) : 0; baseY = m ? Number(m[2]) : 0;
+          startX = e.clientX; startY = e.clientY;
+          e.preventDefault();
+        });
+        el.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          el.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`;
+        });
         el.addEventListener("pointerup", () => { dragging = false; });
       });
 
@@ -1372,27 +1273,19 @@
         let dragging = false, startX = 0, startY = 0, baseX = Number(datesBox.dataset.dx || 0), baseY = Number(datesBox.dataset.dy || 0);
         datesBox.addEventListener("pointerdown", (e) => {
           if (!datesDragEnabled) return;
-          dragging = true;
-          datesBox.classList.add("is-dragging");
-          datesBox.setPointerCapture(e.pointerId);
-          baseX = Number(datesBox.dataset.dx || 0);
-          baseY = Number(datesBox.dataset.dy || 0);
-          startX = e.clientX;
-          startY = e.clientY;
-          e.preventDefault();
+          dragging = true; datesBox.classList.add("is-dragging"); datesBox.setPointerCapture(e.pointerId);
+          baseX = Number(datesBox.dataset.dx || 0); baseY = Number(datesBox.dataset.dy || 0);
+          startX = e.clientX; startY = e.clientY; e.preventDefault();
         });
         datesBox.addEventListener("pointermove", (e) => {
           if (!dragging) return;
-          const dx = Math.round(baseX + (e.clientX - startX));
-          const dy = Math.round(baseY + (e.clientY - startY));
-          datesBox.dataset.dx = String(dx);
-          datesBox.dataset.dy = String(dy);
+          const dx = Math.round(baseX + (e.clientX - startX)), dy = Math.round(baseY + (e.clientY - startY));
+          datesBox.dataset.dx = String(dx); datesBox.dataset.dy = String(dy);
           datesBox.style.transform = `translate(${dx}px, ${dy}px)`;
         });
         const endDrag = () => {
           if (!dragging) return;
-          dragging = false;
-          datesBox.classList.remove("is-dragging");
+          dragging = false; datesBox.classList.remove("is-dragging");
           const cur = getPdfOverrides();
           cur.cover = { ...cur.cover, datesX: Number(datesBox.dataset.dx || 0), datesY: Number(datesBox.dataset.dy || 0) };
           savePdfOverrides(cur);
@@ -1459,8 +1352,7 @@
       const sections = [];
       for (const [topicKey, g] of byTopic.entries()) {
         const norm = topicKey === "Déchet verrte" ? "Déchets verts" : topicKey;
-        const defaultTitle = constatToOperationTitle(norm);
-        const opTitle = overrides.customTitles?.[norm] || defaultTitle;
+        const opTitle = overrides.customTitles?.[norm] || constatToOperationTitle(norm);
         const pairs = [];
         const maxLen = Math.max(g.avant.length, g.apres.length);
         for (let i = 0; i < maxLen; i++) pairs.push({ before: g.avant[i] || null, after: g.apres[i] || null });
@@ -1469,13 +1361,6 @@
         for (let i = 0; i < pairs.length; i += 6) sections.push({ topicKey: norm, title: opTitle, stage: "", pairs: pairs.slice(i, i + 6) });
       }
       return sections;
-    }
-
-    function syncCoverChecklistUI(ov) {
-      if ($("chkCoverHeader")) $("chkCoverHeader").checked = ov.cover.showHeader === true;
-      if ($("chkCoverTitle")) $("chkCoverTitle").checked = ov.cover.showTitle !== false;
-      if ($("chkCoverMeta")) $("chkCoverMeta").checked = ov.cover.showMeta === true;
-      if ($("chkCoverSynth")) $("chkCoverSynth").checked = ov.cover.showSummary === true;
     }
 
     function syncCoverDropdown() {
@@ -1495,7 +1380,6 @@
       ov.cover.portraitModel = coverPortraitModel;
       ov.cover.landscapeModel = coverLandscapeModel;
       savePdfOverrides(ov);
-      syncCoverChecklistUI(ov);
 
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
@@ -1512,30 +1396,14 @@
 
       const isLandscape = pdfModel === "pairs";
       const activeDef = isLandscape ? COVER_LANDSCAPE[coverLandscapeModel] : COVER_PORTRAIT[coverPortraitModel];
-      const communesDetected = [...new Set(chosen.map((r) => detectCommune(r)).filter((c) => c !== "Non précisée"))];
-      const secteurLabel = communesDetected.length ? communesDetected.join(" / ") : "Aïn Sebaâ – Hay Mohammadi";
-      const dateOnlyLabel = chosen.length ? formatYmd(chosen[chosen.length - 1].timestamp) : formatYmd(Date.now());
-      const showHeader = ov.cover.showHeader === true, showTitle = ov.cover.showTitle !== false, showMetaOverlay = ov.cover.showSummary === true || ov.cover.showMeta === true;
-      const customTitleText = ov.cover.title || "";
-      const customBlocksHtml = (ov.cover.customBlocks || []).map((txt, idx) => `<div class="garde-extra-block ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="customBlock-${idx}" ${ce}>${txt}</div>`).join("");
+      const customBlocksHtml = (ov.cover.customBlocks || []).map((txt, idx) => `<div class="garde-extra-block ${textDragEnabled ? "drag-ready" : ""}" data-studio-target="customBlock-${idx}" ${ce}>${txt}</div>`).join("");
       const dx = Number(ov.cover.datesX || 0), dy = Number(ov.cover.datesY || 0);
 
       const cover = document.createElement("section");
       cover.className = `pdf-page pdf-page--cover garde-photo-cover ${isLandscape ? "is-landscape" : ""}`;
       cover.innerHTML = `
         <div class="garde-bg-frame ${activeDef.cls}"></div>
-        <div class="garde-editable-layer">
-          <div class="garde-header-fr ${showHeader ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverHeader" ${ce}>${DEFAULT_HEADER_FR}</div>
-          <div class="garde-custom-title ${showTitle ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverTitle" ${ce}>${customTitleText}</div>
-          <div class="garde-overlay-fields ${showMetaOverlay ? "is-active-manual" : ""} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverMeta">
-            <div class="garde-overlay-row"><span>Rapport :</span><span ${ce}>${isLandscape ? "Avant ➔ Après" : "Constats (10/p)"}</span></div>
-            <div class="garde-overlay-row"><span>Période :</span><span ${ce}>${formatReportDateRange(chosen)}</span></div>
-            <div class="garde-overlay-row"><span>Secteur :</span><span ${ce}>${secteurLabel}</span></div>
-            <div class="garde-overlay-row"><span>Prestataire :</span><span ${ce}>${state.badge || "DESC"}</span></div>
-            <div class="garde-overlay-row"><span>Date :</span><span ${ce}>${dateOnlyLabel}</span></div>
-          </div>
-          ${customBlocksHtml}
-        </div>
+        <div class="garde-editable-layer">${customBlocksHtml}</div>
         <div id="gardeInlineDates" class="garde-inline-dates" data-dx="${dx}" data-dy="${dy}" style="transform:translate(${dx}px,${dy}px);">
           <span class="garde-date-slot">Du <input id="gardeDateDu" class="garde-date-input" type="text" inputmode="text" autocomplete="off" placeholder="JJ/MM/AAAA" value="${ov.cover.dateDuText || ""}" /></span>
           <span class="garde-date-slot">au <input id="gardeDateAu" class="garde-date-input" type="text" inputmode="text" autocomplete="off" placeholder="JJ/MM/AAAA" value="${ov.cover.dateAuText || ""}" /></span>
@@ -1612,97 +1480,6 @@
       bindPdfSlotPickers(container);
     }
 
-    async function exportReportToPowerPoint() {
-      if (pdfEditMode) persistInlineEditsFromDom();
-      const ov = getPdfOverrides();
-      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
-      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
-      if (!chosen.length) return toast("ما كاينينش صور للتصدير");
-      if (typeof window.PptxGenJS === "undefined") return toast("مكتبة PptxGenJS ما تحمّلاتش");
-
-      const isLandscape = pdfModel === "pairs";
-      const pptx = new window.PptxGenJS();
-      pptx.defineLayout({ name: "A4_PORTRAIT", width: 8.27, height: 11.69 });
-      pptx.defineLayout({ name: "A4_LANDSCAPE", width: 11.69, height: 8.27 });
-      pptx.layout = isLandscape ? "A4_LANDSCAPE" : "A4_PORTRAIT";
-      pptx.author = state.badge || "DESC";
-      pptx.company = state.service || "Service de l'environnement";
-      pptx.title = `Rapport ${state.badge || "DESC"}`;
-
-      const coverSlide = pptx.addSlide();
-      coverSlide.background = { color: "14532D" };
-      const sw = isLandscape ? 11.69 : 8.27;
-      coverSlide.addText(ov.cover.title || state.badge || "DESC", { x: 0.6, y: 1.4, w: sw - 1.2, h: 1.0, fontSize: 34, bold: true, color: "FFFFFF", align: "center" });
-      coverSlide.addText(isLandscape ? "Rapport Avant ➔ Après" : "Rapport Constats (10/p)", { x: 0.6, y: 2.55, w: sw - 1.2, h: 0.65, fontSize: 22, color: "DCFCE7", align: "center" });
-      const rangeTxt = (ov.cover.dateDuText || ov.cover.dateAuText) ? `Du ${ov.cover.dateDuText || "..."} au ${ov.cover.dateAuText || "..."}` : formatReportDateRange(chosen);
-      coverSlide.addText(rangeTxt, { x: 0.6, y: 3.4, w: sw - 1.2, h: 0.55, fontSize: 15, color: "FFFFFF", align: "center" });
-
-      if (isLandscape) {
-        const pairPool = chosen.filter((r) => isIncludedInReport(r, "pairs"));
-        const sections = buildPairSections(pairPool.length ? pairPool : chosen, ov);
-        for (let sIdx = 0; sIdx < sections.length; sIdx++) {
-          const sec = sections[sIdx];
-          const slide = pptx.addSlide();
-          slide.addText(sec.title || "Avant ➔ Après", { x: 0.35, y: 0.25, w: 10.2, h: 0.45, fontSize: 15, bold: true, color: "14532D", fill: { color: "F0FDF4" } });
-          slide.addText(state.badge || "DESC", { x: 10.55, y: 0.25, w: 0.8, h: 0.45, fontSize: 13, bold: true, color: "FFFFFF", fill: { color: "14532D" }, align: "center" });
-          const slots = sec.pairs.slice(0, 6);
-          for (let i = 0; i < slots.length; i++) {
-            const col = i % 2, row = Math.floor(i / 2);
-            const baseX = 0.35 + col * 5.55, baseY = 0.88 + row * 2.25;
-            const pair = slots[i];
-            if (pair.before?.photoBlob) {
-              const b64 = await blobToBase64(pair.before.photoBlob);
-              const bAddr = ov.customAddrs?.[pair.before.id] ?? pair.before.address ?? "";
-              const bStage = ov.customStages?.[pair.before.id] || "Avant";
-              slide.addImage({ data: `image/jpeg;base64,${b64}`, x: baseX, y: baseY, w: 2.52, h: 1.65, sizing: { type: "contain", w: 2.52, h: 1.65 } });
-              slide.addText(`${bStage}: ${bAddr}`, { x: baseX, y: baseY + 1.68, w: 2.52, h: 0.34, fontSize: 8.5, bold: true, color: "14532D", fill: { color: "F0FDF4" } });
-            }
-            slide.addText("➔", { x: baseX + 2.54, y: baseY + 0.65, w: 0.38, h: 0.45, fontSize: 16, bold: true, color: "14532D", align: "center" });
-            if (pair.after?.photoBlob) {
-              const b64 = await blobToBase64(pair.after.photoBlob);
-              const aAddr = ov.customAddrs?.[pair.after.id] ?? pair.after.address ?? "";
-              const aStage = ov.customStages?.[pair.after.id] || "Après";
-              slide.addImage({ data: `image/jpeg;base64,${b64}`, x: baseX + 2.94, y: baseY, w: 2.52, h: 1.65, sizing: { type: "contain", w: 2.52, h: 1.65 } });
-              slide.addText(`${aStage}: ${aAddr}`, { x: baseX + 2.94, y: baseY + 1.68, w: 2.52, h: 0.34, fontSize: 8.5, bold: true, color: "14532D", fill: { color: "F0FDF4" } });
-            }
-          }
-          slide.addText(`Page ${sIdx + 1} / ${sections.length}`, { x: 0.35, y: 7.78, w: 11.0, h: 0.3, fontSize: 9, color: "14532D", align: "right" });
-        }
-      } else {
-        const perPage = 10;
-        const totalPages = Math.max(1, Math.ceil(chosen.length / perPage));
-        for (let i = 0; i < chosen.length; i += perPage) {
-          const slice = chosen.slice(i, i + perPage);
-          const slide = pptx.addSlide();
-          const pageNum = Math.floor(i / perPage) + 1;
-          slide.addText(`Constats de terrain — Page ${pageNum} / ${totalPages}`, { x: 0.35, y: 0.25, w: 7.57, h: 0.42, fontSize: 13.5, bold: true, color: "14532D" });
-          for (let k = 0; k < slice.length; k++) {
-            const r = slice[k], col = k % 2, row = Math.floor(k / 2);
-            const x = 0.35 + col * 3.85, y = 0.8 + row * 2.05;
-            const b64 = await blobToBase64(r.photoBlob);
-            const addr = ov.customAddrs?.[r.id] ?? r.address ?? "—";
-            slide.addImage({ data: `image/jpeg;base64,${b64}`, x, y, w: 3.68, h: 1.56, sizing: { type: "contain", w: 3.68, h: 1.56 } });
-            slide.addText(addr, { x, y: y + 1.59, w: 3.68, h: 0.32, fontSize: 8.5, bold: true, color: "14532D", fill: { color: "F0FDF4" } });
-          }
-        }
-      }
-
-      const filename = `DESC_${isLandscape ? "Avant_Apres" : "Constats"}_${formatYmd(Date.now())}.pptx`;
-      const outBlob = await pptx.write({ outputType: "blob" });
-      try {
-        const file = new File([outBlob], filename, { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({ title: filename, text: `Rapport ${state.badge || "DESC"}`, files: [file] });
-          toast("تمت مشاركة ملف PPTX");
-          return;
-        }
-      } catch (err) {
-        if (err?.name === "AbortError") return;
-      }
-      downloadBlob(outBlob, filename);
-      toast("تم تحميل ملف PPTX");
-    }
-
     async function exportExcelWithImages() {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
@@ -1741,8 +1518,6 @@
     $("btnShareWhatsAppSos")?.addEventListener("click", async () => { const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp); const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; const latest = chosen[0] || null; await shareWhatsAppSos(latest || state, latest?.photoBlob || state.lastStampedBlob); });
     document.querySelectorAll("#drawerShareTargets [data-target='csv']").forEach((b) => b.addEventListener("click", exportExcelWithImages));
     $("btnSharePdfQuick").addEventListener("click", async () => { $("drawerShareTargets").classList.remove("open"); await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
-    $("btnSharePptxQuick")?.addEventListener("click", async () => { $("drawerShareTargets").classList.remove("open"); await exportReportToPowerPoint(); });
-    $("btnExportPptx")?.addEventListener("click", exportReportToPowerPoint);
     $("btnOpenPdfFromExport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenReportFromExport").addEventListener("click", async () => { await renderReportDrawer(); $("drawerReport").classList.add("open"); });
     $("btnOpenNoteA4FromExport").addEventListener("click", async () => { $("drawerExport").classList.remove("open"); await openWordNoteDrawer(); });
@@ -1791,71 +1566,72 @@
     $("btnDownloadWordDoc")?.addEventListener("click", () => { const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/></head><body><div>${$("wordNoteHeader")?.innerHTML || ""}</div><h2>${$("wordNoteTitle")?.innerHTML || ""}</h2><div>${$("wordNoteMeta")?.innerHTML || ""}</div><div>${$("wordNoteEditor")?.innerHTML || ""}</div><div>${$("wordNoteFooter")?.innerHTML || ""}</div></body></html>`; downloadBlob(new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" }), `Mudakkira_${formatYmd(Date.now())}.doc`); });
     $("btnPrintWordNote").addEventListener("click", () => { const pb = $("wordNotePrintBody"), ed = $("wordNoteEditor"); if (pb && ed) pb.innerHTML = ed.innerHTML || ""; document.body.classList.remove("print-excel-landscape", "print-pairs-landscape"); document.body.classList.add("print-note-only"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); })); });
 
-    const updateCoverFlag = async (key, checked) => { const cur = getPdfOverrides(); cur.cover = { ...cur.cover, [key]: checked }; savePdfOverrides(cur); await renderPdfReport(); };
-    $("chkCoverHeader")?.addEventListener("change", (e) => updateCoverFlag("showHeader", e.target.checked));
-    $("chkCoverTitle")?.addEventListener("change", (e) => updateCoverFlag("showTitle", e.target.checked));
-    $("chkCoverMeta")?.addEventListener("change", (e) => updateCoverFlag("showMeta", e.target.checked));
-    $("chkCoverSynth")?.addEventListener("change", (e) => updateCoverFlag("showSummary", e.target.checked));
-
-    const adjustFrameScale = async (delta) => { const cur = getPdfOverrides(); cur.frameScale = Math.min(1.15, Math.max(0.85, Number(((cur.frameScale ?? 1) + delta).toFixed(2)))); savePdfOverrides(cur); applyLayoutVars(cur); toast(`Kadr ${Math.round(cur.frameScale * 100)}%`); };
-    $("btnFrameMinus")?.addEventListener("click", () => adjustFrameScale(-0.04));
-    $("btnFramePlus")?.addEventListener("click", () => adjustFrameScale(0.04));
-
-    const adjustCoverBg = async ({ offsetDelta = 0, scaleDelta = 0 }) => {
+    /* أزرار شريط التحرير المبسّط (نص حر فقط) */
+    $("btnAddFreeText")?.addEventListener("click", async () => {
       const cur = getPdfOverrides();
-      cur.cover = {
-        ...cur.cover,
-        bgOffsetY: (cur.cover.bgOffsetY ?? 0) + offsetDelta,
-        bgScale: Math.min(1.4, Math.max(0.75, Number(((cur.cover.bgScale ?? 1) + scaleDelta).toFixed(2)))),
-      };
+      const blocks = Array.isArray(cur.cover.customBlocks) ? [...cur.cover.customBlocks] : [];
+      blocks.push("نص جديد...");
+      cur.cover = { ...cur.cover, customBlocks: blocks };
       savePdfOverrides(cur);
-      applyLayoutVars(cur);
-    };
-    $("btnCoverUp")?.addEventListener("click", () => adjustCoverBg({ offsetDelta: -18 }));
-    $("btnCoverDown")?.addEventListener("click", () => adjustCoverBg({ offsetDelta: 18 }));
-    $("btnCoverZoomMinus")?.addEventListener("click", () => adjustCoverBg({ scaleDelta: -0.05 }));
-    $("btnCoverZoomPlus")?.addEventListener("click", () => adjustCoverBg({ scaleDelta: 0.05 }));
-
-    $("btnDatesDragMode")?.addEventListener("click", () => {
-      datesDragEnabled = !datesDragEnabled;
-      $("btnDatesDragMode")?.classList.toggle("is-active", datesDragEnabled);
-      toast(datesDragEnabled ? "اسحب Du و au للمكان المناسب" : "تم قفل موضع Du و au");
+      await renderPdfReport();
+      const last = $("pdfPagesContainer")?.querySelector("[data-studio-target^='customBlock-']:last-of-type");
+      if (last) { activeStudioEl = last; last.classList.add("is-selected"); }
     });
-
-    $("btnCoverAddTitle")?.addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = { ...cur.cover, showTitle: true, title: cur.cover.title || "Rapport de contrôle terrain" }; savePdfOverrides(cur); await renderPdfReport(); });
-    $("btnCoverAddField")?.addEventListener("click", async () => { const cur = getPdfOverrides(); const blocks = Array.isArray(cur.cover.customBlocks) ? [...cur.cover.customBlocks] : []; blocks.push("Observation / Référence..."); cur.cover = { ...cur.cover, customBlocks: blocks }; savePdfOverrides(cur); await renderPdfReport(); });
-    $("btnCoverDragMode")?.addEventListener("click", async () => { coverDragEnabled = !coverDragEnabled; $("btnCoverDragMode")?.classList.toggle("is-active", coverDragEnabled); await renderPdfReport(); });
-    $("btnCoverDelBlock")?.addEventListener("click", async () => {
-      if (!activeStudioEl) return toast("اختر عنصراً أولاً");
-      const target = activeStudioEl.dataset.studioTarget || "", cur = getPdfOverrides();
-      if (target.startsWith("customBlock-")) { const idx = Number(target.replace("customBlock-", "")); const blocks = [...(cur.cover.customBlocks || [])]; blocks.splice(idx, 1); cur.cover = { ...cur.cover, customBlocks: blocks }; }
-      else if (target === "coverTitle") cur.cover = { ...cur.cover, showTitle: false, title: "" };
-      else if (target === "coverHeader") cur.cover = { ...cur.cover, showHeader: false };
-      else if (target === "coverMeta") cur.cover = { ...cur.cover, showMeta: false, showSummary: false };
-      savePdfOverrides(cur); activeStudioEl = null; await renderPdfReport();
+    $("btnTextDragMode")?.addEventListener("click", async () => {
+      textDragEnabled = !textDragEnabled;
+      $("btnTextDragMode")?.classList.toggle("is-active", textDragEnabled);
+      await renderPdfReport();
     });
-
-    $("btnResetCover").addEventListener("click", async () => {
-      coverPortraitModel = "garde-p1"; coverLandscapeModel = "garde-l1";
-      coverDragEnabled = false; datesDragEnabled = false;
-      $("btnCoverDragMode")?.classList.remove("is-active");
-      $("btnDatesDragMode")?.classList.remove("is-active");
-      const fresh = { frameScale: 1, cover: { portraitModel: "garde-p1", landscapeModel: "garde-l1", showHeader: false, showTitle: true, showMeta: false, showSummary: false, title: "", dateDuText: "", dateAuText: "", datesX: 0, datesY: 0, bgScale: 1, bgOffsetY: 0, customBlocks: [] }, footer: "", note: { text: "", manual: false }, customTitles: {}, customAddrs: {}, customStages: {} };
-      savePdfOverrides(fresh); applyLayoutVars(fresh); activeStudioEl = null; await renderPdfReport();
+    $("btnTextBold")?.addEventListener("click", () => {
+      if (!activeStudioEl) return toast("اختر نصاً أولاً");
+      activeStudioEl.style.fontWeight = (getComputedStyle(activeStudioEl).fontWeight === "700" || Number(getComputedStyle(activeStudioEl).fontWeight) >= 700) ? "400" : "700";
     });
-    $("btnFontMinus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.max(9, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) - 1)}px`; });
-    $("btnFontPlus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.min(34, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) + 1)}px`; });
+    $("btnTextItalic")?.addEventListener("click", () => {
+      if (!activeStudioEl) return toast("اختر نصاً أولاً");
+      activeStudioEl.style.fontStyle = getComputedStyle(activeStudioEl).fontStyle === "italic" ? "normal" : "italic";
+    });
+    $("btnTextUnderline")?.addEventListener("click", () => {
+      if (!activeStudioEl) return toast("اختر نصاً أولاً");
+      activeStudioEl.style.textDecoration = getComputedStyle(activeStudioEl).textDecoration.includes("underline") ? "none" : "underline";
+    });
+    $("btnTextMinus")?.addEventListener("click", () => {
+      if (!activeStudioEl) return toast("اختر نصاً أولاً");
+      activeStudioEl.style.fontSize = `${Math.max(10, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 16) - 2)}px`;
+    });
+    $("btnTextPlus")?.addEventListener("click", () => {
+      if (!activeStudioEl) return toast("اختر نصاً أولاً");
+      activeStudioEl.style.fontSize = `${Math.min(48, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 16) + 2)}px`;
+    });
+    $("inpTextColor")?.addEventListener("input", (e) => {
+      if (!activeStudioEl) return;
+      activeStudioEl.style.color = e.target.value;
+    });
+    $("btnTextDelete")?.addEventListener("click", async () => {
+      if (!activeStudioEl) return toast("اختر نصاً أولاً");
+      const target = activeStudioEl.dataset.studioTarget || "";
+      if (target.startsWith("customBlock-")) {
+        const idx = Number(target.replace("customBlock-", ""));
+        const cur = getPdfOverrides();
+        const blocks = [...(cur.cover.customBlocks || [])];
+        blocks.splice(idx, 1);
+        cur.cover = { ...cur.cover, customBlocks: blocks };
+        savePdfOverrides(cur);
+        activeStudioEl = null;
+        await renderPdfReport();
+      } else {
+        activeStudioEl.textContent = "";
+      }
+    });
 
     $("btnTogglePdfEdit").addEventListener("click", async () => {
       if (pdfEditMode) {
         persistInlineEditsFromDom();
-        coverDragEnabled = false; datesDragEnabled = false;
-        $("btnCoverDragMode")?.classList.remove("is-active");
-        $("btnDatesDragMode")?.classList.remove("is-active");
+        textDragEnabled = false;
+        $("btnTextDragMode")?.classList.remove("is-active");
       }
       pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer"; $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
     });
-    $("closeDrawerPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); pdfEditMode = false; coverDragEnabled = false; datesDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active"); $("btnDatesDragMode")?.classList.remove("is-active"); $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
+    $("closeDrawerPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); pdfEditMode = false; textDragEnabled = false; $("btnTextDragMode")?.classList.remove("is-active"); $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
     $("btnPrintPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); document.body.classList.remove("print-excel-landscape", "print-note-only"); document.body.classList.toggle("print-pairs-landscape", pdfModel === "pairs"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-pairs-landscape"), 500); })); });
     $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
@@ -1863,7 +1639,7 @@
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("tabPhoto").addEventListener("click", () => startLiveCamera());
 
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=191").catch(() => {}));
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=192").catch(() => {}));
     applyLayoutVars(getPdfOverrides());
     updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera(); startLiveGeoWatcher();
   </script>
