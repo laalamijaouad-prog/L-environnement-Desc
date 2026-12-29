@@ -1,12 +1,12 @@
-const CACHE_NAME = "desc-cache-v190";
+const CACHE_NAME = "desc-cache-v191";
 const ASSETS = [
   "./",
   "./index.html",
-  "./manifest.json?v=190",
-  "./garde-p1.png?v=190",
-  "./garde-p2.png?v=190",
-  "./garde-l1.png?v=190",
-  "./garde-l2.png?v=190"
+  "./manifest.json?v=191",
+  "./garde-p1.png?v=191",
+  "./garde-p2.png?v=191",
+  "./garde-l1.png?v=191",
+  "./garde-l2.png?v=191"
 ];
 
 self.addEventListener("install", (e) => {
