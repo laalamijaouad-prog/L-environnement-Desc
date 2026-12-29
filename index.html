@@ -4,9 +4,10 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DESC — Caméra &amp; Rapport Terrain</title>
-  <link rel="manifest" href="./manifest.json?v=186" />
+  <link rel="manifest" href="./manifest.json?v=188" />
   <meta name="theme-color" content="#14532d" />
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
   <style>
     :root {
       --bg: #f1f5f9; --panel: #ffffff; --ink: #0f172a; --muted: #64748b;
@@ -129,117 +130,33 @@
     .garde-editable-layer::after { content: none !important; display: none !important; }
 
     .pdf-page--cover.garde-photo-cover {
-      position: relative;
-      width: 100%;
-      height: 274mm;
-      max-height: 274mm;
-      padding: 0;
-      margin: 0 auto;
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #ffffff;
-      background-position: center center;
-      background-size: 100% 100%;
-      background-repeat: no-repeat;
-      border: 2px solid var(--green);
-      box-sizing: border-box;
+      position: relative; width: 100%; height: 274mm; max-height: 274mm; padding: 0; margin: 0 auto;
+      border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center;
+      background-color: #ffffff; background-position: center center; background-size: 100% 100%;
+      background-repeat: no-repeat; border: 2px solid var(--green); box-sizing: border-box;
     }
-    .pdf-page--cover.cover-theme-garde-p1 { background-image: url("./garde-p1.png?v=186"); --cover-accent: #14532d; }
-    .pdf-page--cover.cover-theme-garde-p2 { background-image: url("./garde-p2.png?v=186"); --cover-accent: #166534; }
-    .pdf-page--cover.cover-theme-garde-l1 { background-image: url("./garde-l1.png?v=186"); --cover-accent: #14532d; }
-    .pdf-page--cover.cover-theme-garde-l2 { background-image: url("./garde-l2.png?v=186"); --cover-accent: #166534; }
+    .pdf-page--cover.cover-theme-garde-p1 { background-image: url("./garde-p1.png?v=188"); --cover-accent: #14532d; }
+    .pdf-page--cover.cover-theme-garde-p2 { background-image: url("./garde-p2.png?v=188"); --cover-accent: #166534; }
+    .pdf-page--cover.cover-theme-garde-l1 { background-image: url("./garde-l1.png?v=188"); --cover-accent: #14532d; }
+    .pdf-page--cover.cover-theme-garde-l2 { background-image: url("./garde-l2.png?v=188"); --cover-accent: #166534; }
 
-    .pdf-page--cover.is-landscape,
-    .pdf-page--pairs {
-      height: 194mm;
-      max-height: 194mm;
-    }
+    .pdf-page--cover.is-landscape, .pdf-page--pairs { height: 194mm; max-height: 194mm; }
 
-    .garde-editable-layer {
-      position: relative;
-      z-index: 2;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      padding: 14mm;
-      box-sizing: border-box;
-    }
-    .garde-header-fr {
-      text-align: center;
-      font-size: 10.5px;
-      font-weight: 800;
-      line-height: 1.4;
-      color: #0f3d21;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid rgba(20, 83, 45, 0.25);
-      border-radius: 10px;
-      padding: 8px 12px;
-      width: 100%;
-    }
+    .garde-editable-layer { position: relative; z-index: 2; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; padding: 14mm; box-sizing: border-box; }
+    .garde-header-fr { text-align: center; font-size: 10.5px; font-weight: 800; line-height: 1.4; color: #0f3d21; background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(20, 83, 45, 0.25); border-radius: 10px; padding: 8px 12px; width: 100%; }
     .garde-header-fr.is-hidden { display: none; }
-    .garde-custom-title {
-      margin: auto 0;
-      text-align: center;
-      font-size: 20px;
-      font-weight: 900;
-      color: #0f3d21;
-      background: transparent;
-      text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95);
-    }
-    .garde-custom-title.is-hidden,
-    .garde-custom-title:empty { display: none; }
-    .pdf-edit-mode .garde-custom-title:not(.is-hidden):empty {
-      display: block;
-      min-height: 28px;
-      border: 1px dashed var(--cover-accent, #14532d);
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.72);
-    }
+    .garde-custom-title { margin: auto 0; text-align: center; font-size: 20px; font-weight: 900; color: #0f3d21; background: transparent; text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95); }
+    .garde-custom-title.is-hidden, .garde-custom-title:empty { display: none; }
+    .pdf-edit-mode .garde-custom-title:not(.is-hidden):empty { display: block; min-height: 28px; border: 1px dashed var(--cover-accent, #14532d); border-radius: 8px; background: rgba(255, 255, 255, 0.72); }
     .garde-overlay-fields { display: none; }
-    .garde-overlay-fields.is-active-manual {
-      margin-top: auto;
-      width: 100%;
-      display: grid;
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--green);
-      border: 1.5px solid var(--cover-accent, #14532d);
-      border-radius: 12px;
-      padding: 8px 12px;
-      font-size: 11px;
-      font-weight: 800;
-    }
+    .garde-overlay-fields.is-active-manual { margin-top: auto; width: 100%; display: grid; gap: 5px; background: rgba(255, 255, 255, 0.88); color: var(--green); border: 1.5px solid var(--cover-accent, #14532d); border-radius: 12px; padding: 8px 12px; font-size: 11px; font-weight: 800; }
     .garde-overlay-row { display: flex; justify-content: space-between; gap: 8px; }
-    .garde-extra-block {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px dashed var(--cover-accent, #14532d);
-      border-radius: 10px;
-      padding: 7px 11px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--green);
-    }
+    .garde-extra-block { background: rgba(255, 255, 255, 0.9); border: 1px dashed var(--cover-accent, #14532d); border-radius: 10px; padding: 7px 11px; font-size: 12px; font-weight: 800; color: var(--green); }
     .pdf-edit-mode [data-studio-target] { cursor: text; }
     .pdf-edit-mode [data-studio-target].is-selected { outline: 2px solid var(--blue); outline-offset: 2px; }
     .pdf-edit-mode [data-studio-target].drag-ready { cursor: grab; touch-action: none; }
 
-    /* Avant ➔ Après — Paysage */
-    .pdf-page--pairs {
-      border: 2px solid var(--green);
-      gap: 7px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-    }
+    .pdf-page--pairs { border: 2px solid var(--green); gap: 7px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
     .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--green); padding-bottom: 6px; }
     .pairs-header-fr { width: fit-content; max-width: 78%; text-align: center; font-size: 8.8px; line-height: 1.35; color: var(--green); font-weight: 700; }
     .pairs-badge-right { font-size: 16px; font-weight: 900; color: #fff; background: var(--green); padding: 3px 10px; border-radius: 7px; letter-spacing: 1.5px; }
@@ -251,13 +168,11 @@
     .pair-slot-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
     .pair-stage-tag { position: absolute; top: 5px; left: 5px; z-index: 3; background: var(--green); color: #ffffff; border: 1px solid rgba(255,255,255,0.65); border-radius: 5px; padding: 1px 7px; font-size: 9px; font-weight: 900; line-height: 1.25; pointer-events: none; }
     .pair-slot-empty { width: 100%; height: 100%; min-height: 0; border: 1.5px dashed var(--green-mid); background: #f7fef9; cursor: pointer; display: block; }
-    .pair-slot-empty .pair-plus,
-    .pair-slot-empty span:not(.pair-plus) { display: none; }
+    .pair-slot-empty .pair-plus, .pair-slot-empty span:not(.pair-plus) { display: none; }
     .pair-slot-addr { padding: 2px 6px; border-radius: 4px; background: var(--green-tint); border: 1px solid var(--green-line); color: var(--green); font-size: 8.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
     .pair-slot-addr:empty { display: none; }
     .pair-arrow { display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; color: var(--green); }
 
-    /* Constats (8/p) */
     .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; }
     .pdf-topic-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .pdf-topic { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; color: #0f3d21; }
@@ -270,9 +185,7 @@
     .pdf-info-card { flex: 0 0 24px; margin: 3px 4px 4px; padding: 3px 6px; border-radius: 6px; background: var(--green-tint); border: 1px solid var(--green-line); border-left: 3px solid var(--green); font-size: 9.2px; line-height: 1.2; display: flex; align-items: center; }
     .pdf-info-addr { width: 100%; font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pdf-card--empty { border: 1.5px dashed var(--green-line); background: #ffffff; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
-    .pdf-card--empty .pdf-empty-frame,
-    .pdf-card--empty .pdf-plus-icon,
-    .pdf-card--empty .pdf-empty-slot-label { display: none; }
+    .pdf-card--empty .pdf-empty-frame, .pdf-card--empty .pdf-plus-icon, .pdf-card--empty .pdf-empty-slot-label { display: none; }
     .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10.5px; color: var(--green); font-weight: 700; margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--green-line); }
     .pdf-footer span:first-child { display: none; }
 
@@ -281,17 +194,13 @@
       .studio-bar, .no-print { display: none !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
-
       .pairs-top { display: flex !important; justify-content: space-between !important; align-items: flex-start !important; }
       .pairs-header-fr { width: fit-content !important; max-width: 78% !important; text-align: center !important; }
       .pdf-footer span:first-child { display: none !important; }
       .pair-slot-empty, .pair-slot-empty * { display: none !important; }
       .pair-slot-media { border: 1px dashed var(--green-mid) !important; background: #f7fef9 !important; }
       .pair-slot-addr:empty { display: none !important; }
-      .pdf-card--empty .pdf-empty-frame,
-      .pdf-card--empty .pdf-plus-icon,
-      .pdf-card--empty .pdf-empty-slot-label,
-      .pdf-card--empty * { display: none !important; }
+      .pdf-card--empty .pdf-empty-frame, .pdf-card--empty .pdf-plus-icon, .pdf-card--empty .pdf-empty-slot-label, .pdf-card--empty * { display: none !important; }
       .pdf-card--empty { border: 1.5px dashed var(--green-line) !important; background: #ffffff !important; box-shadow: none !important; }
 
       body.print-note-only { page: noteA4; }
@@ -299,12 +208,7 @@
       body.print-note-only #drawerNoteWord { position: static !important; display: block !important; background: #ffffff !important; }
       body.print-note-only #drawerNoteWord .sheet { position: static !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
       body.print-note-only .word-sheet { width: 100% !important; max-width: 100% !important; min-height: 270mm !important; border: none !important; border-radius: 0 !important; padding: 10mm 14mm !important; gap: 10px !important; background: #ffffff !important; }
-      body.print-note-only .note-block,
-      body.print-note-only .word-sheet-header,
-      body.print-note-only .word-sheet-title,
-      body.print-note-only #wordNoteMeta,
-      body.print-note-only #wordNoteFooter,
-      body.print-note-only .word-doc-body { border: none !important; outline: none !important; background: transparent !important; transform: none !important; padding: 0 !important; }
+      body.print-note-only .note-block, body.print-note-only .word-sheet-header, body.print-note-only .word-sheet-title, body.print-note-only #wordNoteMeta, body.print-note-only #wordNoteFooter, body.print-note-only .word-doc-body { border: none !important; outline: none !important; background: transparent !important; transform: none !important; padding: 0 !important; }
       body.print-note-only #wordNoteEditor { display: none !important; }
       body.print-note-only #wordNotePrintBody { display: block !important; font-size: 14px !important; line-height: 2.05 !important; color: #0f172a !important; text-align: justify !important; direction: rtl !important; margin-top: 6px !important; }
 
@@ -313,12 +217,7 @@
       body.print-excel-landscape #drawerReport { position: static !important; display: block !important; background: #fff !important; }
       body.print-excel-landscape #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; }
       body.print-excel-landscape #drawerReport .sheet > div:not(#reportPhotosView):not(#excelPrintCover) { display: none !important; }
-      body.print-excel-landscape #excelPrintCover {
-        display: flex !important; flex-direction: column; justify-content: space-between; gap: 12px;
-        width: 100% !important; height: calc(210mm - 16mm) !important; margin: 0 auto !important; padding: 12mm 14mm !important;
-        background: linear-gradient(155deg, #14532d 0%, #166534 60%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important;
-        page-break-after: always !important; break-after: page !important;
-      }
+      body.print-excel-landscape #excelPrintCover { display: flex !important; flex-direction: column; justify-content: space-between; gap: 12px; width: 100% !important; height: calc(210mm - 16mm) !important; margin: 0 auto !important; padding: 12mm 14mm !important; background: linear-gradient(155deg, #14532d 0%, #166534 60%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important; page-break-after: always !important; break-after: page !important; }
       body.print-excel-landscape #reportPhotosView { display: block !important; width: 100% !important; overflow: visible !important; }
       body.print-excel-landscape .excel-table-wrap { width: 100% !important; border: 1.5px solid #000 !important; border-radius: 0 !important; }
       body.print-excel-landscape .excel-table { width: 100% !important; min-width: 0 !important; table-layout: fixed !important; font-size: 8.5px !important; }
@@ -891,13 +790,8 @@
           }
         }
 
-        const greenRatio = greenPx / total;
-        const darkRatio = darkPx / total;
-        const brightRatio = brightPx / total;
-        const gravatsRatio = gravatsPx / total;
-        const metalRatio = grayMetalPx / total;
-        const bagRatio = bagColorPx / total;
-        const clutterRatio = edgeHits / total;
+        const greenRatio = greenPx / total, darkRatio = darkPx / total, brightRatio = brightPx / total;
+        const gravatsRatio = gravatsPx / total, metalRatio = grayMetalPx / total, bagRatio = bagColorPx / total, clutterRatio = edgeHits / total;
 
         const scores = {
           "Manque de désherbage": greenRatio > 0.24 && clutterRatio < 0.26 ? greenRatio * 1.8 : 0,
@@ -909,8 +803,7 @@
           "Absence de balayage": darkRatio > 0.52 ? darkRatio * 1.4 : 0,
         };
 
-        let bestLabel = "Manque de finition";
-        let bestScore = -1;
+        let bestLabel = "Manque de finition", bestScore = -1;
         for (const [label, score] of Object.entries(scores)) {
           if (score > bestScore) { bestScore = score; bestLabel = label; }
         }
@@ -1024,6 +917,7 @@
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
     function blobToDataUrl(blob) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); }); }
+    async function blobToBase64(blob) { const dataUrl = await blobToDataUrl(blob); return String(dataUrl).split(",")[1] || ""; }
     function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: "", stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
     function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
@@ -1147,9 +1041,7 @@
           const addr = await reverseGeocodeExact(lat, lon);
           if (addr) {
             state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr;
-            if (!$("drawerReviewPhoto")?.classList.contains("open") || document.activeElement !== $("reviewAddressInput")) {
-              if ($("reviewAddressInput") && !$("drawerReviewPhoto")?.classList.contains("open")) $("reviewAddressInput").value = addr;
-            }
+            if (!$("drawerReviewPhoto")?.classList.contains("open") && $("reviewAddressInput")) $("reviewAddressInput").value = addr;
           }
           persistPrefs();
         }
@@ -1481,39 +1373,70 @@
     async function exportReportToPowerPoint() {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      if (!chosen.length) return toast("ما كاينينش صور للتصدير");
+      if (typeof window.PptxGenJS === "undefined") return toast("مكتبة PptxGenJS ما تحمّلاتش");
+
       const isLandscape = pdfModel === "pairs";
-      const coverFile = isLandscape ? `./${coverLandscapeModel}.png?v=186` : `./${coverPortraitModel}.png?v=186`;
-      const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-      const slides = [
-        `<section class="slide cover" style="background-image:url('${coverFile}')"><div class="cover-box"><h1>${esc(state.badge || "DESC")}</h1><p>${isLandscape ? "Rapport Avant ➔ Après" : "Rapport Constats (8/p)"}</p><small>${esc(state.service || "Service de l'environnement")}</small></div></section>`,
-      ];
+      const pptx = new window.PptxGenJS();
+      pptx.layout = isLandscape ? "LAYOUT_WIDE" : "LAYOUT_A4";
+      pptx.author = state.badge || "DESC";
+      pptx.company = state.service || "Service de l'environnement";
+      pptx.title = `Rapport ${state.badge || "DESC"}`;
+
+      const coverSlide = pptx.addSlide();
+      coverSlide.background = { color: "14532D" };
+      coverSlide.addText(state.badge || "DESC", { x: 0.8, y: 1.2, w: "85%", h: 0.9, fontSize: 38, bold: true, color: "FFFFFF", align: "center" });
+      coverSlide.addText(isLandscape ? "Rapport Avant ➔ Après" : "Rapport Constats (8/p)", { x: 0.8, y: 2.2, w: "85%", h: 0.6, fontSize: 22, color: "DCFCE7", align: "center" });
+      coverSlide.addText(`${state.service || "Service de l'environnement"} — ${chosen.length} photo(s)`, { x: 0.8, y: 3.0, w: "85%", h: 0.5, fontSize: 14, color: "FFFFFF", align: "center" });
+
       if (isLandscape) {
-        const sections = buildPairSections(chosen.filter((r) => isIncludedInReport(r, "pairs")));
+        const pairPool = chosen.filter((r) => isIncludedInReport(r, "pairs"));
+        const sections = buildPairSections(pairPool.length ? pairPool : chosen);
         for (const sec of sections) {
-          const cards = await Promise.all(sec.pairs.map(async (pair) => {
-            const b = pair.before?.photoBlob ? await blobToDataUrl(pair.before.photoBlob) : "";
-            const a = pair.after?.photoBlob ? await blobToDataUrl(pair.after.photoBlob) : "";
-            return `<div class="pair"><div class="cell">${b ? `<img src="${b}" /><span>Avant — ${esc(pair.before.address || "")}</span>` : ""}</div><div class="arrow">➔</div><div class="cell">${a ? `<img src="${a}" /><span>Après — ${esc(pair.after.address || "")}</span>` : ""}</div></div>`;
-          }));
-          slides.push(`<section class="slide landscape"><h2>${esc(sec.title)}</h2><div class="pairs-grid">${cards.join("")}</div></section>`);
+          const slide = pptx.addSlide();
+          slide.addText(sec.title || "Avant ➔ Après", { x: 0.4, y: 0.25, w: 12.5, h: 0.45, fontSize: 16, bold: true, color: "14532D" });
+          const slots = sec.pairs.slice(0, 6);
+          for (let i = 0; i < slots.length; i++) {
+            const col = i % 2, row = Math.floor(i / 2);
+            const baseX = 0.4 + col * 6.35, baseY = 0.85 + row * 2.1;
+            const pair = slots[i];
+            if (pair.before?.photoBlob) {
+              const b64 = await blobToBase64(pair.before.photoBlob);
+              slide.addImage({ data: `image/jpeg;base64,${b64}`, x: baseX, y: baseY, w: 2.85, h: 1.55 });
+              slide.addText(`Avant: ${pair.before.address || ""}`, { x: baseX, y: baseY + 1.58, w: 2.85, h: 0.32, fontSize: 8.5, color: "14532D" });
+            }
+            slide.addText("➔", { x: baseX + 2.88, y: baseY + 0.55, w: 0.4, h: 0.45, fontSize: 16, bold: true, color: "14532D", align: "center" });
+            if (pair.after?.photoBlob) {
+              const b64 = await blobToBase64(pair.after.photoBlob);
+              slide.addImage({ data: `image/jpeg;base64,${b64}`, x: baseX + 3.3, y: baseY, w: 2.85, h: 1.55 });
+              slide.addText(`Après: ${pair.after.address || ""}`, { x: baseX + 3.3, y: baseY + 1.58, w: 2.85, h: 0.32, fontSize: 8.5, color: "14532D" });
+            }
+          }
         }
       } else {
         const perPage = 8;
         for (let i = 0; i < chosen.length; i += perPage) {
           const slice = chosen.slice(i, i + perPage);
-          const cards = await Promise.all(slice.map(async (r) => `<div class="card"><img src="${await blobToDataUrl(r.photoBlob)}" /><div class="cap">${esc(r.address || "—")}</div></div>`));
-          slides.push(`<section class="slide portrait"><h2>Constats de terrain (${i + 1}–${i + slice.length})</h2><div class="grid-8">${cards.join("")}</div></section>`);
+          const slide = pptx.addSlide();
+          slide.addText(`Constats de terrain (${i + 1}–${i + slice.length})`, { x: 0.35, y: 0.2, w: 7.5, h: 0.4, fontSize: 14, bold: true, color: "14532D" });
+          for (let k = 0; k < slice.length; k++) {
+            const r = slice[k], col = k % 2, row = Math.floor(k / 2);
+            const x = 0.35 + col * 3.85, y = 0.72 + row * 2.55;
+            const b64 = await blobToBase64(r.photoBlob);
+            slide.addImage({ data: `image/jpeg;base64,${b64}`, x, y, w: 3.65, h: 1.95 });
+            slide.addText(r.address || "—", { x, y: y + 1.98, w: 3.65, h: 0.35, fontSize: 9, bold: true, color: "14532D" });
+          }
         }
       }
-      const pptHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:p="urn:schemas-microsoft-com:office:powerpoint" lang="fr"><head><meta charset="utf-8" /><style>@page{size:${isLandscape ? "13.333in 7.5in landscape" : "8.27in 11.69in portrait"};margin:0;}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f172a;}.slide{page-break-after:always;position:relative;overflow:hidden;background:#fff;box-sizing:border-box;padding:18px;}.slide.portrait{width:210mm;height:297mm;}.slide.landscape{width:338mm;height:190mm;}.slide.cover{background-size:100% 100%;background-position:center;display:flex;align-items:center;justify-content:center;}.cover-box{background:rgba(255,255,255,0.92);border:2px solid #14532d;border-radius:14px;padding:24px 36px;text-align:center;color:#14532d;}h2{margin:0 0 10px;color:#14532d;font-size:16px;}.grid-8{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:8px;height:calc(100% - 34px);}.card{border:1.5px solid #14532d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;}.card img{flex:1;width:100%;object-fit:cover;min-height:0;}.cap{padding:4px 6px;font-size:10px;font-weight:700;color:#14532d;background:#f0fdf4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.pairs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;height:calc(100% - 34px);}.pair{display:grid;grid-template-columns:1fr 24px 1fr;gap:4px;border:1.5px solid #14532d;border-radius:6px;padding:4px;align-items:center;}.cell{height:100%;display:flex;flex-direction:column;overflow:hidden;}.cell img{flex:1;width:100%;object-fit:cover;min-height:0;}.cell span{font-size:9px;font-weight:700;color:#14532d;background:#f0fdf4;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.arrow{text-align:center;font-weight:900;color:#14532d;}</style></head><body>${slides.join("")}</body></html>`;
-      const filename = `DESC_${isLandscape ? "Avant_Apres" : "Constats"}_${formatYmd(Date.now())}.ppt`;
-      const blob = new Blob(["\ufeff", pptHtml], { type: "application/vnd.ms-powerpoint;charset=utf-8" });
+
+      const filename = `DESC_${isLandscape ? "Avant_Apres" : "Constats"}_${formatYmd(Date.now())}.pptx`;
+      const outBlob = await pptx.write({ outputType: "blob" });
       try {
-        const file = new File([blob], filename, { type: "application/vnd.ms-powerpoint" });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title: filename, files: [file] }); toast("تمت مشاركة ملف PowerPoint"); return; }
+        const file = new File([outBlob], filename, { type: "application/vnd.openxmlformats-officedocument.presentationml.presentation" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title: filename, files: [file] }); toast("تمت مشاركة ملف PPTX"); return; }
       } catch (err) { if (err?.name === "AbortError") return; }
-      downloadBlob(blob, filename);
-      toast("تم تحميل ملف PowerPoint");
+      downloadBlob(outBlob, filename);
+      toast("تم تحميل ملف PPTX");
     }
 
     async function exportExcelWithImages() {
@@ -1582,15 +1505,9 @@
     $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; await renderPdfReport(); });
     $("selCoverModel").addEventListener("change", async (e) => {
       const cur = getPdfOverrides();
-      if (pdfModel === "pairs") {
-        coverLandscapeModel = sanitizeLandscapeCover(e.target.value);
-        cur.cover = { ...cur.cover, landscapeModel: coverLandscapeModel };
-      } else {
-        coverPortraitModel = sanitizePortraitCover(e.target.value);
-        cur.cover = { ...cur.cover, portraitModel: coverPortraitModel };
-      }
-      savePdfOverrides(cur);
-      await renderPdfReport();
+      if (pdfModel === "pairs") { coverLandscapeModel = sanitizeLandscapeCover(e.target.value); cur.cover = { ...cur.cover, landscapeModel: coverLandscapeModel }; }
+      else { coverPortraitModel = sanitizePortraitCover(e.target.value); cur.cover = { ...cur.cover, portraitModel: coverPortraitModel }; }
+      savePdfOverrides(cur); await renderPdfReport();
     });
 
     $("btnOpenWordNoteDrawer").addEventListener("click", openWordNoteDrawer);
@@ -1651,7 +1568,7 @@
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("tabPhoto").addEventListener("click", () => startLiveCamera());
 
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=186").catch(() => {}));
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=188").catch(() => {}));
     updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera(); startLiveGeoWatcher();
   </script>
 </body>
