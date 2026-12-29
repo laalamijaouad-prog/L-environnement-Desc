@@ -130,16 +130,22 @@
 
     .pdf-page--cover.garde-photo-cover {
       position: relative;
+      width: 100%;
       height: 274mm;
       max-height: 274mm;
       padding: 0;
+      margin: 0 auto;
       border-radius: 12px;
       overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       background-color: #ffffff;
       background-position: center center;
       background-size: 100% 100%;
       background-repeat: no-repeat;
       border: 2px solid var(--green);
+      box-sizing: border-box;
     }
     .pdf-page--cover.cover-theme-garde-p1 { background-image: url("./garde-p1.png?v=186"); --cover-accent: #14532d; }
     .pdf-page--cover.cover-theme-garde-p2 { background-image: url("./garde-p2.png?v=186"); --cover-accent: #166534; }
@@ -159,9 +165,11 @@
       height: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
+      justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      padding: 16mm 14mm 14mm;
+      padding: 14mm;
+      box-sizing: border-box;
     }
     .garde-header-fr {
       text-align: center;
@@ -173,10 +181,11 @@
       border: 1px solid rgba(20, 83, 45, 0.25);
       border-radius: 10px;
       padding: 8px 12px;
+      width: 100%;
     }
     .garde-header-fr.is-hidden { display: none; }
     .garde-custom-title {
-      margin-top: 42mm;
+      margin: auto 0;
       text-align: center;
       font-size: 20px;
       font-weight: 900;
@@ -196,6 +205,7 @@
     .garde-overlay-fields { display: none; }
     .garde-overlay-fields.is-active-manual {
       margin-top: auto;
+      width: 100%;
       display: grid;
       gap: 5px;
       background: rgba(255, 255, 255, 0.88);
@@ -322,14 +332,15 @@
       body.print-pairs-landscape #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
       body.print-pairs-landscape #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
       body.print-pairs-landscape .pdf-page { width: 100% !important; height: 194mm !important; max-height: 194mm !important; margin: 0 !important; break-after: page; page-break-after: always; }
+      body.print-pairs-landscape .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 194mm !important; max-height: 194mm !important; padding: 0 !important; background-size: 100% 100% !important; background-position: center !important; }
       body.print-pairs-landscape .pdf-page:last-child { break-after: auto; page-break-after: auto; }
 
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) > :not(#drawerPdfReport) { display: none !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page { width: 100% !important; height: 274mm !important; margin: 0 !important; padding: 6mm !important; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:not(.garde-photo-cover) { width: 100% !important; height: 274mm !important; margin: 0 !important; padding: 6mm !important; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { height: 274mm !important; max-height: 274mm !important; padding: 0 !important; background-size: 100% 100% !important; background-position: center !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 274mm !important; max-height: 274mm !important; margin: 0 !important; padding: 0 !important; background-size: 100% 100% !important; background-position: center !important; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-grid-8 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-card { height: 100% !important; min-height: 0 !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame { background: #0f172a !important; padding: 0 !important; }
@@ -544,10 +555,11 @@
   <div class="drawer" id="drawerShareTargets">
     <div class="sheet">
       <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Partager sur</strong><button class="icon-btn" id="closeDrawerShare" type="button">✕</button></div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;">
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;">
         <button class="side-action" id="btnShareWhatsAppSos" type="button"><span class="apercu-box" style="background:#16a34a;">WA</span><span>WhatsApp + Map</span></button>
         <button class="side-action" data-target="csv" type="button"><span class="apercu-box" style="background:#0f766e;">XLS</span><span>Excel XLSX</span></button>
         <button class="side-action" id="btnSharePdfQuick" type="button"><span class="apercu-box" style="background:#14532d;">PDF</span><span>Rapport PDF</span></button>
+        <button class="side-action" id="btnSharePptxQuick" type="button"><span class="apercu-box" style="background:#c2410c;">PPT</span><span>PowerPoint</span></button>
       </div>
     </div>
   </div>
@@ -606,6 +618,7 @@
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-width:0;">
           <button class="icon-btn" id="btnOpenWordNoteDrawer" type="button">مذكرة (Word)</button>
           <button class="btn-dark" id="btnTogglePdfEdit" type="button" style="padding:7px 10px;font-size:12px;">✎ Éditer</button>
+          <button class="btn-blue" id="btnExportPptx" type="button" style="padding:7px 11px;font-size:12px;white-space:nowrap;">PPTX</button>
           <button class="btn-green" id="btnPrintPdf" type="button" style="padding:7px 12px;font-size:12px;margin-inline-start:auto;white-space:nowrap;">PDF / Imprimer</button>
         </div>
       </div>
@@ -967,7 +980,7 @@
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let pdfEditMode = false, coverDragEnabled = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
-    let pdfModel = "constats";
+    let pdfModel = "constats", reviewObjectUrl = "";
 
     function getPdfOverrides() {
       const raw = JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || {};
@@ -1083,8 +1096,11 @@
       if (lat == null || lon == null) return [];
       const out = [], seen = new Set();
       try {
-        const query = `[out:json][timeout:6];(node(around:${NEARBY_RADIUS_M},${lat},${lon})["name"];way(around:${NEARBY_RADIUS_M},${lat},${lon})["name"]["highway"];);out center 15;`;
-        const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: query });
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5000);
+        const query = `[out:json][timeout:5];(node(around:${NEARBY_RADIUS_M},${lat},${lon})["name"];way(around:${NEARBY_RADIUS_M},${lat},${lon})["name"]["highway"];);out center 15;`;
+        const res = await fetch("https://overpass-api.de/api/interpreter", { method: "POST", body: query, signal: ctrl.signal });
+        clearTimeout(timer);
         if (res.ok) {
           const data = await res.json();
           for (const el of (data.elements || [])) {
@@ -1126,7 +1142,17 @@
         state.coords = coords; state.lastGeoAccuracy = accuracy;
         $("stampCoords").textContent = `Coordonnée: ${coords}`;
         const key = `${lat.toFixed(4)},${lon.toFixed(4)}`;
-        if (key !== lastMapFetchKey) { lastMapFetchKey = key; const addr = await reverseGeocodeExact(lat, lon); if (addr) { state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr; } persistPrefs(); }
+        if (key !== lastMapFetchKey) {
+          lastMapFetchKey = key;
+          const addr = await reverseGeocodeExact(lat, lon);
+          if (addr) {
+            state.address = addr; liveGeoCache.address = addr; $("stampAddr").textContent = addr;
+            if (!$("drawerReviewPhoto")?.classList.contains("open") || document.activeElement !== $("reviewAddressInput")) {
+              if ($("reviewAddressInput") && !$("drawerReviewPhoto")?.classList.contains("open")) $("reviewAddressInput").value = addr;
+            }
+          }
+          persistPrefs();
+        }
       }, () => {}, { enableHighAccuracy: true, maximumAge: 2000, timeout: 10000 });
     }
 
@@ -1143,7 +1169,7 @@
         state.coords = coords; state.address = exactAddr; state.lastGeoAccuracy = accuracy;
         $("stampCoords").textContent = `Coordonnée: ${coords}`; $("stampAddr").textContent = exactAddr;
         if ($("drawerReviewPhoto")?.classList.contains("open") && $("reviewAddressInput")) {
-          $("reviewAddressInput").value = exactAddr;
+          if (document.activeElement !== $("reviewAddressInput")) $("reviewAddressInput").value = exactAddr;
           if (state.pendingCapture) Object.assign(state.pendingCapture, { lat, lon, coords, origLat: lat, origLon: lon, origCoords: coords, address: exactAddr });
           renderNearbyChips(await fetchNearby5m(lat, lon));
         }
@@ -1235,7 +1261,11 @@
     }
 
     function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
-    function closeReviewModal() { $("drawerReviewPhoto").classList.remove("open"); }
+    function closeReviewModal() {
+      $("drawerReviewPhoto").classList.remove("open");
+      if (reviewObjectUrl) { URL.revokeObjectURL(reviewObjectUrl); reviewObjectUrl = ""; }
+      $("reviewPhotoImg").removeAttribute("src");
+    }
     function renderNearbyChips(suggestions) { const box = $("nearbyPlacesBox"), chips = $("nearbyPlacesChips"); chips.innerHTML = ""; if (suggestions?.length) { box.style.display = "flex"; suggestions.slice(0, 5).forEach((item) => { const btn = document.createElement("button"); btn.type = "button"; btn.className = "icon-btn"; btn.textContent = `${item.title} (${item.dist}m)`; btn.onclick = () => { $("reviewAddressInput").value = item.value; }; chips.appendChild(btn); }); } else box.style.display = "none"; }
 
     function buildWhatsAppSosText(rec = {}) {
@@ -1266,7 +1296,9 @@
       const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, coords);
       state.lastStampedBlob = stamped;
       state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl: frameImg.src, kind: "photo", badge: state.badge, topic: chosenTopic, stage: normalizeStage(state.stage), service: state.service, actionFr: TOPIC_TO_ACTION[chosenTopic] ?? "", address: addr, coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, origLat: liveGeoCache.lat, origLon: liveGeoCache.lon, origCoords: coords, extras: "", photoBlob: stamped };
-      $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
+      if (reviewObjectUrl) URL.revokeObjectURL(reviewObjectUrl);
+      reviewObjectUrl = URL.createObjectURL(stamped);
+      $("reviewPhotoImg").src = reviewObjectUrl; $("drawerReviewPhoto").classList.add("open");
       fetchLiveGeo().then((geo) => { if (state.pendingCapture) renderNearbyChips(geo.suggestions); });
     }
 
@@ -1446,13 +1478,60 @@
       bindPdfSlotPickers(container);
     }
 
+    async function exportReportToPowerPoint() {
+      const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
+      const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
+      const isLandscape = pdfModel === "pairs";
+      const coverFile = isLandscape ? `./${coverLandscapeModel}.png?v=186` : `./${coverPortraitModel}.png?v=186`;
+      const esc = (s = "") => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      const slides = [
+        `<section class="slide cover" style="background-image:url('${coverFile}')"><div class="cover-box"><h1>${esc(state.badge || "DESC")}</h1><p>${isLandscape ? "Rapport Avant ➔ Après" : "Rapport Constats (8/p)"}</p><small>${esc(state.service || "Service de l'environnement")}</small></div></section>`,
+      ];
+      if (isLandscape) {
+        const sections = buildPairSections(chosen.filter((r) => isIncludedInReport(r, "pairs")));
+        for (const sec of sections) {
+          const cards = await Promise.all(sec.pairs.map(async (pair) => {
+            const b = pair.before?.photoBlob ? await blobToDataUrl(pair.before.photoBlob) : "";
+            const a = pair.after?.photoBlob ? await blobToDataUrl(pair.after.photoBlob) : "";
+            return `<div class="pair"><div class="cell">${b ? `<img src="${b}" /><span>Avant — ${esc(pair.before.address || "")}</span>` : ""}</div><div class="arrow">➔</div><div class="cell">${a ? `<img src="${a}" /><span>Après — ${esc(pair.after.address || "")}</span>` : ""}</div></div>`;
+          }));
+          slides.push(`<section class="slide landscape"><h2>${esc(sec.title)}</h2><div class="pairs-grid">${cards.join("")}</div></section>`);
+        }
+      } else {
+        const perPage = 8;
+        for (let i = 0; i < chosen.length; i += perPage) {
+          const slice = chosen.slice(i, i + perPage);
+          const cards = await Promise.all(slice.map(async (r) => `<div class="card"><img src="${await blobToDataUrl(r.photoBlob)}" /><div class="cap">${esc(r.address || "—")}</div></div>`));
+          slides.push(`<section class="slide portrait"><h2>Constats de terrain (${i + 1}–${i + slice.length})</h2><div class="grid-8">${cards.join("")}</div></section>`);
+        }
+      }
+      const pptHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:p="urn:schemas-microsoft-com:office:powerpoint" lang="fr"><head><meta charset="utf-8" /><style>@page{size:${isLandscape ? "13.333in 7.5in landscape" : "8.27in 11.69in portrait"};margin:0;}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0f172a;}.slide{page-break-after:always;position:relative;overflow:hidden;background:#fff;box-sizing:border-box;padding:18px;}.slide.portrait{width:210mm;height:297mm;}.slide.landscape{width:338mm;height:190mm;}.slide.cover{background-size:100% 100%;background-position:center;display:flex;align-items:center;justify-content:center;}.cover-box{background:rgba(255,255,255,0.92);border:2px solid #14532d;border-radius:14px;padding:24px 36px;text-align:center;color:#14532d;}h2{margin:0 0 10px;color:#14532d;font-size:16px;}.grid-8{display:grid;grid-template-columns:repeat(2,1fr);grid-template-rows:repeat(4,1fr);gap:8px;height:calc(100% - 34px);}.card{border:1.5px solid #14532d;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;}.card img{flex:1;width:100%;object-fit:cover;min-height:0;}.cap{padding:4px 6px;font-size:10px;font-weight:700;color:#14532d;background:#f0fdf4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.pairs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;height:calc(100% - 34px);}.pair{display:grid;grid-template-columns:1fr 24px 1fr;gap:4px;border:1.5px solid #14532d;border-radius:6px;padding:4px;align-items:center;}.cell{height:100%;display:flex;flex-direction:column;overflow:hidden;}.cell img{flex:1;width:100%;object-fit:cover;min-height:0;}.cell span{font-size:9px;font-weight:700;color:#14532d;background:#f0fdf4;padding:2px 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}.arrow{text-align:center;font-weight:900;color:#14532d;}</style></head><body>${slides.join("")}</body></html>`;
+      const filename = `DESC_${isLandscape ? "Avant_Apres" : "Constats"}_${formatYmd(Date.now())}.ppt`;
+      const blob = new Blob(["\ufeff", pptHtml], { type: "application/vnd.ms-powerpoint;charset=utf-8" });
+      try {
+        const file = new File([blob], filename, { type: "application/vnd.ms-powerpoint" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ title: filename, files: [file] }); toast("تمت مشاركة ملف PowerPoint"); return; }
+      } catch (err) { if (err?.name === "AbortError") return; }
+      downloadBlob(blob, filename);
+      toast("تم تحميل ملف PowerPoint");
+    }
+
     async function exportExcelWithImages() {
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       if (!chosen.length || typeof ExcelJS === "undefined") return toast("لا توجد صور أو ExcelJS غير متوفر");
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement");
-      ws.columns = [{ header: "Photo", width: 24 }, { header: "Date", width: 13 }, { header: "Heure", width: 11 }, { header: "Commune", width: 18 }, { header: "Emplacement", width: 30 }, { header: "Catégorie", width: 22 }, { header: "Action", width: 32 }];
-      for (let i = 0; i < chosen.length; i++) { const r = chosen[i], row = ws.addRow(["", formatYmd(r.timestamp), formatHms(r.timestamp), detectCommune(r), r.address || "", r.topic || "", r.actionFr || ""]); row.height = 100; const imageId = wb.addImage({ buffer: await r.photoBlob.arrayBuffer(), extension: "jpeg" }); ws.addImage(imageId, { tl: { col: 0.08, row: i + 1 + 0.08 }, ext: { width: 150, height: 118 } }); }
+      ws.columns = [
+        { header: "Photo", width: 24 }, { header: "Date", width: 13 }, { header: "Heure", width: 11 },
+        { header: "Emplacement", width: 30 }, { header: "Coordonnée (X, Y)", width: 28 },
+        { header: "Catégorie", width: 22 }, { header: "Action", width: 32 }, { header: "Tags", width: 18 },
+      ];
+      for (let i = 0; i < chosen.length; i++) {
+        const r = chosen[i], row = ws.addRow(["", formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", formatCoordsExact(r), r.topic || "", r.actionFr || "", r.extras || ""]);
+        row.height = 100;
+        const imageId = wb.addImage({ buffer: await r.photoBlob.arrayBuffer(), extension: "jpeg" });
+        ws.addImage(imageId, { tl: { col: 0.08, row: i + 1 + 0.08 }, ext: { width: 150, height: 118 } });
+      }
       downloadBlob(new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_DESC_${formatYmd(Date.now())}.xlsx`);
       toast("تم تحميل Excel");
     }
@@ -1475,6 +1554,8 @@
     $("btnShareWhatsAppSos")?.addEventListener("click", async () => { const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp); const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; const latest = chosen[0] || null; await shareWhatsAppSos(latest || state, latest?.photoBlob || state.lastStampedBlob); });
     document.querySelectorAll("#drawerShareTargets [data-target='csv']").forEach((b) => b.addEventListener("click", exportExcelWithImages));
     $("btnSharePdfQuick").addEventListener("click", async () => { $("drawerShareTargets").classList.remove("open"); await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
+    $("btnSharePptxQuick")?.addEventListener("click", async () => { $("drawerShareTargets").classList.remove("open"); await exportReportToPowerPoint(); });
+    $("btnExportPptx")?.addEventListener("click", exportReportToPowerPoint);
     $("btnOpenPdfFromExport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnOpenReportFromExport").addEventListener("click", async () => { await renderReportDrawer(); $("drawerReport").classList.add("open"); });
     $("btnOpenNoteA4FromExport").addEventListener("click", async () => { $("drawerExport").classList.remove("open"); await openWordNoteDrawer(); });
@@ -1563,7 +1644,7 @@
       pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer"; $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
     });
     $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; coverDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active"); $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
-    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape", "print-note-only"); document.body.classList.toggle("print-pairs-landscape", pdfModel === "pairs"); window.print(); setTimeout(() => document.body.classList.remove("print-pairs-landscape"), 500); });
+    $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape", "print-note-only"); document.body.classList.toggle("print-pairs-landscape", pdfModel === "pairs"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-pairs-landscape"), 500); })); });
     $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
