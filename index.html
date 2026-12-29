@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DESC — Caméra &amp; Rapport Terrain</title>
-  <link rel="manifest" href="./manifest.json?v=190" />
+  <link rel="manifest" href="./manifest.json?v=191" />
   <meta name="theme-color" content="#14532d" />
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
@@ -14,6 +14,7 @@
       --green: #14532d; --green-mid: #166534; --green-soft: #dcfce7; --green-tint: #f0fdf4; --green-line: #86efac;
       --amber: #14532d; --amber-soft: #f0fdf4;
       --blue: #2563eb; --ice: #eff6ff; --line: #e2e8f0;
+      --frame-scale: 1; --cover-scale: 1; --cover-offset-y: 0px;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; -webkit-tap-highlight-color: transparent; }
     html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); height: 100%; overflow: hidden; }
@@ -112,19 +113,21 @@
     .studio-checks label { display: inline-flex; gap: 4px; align-items: center; cursor: pointer; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; }
     .studio-checks input { width: auto; margin: 0; }
 
-    /* خانات مباشرة فوق خطي Du و au في صورة الغلاف */
+    /* خانات قابلة للتحريك فوق خطي Du و au في صورة الغلاف */
     .garde-inline-dates {
       position: absolute;
       left: 11%;
       right: 11%;
       bottom: 13.5%;
-      z-index: 3;
+      z-index: 4;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       pointer-events: auto;
+      touch-action: none;
     }
+    .garde-inline-dates.is-dragging { cursor: grabbing; outline: 2px dashed var(--blue); border-radius: 8px; }
     .garde-date-slot {
       display: inline-flex;
       align-items: center;
@@ -134,12 +137,12 @@
       color: #0f3d21;
     }
     .garde-date-input {
-      width: 96px !important;
+      width: 102px !important;
       padding: 2px 6px !important;
       font-size: 12.5px !important;
       font-weight: 800 !important;
       color: #0f172a !important;
-      background: rgba(255, 255, 255, 0.78) !important;
+      background: rgba(255, 255, 255, 0.85) !important;
       border: 0 !important;
       border-bottom: 2px solid #14532d !important;
       border-radius: 4px !important;
@@ -149,15 +152,15 @@
     @media (max-width: 420px) {
       #drawerPdfReport .icon-btn { padding: 0 8px; font-size: 11px; }
       #selPdfModel, #selCoverModel { max-width: 155px !important; font-size: 11px !important; }
-      .garde-date-input { width: 78px !important; font-size: 11px !important; }
+      .garde-date-input { width: 84px !important; font-size: 11px !important; }
     }
 
-    @page { size: A4 portrait; margin: 8mm; }
-    @page landscape { size: A4 landscape; margin: 8mm; }
+    @page { size: A4 portrait; margin: 5mm; }
+    @page landscape { size: A4 landscape; margin: 5mm; }
     @page noteA4 { size: A4 portrait; margin: 10mm; }
 
-    .pdf-page { width: 100%; max-width: 100%; height: 274mm; max-height: 274mm; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 7px 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 5px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
-    .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 5px; }
+    .pdf-page { width: 100%; max-width: 100%; height: 282mm; max-height: 282mm; margin: 0 auto 8px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 5px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
+    .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
 
     .pdf-page--cover::before,
     .pdf-page--cover::after,
@@ -165,19 +168,25 @@
     .garde-editable-layer::after { content: none !important; display: none !important; }
 
     .pdf-page--cover.garde-photo-cover {
-      position: relative; width: 100%; height: 274mm; max-height: 274mm; padding: 0; margin: 0 auto;
+      position: relative; width: 100%; height: 282mm; max-height: 282mm; padding: 0; margin: 0 auto;
       border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center;
-      background-color: #ffffff; background-position: center center; background-size: 100% 100%;
-      background-repeat: no-repeat; border: 2px solid var(--green); box-sizing: border-box;
+      background-color: #ffffff; border: 2px solid var(--green); box-sizing: border-box;
     }
-    .pdf-page--cover.cover-theme-garde-p1 { background-image: url("./garde-p1.png?v=190"); --cover-accent: #14532d; }
-    .pdf-page--cover.cover-theme-garde-p2 { background-image: url("./garde-p2.png?v=190"); --cover-accent: #166534; }
-    .pdf-page--cover.cover-theme-garde-l1 { background-image: url("./garde-l1.png?v=190"); --cover-accent: #14532d; }
-    .pdf-page--cover.cover-theme-garde-l2 { background-image: url("./garde-l2.png?v=190"); --cover-accent: #166534; }
+    .garde-bg-frame {
+      position: absolute; inset: 0; z-index: 1;
+      background-position: center center;
+      background-size: calc(100% * var(--cover-scale)) calc(100% * var(--cover-scale));
+      background-repeat: no-repeat;
+      transform: translateY(var(--cover-offset-y));
+    }
+    .garde-bg-frame.cover-theme-garde-p1 { background-image: url("./garde-p1.png?v=191"); --cover-accent: #14532d; }
+    .garde-bg-frame.cover-theme-garde-p2 { background-image: url("./garde-p2.png?v=191"); --cover-accent: #166534; }
+    .garde-bg-frame.cover-theme-garde-l1 { background-image: url("./garde-l1.png?v=191"); --cover-accent: #14532d; }
+    .garde-bg-frame.cover-theme-garde-l2 { background-image: url("./garde-l2.png?v=191"); --cover-accent: #166534; }
 
-    .pdf-page--cover.is-landscape, .pdf-page--pairs { height: 194mm; max-height: 194mm; }
+    .pdf-page--cover.is-landscape, .pdf-page--pairs { height: 198mm; max-height: 198mm; }
 
-    .garde-editable-layer { position: relative; z-index: 2; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; padding: 14mm; box-sizing: border-box; }
+    .garde-editable-layer { position: relative; z-index: 3; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: space-between; align-items: center; gap: 10px; padding: 14mm; box-sizing: border-box; }
     .garde-header-fr { text-align: center; font-size: 10.5px; font-weight: 800; line-height: 1.4; color: #0f3d21; background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(20, 83, 45, 0.25); border-radius: 10px; padding: 8px 12px; width: 100%; }
     .garde-header-fr.is-hidden { display: none; }
     .garde-custom-title { margin: auto 0; text-align: center; font-size: 20px; font-weight: 900; color: #0f3d21; background: transparent; text-shadow: 0 1px 6px rgba(255, 255, 255, 0.95); }
@@ -191,39 +200,39 @@
     .pdf-edit-mode [data-studio-target].is-selected { outline: 2px solid var(--blue); outline-offset: 2px; }
     .pdf-edit-mode [data-studio-target].drag-ready { cursor: grab; touch-action: none; }
 
-    .pdf-page--pairs { border: 2px solid var(--green); gap: 7px; padding: 10px 12px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
-    .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--green); padding-bottom: 6px; }
-    .pairs-header-fr { width: fit-content; max-width: 78%; text-align: center; font-size: 8.8px; line-height: 1.35; color: var(--green); font-weight: 700; }
-    .pairs-badge-right { font-size: 16px; font-weight: 900; color: #fff; background: var(--green); padding: 3px 10px; border-radius: 7px; letter-spacing: 1.5px; }
-    .pairs-title-bar { background: var(--green-tint); border: 1.5px solid var(--green); color: #0f3d21; font-weight: 900; font-size: 13.5px; text-align: center; padding: 6px 10px; border-radius: 6px; }
-    .pairs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .pair-box { border: 1.5px solid var(--green); border-radius: 6px; padding: 5px; display: grid; grid-template-columns: minmax(0, 1fr) 18px minmax(0, 1fr); align-items: stretch; gap: 4px; background: #fff; min-height: 0; height: 100%; overflow: hidden; }
-    .pair-slot { display: flex; flex-direction: column; min-height: 0; gap: 3px; }
-    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; background: var(--green-tint); border: 1px solid var(--green-line); display: flex; align-items: center; justify-content: center; }
-    .pair-slot-media img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-    .pair-stage-tag { position: absolute; top: 5px; left: 5px; z-index: 3; background: var(--green); color: #ffffff; border: 1px solid rgba(255,255,255,0.65); border-radius: 5px; padding: 1px 7px; font-size: 9px; font-weight: 900; line-height: 1.25; pointer-events: none; }
+    .pdf-page--pairs { border: 2px solid var(--green); gap: 5px; padding: 7px 9px; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden; }
+    .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; border-bottom: 1.5px solid var(--green); padding-bottom: 4px; }
+    .pairs-header-fr { width: fit-content; max-width: 78%; text-align: center; font-size: 8.4px; line-height: 1.25; color: var(--green); font-weight: 700; }
+    .pairs-badge-right { font-size: 15px; font-weight: 900; color: #fff; background: var(--green); padding: 2px 9px; border-radius: 7px; letter-spacing: 1.5px; }
+    .pairs-title-bar { background: var(--green-tint); border: 1.5px solid var(--green); color: #0f3d21; font-weight: 900; font-size: 13px; text-align: center; padding: 4px 8px; border-radius: 6px; }
+    .pairs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: calc(6px * var(--frame-scale)); }
+    .pair-box { border: 1.5px solid var(--green); border-radius: 6px; padding: calc(4px * var(--frame-scale)); display: grid; grid-template-columns: minmax(0, 1fr) 16px minmax(0, 1fr); align-items: stretch; gap: 4px; background: #fff; min-height: 0; height: 100%; overflow: hidden; }
+    .pair-slot { display: flex; flex-direction: column; min-height: 0; gap: 2px; }
+    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; background: #0f172a; border: 1px solid var(--green-line); display: flex; align-items: center; justify-content: center; }
+    .pair-slot-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    .pair-stage-tag { position: absolute; top: 4px; left: 4px; z-index: 3; background: var(--green); color: #ffffff; border: 1px solid rgba(255,255,255,0.65); border-radius: 5px; padding: 1px 6px; font-size: 8.5px; font-weight: 900; line-height: 1.2; pointer-events: none; }
     .pair-slot-empty { width: 100%; height: 100%; min-height: 0; border: 1.5px dashed var(--green-mid); background: #f7fef9; cursor: pointer; display: block; }
     .pair-slot-empty .pair-plus, .pair-slot-empty span:not(.pair-plus) { display: none; }
-    .pair-slot-addr { padding: 2px 6px; border-radius: 4px; background: var(--green-tint); border: 1px solid var(--green-line); color: var(--green); font-size: 8.5px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
+    .pair-slot-addr { padding: 2px 5px; border-radius: 4px; background: var(--green-tint); border: 1px solid var(--green-line); color: var(--green); font-size: 8.2px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: center; }
     .pair-slot-addr:empty { display: none; }
-    .pair-arrow { display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 900; color: var(--green); }
+    .pair-arrow { display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 900; color: var(--green); }
 
-    .pdf-header { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .pdf-header { display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); font-weight: 700; }
     .pdf-topic-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .pdf-topic { display: flex; align-items: center; gap: 7px; font-size: 14.5px; font-weight: 800; color: #0f3d21; }
+    .pdf-topic { display: flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 800; color: #0f3d21; }
     .pdf-topic-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--green); color: #fff; font-size: 10.5px; display: inline-flex; align-items: center; justify-content: center; }
     .pdf-count-pill { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); border-radius: 999px; padding: 2px 9px; font-size: 10px; font-weight: 800; white-space: nowrap; }
 
     /* شبكة 10 صور (2 أعمدة × 5 صفوف) في صفحة Constats */
-    .pdf-grid-10 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: 4.5px; align-items: stretch; }
+    .pdf-grid-10 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: calc(4px * var(--frame-scale)); align-items: stretch; }
     .pdf-card { border-radius: 7px; overflow: hidden; border: 1.5px solid var(--green); background: #ffffff; display: flex; flex-direction: column; min-height: 0; height: 100%; break-inside: avoid; page-break-inside: avoid; }
     .pdf-photo-frame { position: relative; flex: 1 1 auto; min-height: 0; height: 100%; width: 100%; background: #0f172a; overflow: hidden; border-bottom: 1.2px solid var(--green-mid); display: flex; align-items: center; justify-content: center; padding: 0; }
-    .pdf-photo-frame img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-    .pdf-info-card { flex: 0 0 20px; margin: 2px 3px 3px; padding: 2px 5px; border-radius: 5px; background: var(--green-tint); border: 1px solid var(--green-line); border-left: 3px solid var(--green); font-size: 8.6px; line-height: 1.15; display: flex; align-items: center; }
+    .pdf-photo-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
+    .pdf-info-card { flex: 0 0 19px; margin: 2px 3px 2px; padding: 1px 5px; border-radius: 5px; background: var(--green-tint); border: 1px solid var(--green-line); border-left: 3px solid var(--green); font-size: 8.4px; line-height: 1.15; display: flex; align-items: center; }
     .pdf-info-addr { width: 100%; font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pdf-card--empty { border: 1.5px dashed var(--green-line); background: #ffffff; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .pdf-card--empty .pdf-empty-frame, .pdf-card--empty .pdf-plus-icon, .pdf-card--empty .pdf-empty-slot-label { display: none; }
-    .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 10px; color: var(--green); font-weight: 700; margin-top: 2px; padding-top: 4px; border-top: 1px solid var(--green-line); }
+    .pdf-footer { display: flex; justify-content: space-between; align-items: center; font-size: 9.5px; color: var(--green); font-weight: 700; margin-top: 1px; padding-top: 3px; border-top: 1px solid var(--green-line); }
     .pdf-footer span:first-child { display: none; }
 
     @media print {
@@ -236,7 +245,7 @@
       .pairs-header-fr { width: fit-content !important; max-width: 78% !important; text-align: center !important; }
       .pdf-footer span:first-child { display: none !important; }
       .pair-slot-empty, .pair-slot-empty * { display: none !important; }
-      .pair-slot-media { border: 1px dashed var(--green-mid) !important; background: #f7fef9 !important; }
+      .pair-slot-media { border: 1px dashed var(--green-mid) !important; background: #0f172a !important; }
       .pair-slot-addr:empty { display: none !important; }
       .pdf-card--empty .pdf-empty-frame, .pdf-card--empty .pdf-plus-icon, .pdf-card--empty .pdf-empty-slot-label, .pdf-card--empty * { display: none !important; }
       .pdf-card--empty { border: 1.5px dashed var(--green-line) !important; background: #ffffff !important; box-shadow: none !important; }
@@ -255,7 +264,7 @@
       body.print-excel-landscape #drawerReport { position: static !important; display: block !important; background: #fff !important; }
       body.print-excel-landscape #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; }
       body.print-excel-landscape #drawerReport .sheet > div:not(#reportPhotosView):not(#excelPrintCover) { display: none !important; }
-      body.print-excel-landscape #excelPrintCover { display: flex !important; flex-direction: column; justify-content: space-between; gap: 12px; width: 100% !important; height: calc(210mm - 16mm) !important; margin: 0 auto !important; padding: 12mm 14mm !important; background: linear-gradient(155deg, #14532d 0%, #166534 60%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important; page-break-after: always !important; break-after: page !important; }
+      body.print-excel-landscape #excelPrintCover { display: flex !important; flex-direction: column; justify-content: space-between; gap: 12px; width: 100% !important; height: calc(210mm - 12mm) !important; margin: 0 auto !important; padding: 12mm 14mm !important; background: linear-gradient(155deg, #14532d 0%, #166534 60%, #0f3d21 100%) !important; color: #ffffff !important; border: 3px solid #86efac !important; page-break-after: always !important; break-after: page !important; }
       body.print-excel-landscape #reportPhotosView { display: block !important; width: 100% !important; overflow: visible !important; }
       body.print-excel-landscape .excel-table-wrap { width: 100% !important; border: 1.5px solid #000 !important; border-radius: 0 !important; }
       body.print-excel-landscape .excel-table { width: 100% !important; min-width: 0 !important; table-layout: fixed !important; font-size: 8.5px !important; }
@@ -268,20 +277,21 @@
       body.print-pairs-landscape > :not(#drawerPdfReport) { display: none !important; }
       body.print-pairs-landscape #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
       body.print-pairs-landscape #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
-      body.print-pairs-landscape .pdf-page { width: 100% !important; height: 194mm !important; max-height: 194mm !important; margin: 0 !important; break-after: page; page-break-after: always; }
-      body.print-pairs-landscape .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 194mm !important; max-height: 194mm !important; padding: 0 !important; background-size: 100% 100% !important; background-position: center !important; }
+      body.print-pairs-landscape .pdf-page { width: 100% !important; height: 198mm !important; max-height: 198mm !important; margin: 0 !important; break-after: page; page-break-after: always; }
+      body.print-pairs-landscape .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 198mm !important; max-height: 198mm !important; padding: 0 !important; break-after: page; page-break-after: always; }
       body.print-pairs-landscape .pdf-page:last-child { break-after: auto; page-break-after: auto; }
+      body.print-pairs-landscape .pair-slot-media img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
 
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) > :not(#drawerPdfReport) { display: none !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:not(.garde-photo-cover) { width: 100% !important; height: 274mm !important; margin: 0 !important; padding: 5mm !important; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:not(.garde-photo-cover) { width: 100% !important; height: 282mm !important; margin: 0 !important; padding: 4mm !important; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 274mm !important; max-height: 274mm !important; margin: 0 !important; padding: 0 !important; background-size: 100% 100% !important; background-position: center !important; break-after: page; page-break-after: always; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-grid-10 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(5, minmax(0, 1fr)) !important; gap: 4px !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 282mm !important; max-height: 282mm !important; margin: 0 !important; padding: 0 !important; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-grid-10 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(5, minmax(0, 1fr)) !important; gap: calc(4px * var(--frame-scale)) !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-card { height: 100% !important; min-height: 0 !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame { background: #0f172a !important; padding: 0 !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
       body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-info-card { flex: 0 0 18px !important; }
     }
 
@@ -554,7 +564,7 @@
         </div>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:nowrap;min-width:0;">
           <button class="btn-dark" id="btnTogglePdfEdit" type="button" style="padding:7px 10px;font-size:12px;">✎ Éditer</button>
-          <button class="btn-blue" id="btnExportPptx" type="button" style="padding:7px 11px;font-size:12px;white-space:nowrap;">PPTX</button>
+          <button class="btn-blue" id="btnExportPptx" type="button" style="padding:7px 11px;font-size:12px;white-space:nowrap;">Partager PPTX ↗</button>
           <button class="btn-green" id="btnPrintPdf" type="button" style="padding:7px 12px;font-size:12px;margin-inline-start:auto;white-space:nowrap;">PDF / Imprimer</button>
         </div>
       </div>
@@ -565,6 +575,15 @@
           <label><input type="checkbox" id="chkCoverTitle" /> Titre</label>
           <label><input type="checkbox" id="chkCoverMeta" /> Métadonnées</label>
           <label><input type="checkbox" id="chkCoverSynth" /> Sommaire</label>
+        </div>
+        <div class="studio-row">
+          <button class="icon-btn" id="btnFrameMinus" type="button">Kadr-</button>
+          <button class="icon-btn" id="btnFramePlus" type="button">Kadr+</button>
+          <button class="icon-btn" id="btnCoverUp" type="button">↑ Garde</button>
+          <button class="icon-btn" id="btnCoverDown" type="button">↓ Garde</button>
+          <button class="icon-btn" id="btnCoverZoomMinus" type="button">G-</button>
+          <button class="icon-btn" id="btnCoverZoomPlus" type="button">G+</button>
+          <button class="icon-btn" id="btnDatesDragMode" type="button">⤢ Du/au</button>
         </div>
         <div class="studio-row">
           <button class="icon-btn" id="btnCoverAddTitle" type="button">+ Titre</button>
@@ -770,6 +789,13 @@
       return "";
     }
 
+    function formatSlashDateInput(raw = "") {
+      const digits = String(raw || "").replace(/\D/g, "").slice(0, 8);
+      if (digits.length <= 2) return digits;
+      if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
+      return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
+    }
+
     function detectLetterboxBounds(ctx, w, h) {
       const rowData = ctx.getImageData(0, 0, w, h).data;
       const isDarkRow = (y) => {
@@ -909,12 +935,13 @@
 
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
-    let pdfEditMode = false, coverDragEnabled = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
+    let pdfEditMode = false, coverDragEnabled = false, datesDragEnabled = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
     let pdfModel = "constats", reviewObjectUrl = "";
 
     function getPdfOverrides() {
       const raw = JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || {};
       return {
+        frameScale: Number.isFinite(Number(raw?.frameScale)) ? Math.min(1.15, Math.max(0.85, Number(raw.frameScale))) : 1,
         cover: {
           portraitModel: sanitizePortraitCover(raw?.cover?.portraitModel),
           landscapeModel: sanitizeLandscapeCover(raw?.cover?.landscapeModel),
@@ -925,6 +952,10 @@
           title: typeof raw?.cover?.title === "string" ? raw.cover.title : "",
           dateDuText: typeof raw?.cover?.dateDuText === "string" ? raw.cover.dateDuText : "",
           dateAuText: typeof raw?.cover?.dateAuText === "string" ? raw.cover.dateAuText : "",
+          datesX: Number.isFinite(Number(raw?.cover?.datesX)) ? Number(raw.cover.datesX) : 0,
+          datesY: Number.isFinite(Number(raw?.cover?.datesY)) ? Number(raw.cover.datesY) : 0,
+          bgScale: Number.isFinite(Number(raw?.cover?.bgScale)) ? Math.min(1.4, Math.max(0.75, Number(raw.cover.bgScale))) : 1,
+          bgOffsetY: Number.isFinite(Number(raw?.cover?.bgOffsetY)) ? Number(raw.cover.bgOffsetY) : 0,
           customBlocks: Array.isArray(raw?.cover?.customBlocks) ? raw.cover.customBlocks : [],
         },
         footer: typeof raw?.footer === "string" ? raw.footer : "",
@@ -936,6 +967,7 @@
     }
     function savePdfOverrides(ov) {
       const safe = {
+        frameScale: Number.isFinite(Number(ov?.frameScale)) ? Math.min(1.15, Math.max(0.85, Number(ov.frameScale))) : 1,
         cover: {
           portraitModel: sanitizePortraitCover(ov?.cover?.portraitModel),
           landscapeModel: sanitizeLandscapeCover(ov?.cover?.landscapeModel),
@@ -946,6 +978,10 @@
           title: typeof ov?.cover?.title === "string" ? ov.cover.title : "",
           dateDuText: typeof ov?.cover?.dateDuText === "string" ? ov.cover.dateDuText : "",
           dateAuText: typeof ov?.cover?.dateAuText === "string" ? ov.cover.dateAuText : "",
+          datesX: Number.isFinite(Number(ov?.cover?.datesX)) ? Number(ov.cover.datesX) : 0,
+          datesY: Number.isFinite(Number(ov?.cover?.datesY)) ? Number(ov.cover.datesY) : 0,
+          bgScale: Number.isFinite(Number(ov?.cover?.bgScale)) ? Math.min(1.4, Math.max(0.75, Number(ov.cover.bgScale))) : 1,
+          bgOffsetY: Number.isFinite(Number(ov?.cover?.bgOffsetY)) ? Number(ov.cover.bgOffsetY) : 0,
           customBlocks: Array.isArray(ov?.cover?.customBlocks) ? ov.cover.customBlocks : [],
         },
         footer: typeof ov?.footer === "string" ? ov.footer : "",
@@ -955,6 +991,13 @@
         customStages: ov?.customStages && typeof ov.customStages === "object" ? ov.customStages : {},
       };
       localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(safe));
+    }
+
+    function applyLayoutVars(ov) {
+      const root = document.documentElement.style;
+      root.setProperty("--frame-scale", String(ov.frameScale ?? 1));
+      root.setProperty("--cover-scale", String(ov.cover?.bgScale ?? 1));
+      root.setProperty("--cover-offset-y", `${ov.cover?.bgOffsetY ?? 0}px`);
     }
 
     let coverPortraitModel = getPdfOverrides().cover.portraitModel;
@@ -1323,6 +1366,41 @@
         el.addEventListener("pointermove", (e) => { if (!dragging) return; el.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`; });
         el.addEventListener("pointerup", () => { dragging = false; });
       });
+
+      const datesBox = root.querySelector("#gardeInlineDates");
+      if (datesBox) {
+        let dragging = false, startX = 0, startY = 0, baseX = Number(datesBox.dataset.dx || 0), baseY = Number(datesBox.dataset.dy || 0);
+        datesBox.addEventListener("pointerdown", (e) => {
+          if (!datesDragEnabled) return;
+          dragging = true;
+          datesBox.classList.add("is-dragging");
+          datesBox.setPointerCapture(e.pointerId);
+          baseX = Number(datesBox.dataset.dx || 0);
+          baseY = Number(datesBox.dataset.dy || 0);
+          startX = e.clientX;
+          startY = e.clientY;
+          e.preventDefault();
+        });
+        datesBox.addEventListener("pointermove", (e) => {
+          if (!dragging) return;
+          const dx = Math.round(baseX + (e.clientX - startX));
+          const dy = Math.round(baseY + (e.clientY - startY));
+          datesBox.dataset.dx = String(dx);
+          datesBox.dataset.dy = String(dy);
+          datesBox.style.transform = `translate(${dx}px, ${dy}px)`;
+        });
+        const endDrag = () => {
+          if (!dragging) return;
+          dragging = false;
+          datesBox.classList.remove("is-dragging");
+          const cur = getPdfOverrides();
+          cur.cover = { ...cur.cover, datesX: Number(datesBox.dataset.dx || 0), datesY: Number(datesBox.dataset.dy || 0) };
+          savePdfOverrides(cur);
+        };
+        datesBox.addEventListener("pointerup", endDrag);
+        datesBox.addEventListener("pointercancel", endDrag);
+      }
+
       root.querySelectorAll("[contenteditable='true']").forEach((el) => {
         if (el.dataset.boundSave) return;
         el.dataset.boundSave = "1";
@@ -1411,6 +1489,7 @@
 
     async function renderPdfReport() {
       const cfg = getReportCfg(), ov = getPdfOverrides();
+      applyLayoutVars(ov);
       coverPortraitModel = sanitizePortraitCover(coverPortraitModel || ov.cover.portraitModel);
       coverLandscapeModel = sanitizeLandscapeCover(coverLandscapeModel || ov.cover.landscapeModel);
       ov.cover.portraitModel = coverPortraitModel;
@@ -1439,10 +1518,12 @@
       const showHeader = ov.cover.showHeader === true, showTitle = ov.cover.showTitle !== false, showMetaOverlay = ov.cover.showSummary === true || ov.cover.showMeta === true;
       const customTitleText = ov.cover.title || "";
       const customBlocksHtml = (ov.cover.customBlocks || []).map((txt, idx) => `<div class="garde-extra-block ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="customBlock-${idx}" ${ce}>${txt}</div>`).join("");
+      const dx = Number(ov.cover.datesX || 0), dy = Number(ov.cover.datesY || 0);
 
       const cover = document.createElement("section");
-      cover.className = `pdf-page pdf-page--cover garde-photo-cover ${activeDef.cls} ${isLandscape ? "is-landscape" : ""}`;
+      cover.className = `pdf-page pdf-page--cover garde-photo-cover ${isLandscape ? "is-landscape" : ""}`;
       cover.innerHTML = `
+        <div class="garde-bg-frame ${activeDef.cls}"></div>
         <div class="garde-editable-layer">
           <div class="garde-header-fr ${showHeader ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverHeader" ${ce}>${DEFAULT_HEADER_FR}</div>
           <div class="garde-custom-title ${showTitle ? "" : "is-hidden"} ${coverDragEnabled ? "drag-ready" : ""}" data-studio-target="coverTitle" ${ce}>${customTitleText}</div>
@@ -1455,22 +1536,25 @@
           </div>
           ${customBlocksHtml}
         </div>
-        <div class="garde-inline-dates">
-          <span class="garde-date-slot">Du <input id="gardeDateDu" class="garde-date-input" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" value="${ov.cover.dateDuText || ""}" /></span>
-          <span class="garde-date-slot">au <input id="gardeDateAu" class="garde-date-input" type="text" inputmode="numeric" placeholder="JJ/MM/AAAA" value="${ov.cover.dateAuText || ""}" /></span>
+        <div id="gardeInlineDates" class="garde-inline-dates" data-dx="${dx}" data-dy="${dy}" style="transform:translate(${dx}px,${dy}px);">
+          <span class="garde-date-slot">Du <input id="gardeDateDu" class="garde-date-input" type="text" inputmode="text" autocomplete="off" placeholder="JJ/MM/AAAA" value="${ov.cover.dateDuText || ""}" /></span>
+          <span class="garde-date-slot">au <input id="gardeDateAu" class="garde-date-input" type="text" inputmode="text" autocomplete="off" placeholder="JJ/MM/AAAA" value="${ov.cover.dateAuText || ""}" /></span>
         </div>`;
       container.appendChild(cover);
 
-      $("gardeDateDu")?.addEventListener("input", (e) => {
-        const cur = getPdfOverrides();
-        cur.cover = { ...cur.cover, dateDuText: e.target.value };
-        savePdfOverrides(cur);
-      });
-      $("gardeDateAu")?.addEventListener("input", (e) => {
-        const cur = getPdfOverrides();
-        cur.cover = { ...cur.cover, dateAuText: e.target.value };
-        savePdfOverrides(cur);
-      });
+      const bindDateInput = (id, key) => {
+        const inp = $(id);
+        if (!inp) return;
+        inp.addEventListener("input", (e) => {
+          const val = formatSlashDateInput(e.target.value);
+          e.target.value = val;
+          const cur = getPdfOverrides();
+          cur.cover = { ...cur.cover, [key]: val };
+          savePdfOverrides(cur);
+        });
+      };
+      bindDateInput("gardeDateDu", "dateDuText");
+      bindDateInput("gardeDateAu", "dateAuText");
 
       if (isLandscape) {
         const sections = buildPairSections(pairItems, ov);
@@ -1538,59 +1622,67 @@
 
       const isLandscape = pdfModel === "pairs";
       const pptx = new window.PptxGenJS();
-      pptx.layout = isLandscape ? "LAYOUT_WIDE" : "LAYOUT_A4";
+      pptx.defineLayout({ name: "A4_PORTRAIT", width: 8.27, height: 11.69 });
+      pptx.defineLayout({ name: "A4_LANDSCAPE", width: 11.69, height: 8.27 });
+      pptx.layout = isLandscape ? "A4_LANDSCAPE" : "A4_PORTRAIT";
       pptx.author = state.badge || "DESC";
       pptx.company = state.service || "Service de l'environnement";
       pptx.title = `Rapport ${state.badge || "DESC"}`;
 
       const coverSlide = pptx.addSlide();
       coverSlide.background = { color: "14532D" };
-      coverSlide.addText(ov.cover.title || state.badge || "DESC", { x: 0.8, y: 1.1, w: "85%", h: 0.9, fontSize: 34, bold: true, color: "FFFFFF", align: "center" });
-      coverSlide.addText(isLandscape ? "Rapport Avant ➔ Après" : "Rapport Constats (10/p)", { x: 0.8, y: 2.1, w: "85%", h: 0.6, fontSize: 22, color: "DCFCE7", align: "center" });
+      const sw = isLandscape ? 11.69 : 8.27;
+      coverSlide.addText(ov.cover.title || state.badge || "DESC", { x: 0.6, y: 1.4, w: sw - 1.2, h: 1.0, fontSize: 34, bold: true, color: "FFFFFF", align: "center" });
+      coverSlide.addText(isLandscape ? "Rapport Avant ➔ Après" : "Rapport Constats (10/p)", { x: 0.6, y: 2.55, w: sw - 1.2, h: 0.65, fontSize: 22, color: "DCFCE7", align: "center" });
       const rangeTxt = (ov.cover.dateDuText || ov.cover.dateAuText) ? `Du ${ov.cover.dateDuText || "..."} au ${ov.cover.dateAuText || "..."}` : formatReportDateRange(chosen);
-      coverSlide.addText(rangeTxt, { x: 0.8, y: 2.8, w: "85%", h: 0.5, fontSize: 15, color: "FFFFFF", align: "center" });
+      coverSlide.addText(rangeTxt, { x: 0.6, y: 3.4, w: sw - 1.2, h: 0.55, fontSize: 15, color: "FFFFFF", align: "center" });
 
       if (isLandscape) {
         const pairPool = chosen.filter((r) => isIncludedInReport(r, "pairs"));
         const sections = buildPairSections(pairPool.length ? pairPool : chosen, ov);
-        for (const sec of sections) {
+        for (let sIdx = 0; sIdx < sections.length; sIdx++) {
+          const sec = sections[sIdx];
           const slide = pptx.addSlide();
-          slide.addText(sec.title || "Avant ➔ Après", { x: 0.4, y: 0.25, w: 12.5, h: 0.45, fontSize: 16, bold: true, color: "14532D" });
+          slide.addText(sec.title || "Avant ➔ Après", { x: 0.35, y: 0.25, w: 10.2, h: 0.45, fontSize: 15, bold: true, color: "14532D", fill: { color: "F0FDF4" } });
+          slide.addText(state.badge || "DESC", { x: 10.55, y: 0.25, w: 0.8, h: 0.45, fontSize: 13, bold: true, color: "FFFFFF", fill: { color: "14532D" }, align: "center" });
           const slots = sec.pairs.slice(0, 6);
           for (let i = 0; i < slots.length; i++) {
             const col = i % 2, row = Math.floor(i / 2);
-            const baseX = 0.4 + col * 6.35, baseY = 0.85 + row * 2.1;
+            const baseX = 0.35 + col * 5.55, baseY = 0.88 + row * 2.25;
             const pair = slots[i];
             if (pair.before?.photoBlob) {
               const b64 = await blobToBase64(pair.before.photoBlob);
               const bAddr = ov.customAddrs?.[pair.before.id] ?? pair.before.address ?? "";
               const bStage = ov.customStages?.[pair.before.id] || "Avant";
-              slide.addImage({ data: `image/jpeg;base64,${b64}`, x: baseX, y: baseY, w: 2.85, h: 1.55 });
-              slide.addText(`${bStage}: ${bAddr}`, { x: baseX, y: baseY + 1.58, w: 2.85, h: 0.32, fontSize: 8.5, color: "14532D" });
+              slide.addImage({ data: `image/jpeg;base64,${b64}`, x: baseX, y: baseY, w: 2.52, h: 1.65, sizing: { type: "contain", w: 2.52, h: 1.65 } });
+              slide.addText(`${bStage}: ${bAddr}`, { x: baseX, y: baseY + 1.68, w: 2.52, h: 0.34, fontSize: 8.5, bold: true, color: "14532D", fill: { color: "F0FDF4" } });
             }
-            slide.addText("➔", { x: baseX + 2.88, y: baseY + 0.55, w: 0.4, h: 0.45, fontSize: 16, bold: true, color: "14532D", align: "center" });
+            slide.addText("➔", { x: baseX + 2.54, y: baseY + 0.65, w: 0.38, h: 0.45, fontSize: 16, bold: true, color: "14532D", align: "center" });
             if (pair.after?.photoBlob) {
               const b64 = await blobToBase64(pair.after.photoBlob);
               const aAddr = ov.customAddrs?.[pair.after.id] ?? pair.after.address ?? "";
               const aStage = ov.customStages?.[pair.after.id] || "Après";
-              slide.addImage({ data: `image/jpeg;base64,${b64}`, x: baseX + 3.3, y: baseY, w: 2.85, h: 1.55 });
-              slide.addText(`${aStage}: ${aAddr}`, { x: baseX + 3.3, y: baseY + 1.58, w: 2.85, h: 0.32, fontSize: 8.5, color: "14532D" });
+              slide.addImage({ data: `image/jpeg;base64,${b64}`, x: baseX + 2.94, y: baseY, w: 2.52, h: 1.65, sizing: { type: "contain", w: 2.52, h: 1.65 } });
+              slide.addText(`${aStage}: ${aAddr}`, { x: baseX + 2.94, y: baseY + 1.68, w: 2.52, h: 0.34, fontSize: 8.5, bold: true, color: "14532D", fill: { color: "F0FDF4" } });
             }
           }
+          slide.addText(`Page ${sIdx + 1} / ${sections.length}`, { x: 0.35, y: 7.78, w: 11.0, h: 0.3, fontSize: 9, color: "14532D", align: "right" });
         }
       } else {
         const perPage = 10;
+        const totalPages = Math.max(1, Math.ceil(chosen.length / perPage));
         for (let i = 0; i < chosen.length; i += perPage) {
           const slice = chosen.slice(i, i + perPage);
           const slide = pptx.addSlide();
-          slide.addText(`Constats de terrain (${i + 1}–${i + slice.length})`, { x: 0.35, y: 0.18, w: 7.5, h: 0.35, fontSize: 13, bold: true, color: "14532D" });
+          const pageNum = Math.floor(i / perPage) + 1;
+          slide.addText(`Constats de terrain — Page ${pageNum} / ${totalPages}`, { x: 0.35, y: 0.25, w: 7.57, h: 0.42, fontSize: 13.5, bold: true, color: "14532D" });
           for (let k = 0; k < slice.length; k++) {
             const r = slice[k], col = k % 2, row = Math.floor(k / 2);
-            const x = 0.35 + col * 3.85, y = 0.62 + row * 2.15;
+            const x = 0.35 + col * 3.85, y = 0.8 + row * 2.05;
             const b64 = await blobToBase64(r.photoBlob);
             const addr = ov.customAddrs?.[r.id] ?? r.address ?? "—";
-            slide.addImage({ data: `image/jpeg;base64,${b64}`, x, y, w: 3.65, h: 1.62 });
-            slide.addText(addr, { x, y: y + 1.65, w: 3.65, h: 0.32, fontSize: 8.5, bold: true, color: "14532D" });
+            slide.addImage({ data: `image/jpeg;base64,${b64}`, x, y, w: 3.68, h: 1.56, sizing: { type: "contain", w: 3.68, h: 1.56 } });
+            slide.addText(addr, { x, y: y + 1.59, w: 3.68, h: 0.32, fontSize: 8.5, bold: true, color: "14532D", fill: { color: "F0FDF4" } });
           }
         }
       }
@@ -1705,6 +1797,31 @@
     $("chkCoverMeta")?.addEventListener("change", (e) => updateCoverFlag("showMeta", e.target.checked));
     $("chkCoverSynth")?.addEventListener("change", (e) => updateCoverFlag("showSummary", e.target.checked));
 
+    const adjustFrameScale = async (delta) => { const cur = getPdfOverrides(); cur.frameScale = Math.min(1.15, Math.max(0.85, Number(((cur.frameScale ?? 1) + delta).toFixed(2)))); savePdfOverrides(cur); applyLayoutVars(cur); toast(`Kadr ${Math.round(cur.frameScale * 100)}%`); };
+    $("btnFrameMinus")?.addEventListener("click", () => adjustFrameScale(-0.04));
+    $("btnFramePlus")?.addEventListener("click", () => adjustFrameScale(0.04));
+
+    const adjustCoverBg = async ({ offsetDelta = 0, scaleDelta = 0 }) => {
+      const cur = getPdfOverrides();
+      cur.cover = {
+        ...cur.cover,
+        bgOffsetY: (cur.cover.bgOffsetY ?? 0) + offsetDelta,
+        bgScale: Math.min(1.4, Math.max(0.75, Number(((cur.cover.bgScale ?? 1) + scaleDelta).toFixed(2)))),
+      };
+      savePdfOverrides(cur);
+      applyLayoutVars(cur);
+    };
+    $("btnCoverUp")?.addEventListener("click", () => adjustCoverBg({ offsetDelta: -18 }));
+    $("btnCoverDown")?.addEventListener("click", () => adjustCoverBg({ offsetDelta: 18 }));
+    $("btnCoverZoomMinus")?.addEventListener("click", () => adjustCoverBg({ scaleDelta: -0.05 }));
+    $("btnCoverZoomPlus")?.addEventListener("click", () => adjustCoverBg({ scaleDelta: 0.05 }));
+
+    $("btnDatesDragMode")?.addEventListener("click", () => {
+      datesDragEnabled = !datesDragEnabled;
+      $("btnDatesDragMode")?.classList.toggle("is-active", datesDragEnabled);
+      toast(datesDragEnabled ? "اسحب Du و au للمكان المناسب" : "تم قفل موضع Du و au");
+    });
+
     $("btnCoverAddTitle")?.addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = { ...cur.cover, showTitle: true, title: cur.cover.title || "Rapport de contrôle terrain" }; savePdfOverrides(cur); await renderPdfReport(); });
     $("btnCoverAddField")?.addEventListener("click", async () => { const cur = getPdfOverrides(); const blocks = Array.isArray(cur.cover.customBlocks) ? [...cur.cover.customBlocks] : []; blocks.push("Observation / Référence..."); cur.cover = { ...cur.cover, customBlocks: blocks }; savePdfOverrides(cur); await renderPdfReport(); });
     $("btnCoverDragMode")?.addEventListener("click", async () => { coverDragEnabled = !coverDragEnabled; $("btnCoverDragMode")?.classList.toggle("is-active", coverDragEnabled); await renderPdfReport(); });
@@ -1718,18 +1835,27 @@
       savePdfOverrides(cur); activeStudioEl = null; await renderPdfReport();
     });
 
-    $("btnResetCover").addEventListener("click", async () => { coverPortraitModel = "garde-p1"; coverLandscapeModel = "garde-l1"; coverDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active"); savePdfOverrides({ cover: { portraitModel: "garde-p1", landscapeModel: "garde-l1", showHeader: false, showTitle: true, showMeta: false, showSummary: false, title: "", dateDuText: "", dateAuText: "", customBlocks: [] }, footer: "", note: { text: "", manual: false }, customTitles: {}, customAddrs: {}, customStages: {} }); activeStudioEl = null; await renderPdfReport(); });
+    $("btnResetCover").addEventListener("click", async () => {
+      coverPortraitModel = "garde-p1"; coverLandscapeModel = "garde-l1";
+      coverDragEnabled = false; datesDragEnabled = false;
+      $("btnCoverDragMode")?.classList.remove("is-active");
+      $("btnDatesDragMode")?.classList.remove("is-active");
+      const fresh = { frameScale: 1, cover: { portraitModel: "garde-p1", landscapeModel: "garde-l1", showHeader: false, showTitle: true, showMeta: false, showSummary: false, title: "", dateDuText: "", dateAuText: "", datesX: 0, datesY: 0, bgScale: 1, bgOffsetY: 0, customBlocks: [] }, footer: "", note: { text: "", manual: false }, customTitles: {}, customAddrs: {}, customStages: {} };
+      savePdfOverrides(fresh); applyLayoutVars(fresh); activeStudioEl = null; await renderPdfReport();
+    });
     $("btnFontMinus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.max(9, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) - 1)}px`; });
     $("btnFontPlus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.min(34, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) + 1)}px`; });
 
     $("btnTogglePdfEdit").addEventListener("click", async () => {
       if (pdfEditMode) {
         persistInlineEditsFromDom();
-        coverDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active");
+        coverDragEnabled = false; datesDragEnabled = false;
+        $("btnCoverDragMode")?.classList.remove("is-active");
+        $("btnDatesDragMode")?.classList.remove("is-active");
       }
       pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer"; $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
     });
-    $("closeDrawerPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); pdfEditMode = false; coverDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active"); $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
+    $("closeDrawerPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); pdfEditMode = false; coverDragEnabled = false; datesDragEnabled = false; $("btnCoverDragMode")?.classList.remove("is-active"); $("btnDatesDragMode")?.classList.remove("is-active"); $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
     $("btnPrintPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); document.body.classList.remove("print-excel-landscape", "print-note-only"); document.body.classList.toggle("print-pairs-landscape", pdfModel === "pairs"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-pairs-landscape"), 500); })); });
     $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
@@ -1737,7 +1863,8 @@
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("tabPhoto").addEventListener("click", () => startLiveCamera());
 
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=190").catch(() => {}));
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=191").catch(() => {}));
+    applyLayoutVars(getPdfOverrides());
     updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera(); startLiveGeoWatcher();
   </script>
 </body>
