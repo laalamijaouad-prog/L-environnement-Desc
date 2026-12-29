@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>DESC — Caméra &amp; Rapport Terrain</title>
-  <link rel="manifest" href="./manifest.json" />
+  <link rel="manifest" href="./manifest.json?v=182" />
   <meta name="theme-color" content="#14532d" />
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
   <style>
@@ -117,7 +117,7 @@
     .pdf-page { width: 100%; max-width: 100%; height: 274mm; max-height: 274mm; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 
-    /* أغلفة التقارير الثلاثة مع إمكانية التعديل */
+    /* أغلفة التقارير المعزولة (Garde 1 / Garde 2 / Garde 3) */
     .pdf-page--cover.garde-photo-cover {
       position: relative;
       min-height: 274mm;
@@ -126,15 +126,26 @@
       padding: 0;
       border-radius: 12px;
       overflow: hidden;
-      border: 2px solid #14532d;
       background-color: #0b5d2b;
       background-position: center;
-      background-size: 100% 100%;
+      background-size: cover;
       background-repeat: no-repeat;
     }
-    .pdf-page--cover.cover-theme-garde-1 { background-image: url("./garde-1.png"); }
-    .pdf-page--cover.cover-theme-garde-2 { background-image: url("./garde-2.png"); }
-    .pdf-page--cover.cover-theme-garde-3 { background-image: url("./garde-3.png"); }
+    .pdf-page--cover.cover-theme-garde-1 {
+      background-image: url("./garde-1.png?v=182");
+      border: 2px solid #14532d;
+      --cover-accent: #14532d;
+    }
+    .pdf-page--cover.cover-theme-garde-2 {
+      background-image: url("./garde-2.png?v=182");
+      border: 2px solid #166534;
+      --cover-accent: #166534;
+    }
+    .pdf-page--cover.cover-theme-garde-3 {
+      background-image: url("./garde-3.png?v=182");
+      border: 2px solid #15803d;
+      --cover-accent: #15803d;
+    }
 
     .garde-editable-layer {
       position: relative;
@@ -159,7 +170,7 @@
     .pdf-edit-mode .garde-custom-title:empty {
       display: block;
       min-height: 28px;
-      border: 1px dashed #14532d;
+      border: 1px dashed var(--cover-accent, #14532d);
       border-radius: 8px;
       background: rgba(255, 255, 255, 0.65);
     }
@@ -169,7 +180,7 @@
       gap: 5px;
       background: rgba(255, 255, 255, 0.9);
       color: #0f172a;
-      border: 1.5px solid #14532d;
+      border: 1.5px solid var(--cover-accent, #14532d);
       border-radius: 12px;
       padding: 8px 12px;
       font-size: 11px;
@@ -271,7 +282,7 @@
       body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page { width: 100% !important; height: 274mm !important; margin: 0 !important; padding: 6mm !important; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { height: 274mm !important; max-height: 274mm !important; padding: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover.garde-photo-cover { height: 274mm !important; max-height: 274mm !important; padding: 0 !important; background-size: cover !important; background-position: center !important; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-grid-8 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-card { height: 100% !important; min-height: 0 !important; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-photo-frame { background: #f8fafc !important; padding: 2px !important; }
@@ -539,9 +550,9 @@
               <option value="pairs">2. Avant ➔ Après</option>
             </select>
             <select id="selCoverModel" style="width:auto;max-width:195px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
-              <option value="garde-1">غلاف 1 (garde-1.png)</option>
-              <option value="garde-2">غلاف 2 (garde-2.png)</option>
-              <option value="garde-3">غلاف 3 (garde-3.png)</option>
+              <option value="garde-1">Garde 1</option>
+              <option value="garde-2">Garde 2</option>
+              <option value="garde-3">Garde 3</option>
             </select>
             <button class="icon-btn" id="closeDrawerPdf" type="button" style="flex:0 0 auto;">✕</button>
           </div>
@@ -617,6 +628,16 @@
     const DB_NAME = "desc_environnement_db", DB_VERSION = 1, STORE_NAME = "inspections";
     const PREFS_KEY = "desc_prefs_v10", REPORT_CFG_KEY = "desc_report_cfg_v1", PDF_OVERRIDES_KEY = "desc_pdf_overrides_v1", NOTE_PARTS_KEY = "desc_word_note_parts_v1", NOTE_DOC_HTML_KEY = "desc_word_note_html_v1";
     const NEARBY_RADIUS_M = 5;
+
+    const COVER_DEFS = {
+      "garde-1": { label: "Garde 1", cls: "cover-theme-garde-1" },
+      "garde-2": { label: "Garde 2", cls: "cover-theme-garde-2" },
+      "garde-3": { label: "Garde 3", cls: "cover-theme-garde-3" },
+    };
+
+    function sanitizeCoverModel(val) {
+      return Object.prototype.hasOwnProperty.call(COVER_DEFS, val) ? val : "garde-1";
+    }
 
     const DEFAULT_COLUMNS = [
       { key: "photo", label: "Photo", enabled: true }, { key: "date", label: "Date", enabled: true },
@@ -878,9 +899,7 @@
       if (targetRoute === "pairs") {
         return st === "Avant" || st === "Après" || getTopicRoute(record?.topic, st) === "pairs";
       }
-      if (targetRoute === "constats") {
-        return true;
-      }
+      if (targetRoute === "constats") return true;
       return false;
     }
 
@@ -921,7 +940,35 @@
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let pdfEditMode = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
-    let pdfModel = "constats", coverModel = getPdfOverrides()?.cover?.model || "garde-1";
+    let pdfModel = "constats";
+
+    function getPdfOverrides() {
+      const raw = JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || {};
+      const cleanModel = sanitizeCoverModel(raw?.cover?.model);
+      return {
+        cover: {
+          model: cleanModel,
+          showSummary: raw?.cover?.showSummary === true,
+          title: typeof raw?.cover?.title === "string" ? raw.cover.title : "",
+        },
+        footer: typeof raw?.footer === "string" ? raw.footer : "",
+        note: raw?.note || { text: "", manual: false },
+      };
+    }
+    function savePdfOverrides(ov) {
+      const safe = {
+        cover: {
+          model: sanitizeCoverModel(ov?.cover?.model),
+          showSummary: ov?.cover?.showSummary === true,
+          title: typeof ov?.cover?.title === "string" ? ov.cover.title : "",
+        },
+        footer: typeof ov?.footer === "string" ? ov.footer : "",
+        note: ov?.note || { text: "", manual: false },
+      };
+      localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(safe));
+    }
+
+    let coverModel = getPdfOverrides().cover.model;
     let activeStudioEl = null, excelEditMode = false, noteDragEnabled = false, activeNoteBlock = null;
 
     const $ = (id) => document.getElementById(id);
@@ -930,8 +977,6 @@
     function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: "", stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
     function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
-    function getPdfOverrides() { return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: { model: "garde-1", showSummary: false, title: "" }, footer: "", note: { text: "", manual: false } }; }
-    function savePdfOverrides(ov) { localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(ov)); }
 
     function loadWordNoteParts() {
       try {
@@ -968,11 +1013,9 @@
       const z = Number(zoomLevel) || 1;
       state.zoom = z;
       if ($("btnZoom")) $("btnZoom").textContent = `${z.toFixed(1)}x`;
-
       const video = $("liveCam");
       const track = camStream?.getVideoTracks?.()[0];
       let hardwareZoomApplied = false;
-
       if (track && typeof track.getCapabilities === "function" && typeof track.applyConstraints === "function") {
         try {
           const caps = track.getCapabilities();
@@ -981,11 +1024,8 @@
             await track.applyConstraints({ advanced: [{ zoom: clamped }] });
             hardwareZoomApplied = true;
           }
-        } catch {
-          hardwareZoomApplied = false;
-        }
+        } catch { hardwareZoomApplied = false; }
       }
-
       if (video) {
         video.style.transformOrigin = "center center";
         video.style.transform = hardwareZoomApplied ? "none" : `scale(${z})`;
@@ -1139,8 +1179,7 @@
       const w = imgEl.naturalWidth || 1280;
       const h = imgEl.naturalHeight || 720;
       const canvas = document.createElement("canvas");
-      canvas.width = w;
-      canvas.height = h;
+      canvas.width = w; canvas.height = h;
       const ctx = canvas.getContext("2d");
       ctx.drawImage(imgEl, 0, 0, w, h);
 
@@ -1150,7 +1189,6 @@
       const badgeFontSize = Math.max(24, Math.round(minDim * 0.034));
       const badgePadX = Math.round(badgeFontSize * 0.55);
       const badgeH = Math.round(badgeFontSize * 1.45);
-
       const timeFontSize = Math.max(44, Math.round(minDim * 0.068));
       const dateFontSize = Math.max(20, Math.round(minDim * 0.028));
       const metaFontSize = Math.max(19, Math.round(minDim * 0.026));
@@ -1294,33 +1332,19 @@
       if (!src) return toast("لا توجد صورة للتحليل");
       if (btn) { btn.disabled = true; btn.textContent = "…"; }
       try {
-        const img = new Image();
-        img.src = src;
-        await img.decode();
+        const img = new Image(); img.src = src; await img.decode();
         const detected = analyzeImageForConstat(img);
         applyConstatSelection(detected, { keepPair: false });
-        if (state.pendingCapture) {
-          state.pendingCapture.topic = detected;
-          state.pendingCapture.actionFr = TOPIC_TO_ACTION[detected] ?? "";
-        }
+        if (state.pendingCapture) { state.pendingCapture.topic = detected; state.pendingCapture.actionFr = TOPIC_TO_ACTION[detected] ?? ""; }
         toast(`Constat: ${detected}`);
-      } catch {
-        toast("تعذر إعادة التحليل");
-      } finally {
-        if (btn) { btn.disabled = false; btn.textContent = "↻"; }
-      }
+      } catch { toast("تعذر إعادة التحليل"); }
+      finally { if (btn) { btn.disabled = false; btn.textContent = "↻"; } }
     });
 
-    $("reviewConstatSelect")?.addEventListener("change", () => {
-      const v = ($("reviewConstatSelect").value || "").trim();
-      applyConstatSelection(v, { keepPair: true });
-    });
+    $("reviewConstatSelect")?.addEventListener("change", () => applyConstatSelection(($("reviewConstatSelect").value || "").trim(), { keepPair: true }));
     $("reviewTopicSelect")?.addEventListener("change", () => {
       const v = ($("reviewTopicSelect").value || "").trim();
-      if (v && !state.stage) {
-        state.stage = "Avant";
-        if ($("selStage")) $("selStage").value = "Avant";
-      }
+      if (v && !state.stage) { state.stage = "Avant"; if ($("selStage")) $("selStage").value = "Avant"; }
       $("hudTopic").textContent = v || ($("reviewConstatSelect")?.value || "").trim() || state.badge || "DESC";
       $("hudStage").textContent = state.stage || "Sans étape";
       updatePairTargetHint();
@@ -1352,28 +1376,13 @@
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
       const activeStage = normalizeStage(state.stage || $("selStage")?.value || "");
       const hasStage = activeStage === "Avant" || activeStage === "Après";
-
       const chosenTopic = cVal || pVal || (hasStage ? "Désherbage" : "");
       const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
       const pairTopic = hasStage ? (pVal || cVal || "Désherbage") : "";
       const pairStage = hasStage ? activeStage : "";
-
       const chosenAddr = ($("reviewAddressInput").value || "").trim();
       const { rawDataUrl, origLat, origLon, origCoords, ...clean } = state.pendingCapture;
-      const item = {
-        ...clean,
-        topic: chosenTopic,
-        stage: activeStage,
-        pairTopic,
-        pairStage,
-        mirrorToPairs: hasStage,
-        actionFr: chosenAction,
-        address: chosenAddr || state.address,
-        coords: origCoords || state.coords,
-        lat: origLat,
-        lon: origLon,
-        photoBlob: state.pendingCapture.photoBlob
-      };
+      const item = { ...clean, topic: chosenTopic, stage: activeStage, pairTopic, pairStage, mirrorToPairs: hasStage, actionFr: chosenAction, address: chosenAddr || state.address, coords: origCoords || state.coords, lat: origLat, lon: origLon, photoBlob: state.pendingCapture.photoBlob };
       await dbAdd(item);
       state.pendingCapture = null;
       $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`;
@@ -1386,10 +1395,7 @@
     $("btnDiscardPhoto").addEventListener("click", discardPendingCapture);
     $("btnRetakePhoto").addEventListener("click", discardPendingCapture);
 
-    function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "" }) {
-      activeEmptySlot = emptySlot; activePairStage = pairStage; activePairTopic = pairTopic;
-      $("gallerySlotInput").value = ""; requestAnimationFrame(() => $("gallerySlotInput").click());
-    }
+    function openGalleryForSlot({ emptySlot = null, pairStage = "", pairTopic = "" }) { activeEmptySlot = emptySlot; activePairStage = pairStage; activePairTopic = pairTopic; $("gallerySlotInput").value = ""; requestAnimationFrame(() => $("gallerySlotInput").click()); }
     function bindPdfSlotPickers(root) {
       root.querySelectorAll(".pair-slot-empty").forEach((btn) => btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ pairStage: btn.dataset.pairStage || "Après", pairTopic: btn.dataset.pairTopic || "Désherbage" }); }));
       root.querySelectorAll(".pdf-card--empty").forEach((card) => card.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ emptySlot: Number(card.dataset.emptySlot) || Date.now() }); }));
@@ -1476,7 +1482,10 @@
     }
 
     async function renderPdfReport() {
-      const cfg = getReportCfg(), ov = getPdfOverrides(); ov.cover = ov.cover || {};
+      const cfg = getReportCfg(), ov = getPdfOverrides();
+      coverModel = sanitizeCoverModel(coverModel || ov.cover.model);
+      savePdfOverrides({ ...ov, cover: { ...ov.cover, model: coverModel } });
+
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => (a.slotOrder || a.timestamp) - (b.slotOrder || b.timestamp));
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       const constatItems = chosen.filter((r) => isIncludedInReport(r, "constats"));
@@ -1490,8 +1499,7 @@
       container.innerHTML = "";
       const ce = pdfEditMode ? 'contenteditable="true"' : "";
 
-      const gardeModels = new Set(["garde-1", "garde-2", "garde-3"]);
-      const activeCoverTheme = gardeModels.has(coverModel) ? coverModel : "garde-1";
+      const activeDef = COVER_DEFS[coverModel];
       const communesDetected = [...new Set(chosen.map((r) => detectCommune(r)).filter((c) => c !== "Non précisée"))];
       const secteurLabel = communesDetected.length ? communesDetected.join(" / ") : "Aïn Sebaâ – Hay Mohammadi";
       const dateOnlyLabel = chosen.length ? formatYmd(chosen[chosen.length - 1].timestamp) : formatYmd(Date.now());
@@ -1499,7 +1507,7 @@
       const customTitleText = ov.cover.title || "";
 
       const cover = document.createElement("section");
-      cover.className = `pdf-page pdf-page--cover garde-photo-cover cover-theme-${activeCoverTheme}`;
+      cover.className = `pdf-page pdf-page--cover garde-photo-cover ${activeDef.cls}`;
       cover.innerHTML = `
         <div class="garde-editable-layer">
           <div class="garde-custom-title" data-studio-target="coverTitle" ${ce}>${customTitleText}</div>
@@ -1605,11 +1613,7 @@
       state.badge = $("inpBadgeCustom").value.trim() || "DESC";
       state.stage = normalizeStage($("selStage").value);
       state.service = $("inpService").value.trim() || "Service de l'environnement";
-      persistPrefs();
-      syncStampUI();
-      updatePairTargetHint();
-      $("drawerMeta").classList.remove("open");
-      toast("تم الحفظ");
+      persistPrefs(); syncStampUI(); updatePairTargetHint(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ");
     });
 
     $("closeDrawerExport").addEventListener("click", () => $("drawerExport").classList.remove("open"));
@@ -1651,9 +1655,10 @@
 
     $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; await renderPdfReport(); });
     $("selCoverModel").addEventListener("change", async (e) => {
-      const allowed = ["garde-1", "garde-2", "garde-3"];
-      coverModel = allowed.includes(e.target.value) ? e.target.value : "garde-1";
-      const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.model = coverModel; savePdfOverrides(cur);
+      coverModel = sanitizeCoverModel(e.target.value);
+      const cur = getPdfOverrides();
+      cur.cover = { ...cur.cover, model: coverModel };
+      savePdfOverrides(cur);
       await renderPdfReport();
     });
 
@@ -1683,8 +1688,8 @@
       requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); }));
     });
 
-    $("btnToggleCoverSynth").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.showSummary = !(cur.cover.showSummary === true); savePdfOverrides(cur); await renderPdfReport(); });
-    $("btnResetCover").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = { model: "garde-1", showSummary: false, title: "" }; savePdfOverrides(cur); coverModel = "garde-1"; activeStudioEl = null; await renderPdfReport(); });
+    $("btnToggleCoverSynth").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = { ...cur.cover, showSummary: !(cur.cover.showSummary === true) }; savePdfOverrides(cur); await renderPdfReport(); });
+    $("btnResetCover").addEventListener("click", async () => { coverModel = "garde-1"; savePdfOverrides({ cover: { model: "garde-1", showSummary: false, title: "" }, footer: "", note: { text: "", manual: false } }); activeStudioEl = null; await renderPdfReport(); });
     $("btnFontMinus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.max(9, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) - 1)}px`; });
     $("btnFontPlus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.min(34, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) + 1)}px`; });
 
@@ -1693,8 +1698,7 @@
         const titleEl = $("pdfPagesContainer")?.querySelector(".garde-custom-title");
         if (titleEl) {
           const cur = getPdfOverrides();
-          cur.cover = cur.cover || {};
-          cur.cover.title = titleEl.textContent.trim();
+          cur.cover = { ...cur.cover, title: titleEl.textContent.trim() };
           savePdfOverrides(cur);
         }
       }
@@ -1711,7 +1715,7 @@
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("tabPhoto").addEventListener("click", () => startLiveCamera());
 
-    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js?v=182").catch(() => {}));
     updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera(); startLiveGeoWatcher();
   </script>
 </body>
