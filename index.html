@@ -107,7 +107,7 @@
 
     @media (max-width: 420px) {
       #drawerPdfReport .icon-btn { padding: 0 8px; font-size: 11px; }
-      #selPdfModel, #selCoverModel { max-width: 145px !important; font-size: 11px !important; }
+      #selPdfModel, #selCoverModel { max-width: 155px !important; font-size: 11px !important; }
     }
 
     @page { size: A4 portrait; margin: 8mm; }
@@ -117,32 +117,67 @@
     .pdf-page { width: 100%; max-width: 100%; height: 274mm; max-height: 274mm; margin: 0 auto 10px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 6px; }
 
-    .pdf-page--cover { position: relative; background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%); color: #ffffff; border: 3px solid #86efac; border-radius: 14px; min-height: 274mm; height: auto; max-height: none; padding: 14px 14px 18px; justify-content: flex-start; align-items: stretch; gap: 12px; }
-    .pdf-page--cover.cover-theme-prefecture { background: linear-gradient(160deg, #14532d 0%, #166534 55%, #0f3d21 100%); color: #ffffff; border: 3px solid #86efac; }
-    .pdf-page--cover.cover-theme-classic { background: #ffffff; color: #0f172a; border: 3px solid #14532d; }
-    .pdf-page--cover.cover-theme-classic .cover-header-ar,
-    .pdf-page--cover.cover-theme-classic .cover-hero,
-    .pdf-page--cover.cover-theme-classic .cover-summary { background: #f8fafc; color: #0f172a; border-color: #14532d; }
-    .pdf-page--cover.cover-theme-classic .cover-badge { background: #14532d; color: #ffffff; }
-    .pdf-page--cover.cover-theme-modern { background: linear-gradient(145deg, #0f172a 0%, #1e293b 62%, #14532d 100%); color: #f8fafc; border: 3px solid #34d399; }
-    .pdf-page--cover.cover-theme-modern .cover-badge { background: #34d399; color: #0f172a; }
-    .pdf-page--cover.cover-theme-urgent { background: linear-gradient(160deg, #7c2d12 0%, #b45309 58%, #451a03 100%); color: #ffffff; border: 3px solid #fde68a; }
-    .pdf-page--cover.cover-theme-urgent .cover-badge { background: #fef3c7; color: #7c2d12; }
+    /* أغلفة التقارير الثلاثة مع إمكانية التعديل */
+    .pdf-page--cover.garde-photo-cover {
+      position: relative;
+      min-height: 274mm;
+      height: 274mm;
+      max-height: 274mm;
+      padding: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid #14532d;
+      background-color: #0b5d2b;
+      background-position: center;
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+    }
+    .pdf-page--cover.cover-theme-garde-1 { background-image: url("./garde-1.png"); }
+    .pdf-page--cover.cover-theme-garde-2 { background-image: url("./garde-2.png"); }
+    .pdf-page--cover.cover-theme-garde-3 { background-image: url("./garde-3.png"); }
 
-    .cover-header-ar { align-self: flex-start; width: auto; max-width: 100%; margin: 0; direction: ltr; text-align: left; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.35); border-radius: 10px; padding: 9px 13px; line-height: 1.45; font-size: 11.5px; font-weight: 700; color: inherit; }
-    .cover-header-ar .ar-line-main { font-size: 1.08em; font-weight: 900; }
-    .cover-header-ar .ar-sep { text-align: left; opacity: .8; letter-spacing: 2px; font-size: .9em; margin-top: 2px; }
-    .cover-hero { width: 100%; max-width: 100%; margin: 0 auto; text-align: center; padding: 14px; border-radius: 12px; background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.35); }
-    .cover-badge { display: inline-block; padding: 4px 14px; border-radius: 999px; background: #dcfce7; color: var(--green); font-size: 11px; font-weight: 900; letter-spacing: 1.4px; margin-bottom: 8px; }
-    .cover-title { font-size: 22px; font-weight: 900; line-height: 1.25; }
-    .cover-subtitle { font-size: 12.5px; opacity: .94; margin-top: 6px; font-weight: 600; }
-    .cover-table { width: 100%; max-width: 100%; table-layout: fixed; margin: 0 auto; background: #ffffff; color: #0f172a; border-radius: 12px; overflow: hidden; border: 2px solid #bbf7d0; border-collapse: separate; border-spacing: 0; }
-    .cover-table td { padding: 9px 12px; border-bottom: 1px solid #e2e8f0; vertical-align: top; font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
-    .cover-table tr:last-child td { border-bottom: 0; }
-    .cover-table td:first-child { width: 38%; background: #f0fdf4; color: var(--green); font-weight: 800; border-right: 1px solid #dcfce7; }
-    .cover-summary { width: 100%; max-width: 100%; margin: 0 auto; background: #ffffff; color: #0f172a; border: 2px solid #bbf7d0; border-radius: 12px; padding: 12px 14px; font-size: 11.5px; }
-    .cover-summary-title { font-weight: 900; font-size: 12.5px; text-align: center; color: #14532d; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px solid #dcfce7; }
+    .garde-editable-layer {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18mm 14mm 14mm;
+    }
+    .garde-custom-title {
+      margin-top: 62mm;
+      text-align: center;
+      font-size: 18px;
+      font-weight: 900;
+      color: #0f3d21;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+    .garde-custom-title:empty,
+    .garde-overlay-fields.is-hidden { display: none; }
+    .pdf-edit-mode .garde-custom-title:empty {
+      display: block;
+      min-height: 28px;
+      border: 1px dashed #14532d;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.65);
+    }
+    .garde-overlay-fields {
+      margin-top: auto;
+      display: grid;
+      gap: 5px;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+      border: 1.5px solid #14532d;
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .garde-overlay-row { display: flex; justify-content: space-between; gap: 8px; }
 
+    /* Avant ➔ Après */
     .pdf-page--pairs { border: 2px solid var(--amber); gap: 6px; height: 274mm; max-height: 274mm; overflow: hidden; }
     .pairs-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; border-bottom: 2px solid var(--amber); padding-bottom: 6px; }
     .pairs-header-fr { width: fit-content; max-width: 75%; text-align: center; font-size: 8.8px; line-height: 1.35; color: #0f172a; font-weight: 700; }
@@ -151,7 +186,7 @@
     .pairs-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: 7px; }
     .pair-box { border: 1.5px solid var(--amber); border-radius: 6px; padding: 5px; display: grid; grid-template-columns: minmax(0, 1fr) 22px minmax(0, 1fr); align-items: stretch; gap: 4px; background: #fff; min-height: 0; overflow: hidden; }
     .pair-slot { display: flex; flex-direction: column; min-height: 0; gap: 3px; }
-    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; background: #0f172a; display: flex; align-items: center; justify-content: center; }
+    .pair-slot-media { flex: 1; min-height: 0; position: relative; border-radius: 4px; overflow: hidden; background: #f8fafc; display: flex; align-items: center; justify-content: center; }
     .pair-slot-media img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
     .pair-stage-tag { position: absolute; top: 5px; left: 5px; z-index: 3; background: #facc15; color: #0f172a; border: 1px solid #ca8a04; border-radius: 5px; padding: 1px 6px; font-size: 9px; font-weight: 900; line-height: 1.25; pointer-events: none; }
     .pair-slot-empty { width: 100%; height: 100%; min-height: 0; border: 1.5px dashed #d97706; background: #fffdf9; cursor: pointer; display: block; }
@@ -161,17 +196,18 @@
     .pair-slot-addr:empty { display: none; }
     .pair-arrow { display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 900; color: var(--amber); }
 
+    /* Constats (8/p) */
     .pdf-header { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); font-weight: 700; }
     .pdf-topic-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .pdf-topic { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 800; }
     .pdf-topic-dot { width: 20px; height: 20px; border-radius: 50%; background: #16a34a; color: #fff; font-size: 11px; display: inline-flex; align-items: center; justify-content: center; }
     .pdf-count-pill { background: var(--green-soft); color: var(--green); border: 1px solid #86efac; border-radius: 999px; padding: 2px 9px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
     .pdf-grid-8 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
-    .pdf-card { border-radius: 8px; overflow: hidden; border: 1.5px solid var(--green); background: #ffffff; display: flex; flex-direction: column; min-height: 0; break-inside: avoid; page-break-inside: avoid; }
-    .pdf-photo-frame { position: relative; flex: 1; min-height: 0; height: 100%; width: 100%; background: #0f172a; overflow: hidden; border-bottom: 1.5px solid #16a34a; display: flex; align-items: center; justify-content: center; }
+    .pdf-card { border-radius: 8px; overflow: hidden; border: 1.5px solid var(--green); background: #ffffff; display: flex; flex-direction: column; min-height: 0; height: 100%; break-inside: avoid; page-break-inside: avoid; }
+    .pdf-photo-frame { position: relative; flex: 1 1 auto; min-height: 0; height: 100%; width: 100%; background: #f8fafc; overflow: hidden; border-bottom: 1.5px solid #16a34a; display: flex; align-items: center; justify-content: center; padding: 2px; }
     .pdf-photo-frame img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
-    .pdf-info-card { margin: 4px; padding: 4px 6px; border-radius: 6px; background: #f0fdf4; border: 1px solid #86efac; border-left: 3px solid var(--green); font-size: 9.5px; line-height: 1.25; }
-    .pdf-info-addr { font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pdf-info-card { flex: 0 0 24px; margin: 3px 4px 4px; padding: 3px 6px; border-radius: 6px; background: #f0fdf4; border: 1px solid #86efac; border-left: 3px solid var(--green); font-size: 9.2px; line-height: 1.2; display: flex; align-items: center; }
+    .pdf-info-addr { width: 100%; font-weight: 800; color: var(--green); overflow-wrap: anywhere; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .pdf-card--empty { border: 1.5px dashed #86efac; background: #ffffff; box-shadow: none; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; }
     .pdf-card--empty .pdf-empty-frame,
     .pdf-card--empty .pdf-plus-icon,
@@ -235,7 +271,12 @@
       body:not(.print-excel-landscape):not(.print-note-only) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page { width: 100% !important; height: 274mm !important; margin: 0 !important; padding: 6mm !important; break-after: page; page-break-after: always; }
       body:not(.print-excel-landscape):not(.print-note-only) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { height: auto !important; max-height: none !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-page--cover { height: 274mm !important; max-height: 274mm !important; padding: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-grid-8 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(4, minmax(0, 1fr)) !important; gap: 5px !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-card { height: 100% !important; min-height: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-photo-frame { background: #f8fafc !important; padding: 2px !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
+      body:not(.print-excel-landscape):not(.print-note-only) .pdf-info-card { flex: 0 0 22px !important; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -497,11 +538,10 @@
               <option value="constats">1. Constats (8/p)</option>
               <option value="pairs">2. Avant ➔ Après</option>
             </select>
-            <select id="selCoverModel" style="width:auto;max-width:165px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
-              <option value="prefecture">الغلاف: العمالة (أخضر)</option>
-              <option value="classic">الغلاف: كلاسيكي (أبيض)</option>
-              <option value="modern">الغلاف: تقني (عصري)</option>
-              <option value="urgent">الغلاف: إشعار (Amber)</option>
+            <select id="selCoverModel" style="width:auto;max-width:195px;min-width:0;padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;">
+              <option value="garde-1">غلاف 1 (garde-1.png)</option>
+              <option value="garde-2">غلاف 2 (garde-2.png)</option>
+              <option value="garde-3">غلاف 3 (garde-3.png)</option>
             </select>
             <button class="icon-btn" id="closeDrawerPdf" type="button" style="flex:0 0 auto;">✕</button>
           </div>
@@ -872,7 +912,6 @@
       return map;
     }
 
-    const DEFAULT_HEADER_AR = `<div class="ar-line-main">Royaume du Maroc</div><div>Ministère de l'Intérieur</div><div>Wilaya de la Région de Casablanca-Settat</div><div>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi</div><div>Secrétariat Général</div><div>Division de l'Environnement et des Services Concédés</div><div class="ar-sep">• • • • • •</div>`;
     const DEFAULT_HEADER_FR = `Royaume du Maroc<br/>Ministère de l'Intérieur<br/>Wilaya de la Région de Casablanca-Settat<br/>Préfecture des Arrondissements d'Aïn Sebaâ Hay Mohammadi<br/>Secrétariat Général<br/>Division de l'Environnement et des Services Concédés<br/>• • • • • •`;
 
     const defaults = { badge: "DESC", tpl: "classic", topic: "", stage: "", service: "Service de l'environnement", actionFr: "", address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W", autoSave: true };
@@ -882,7 +921,7 @@
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
     let pdfEditMode = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
-    let pdfModel = "constats", coverModel = getPdfOverrides()?.cover?.model || "prefecture";
+    let pdfModel = "constats", coverModel = getPdfOverrides()?.cover?.model || "garde-1";
     let activeStudioEl = null, excelEditMode = false, noteDragEnabled = false, activeNoteBlock = null;
 
     const $ = (id) => document.getElementById(id);
@@ -891,7 +930,7 @@
     function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: "", stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
     function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
-    function getPdfOverrides() { return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: { model: "prefecture", showSummary: true }, footer: "", note: { text: "", manual: false } }; }
+    function getPdfOverrides() { return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: { model: "garde-1", showSummary: false, title: "" }, footer: "", note: { text: "", manual: false } }; }
     function savePdfOverrides(ov) { localStorage.setItem(PDF_OVERRIDES_KEY, JSON.stringify(ov)); }
 
     function loadWordNoteParts() {
@@ -1354,6 +1393,7 @@
     function bindPdfSlotPickers(root) {
       root.querySelectorAll(".pair-slot-empty").forEach((btn) => btn.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ pairStage: btn.dataset.pairStage || "Après", pairTopic: btn.dataset.pairTopic || "Désherbage" }); }));
       root.querySelectorAll(".pdf-card--empty").forEach((card) => card.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); openGalleryForSlot({ emptySlot: Number(card.dataset.emptySlot) || Date.now() }); }));
+      root.querySelectorAll("[data-studio-target]").forEach((el) => el.addEventListener("click", (e) => { if (!pdfEditMode) return; e.stopPropagation(); activeStudioEl = el; }));
     }
 
     $("gallerySlotInput").addEventListener("change", async (e) => {
@@ -1425,13 +1465,12 @@
       for (const [topicKey, g] of byTopic.entries()) {
         const norm = topicKey === "Déchet verrte" ? "Déchets verts" : topicKey;
         const opTitle = constatToOperationTitle(norm);
-        const stageLabel = g.avant.length && !g.apres.length ? "Avant" : g.apres.length && !g.avant.length ? "Après" : "";
         const pairs = [];
         const maxLen = Math.max(g.avant.length, g.apres.length);
         for (let i = 0; i < maxLen; i++) pairs.push({ before: g.avant[i] || null, after: g.apres[i] || null });
         for (let i = 0; i < g.autres.length; i += 2) pairs.push({ before: g.autres[i] || null, after: g.autres[i + 1] || null });
         if (!pairs.length) continue;
-        for (let i = 0; i < pairs.length; i += 6) sections.push({ topicKey: norm, title: opTitle, stage: stageLabel, pairs: pairs.slice(i, i + 6) });
+        for (let i = 0; i < pairs.length; i += 6) sections.push({ topicKey: norm, title: opTitle, stage: "", pairs: pairs.slice(i, i + 6) });
       }
       return sections;
     }
@@ -1451,24 +1490,27 @@
       container.innerHTML = "";
       const ce = pdfEditMode ? 'contenteditable="true"' : "";
 
-      const comSummary = buildCommuneSummary(chosen);
-      const sommaireHtml = [...comSummary.entries()].filter(([k, v]) => k !== "Non précisée" || v.total > 0).map(([commune, v]) => `<tr><td><strong>${commune}</strong></td><td style="text-align:center;">${v.total}</td><td style="text-align:center;">${v.avant} / ${v.apres}</td></tr>`).join("");
-      const showSummary = ov.cover.showSummary !== false;
+      const gardeModels = new Set(["garde-1", "garde-2", "garde-3"]);
+      const activeCoverTheme = gardeModels.has(coverModel) ? coverModel : "garde-1";
+      const communesDetected = [...new Set(chosen.map((r) => detectCommune(r)).filter((c) => c !== "Non précisée"))];
+      const secteurLabel = communesDetected.length ? communesDetected.join(" / ") : "Aïn Sebaâ – Hay Mohammadi";
+      const dateOnlyLabel = chosen.length ? formatYmd(chosen[chosen.length - 1].timestamp) : formatYmd(Date.now());
+      const showMetaOverlay = ov.cover.showSummary === true || pdfEditMode;
+      const customTitleText = ov.cover.title || "";
 
       const cover = document.createElement("section");
-      cover.className = `pdf-page pdf-page--cover cover-theme-${coverModel}`;
+      cover.className = `pdf-page pdf-page--cover garde-photo-cover cover-theme-${activeCoverTheme}`;
       cover.innerHTML = `
-        <div class="cover-header-ar" ${ce}>${ov.cover.headerAr || DEFAULT_HEADER_AR}</div>
-        <div class="cover-hero">
-          <div class="cover-badge">${state.badge || "DESC"}</div>
-          <div class="cover-title" ${ce}>${ov.cover.title || cfg.title || "Rapport de contrôle"}</div>
-          <div class="cover-subtitle" ${ce}>${state.service || "Service de l'environnement"}</div>
+        <div class="garde-editable-layer">
+          <div class="garde-custom-title" data-studio-target="coverTitle" ${ce}>${customTitleText}</div>
+          <div class="garde-overlay-fields ${showMetaOverlay ? "" : "is-hidden"}" data-studio-target="coverMeta">
+            <div class="garde-overlay-row"><span>Rapport :</span><span ${ce}>${pdfModel === "pairs" ? "Avant ➔ Après" : "Constats (8/p)"}</span></div>
+            <div class="garde-overlay-row"><span>Période :</span><span ${ce}>${formatReportDateRange(chosen)}</span></div>
+            <div class="garde-overlay-row"><span>Secteur :</span><span ${ce}>${secteurLabel}</span></div>
+            <div class="garde-overlay-row"><span>Prestataire :</span><span ${ce}>${state.badge || "DESC"}</span></div>
+            <div class="garde-overlay-row"><span>Date :</span><span ${ce}>${dateOnlyLabel}</span></div>
+          </div>
         </div>
-        <table class="cover-table">
-          <tr><td>Total photos</td><td>${chosen.length} (Constats: ${constatItems.length} · Avant/Après: ${pairItems.length})</td></tr>
-          <tr><td>Période</td><td>${formatReportDateRange(chosen)}</td></tr>
-        </table>
-        ${showSummary ? `<div class="cover-summary"><div class="cover-summary-title">Sommaire par commune</div><table class="summary-table"><thead><tr><th>Commune</th><th style="text-align:center;">Total</th><th style="text-align:center;">Avant / Après</th></tr></thead><tbody>${sommaireHtml || "<tr><td colspan='3'>—</td></tr>"}</tbody></table></div>` : ""}
       `;
       container.appendChild(cover);
 
@@ -1503,8 +1545,7 @@
               </div>
             `;
           }));
-          const stageSuffix = sec.stage ? ` — ${sec.stage}` : "";
-          pageEl.innerHTML = `<div class="pairs-top"><div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div><div class="pairs-badge-right">${state.badge || "DESC"}</div></div><div class="pairs-title-bar" ${ce}>${sec.title}${stageSuffix}</div><div class="pairs-grid">${boxesHtml.join("")}</div><div class="pdf-footer"><span></span><span>Page ${p + 1} / ${pagesList.length}</span></div>`;
+          pageEl.innerHTML = `<div class="pairs-top"><div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div><div class="pairs-badge-right">${state.badge || "DESC"}</div></div><div class="pairs-title-bar" ${ce}>${sec.title}</div><div class="pairs-grid">${boxesHtml.join("")}</div><div class="pdf-footer"><span></span><span>Page ${p + 1} / ${pagesList.length}</span></div>`;
           container.appendChild(pageEl);
         }
       } else {
@@ -1610,8 +1651,8 @@
 
     $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; await renderPdfReport(); });
     $("selCoverModel").addEventListener("change", async (e) => {
-      const allowed = ["prefecture", "classic", "modern", "urgent"];
-      coverModel = allowed.includes(e.target.value) ? e.target.value : "prefecture";
+      const allowed = ["garde-1", "garde-2", "garde-3"];
+      coverModel = allowed.includes(e.target.value) ? e.target.value : "garde-1";
       const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.model = coverModel; savePdfOverrides(cur);
       await renderPdfReport();
     });
@@ -1642,12 +1683,26 @@
       requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); }));
     });
 
-    $("btnToggleCoverSynth").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.showSummary = cur.cover.showSummary === false; savePdfOverrides(cur); await renderPdfReport(); });
-    $("btnResetCover").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = { model: "prefecture", showSummary: true }; savePdfOverrides(cur); coverModel = "prefecture"; await renderPdfReport(); });
-    $("btnFontMinus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.max(9, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 12) - 1)}px`; });
-    $("btnFontPlus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.min(34, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 12) + 1)}px`; });
+    $("btnToggleCoverSynth").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = cur.cover || {}; cur.cover.showSummary = !(cur.cover.showSummary === true); savePdfOverrides(cur); await renderPdfReport(); });
+    $("btnResetCover").addEventListener("click", async () => { const cur = getPdfOverrides(); cur.cover = { model: "garde-1", showSummary: false, title: "" }; savePdfOverrides(cur); coverModel = "garde-1"; activeStudioEl = null; await renderPdfReport(); });
+    $("btnFontMinus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.max(9, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) - 1)}px`; });
+    $("btnFontPlus").addEventListener("click", () => { if (activeStudioEl) activeStudioEl.style.fontSize = `${Math.min(34, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 14) + 1)}px`; });
 
-    $("btnTogglePdfEdit").addEventListener("click", async () => { pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer"; $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport(); });
+    $("btnTogglePdfEdit").addEventListener("click", async () => {
+      if (pdfEditMode) {
+        const titleEl = $("pdfPagesContainer")?.querySelector(".garde-custom-title");
+        if (titleEl) {
+          const cur = getPdfOverrides();
+          cur.cover = cur.cover || {};
+          cur.cover.title = titleEl.textContent.trim();
+          savePdfOverrides(cur);
+        }
+      }
+      pdfEditMode = !pdfEditMode;
+      $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer";
+      $("coverStyleBar").classList.toggle("open", pdfEditMode);
+      await renderPdfReport();
+    });
     $("closeDrawerPdf").addEventListener("click", () => { pdfEditMode = false; $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
     $("btnPrintPdf").addEventListener("click", () => { document.body.classList.remove("print-excel-landscape", "print-note-only"); window.print(); });
     $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
