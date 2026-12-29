@@ -49,7 +49,7 @@
     .apercu-box img { width: 100%; height: 100%; object-fit: cover; }
     .shutter { width: 74px; height: 74px; border-radius: 50%; background: #fff; border: 5px solid var(--green); box-shadow: inset 0 0 0 4px #fff, 0 8px 20px rgba(15,23,42,.18); cursor: pointer; }
 
-    .nav { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: var(--panel); padding: 0 6px; }
+    .nav { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); background: var(--panel); padding: 0 6px; }
     .nav button { border: 0; background: none; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; border-radius: 10px; margin: 4px 3px; }
     .nav button.active { color: var(--green); font-weight: 800; background: var(--green-soft); }
 
@@ -228,13 +228,11 @@
 <body>
   <div class="shell">
     <header class="topbar">
-      <button class="icon-btn" id="btnOpenShareExport" type="button">☰ Export</button>
       <div style="display:flex;gap:5px;align-items:center;">
         <button class="icon-btn" id="btnAutoSave" type="button">AUTO ✓</button>
         <button class="icon-btn" id="btnEditMeta" type="button">✓ DESC</button>
         <button class="icon-btn pill-dark" id="btnModelsTop" type="button">✦ Paramètres</button>
       </div>
-      <button class="icon-btn" id="btnAudio" type="button">🎙️</button>
     </header>
 
     <main class="viewport" id="viewport">
@@ -279,12 +277,10 @@
     <nav class="nav">
       <button data-tab="rapports" id="tabRapports" type="button">Rapports</button>
       <button data-tab="photo" id="tabPhoto" class="active" type="button">Photo</button>
-      <button data-tab="video" id="tabVideo" type="button">Vidéo</button>
     </nav>
   </div>
 
   <div class="toast" id="toast"></div>
-  <input id="videoInput" type="file" accept="video/*" capture="environment" hidden />
   <input id="gallerySlotInput" type="file" accept="image/*" style="position:fixed;left:-9999px;opacity:0;pointer-events:none;" />
 
   <div class="drawer" id="drawerReviewPhoto">
@@ -412,7 +408,7 @@
 
   <div class="drawer" id="drawerExport">
     <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Exporter et Partager</strong><button class="icon-btn" id="closeDrawerExport" type="button">✕</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Aperçu &amp; Export</strong><button class="icon-btn" id="closeDrawerExport" type="button">✕</button></div>
       <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
         <span id="selectedCountLabel">0 photo sélectionnée</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -589,15 +585,6 @@
       "Abords mosquées": "Nettoyage et lavage des abords des mosquées",
       "Plages & sable": "Nettoyage des plages et criblage du sable",
       "Piquetage": "Piquetage et marquage / signalisation",
-      "Besoin de lavage": "Lavage et décapage des voiries requis",
-      "Besoin de peinture des bacs": "Peinture et remise en état des bacs requises",
-      "Besoin de rénovation des bacs": "Rénovation et remplacement des bacs requis",
-      "Besoin de désinfection des bacs": "Désinfection et désodorisation des points de collecte requises",
-      "Besoin de nettoyage des abords des mosquées": "Nettoyage et lavage des abords des mosquées requis",
-      "Besoin de nettoyage des plages & sable": "Nettoyage des plages et criblage du sable requis",
-      "Besoin de piquetage": "Piquetage et marquage / signalisation requis",
-      "Besoin de désherbage": "Désherbage et coupe d'herbes requis",
-      "Besoin de vidage des corbeilles": "Vidage et évacuation des corbeilles requis",
     };
 
     const TOPIC_TO_OPERATION_FR = {
@@ -605,7 +592,6 @@
       "Balayage": "Besoin de balayage",
       "Balayage mécanique": "Besoin de balayage mécanique",
       "Déchets verts": "Besoin d'évacuation des déchets verts",
-      "Déchet verrte": "Besoin d'évacuation des déchets verts",
       "Déchets divers": "Besoin d'évacuation des déchets divers",
       "Gravats": "Besoin d'évacuation des gravats",
       "Corbeilles": "Besoin de vidage des corbeilles",
@@ -616,51 +602,29 @@
       "Abords mosquées": "Besoin de lavage des abords des mosquées",
       "Plages & sable": "Besoin de nettoyage des plages & sable",
       "Piquetage": "Besoin de piquetage",
-      "Besoin de lavage": "Besoin de lavage",
-      "Besoin de peinture des bacs": "Besoin de peinture des bacs",
-      "Besoin de rénovation des bacs": "Besoin de rénovation des bacs",
-      "Besoin de désinfection des bacs": "Besoin de désinfection des bacs",
-      "Besoin de nettoyage des abords des mosquées": "Besoin de lavage des abords des mosquées",
-      "Besoin de nettoyage des plages & sable": "Besoin de nettoyage des plages & sable",
-      "Besoin de piquetage": "Besoin de piquetage",
-      "Besoin de désherbage": "Besoin de désherbage",
-      "Besoin de vidage des corbeilles": "Besoin de vidage des corbeilles",
     };
 
     const TOPIC_TO_PAIR_TITLE_FR = {
       "Désherbage": "Opération de désherbage",
-      "Besoin de désherbage": "Opération de désherbage",
       "Déchets verts": "Opération d'évacuation des déchets verts",
-      "Déchet verrte": "Opération d'évacuation des déchets verts",
       "Déchets divers": "Opération d'évacuation des déchets divers",
       "Gravats": "Opération d'évacuation des gravats",
       "Balayage": "Opération de balayage",
       "Balayage mécanique": "Opération de balayage mécanique",
       "Corbeilles": "Opération de vidage des corbeilles",
       "Lavage": "Opération de délavage",
-      "Besoin de lavage": "Opération de délavage",
       "Peinture bacs": "Opération de peinture des bacs",
-      "Besoin de peinture des bacs": "Opération de peinture des bacs",
       "Rénovation bacs": "Opération de rénovation des bacs",
-      "Besoin de rénovation des bacs": "Opération de rénovation des bacs",
       "Désinfection bacs": "Opération de traitement au chlore et désinfection",
-      "Besoin de désinfection des bacs": "Opération de traitement au chlore et désinfection",
       "Abords mosquées": "Opération de lavage des abords des mosquées",
-      "Besoin de nettoyage des abords des mosquées": "Opération de lavage des abords des mosquées",
       "Plages & sable": "Opération de nettoyage des plages & sable",
-      "Besoin de nettoyage des plages & sable": "Opération de nettoyage des plages & sable",
       "Piquetage": "Opération de piquetage",
-      "Besoin de piquetage": "Opération de piquetage",
     };
 
     const TOPIC_ROUTE_MAP = {
-      "Besoin de lavage": "constats", "Besoin de peinture des bacs": "constats", "Besoin de rénovation des bacs": "constats",
-      "Besoin de désinfection des bacs": "constats", "Besoin de nettoyage des abords des mosquées": "constats",
-      "Besoin de nettoyage des plages & sable": "constats", "Besoin de piquetage": "constats",
-      "Besoin de désherbage": "constats", "Besoin de vidage des corbeilles": "constats",
       "Désherbage": "pairs", "Balayage": "pairs", "Balayage mécanique": "pairs", "Déchets verts": "pairs",
-      "Déchet verrte": "pairs", "Déchets divers": "pairs", "Gravats": "pairs", "Corbeilles": "pairs",
-      "Lavage": "pairs", "Peinture bacs": "pairs", "Rénovation bacs": "pairs", "Désinfection bacs": "pairs",
+      "Déchets divers": "pairs", "Gravats": "pairs", "Corbeilles": "pairs", "Lavage": "pairs",
+      "Peinture bacs": "pairs", "Rénovation bacs": "pairs", "Désinfection bacs": "pairs",
       "Abords mosquées": "pairs", "Plages & sable": "pairs", "Piquetage": "pairs",
     };
 
@@ -670,91 +634,9 @@
       "Corbeilles": "إفراغ وتجميع السلات العمومية", "Lavage": "الغسل والتنظيف", "Peinture bacs": "صباغة الحاويات",
       "Rénovation bacs": "تجديد الحاويات", "Désinfection bacs": "تعقيم أماكن الحاويات", "Abords mosquées": "غسل جوانب المساجد",
       "Plages & sable": "تنظيف الشواطئ والرمال", "Piquetage": "البيكتاج والتشوير",
-      "Besoin de lavage": "حاجة إلى الغسل", "Besoin de peinture des bacs": "حاجة إلى صباغة الحاويات",
-      "Besoin de rénovation des bacs": "حاجة إلى تجديد الحاويات", "Besoin de désinfection des bacs": "حاجة إلى تعقيم أماكن الحاويات",
-      "Besoin de nettoyage des abords des mosquées": "حاجة إلى غسل جوانب المساجد",
-      "Besoin de nettoyage des plages & sable": "حاجة إلى تنظيف الشواطئ والرمال", "Besoin de piquetage": "حاجة إلى البيكتاج والتشوير",
-      "Besoin de désherbage": "حاجة إلى إزالة الأعشاب", "Besoin de vidage des corbeilles": "حاجة إلى إفراغ السلات",
     };
 
-    const TERMES_TERRAIN_EXTRA = {
-      "Manque de finition": { action: "Reprises et finitions de propreté requises", op: "Manque de finition", pairTitle: "Opération de finition et reprises", route: "constats", ar: "نقص في الإنهاء" },
-      "Reprises de nettoyage": { action: "Reprises de nettoyage requises", op: "Reprises de nettoyage", pairTitle: "Opération de reprises de nettoyage", route: "constats", ar: "إعادة التنظيف" },
-      "Nettoyage incomplet": { action: "Complément de nettoyage requis", op: "Nettoyage incomplet", pairTitle: "Opération de complément de nettoyage", route: "constats", ar: "تنظيف غير مكتمل" },
-      "Trottoirs encombrés": { action: "Libération des trottoirs encombrés requise", op: "Trottoirs encombrés", pairTitle: "Opération de libération des trottoirs", route: "constats", ar: "أرصفة مزدحمة" },
-      "Trottoirs sales / boueux": { action: "Nettoyage et débourbage des trottoirs requis", op: "Trottoirs sales / boueux", pairTitle: "Opération de nettoyage des trottoirs", route: "constats", ar: "أرصفة متسخة أو موحلة" },
-      "Accotements envahis": { action: "Nettoyage des accotements envahis requis", op: "Accotements envahis", pairTitle: "Opération de nettoyage des accotements", route: "constats", ar: "جنبات متضررة" },
-      "Débordement des bacs": { action: "Collecte urgente et régulation des bacs requises", op: "Débordement des bacs", pairTitle: "Opération de résorption du débordement des bacs", route: "constats", ar: "فيضان الحاويات" },
-      "Bacs cassés / manquants": { action: "Réparation ou remplacement des bacs requis", op: "Bacs cassés / manquants", pairTitle: "Opération de remplacement des bacs", route: "constats", ar: "حاويات متكسرة أو ناقصة" },
-      "Bac renversé": { action: "Relèvement et remise en place du bac requis", op: "Bac renversé", pairTitle: "Opération de remise en place des bacs", route: "constats", ar: "حاوية مقلوبة" },
-      "Corbeilles pleines": { action: "Vidage des corbeilles pleines requis", op: "Corbeilles pleines", pairTitle: "Opération de vidage des corbeilles", route: "constats", ar: "سلات ممتلئة" },
-      "Manque de corbeilles": { action: "Installation / remplacement des corbeilles requis", op: "Manque de corbeilles", pairTitle: "Opération de mise en place des corbeilles", route: "constats", ar: "نقص في السلات" },
-      "Point noir": { action: "Résorption de point noir requise", op: "Point noir", pairTitle: "Opération de résorption de point noir", route: "constats", ar: "نقطة سوداء" },
-      "Dépôt sauvage": { action: "Évacuation de dépôt sauvage requise", op: "Dépôt sauvage", pairTitle: "Opération de résorption de dépôt sauvage", route: "constats", ar: "مطرح عشوائي" },
-      "Déchets de construction / gravats": { action: "Évacuation des gravats et déchets de construction requise", op: "Gravats", pairTitle: "Opération d'évacuation des gravats", route: "constats", ar: "مخلفات البناء والردوم" },
-      "Encombrants": { action: "Enlèvement des encombrants requis", op: "Encombrants", pairTitle: "Opération d'évacuation des encombrants", route: "constats", ar: "متلاشيات" },
-      "Mauvaises odeurs / lixiviat": { action: "Lavage, désinfection et traitement du lixiviat requis", op: "Mauvaises odeurs / lixiviat", pairTitle: "Opération de traitement des odeurs / lixiviat", route: "constats", ar: "روائح / عصارة" },
-      "Eaux stagnantes": { action: "Assèchement des eaux stagnantes requis", op: "Eaux stagnantes", pairTitle: "Opération d'assèchement des eaux stagnantes", route: "constats", ar: "مياه راكدة" },
-      "Caniveaux bouchés": { action: "Curage des caniveaux bouchés requis", op: "Caniveaux bouchés", pairTitle: "Opération de curage des caniveaux", route: "constats", ar: "قنوات مسدودة" },
-      "Affichage sauvage / tags": { action: "Effacement des tags et affichages sauvages requis", op: "Affichage sauvage / tags", pairTitle: "Opération d'effacement des tags / affichages", route: "constats", ar: "ملصقات وكتابات عشوائية" },
-      "Finition / reprises": { action: "Travaux de finition et reprises effectués", op: "Manque de finition", pairTitle: "Opération de finition et reprises", route: "pairs", ar: "أشغال الإنهاء" },
-      "Nettoyage trottoirs": { action: "Nettoyage des trottoirs effectué", op: "Trottoirs encombrés", pairTitle: "Opération de nettoyage des trottoirs", route: "pairs", ar: "تنظيف الأرصفة" },
-      "Résorption dépôt sauvage": { action: "Évacuation du dépôt sauvage effectuée", op: "Dépôt sauvage", pairTitle: "Opération de résorption de dépôt sauvage", route: "pairs", ar: "إزالة مطرح عشوائي" },
-      "Résorption point noir": { action: "Résorption du point noir effectuée", op: "Point noir", pairTitle: "Opération de résorption de point noir", route: "pairs", ar: "معالجة نقطة سوداء" },
-      "Collecte / débordement bacs": { action: "Collecte et résorption du débordement effectuées", op: "Débordement des bacs", pairTitle: "Opération de résorption du débordement des bacs", route: "pairs", ar: "معالجة فيضان الحاويات" },
-      "Remplacement bacs": { action: "Remplacement des bacs effectué", op: "Bacs cassés / manquants", pairTitle: "Opération de remplacement des bacs", route: "pairs", ar: "استبدال الحاويات" },
-      "Évacuation encombrants": { action: "Évacuation des encombrants effectuée", op: "Encombrants", pairTitle: "Opération d'évacuation des encombrants", route: "pairs", ar: "إزالة المتلاشيات" },
-      "Traitement odeurs / lixiviat": { action: "Traitement des odeurs / lixiviat effectué", op: "Mauvaises odeurs / lixiviat", pairTitle: "Opération de traitement des odeurs / lixiviat", route: "pairs", ar: "معالجة الروائح والعصارة" },
-      "Effacement tags / affichages": { action: "Effacement des tags / affichages effectué", op: "Affichage sauvage / tags", pairTitle: "Opération d'effacement des tags / affichages", route: "pairs", ar: "إزالة الكتابات والملصقات" },
-      "Curage caniveaux": { action: "Curage des caniveaux effectué", op: "Caniveaux bouchés", pairTitle: "Opération de curage des caniveaux", route: "pairs", ar: "تنقية القنوات" },
-      "Assèchement eaux stagnantes": { action: "Assèchement des eaux stagnantes effectué", op: "Eaux stagnantes", pairTitle: "Opération d'assèchement des eaux stagnantes", route: "pairs", ar: "تجفيف المياه الراكدة" },
-      "Ravages / Tahou": { action: "Constat de ravages et dégradations — intervention requise", op: "Ravages / Tahou", pairTitle: "Opération de remise en état (Ravages / Tahou)", route: "constats", ar: "أضرار ومخلفات (تاهو)" },
-      "Remise en état — Ravages / Tahou": { action: "Remise en état et traitement des ravages effectués", op: "Ravages / Tahou", pairTitle: "Opération de remise en état (Ravages / Tahou)", route: "pairs", ar: "إعادة التهيئة ومعالجة الأضرار (تاهو)" },
-      "Ravages / Chantier": { action: "Constat de ravages et dégradations liés à un chantier — intervention requise", op: "Ravages / Chantier", pairTitle: "Opération de remise en état (Chantier)", route: "constats", ar: "أضرار ومخلفات الورشات" },
-      "Remise en état — Chantier": { action: "Remise en état et nettoyage après chantier effectués", op: "Ravages / Chantier", pairTitle: "Opération de remise en état (Chantier)", route: "pairs", ar: "إعادة التهيئة بعد الأشغال" },
-    };
-
-    for (const [k, v] of Object.entries(TERMES_TERRAIN_EXTRA)) {
-      TOPIC_TO_ACTION[k] = v.action;
-      TOPIC_TO_OPERATION_FR[k] = v.op;
-      TOPIC_TO_PAIR_TITLE_FR[k] = v.pairTitle;
-      TOPIC_ROUTE_MAP[k] = v.route;
-      TOPIC_TO_AR[k] = v.ar;
-    }
-
-    const CONSTAT_TO_PAIR_TOPIC = {
-      "Besoin de lavage": "Lavage",
-      "Besoin de peinture des bacs": "Peinture bacs",
-      "Besoin de rénovation des bacs": "Rénovation bacs",
-      "Besoin de désinfection des bacs": "Désinfection bacs",
-      "Besoin de nettoyage des abords des mosquées": "Abords mosquées",
-      "Besoin de nettoyage des plages & sable": "Plages & sable",
-      "Besoin de piquetage": "Piquetage",
-      "Besoin de désherbage": "Désherbage",
-      "Besoin de vidage des corbeilles": "Corbeilles",
-      "Manque de finition": "Finition / reprises",
-      "Reprises de nettoyage": "Finition / reprises",
-      "Nettoyage incomplet": "Finition / reprises",
-      "Trottoirs encombrés": "Nettoyage trottoirs",
-      "Trottoirs sales / boueux": "Nettoyage trottoirs",
-      "Accotements envahis": "Désherbage",
-      "Débordement des bacs": "Collecte / débordement bacs",
-      "Bacs cassés / manquants": "Remplacement bacs",
-      "Bac renversé": "Remplacement bacs",
-      "Corbeilles pleines": "Corbeilles",
-      "Manque de corbeilles": "Corbeilles",
-      "Point noir": "Résorption point noir",
-      "Dépôt sauvage": "Résorption dépôt sauvage",
-      "Déchets de construction / gravats": "Gravats",
-      "Encombrants": "Évacuation encombrants",
-      "Déchets verts": "Déchets verts",
-      "Mauvaises odeurs / lixiviat": "Traitement odeurs / lixiviat",
-      "Eaux stagnantes": "Assèchement eaux stagnantes",
-      "Caniveaux bouchés": "Curage caniveaux",
-      "Affichage sauvage / tags": "Effacement tags / affichages",
-      "Ravages / Tahou": "Remise en état — Ravages / Tahou",
-      "Ravages / Chantier": "Remise en état — Chantier",
-    };
+    const CONSTAT_TO_PAIR_TOPIC = {};
 
     const CONSTATS_OFFICIELS_18 = {
       "Absence de balayage": { action: "Balayage requis sur le tronçon constaté", op: "Absence de balayage", pair: "Balayage", pairTitle: "Opération de balayage", ar: "غياب الكنس" },
@@ -892,14 +774,20 @@
       const hint = $("pairTargetHint");
       if (!hint) return;
 
+      const activeStage = (state.stage || "").trim();
+      const hasStage = activeStage === "Avant" || activeStage === "Après";
+
+      if (hasStage) {
+        const base = pVal || cVal || "Désherbage";
+        hint.textContent = `Cible Avant ➔ Après : ${constatToOperationTitle(base)} (${activeStage})`;
+        return;
+      }
       if (pVal) {
-        const opTitle = constatToOperationTitle(pVal);
-        hint.textContent = `Cible Avant ➔ Après : ${opTitle} (Avant)`;
+        hint.textContent = `Cible Avant ➔ Après : ${constatToOperationTitle(pVal)} (Avant)`;
         return;
       }
       if (cVal) {
-        const opTitle = constatToOperationTitle(cVal);
-        hint.textContent = `Auto Avant ➔ Après : ${opTitle} (Avant)`;
+        hint.textContent = `Auto Constats (8/p) : ${cVal}`;
         return;
       }
       hint.textContent = "Cible Avant ➔ Après : Aucun";
@@ -916,17 +804,22 @@
     }
 
     function getTopicRoute(topic = "", stage = "") {
+      const st = (stage || "").trim();
+      if (st === "Avant" || st === "Après") return "pairs";
       const clean = (topic || "").trim();
-      if (/^besoin\s+de\b/i.test(clean)) return "constats";
       if (/^op[ée]ration\b/i.test(clean)) return "pairs";
-      if (TOPIC_ROUTE_MAP[clean]) return TOPIC_ROUTE_MAP[clean];
-      return stage === "Avant" || stage === "Après" ? "pairs" : "constats";
+      return "constats";
     }
 
     function isIncludedInReport(record, targetRoute) {
-      const primary = getTopicRoute(record.topic, record.stage);
-      if (primary === targetRoute) return true;
-      if (targetRoute === "pairs" && record.mirrorToPairs === true) return true;
+      const st = (record.stage || "").trim();
+      const hasStage = st === "Avant" || st === "Après";
+      if (targetRoute === "pairs") {
+        return hasStage || getTopicRoute(record.topic, st) === "pairs";
+      }
+      if (targetRoute === "constats") {
+        return !hasStage && getTopicRoute(record.topic, st) === "constats";
+      }
       return false;
     }
 
@@ -963,7 +856,7 @@
 
     const defaults = { badge: "DESC", tpl: "classic", topic: "", stage: "", service: "Service de l'environnement", actionFr: "", address: "Casablanca 20250", coords: "33.596610°N, 7.538031°W", autoSave: true };
     const savedPrefs = JSON.parse(localStorage.getItem(PREFS_KEY) || "{}");
-    const state = { mode: "photo", zoom: 1, ...defaults, ...savedPrefs, topic: "", stage: "", lastStampedBlob: null, pendingCapture: null, lastGeoAccuracy: null, selectedIds: new Set(), reportTab: "summary" };
+    const state = { mode: "photo", zoom: 1, ...defaults, ...savedPrefs, topic: "", lastStampedBlob: null, pendingCapture: null, lastGeoAccuracy: null, selectedIds: new Set(), reportTab: "summary" };
 
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
@@ -974,7 +867,7 @@
     const $ = (id) => document.getElementById(id);
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
     function blobToDataUrl(blob) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); }); }
-    function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: "", stage: "", service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
+    function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: "", stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
     function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "Jaouad El Alami", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
     function getPdfOverrides() { return JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || { cover: { model: "prefecture", showSummary: true }, footer: "", note: { text: "", manual: false } }; }
@@ -1008,14 +901,43 @@
     function cleanStreetName(raw) { const s = (raw || "").trim(); return (!s || /arrondissement|préfecture|commune/i.test(s)) ? "" : s; }
 
     function updateClock() { const now = new Date(); const hh = String(now.getHours()).padStart(2, "0"), mm = String(now.getMinutes()).padStart(2, "0"); const dayName = now.toLocaleDateString("fr-FR", { weekday: "short" }).replace(".", ""); const dateStr = now.toLocaleDateString("fr-FR", { day: "2-digit", month: "short", year: "numeric" }); $("stampTime").textContent = `${hh}:${mm}`; $("stampDate").innerHTML = `${dateStr}<br/>${dayName.charAt(0).toUpperCase() + dayName.slice(1)}`; }
-    function syncStampUI() { $("inpBadgeCustom").value = state.badge || ""; $("selStage").value = state.stage || ""; $("inpService").value = state.service; $("stampBadge").textContent = state.badge || "—"; $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service; $("hudTopic").textContent = state.topic || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape"; $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF"; }
+    function syncStampUI() { $("inpBadgeCustom").value = state.badge || ""; $("selStage").value = state.stage || ""; $("inpService").value = state.service; $("stampBadge").textContent = state.badge || "—"; $("stampAddr").textContent = state.address; $("stampCoords").textContent = `Coordonnée: ${state.coords}`; $("stampService").textContent = state.service; $("hudTopic").textContent = state.topic || state.badge || "DESC"; $("hudStage").textContent = state.stage || "Sans étape"; $("btnAutoSave").textContent = state.autoSave ? "AUTO ✓" : "AUTO OFF"; if ($("btnZoom")) $("btnZoom").textContent = `${Number(state.zoom || 1).toFixed(1)}x`; }
     async function refreshCount() { const all = await dbAll().catch(() => []); $("dbCountText").textContent = `${all.length} تسجيل في IndexedDB`; }
+
+    async function applyCameraZoom(zoomLevel = 1) {
+      const z = Number(zoomLevel) || 1;
+      state.zoom = z;
+      if ($("btnZoom")) $("btnZoom").textContent = `${z.toFixed(1)}x`;
+
+      const video = $("liveCam");
+      const track = camStream?.getVideoTracks?.()[0];
+      let hardwareZoomApplied = false;
+
+      if (track && typeof track.getCapabilities === "function" && typeof track.applyConstraints === "function") {
+        try {
+          const caps = track.getCapabilities();
+          if (caps && typeof caps.zoom === "object") {
+            const clamped = Math.min(caps.zoom.max ?? z, Math.max(caps.zoom.min ?? 1, z));
+            await track.applyConstraints({ advanced: [{ zoom: clamped }] });
+            hardwareZoomApplied = true;
+          }
+        } catch {
+          hardwareZoomApplied = false;
+        }
+      }
+
+      if (video) {
+        video.style.transformOrigin = "center center";
+        video.style.transform = hardwareZoomApplied ? "none" : `scale(${z})`;
+      }
+    }
 
     async function startLiveCamera() {
       try {
         if (camStream) camStream.getTracks().forEach((t) => t.stop());
         camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
         const v = $("liveCam"); v.srcObject = camStream; v.style.display = "block"; $("mainVideo").style.display = "none"; await v.play().catch(() => {});
+        await applyCameraZoom(state.zoom || 1);
       } catch { toast("تعذر فتح الكاميرا المباشرة"); }
     }
 
@@ -1283,8 +1205,13 @@
 
     async function captureFromLiveCamera() {
       const video = $("liveCam"); if (!video.srcObject || !video.videoWidth) await startLiveCamera();
-      const capturedAt = new Date(), vw = video.videoWidth || 1280, vh = video.videoHeight || 720, cropW = vw / state.zoom, cropH = vh / state.zoom;
-      const rawCanvas = document.createElement("canvas"); rawCanvas.width = vw; rawCanvas.height = vh; rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
+      const capturedAt = new Date(), vw = video.videoWidth || 1280, vh = video.videoHeight || 720;
+      const track = camStream?.getVideoTracks?.()[0];
+      const hwZoom = track?.getSettings?.()?.zoom;
+      const effectiveZoom = (hwZoom && Math.abs(hwZoom - state.zoom) < 0.05) ? 1 : (state.zoom || 1);
+      const cropW = vw / effectiveZoom, cropH = vh / effectiveZoom;
+      const rawCanvas = document.createElement("canvas"); rawCanvas.width = vw; rawCanvas.height = vh;
+      rawCanvas.getContext("2d").drawImage(video, (vw - cropW) / 2, (vh - cropH) / 2, cropW, cropH, 0, 0, vw, vh);
       const frameImg = new Image(); frameImg.src = rawCanvas.toDataURL("image/jpeg", 0.95); await frameImg.decode();
       playShutterSound();
 
@@ -1351,10 +1278,11 @@
     $("btnShareWhatsappCapture")?.addEventListener("click", async () => {
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
-      const topic = cVal || pVal || state.pendingCapture?.topic || "";
-      const stage = cVal ? "Avant" : (state.stage || "");
+      const activeStage = (state.stage || "").trim();
+      const hasStage = activeStage === "Avant" || activeStage === "Après";
+      const topic = hasStage ? (pVal || cVal || "Désherbage") : (cVal || pVal || "");
       const address = ($("reviewAddressInput")?.value || "").trim() || state.address;
-      const rec = { ...(state.pendingCapture || {}), topic, stage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords };
+      const rec = { ...(state.pendingCapture || {}), topic, stage: activeStage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords };
       await shareWhatsAppSos(rec, state.pendingCapture?.photoBlob || state.lastStampedBlob);
     });
 
@@ -1362,18 +1290,21 @@
       if (!state.pendingCapture) return;
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
-      const chosenTopic = cVal || pVal || "";
+      const activeStage = (state.stage || "").trim();
+      const hasStage = activeStage === "Avant" || activeStage === "Après";
+
+      const chosenTopic = hasStage ? (pVal || cVal || "Désherbage") : (cVal || pVal || "");
       const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
-      const chosenStage = cVal ? "Avant" : (state.stage || "");
-      const mirrorToPairs = Boolean(cVal);
-      const pairTopic = cVal || pVal;
-      const pairStage = cVal ? "Avant" : chosenStage;
+      const mirrorToPairs = hasStage;
+      const pairTopic = hasStage ? (pVal || cVal || "Désherbage") : "";
+      const pairStage = hasStage ? activeStage : "";
+
       const chosenAddr = ($("reviewAddressInput").value || "").trim();
       const { rawDataUrl, origLat, origLon, origCoords, ...clean } = state.pendingCapture;
       const item = {
         ...clean,
         topic: chosenTopic,
-        stage: chosenStage,
+        stage: activeStage,
         pairTopic,
         pairStage,
         mirrorToPairs,
@@ -1389,7 +1320,7 @@
       $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`;
       closeReviewModal();
       await refreshCount();
-      toast("تم الحفظ");
+      toast(hasStage ? `تم الحفظ في Avant ➔ Après (${activeStage})` : "تم الحفظ في Constats");
     });
 
     const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); };
@@ -1578,15 +1509,27 @@
     }
 
     $("btnShutter").addEventListener("click", captureFromLiveCamera);
-    $("btnZoom").addEventListener("click", () => { state.zoom = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1; $("btnZoom").textContent = `${state.zoom.toFixed(1)}x`; });
+    $("btnZoom")?.addEventListener("click", async () => {
+      const next = state.zoom === 1 ? 1.5 : state.zoom === 1.5 ? 2 : 1;
+      await applyCameraZoom(next);
+      toast(`Zoom ${next.toFixed(1)}x`);
+    });
     $("btnAutoSave").addEventListener("click", () => { state.autoSave = !state.autoSave; persistPrefs(); syncStampUI(); });
     $("btnEditMeta").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("btnModelsTop").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("btnModels").addEventListener("click", () => $("drawerMeta").classList.add("open"));
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
-    $("btnApplyMeta").addEventListener("click", () => { state.badge = $("inpBadgeCustom").value.trim() || "DESC"; state.stage = $("selStage").value; state.service = $("inpService").value.trim() || "Service de l'environnement"; persistPrefs(); syncStampUI(); $("drawerMeta").classList.remove("open"); toast("تم الحفظ"); });
+    $("btnApplyMeta").addEventListener("click", () => {
+      state.badge = $("inpBadgeCustom").value.trim() || "DESC";
+      state.stage = $("selStage").value;
+      state.service = $("inpService").value.trim() || "Service de l'environnement";
+      persistPrefs();
+      syncStampUI();
+      updatePairTargetHint();
+      $("drawerMeta").classList.remove("open");
+      toast("تم الحفظ");
+    });
 
-    $("btnOpenShareExport").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
     $("closeDrawerExport").addEventListener("click", () => $("drawerExport").classList.remove("open"));
     $("drawerExport").addEventListener("change", (e) => { const id = Number(e.target.dataset.id); if (id) { e.target.checked ? state.selectedIds.add(id) : state.selectedIds.delete(id); $("selectedCountLabel").textContent = `${state.selectedIds.size} photo sélectionnée`; } });
     $("btnDeleteSelected").addEventListener("click", async () => { await dbDeleteMany([...state.selectedIds]); state.selectedIds.clear(); await refreshCount(); await renderExportDrawer(); });
@@ -1671,7 +1614,6 @@
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
     $("tabRapports").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("tabPhoto").addEventListener("click", () => startLiveCamera());
-    $("tabVideo").addEventListener("click", () => $("videoInput").click());
 
     if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
     updateClock(); setInterval(updateClock, 15000); syncStampUI(); refreshCount(); startLiveCamera(); startLiveGeoWatcher();
