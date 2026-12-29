@@ -679,6 +679,12 @@
       return `Opération de ${clean.toLowerCase()}`;
     }
 
+    function normalizeStage(stage = "") {
+      const s = String(stage || "").trim();
+      if (s === "Avant" || s === "Après") return s;
+      return "";
+    }
+
     function detectLetterboxBounds(ctx, w, h) {
       const rowData = ctx.getImageData(0, 0, w, h).data;
       const isDarkRow = (y) => {
@@ -774,12 +780,12 @@
       const hint = $("pairTargetHint");
       if (!hint) return;
 
-      const activeStage = (state.stage || "").trim();
+      const activeStage = normalizeStage(state.stage);
       const hasStage = activeStage === "Avant" || activeStage === "Après";
 
       if (hasStage) {
         const base = pVal || cVal || "Désherbage";
-        hint.textContent = `Cible Avant ➔ Après : ${constatToOperationTitle(base)} (${activeStage})`;
+        hint.textContent = `Constats + Avant ➔ Après : ${constatToOperationTitle(base)} (${activeStage})`;
         return;
       }
       if (pVal) {
@@ -804,7 +810,7 @@
     }
 
     function getTopicRoute(topic = "", stage = "") {
-      const st = (stage || "").trim();
+      const st = normalizeStage(stage);
       if (st === "Avant" || st === "Après") return "pairs";
       const clean = (topic || "").trim();
       if (/^op[ée]ration\b/i.test(clean)) return "pairs";
@@ -812,13 +818,12 @@
     }
 
     function isIncludedInReport(record, targetRoute) {
-      const st = (record.stage || "").trim();
-      const hasStage = st === "Avant" || st === "Après";
+      const st = normalizeStage(record?.stage || record?.pairStage);
       if (targetRoute === "pairs") {
-        return hasStage || getTopicRoute(record.topic, st) === "pairs";
+        return st === "Avant" || st === "Après" || getTopicRoute(record?.topic, st) === "pairs";
       }
       if (targetRoute === "constats") {
-        return !hasStage && getTopicRoute(record.topic, st) === "constats";
+        return true;
       }
       return false;
     }
@@ -1223,7 +1228,7 @@
       $("reviewAddressInput").value = addr;
       const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, coords);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl: frameImg.src, kind: "photo", badge: state.badge, topic: chosenTopic, stage: state.stage || "", service: state.service, actionFr: TOPIC_TO_ACTION[chosenTopic] ?? "", address: addr, coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, origLat: liveGeoCache.lat, origLon: liveGeoCache.lon, origCoords: coords, extras: "", photoBlob: stamped };
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl: frameImg.src, kind: "photo", badge: state.badge, topic: chosenTopic, stage: normalizeStage(state.stage), service: state.service, actionFr: TOPIC_TO_ACTION[chosenTopic] ?? "", address: addr, coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, origLat: liveGeoCache.lat, origLon: liveGeoCache.lon, origCoords: coords, extras: "", photoBlob: stamped };
       $("reviewPhotoImg").src = URL.createObjectURL(stamped); $("drawerReviewPhoto").classList.add("open");
       fetchLiveGeo().then((geo) => { if (state.pendingCapture) renderNearbyChips(geo.suggestions); });
     }
@@ -1278,9 +1283,9 @@
     $("btnShareWhatsappCapture")?.addEventListener("click", async () => {
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
-      const activeStage = (state.stage || "").trim();
+      const activeStage = normalizeStage(state.stage || $("selStage")?.value || "");
       const hasStage = activeStage === "Avant" || activeStage === "Après";
-      const topic = hasStage ? (pVal || cVal || "Désherbage") : (cVal || pVal || "");
+      const topic = cVal || pVal || (hasStage ? "Désherbage" : "");
       const address = ($("reviewAddressInput")?.value || "").trim() || state.address;
       const rec = { ...(state.pendingCapture || {}), topic, stage: activeStage, address, coords: state.pendingCapture?.origCoords || state.pendingCapture?.coords || state.coords };
       await shareWhatsAppSos(rec, state.pendingCapture?.photoBlob || state.lastStampedBlob);
@@ -1290,12 +1295,11 @@
       if (!state.pendingCapture) return;
       const cVal = ($("reviewConstatSelect")?.value || "").trim();
       const pVal = ($("reviewTopicSelect")?.value || "").trim();
-      const activeStage = (state.stage || "").trim();
+      const activeStage = normalizeStage(state.stage || $("selStage")?.value || "");
       const hasStage = activeStage === "Avant" || activeStage === "Après";
 
-      const chosenTopic = hasStage ? (pVal || cVal || "Désherbage") : (cVal || pVal || "");
+      const chosenTopic = cVal || pVal || (hasStage ? "Désherbage" : "");
       const chosenAction = TOPIC_TO_ACTION[chosenTopic] ?? "";
-      const mirrorToPairs = hasStage;
       const pairTopic = hasStage ? (pVal || cVal || "Désherbage") : "";
       const pairStage = hasStage ? activeStage : "";
 
@@ -1307,7 +1311,7 @@
         stage: activeStage,
         pairTopic,
         pairStage,
-        mirrorToPairs,
+        mirrorToPairs: hasStage,
         actionFr: chosenAction,
         address: chosenAddr || state.address,
         coords: origCoords || state.coords,
@@ -1320,7 +1324,7 @@
       $("apercuBox").innerHTML = `<img src="${await blobToDataUrl(item.photoBlob)}" alt="Aperçu" />`;
       closeReviewModal();
       await refreshCount();
-      toast(hasStage ? `تم الحفظ في Avant ➔ Après (${activeStage})` : "تم الحفظ في Constats");
+      toast(hasStage ? `تم الحفظ (Constats + ${activeStage})` : "تم الحفظ في Constats");
     });
 
     const discardPendingCapture = () => { state.pendingCapture = null; closeReviewModal(); };
@@ -1343,7 +1347,7 @@
       URL.revokeObjectURL(imgUrl);
       const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Manque de finition");
       const finalStage = activePairStage || (pdfModel === "pairs" ? "Avant" : "");
-      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairTopic: finalTopic, pairStage: finalStage, mirrorToPairs: false, service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
+      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairTopic: finalTopic, pairStage: finalStage, mirrorToPairs: Boolean(finalStage), service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
       activeEmptySlot = null; activePairStage = ""; activePairTopic = "";
       await refreshCount(); if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
     });
@@ -1396,7 +1400,7 @@
         const key = (r.pairTopic || r.topic || "").trim() || "Désherbage";
         if (!byTopic.has(key)) byTopic.set(key, { avant: [], apres: [], autres: [] });
         const g = byTopic.get(key);
-        const effectiveStage = r.pairStage || r.stage;
+        const effectiveStage = normalizeStage(r.pairStage || r.stage);
         if (effectiveStage === "Avant") g.avant.push(r);
         else if (effectiveStage === "Après") g.apres.push(r);
         else g.autres.push(r);
@@ -1405,12 +1409,13 @@
       for (const [topicKey, g] of byTopic.entries()) {
         const norm = topicKey === "Déchet verrte" ? "Déchets verts" : topicKey;
         const opTitle = constatToOperationTitle(norm);
+        const stageLabel = g.avant.length && !g.apres.length ? "Avant" : g.apres.length && !g.avant.length ? "Après" : "";
         const pairs = [];
         const maxLen = Math.max(g.avant.length, g.apres.length);
         for (let i = 0; i < maxLen; i++) pairs.push({ before: g.avant[i] || null, after: g.apres[i] || null });
         for (let i = 0; i < g.autres.length; i += 2) pairs.push({ before: g.autres[i] || null, after: g.autres[i + 1] || null });
         if (!pairs.length) continue;
-        for (let i = 0; i < pairs.length; i += 6) sections.push({ topicKey: norm, title: opTitle, pairs: pairs.slice(i, i + 6) });
+        for (let i = 0; i < pairs.length; i += 6) sections.push({ topicKey: norm, title: opTitle, stage: stageLabel, pairs: pairs.slice(i, i + 6) });
       }
       return sections;
     }
@@ -1454,7 +1459,7 @@
 
       if (pdfModel === "pairs") {
         const sections = buildPairSections(pairItems);
-        const pagesList = sections.length ? sections : [{ topicKey: "Désherbage", title: "Opération de désherbage", pairs: [] }];
+        const pagesList = sections.length ? sections : [{ topicKey: "Désherbage", title: "Opération de désherbage", stage: "", pairs: [] }];
         for (let p = 0; p < pagesList.length; p++) {
           const sec = pagesList[p], pageEl = document.createElement("section");
           pageEl.className = "pdf-page pdf-page--pairs";
@@ -1463,7 +1468,8 @@
             const bSrc = bRec?.photoBlob ? await blobToDataUrl(bRec.photoBlob) : "", aSrc = aRec?.photoBlob ? await blobToDataUrl(aRec.photoBlob) : "";
             return `<div class="pair-box"><div class="pair-slot"><div class="pair-slot-media">${bSrc ? `<img src="${bSrc}" alt="Avant" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Avant" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Avant</span></button>`}</div><div class="pair-slot-addr">${bRec ? formatPdfPlaceLabel(bRec.address) : "Avant"}</div></div><div class="pair-arrow">➔</div><div class="pair-slot"><div class="pair-slot-media">${aSrc ? `<img src="${aSrc}" alt="Après" />` : `<button type="button" class="pair-slot-empty" data-pair-stage="Après" data-pair-topic="${sec.topicKey}"><span class="pair-plus">+</span><span>Après</span></button>`}</div><div class="pair-slot-addr">${aRec ? formatPdfPlaceLabel(aRec.address) : "Après"}</div></div></div>`;
           }));
-          pageEl.innerHTML = `<div class="pairs-top"><div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div><div class="pairs-badge-right">${state.badge || "DESC"}</div></div><div class="pairs-title-bar" ${ce}>${sec.title}</div><div class="pairs-grid">${boxesHtml.join("")}</div><div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>Page ${p + 1} / ${pagesList.length}</span></div>`;
+          const stageSuffix = sec.stage ? ` — ${sec.stage}` : "";
+          pageEl.innerHTML = `<div class="pairs-top"><div class="pairs-header-fr">${DEFAULT_HEADER_FR}</div><div class="pairs-badge-right">${state.badge || "DESC"}</div></div><div class="pairs-title-bar" ${ce}>${sec.title}${stageSuffix}</div><div class="pairs-grid">${boxesHtml.join("")}</div><div class="pdf-footer"><span>${cfg.preparedBy || ""}</span><span>Page ${p + 1} / ${pagesList.length}</span></div>`;
           container.appendChild(pageEl);
         }
       } else {
@@ -1521,7 +1527,7 @@
     $("closeDrawerMeta").addEventListener("click", () => $("drawerMeta").classList.remove("open"));
     $("btnApplyMeta").addEventListener("click", () => {
       state.badge = $("inpBadgeCustom").value.trim() || "DESC";
-      state.stage = $("selStage").value;
+      state.stage = normalizeStage($("selStage").value);
       state.service = $("inpService").value.trim() || "Service de l'environnement";
       persistPrefs();
       syncStampUI();
