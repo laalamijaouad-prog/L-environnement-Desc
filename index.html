@@ -70,6 +70,7 @@
     .photo-tile input { position: absolute; top: 6px; right: 6px; width: 20px; height: 20px; accent-color: var(--blue); }
 
     .report-banner { background: var(--green); color: #fff; padding: 12px 14px; border-radius: 12px; font-size: 17px; font-weight: 800; }
+    .summary-header-fr { width: fit-content; margin-right: auto; text-align: center; font-size: 11px; line-height: 1.45; font-weight: 700; color: var(--green); border-bottom: 1.5px solid var(--green); padding-bottom: 6px; margin-bottom: 10px; }
     .summary-table { width: 100%; border-collapse: collapse; font-size: 12px; }
     .summary-table th, .summary-table td { border-bottom: 1px solid var(--line); padding: 7px 6px; text-align: left; }
 
@@ -79,10 +80,11 @@
     .excel-table thead th { background: #14532d; color: #fff; font-weight: 800; text-align: center; }
     .excel-table tbody tr:nth-child(even) { background: #f8fafc; }
     .excel-table img { width: 140px; height: 98px; object-fit: cover; background: #ffffff; border-radius: 5px; border: 1px solid #0f172a; display: block; margin: 0 auto; }
-    .excel-table th:first-child, .excel-table td:first-child { width: 165px; }
-    .excel-table th:nth-child(2), .excel-table td:nth-child(2) { width: 98px; white-space: nowrap; }
-    .excel-table th:nth-child(3), .excel-table td:nth-child(3) { width: 84px; white-space: nowrap; }
-    .excel-table th:nth-child(5), .excel-table td:nth-child(5) { width: 185px; }
+
+    .col-manager-list { display: grid; gap: 6px; }
+    .col-manager-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; background: #f8fafc; }
+    .col-manager-row label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 700; font-size: 13px; cursor: pointer; flex: 1; }
+    .col-manager-row input[type="checkbox"] { width: auto; }
 
     .excel-print-cover { display: none; }
     .excel-cover-top { font-size: 11.5px; font-weight: 700; line-height: 1.5; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; padding: 10px 14px; max-width: 145mm; }
@@ -99,7 +101,8 @@
       padding: 18mm 20mm; width: 100%; max-width: 210mm; min-height: 277mm; margin: 0 auto;
       display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; position: relative; overflow: hidden;
     }
-    .word-sheet-header { font-size: 12.5px; line-height: 1.65; color: #0f172a; font-weight: 700; text-align: center; padding-bottom: 4px; }
+    .word-header-wrap { display: flex; justify-content: flex-end; width: 100%; }
+    .word-sheet-header { width: fit-content; max-width: 72%; font-size: 12.5px; line-height: 1.65; color: #0f172a; font-weight: 700; text-align: center; padding-bottom: 4px; }
     .word-sheet-title { text-align: center; font-size: 22px; font-weight: 900; color: #0f172a; margin: 14px 0 4px; }
     #wordNoteMeta { font-size: 12px; color: #334155; font-weight: 700; text-align: center; margin-bottom: 8px; }
     .note-block { position: relative; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; border: 1px dashed rgba(20, 83, 45, 0.22); border-radius: 6px; padding: 6px 8px; background: #fff; }
@@ -107,10 +110,9 @@
     .note-block.drag-ready { cursor: grab; background: #f0fdf4; touch-action: none; }
     .note-block.drag-ready:active { cursor: grabbing; }
     .word-doc-body { flex: 1; min-height: 300px; font-size: 15px; line-height: 2.15; color: #0f172a; text-align: justify; white-space: pre-line; border: 1px solid #e2e8f0 !important; border-radius: 8px; padding: 14px 16px; background: #ffffff; }
+    .word-doc-body p, #wordNotePrintBody p { text-indent: 1.8em; }
     #wordNotePrintBody { display: none; }
-    #wordNoteFooter { margin-top: auto; text-align: left; font-size: 13.5px; font-weight: 800; color: #0f172a; padding-top: 24px; }
 
-    /* شريط تحرير مبسّط: أداة نص حرة واحدة فقط */
     .studio-bar { display: none; gap: 6px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
     .studio-bar.open { display: flex; }
     .studio-color { width: 34px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
@@ -132,7 +134,6 @@
     .garde-editable-layer::before,
     .garde-editable-layer::after { content: none !important; display: none !important; }
 
-    /* صفحة الغلاف بدون إطار أخضر نهائياً في التقريرين بجوج */
     .pdf-page--cover.garde-photo-cover {
       position: relative; width: 100%; height: 282mm; max-height: 282mm; padding: 0; margin: 0 auto;
       border-radius: 0; overflow: hidden; display: flex; align-items: center; justify-content: center;
@@ -181,7 +182,6 @@
     .pdf-topic-dot { width: 18px; height: 18px; border-radius: 50%; background: var(--green); color: #fff; font-size: 10.5px; display: inline-flex; align-items: center; justify-content: center; }
     .pdf-count-pill { background: var(--green-soft); color: var(--green); border: 1px solid var(--green-line); border-radius: 999px; padding: 2px 9px; font-size: 10px; font-weight: 800; white-space: nowrap; }
 
-    /* شبكة 10 صور (2 أعمدة × 5 صفوف) في صفحة Constats */
     .pdf-grid-10 { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, minmax(0, 1fr)); gap: calc(4px * var(--frame-scale)); align-items: stretch; }
     .pdf-card { border-radius: 7px; overflow: hidden; border: 1.5px solid var(--green); background: #ffffff; display: flex; flex-direction: column; min-height: 0; height: 100%; break-inside: avoid; page-break-inside: avoid; }
     .pdf-photo-frame { position: relative; flex: 1 1 auto; min-height: 0; height: 100%; width: 100%; background: #ffffff; overflow: hidden; border-bottom: 1.2px solid var(--green-mid); display: flex; align-items: center; justify-content: center; padding: 0; }
@@ -208,25 +208,24 @@
       .pdf-card--empty .pdf-empty-frame, .pdf-card--empty .pdf-plus-icon, .pdf-card--empty .pdf-empty-slot-label, .pdf-card--empty * { display: none !important; }
       .pdf-card--empty { border: 1.5px dashed var(--green-line) !important; background: #ffffff !important; box-shadow: none !important; }
 
-      /* طباعة المذكرة الإخبارية بنفس التنسيق الرسمي */
       body.print-note-only { page: noteA4; }
       body.print-note-only > :not(#drawerNoteWord) { display: none !important; }
       body.print-note-only #drawerNoteWord { position: static !important; display: block !important; background: #ffffff !important; }
       body.print-note-only #drawerNoteWord .sheet { position: static !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
       body.print-note-only .word-sheet { width: 100% !important; max-width: 100% !important; min-height: 270mm !important; border: none !important; border-radius: 0 !important; padding: 14mm 18mm !important; gap: 14px !important; background: #ffffff !important; }
-      body.print-note-only .note-block, body.print-note-only .word-sheet-header, body.print-note-only .word-sheet-title, body.print-note-only #wordNoteMeta, body.print-note-only #wordNoteFooter, body.print-note-only .word-doc-body { border: none !important; outline: none !important; background: transparent !important; transform: none !important; padding: 0 !important; }
-      body.print-note-only .word-sheet-header { font-size: 12.5px !important; line-height: 1.65 !important; text-align: center !important; }
+      body.print-note-only .note-block, body.print-note-only .word-sheet-header, body.print-note-only .word-sheet-title, body.print-note-only #wordNoteMeta, body.print-note-only .word-doc-body { border: none !important; outline: none !important; background: transparent !important; transform: none !important; padding: 0 !important; }
+      body.print-note-only .word-header-wrap { display: flex !important; justify-content: flex-end !important; }
+      body.print-note-only .word-sheet-header { width: fit-content !important; max-width: 72% !important; font-size: 12.5px !important; line-height: 1.65 !important; text-align: center !important; }
       body.print-note-only .word-sheet-title { font-size: 22px !important; font-weight: 900 !important; text-align: center !important; margin: 12px 0 4px !important; }
       body.print-note-only #wordNoteMeta { font-size: 12px !important; text-align: center !important; margin-bottom: 10px !important; }
       body.print-note-only #wordNoteEditor { display: none !important; }
       body.print-note-only #wordNotePrintBody { display: block !important; font-size: 15px !important; line-height: 2.15 !important; color: #0f172a !important; text-align: justify !important; direction: rtl !important; margin-top: 8px !important; }
-      body.print-note-only #wordNoteFooter { margin-top: auto !important; text-align: left !important; font-size: 13.5px !important; font-weight: 800 !important; padding-top: 28px !important; }
 
-      /* طباعة صفحة Résumé فقط */
       body.print-summary-only > :not(#drawerReport) { display: none !important; }
       body.print-summary-only #drawerReport { position: static !important; display: block !important; background: #fff !important; }
       body.print-summary-only #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 8mm 10mm !important; box-shadow: none !important; }
       body.print-summary-only #reportSummaryView { display: block !important; width: 100% !important; }
+      body.print-summary-only .summary-header-fr { width: fit-content !important; margin-right: auto !important; text-align: center !important; }
       body.print-summary-only #reportPhotosView, body.print-summary-only #excelPrintCover { display: none !important; }
 
       body.print-excel-landscape { page: landscape; }
@@ -371,30 +370,16 @@
             <option value="Désherbage">Désherbage</option>
             <option value="Balayage">Balayage</option>
             <option value="Balayage mécanique">Balayage mécanique</option>
+            <option value="Lavage">Lavage</option>
+            <option value="Collecte / Bacs">Collecte / Bacs</option>
+            <option value="Remplacement bacs">Remplacement bacs</option>
+            <option value="Corbeilles">Corbeilles</option>
+            <option value="Désinfection bacs">Désinfection bacs</option>
+            <option value="Gravats">Gravats</option>
             <option value="Déchets verts">Déchets verts</option>
             <option value="Déchets divers">Déchets divers</option>
-            <option value="Gravats">Gravats</option>
-            <option value="Corbeilles">Corbeilles</option>
-            <option value="Lavage">Lavage</option>
-            <option value="Peinture bacs">Peinture bacs</option>
-            <option value="Rénovation bacs">Rénovation bacs</option>
-            <option value="Désinfection bacs">Désinfection bacs</option>
-            <option value="Abords mosquées">Abords mosquées</option>
-            <option value="Plages & sable">Plages &amp; sable</option>
             <option value="Piquetage">Piquetage</option>
-            <option value="Finition / reprises">Finition / reprises</option>
-            <option value="Nettoyage trottoirs">Nettoyage trottoirs</option>
-            <option value="Résorption dépôt sauvage">Résorption dépôt sauvage</option>
-            <option value="Résorption point noir">Résorption point noir</option>
-            <option value="Collecte / débordement bacs">Collecte / débordement bacs</option>
-            <option value="Remplacement bacs">Remplacement bacs</option>
-            <option value="Évacuation encombrants">Évacuation encombrants</option>
-            <option value="Traitement odeurs / lixiviat">Traitement odeurs / lixiviat</option>
-            <option value="Effacement tags / affichages">Effacement tags / affichages</option>
-            <option value="Curage caniveaux">Curage caniveaux</option>
-            <option value="Assèchement eaux stagnantes">Assèchement eaux stagnantes</option>
-            <option value="Remise en état — Ravages / Tahou">Remise en état — Ravages / Tahou</option>
-            <option value="Remise en état — Chantier">Remise en état — Chantier</option>
+            <option value="Finition">Finition</option>
           </select>
         </label>
       </div>
@@ -505,7 +490,14 @@
 
   <div class="drawer" id="drawerEditReport">
     <div class="sheet">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Modifier Excel</strong><button class="icon-btn" id="closeDrawerEditReport" type="button">✕</button></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;"><strong>Éditer Colonnes &amp; Rapport</strong><button class="icon-btn" id="closeDrawerEditReport" type="button">✕</button></div>
+      <div style="font-size:12px;font-weight:800;color:var(--green);">Colonnes du tableau (cocher/décocher)</div>
+      <div id="columnsManagerList" class="col-manager-list"></div>
+      <div style="display:flex;gap:6px;align-items:center;">
+        <input id="inpNewColumnName" placeholder="Nouvelle colonne (ex: Tag, Zone, Remarque...)" />
+        <button class="btn-blue" id="btnAddCustomColumn" type="button" style="white-space:nowrap;">+ Colonne</button>
+      </div>
+      <hr style="border:0;border-top:1px solid var(--line);margin:4px 0;" />
       <label style="display:flex;align-items:center;gap:8px;"><input type="checkbox" id="cfgSummaryPage" style="width:auto;" /> Page de résumé</label>
       <label>Titre du rapport <input id="cfgTitle" /></label>
       <label>Préparé par <input id="cfgPreparedBy" /></label>
@@ -584,20 +576,19 @@
         </div>
       </div>
       <div class="word-sheet" id="wordNoteSheet">
-        <div class="note-block word-sheet-header" id="wordNoteHeader" data-note-block="header" contenteditable="true" spellcheck="false">
-          المملكة المغربية<br/>
-          وزارة الداخلية<br/>
-          ولاية جهة الدار البيضاء - سطات<br/>
-          عمالة مقاطعات عين السبع الحي المحمدي<br/>
-          الكتابة العامة — قسم البيئة والمصالح المفوضة
+        <div class="word-header-wrap">
+          <div class="note-block word-sheet-header" id="wordNoteHeader" data-note-block="header" contenteditable="true" spellcheck="false">
+            المملكة المغربية<br/>
+            وزارة الداخلية<br/>
+            ولاية جهة الدار البيضاء - سطات<br/>
+            عمالة مقاطعات عين السبع الحي المحمدي<br/>
+            الكتابة العامة — قسم البيئة والمصالح المفوضة
+          </div>
         </div>
         <div class="note-block word-sheet-title" id="wordNoteTitle" data-note-block="title" contenteditable="true" spellcheck="false">مذكرة إخبارية</div>
         <div class="note-block" id="wordNoteMeta" data-note-block="meta" contenteditable="true" spellcheck="false"></div>
         <div class="note-block word-doc-body" id="wordNoteEditor" data-note-block="body" contenteditable="true" spellcheck="false"></div>
         <div id="wordNotePrintBody" aria-hidden="true"></div>
-        <div class="note-block" id="wordNoteFooter" data-note-block="footer" contenteditable="true" spellcheck="false">
-          رئيس قسم البيئة والمصالح المفوضة
-        </div>
       </div>
     </div>
   </div>
@@ -620,10 +611,14 @@
     function sanitizeLandscapeCover(val) { return Object.prototype.hasOwnProperty.call(COVER_LANDSCAPE, val) ? val : "garde-l1"; }
 
     const DEFAULT_COLUMNS = [
-      { key: "photo", label: "Photo", enabled: true }, { key: "date", label: "Date", enabled: true },
-      { key: "time", label: "Heure", enabled: true }, { key: "address", label: "Emplacement", enabled: true },
-      { key: "coords", label: "Coordonnée (X, Y)", enabled: true }, { key: "topic", label: "Catégorie", enabled: true },
-      { key: "actionFr", label: "Action", enabled: true }, { key: "extras", label: "Tags", enabled: true },
+      { key: "photo", label: "Photo", enabled: true, custom: false },
+      { key: "date", label: "Date", enabled: true, custom: false },
+      { key: "time", label: "Heure", enabled: true, custom: false },
+      { key: "address", label: "Emplacement", enabled: true, custom: false },
+      { key: "coords", label: "Coordonnée (X, Y)", enabled: true, custom: false },
+      { key: "topic", label: "Catégorie", enabled: true, custom: false },
+      { key: "actionFr", label: "Action", enabled: true, custom: false },
+      { key: "extras", label: "Tags", enabled: true, custom: false },
     ];
 
     const TOPIC_TO_ACTION = { "": "" };
@@ -632,38 +627,23 @@
     const TOPIC_ROUTE_MAP = {};
     const CONSTAT_TO_PAIR_TOPIC = {};
 
-    /* قاموس تعريب شامل للمصطلحات الفرنسية في Constats و Avant ➔ Après */
     const TOPIC_TO_AR = {
       "Désherbage": "إزالة الأعشاب الضارة",
       "Balayage": "عملية الكنس",
       "Balayage mécanique": "الكنس الميكانيكي",
       "Déchets verts": "النفايات الخضراء",
       "Déchets divers": "النفايات المتنوعة",
-      "Gravats": "مخلفات الهدم والردوم",
+      "Gravats": "النفايات الهامدة",
       "Corbeilles": "سلات المهملات",
       "Lavage": "عملية الغسل والتنظيف بالماء",
       "Besoin de lavage": "الحاجة إلى الغسل والتنظيف بالماء",
-      "Peinture bacs": "طلاء حاويات الأزبال",
-      "Rénovation bacs": "تجديد وإصلاح الحاويات",
-      "Désinfection bacs": "تعقيم الحاويات بالكلور",
-      "Abords mosquées": "تنظيف محيط المساجد",
-      "Plages & sable": "تنظيف الشواطئ وإزالة الرمال",
-      "Piquetage": "عملية البيكتاج",
-      "Finition / reprises": "أشغال الإنهاء والاستدراك",
-      "Reprises de nettoyage": "عمليات استدراك النظافة",
-      "Nettoyage trottoirs": "تنظيف الأرصفة",
-      "Résorption dépôt sauvage": "إزالة المطرح العشوائي",
-      "Résorption point noir": "معالجة النقطة السوداء",
-      "Collecte / débordement bacs": "جمع وتفريغ الحاويات",
-      "Débordement des bacs": "فيضان حاويات الأزبال",
       "Remplacement bacs": "استبدال الحاويات المتدهورة",
-      "Évacuation encombrants": "إجلاء النفايات الضخمة",
-      "Traitement odeurs / lixiviat": "معالجة الروائح والعصارة",
-      "Effacement tags / affichages": "إزالة الكتابات والملصقات الجدارية",
-      "Curage caniveaux": "تنظيف قنوات تصريف المياه",
-      "Assèchement eaux stagnantes": "تجفيف المياه الراكدة",
-      "Remise en état — Ravages / Tahou": "إعادة التهيئة والنظافة",
-      "Remise en état — Chantier": "تنظيف محيط الورش",
+      "Désinfection bacs": "تعقيم الحاويات بالكلور",
+      "Piquetage": "عملية البيكتاج",
+      "Finition": "أشغال الإنهاء والاستدراك",
+      "Reprises de nettoyage": "عمليات استدراك النظافة",
+      "Collecte / Bacs": "امتلاء الحاويات وتجاوز طاقتها الاستيعابية",
+      "Débordement des bacs": "امتلاء الحاويات وتجاوز طاقتها الاستيعابية",
       "Sans catégorie": "ملاحظات متفرقة",
     };
 
@@ -671,20 +651,20 @@
       "Absence de balayage": { action: "Balayage requis sur le tronçon constaté", op: "Absence de balayage", pair: "Balayage", pairTitle: "Opération de balayage", ar: "غياب الكنس" },
       "Bac dégradé": { action: "Réparation ou remplacement du bac requis", op: "Bac dégradé", pair: "Remplacement bacs", pairTitle: "Opération de remplacement des bacs", ar: "حاوية متدهورة" },
       "Corbeille dégradée": { action: "Réparation ou remplacement de la corbeille requis", op: "Corbeille dégradée", pair: "Corbeilles", pairTitle: "Opération de remise en état des corbeilles", ar: "سلة متدهورة" },
-      "Débordement des bacs à ordures": { action: "Collecte et évacuation urgente des bacs requises", op: "Débordement des bacs à ordures", pair: "Collecte / débordement bacs", pairTitle: "Opération de collecte et résorption des bacs", ar: "فيضان حاويات الأزبال" },
+      "Débordement des bacs à ordures": { action: "Collecte et évacuation urgente des bacs requises", op: "Débordement des bacs à ordures", pair: "Collecte / Bacs", pairTitle: "Opération de collecte et résorption des bacs", ar: "امتلاء الحاويات وتجاوز طاقتها الاستيعابية" },
       "Débordement des corbeilles": { action: "Vidage urgent des corbeilles requis", op: "Débordement des corbeilles", pair: "Corbeilles", pairTitle: "Opération de vidage des corbeilles", ar: "فيضان السلات" },
       "Manque de balayage": { action: "Complément de balayage requis", op: "Manque de balayage", pair: "Balayage", pairTitle: "Opération de balayage", ar: "نقص في الكنس" },
-      "Manque de dessablage": { action: "Dessablage de la voirie / trottoir requis", op: "Manque de dessablage", pair: "Plages & sable", pairTitle: "Opération de dessablage", ar: "نقص في إزالة الرمال" },
+      "Manque de dessablage": { action: "Dessablage de la voirie / trottoir requis", op: "Manque de dessablage", pair: "Finition", pairTitle: "Opération de dessablage", ar: "نقص في إزالة الرمال" },
       "Manque de désherbage": { action: "Désherbage et coupe d'herbes requis", op: "Manque de désherbage", pair: "Désherbage", pairTitle: "Opération de désherbage", ar: "نقص في إزالة الأعشاب" },
-      "Manque de finition": { action: "Reprises et finitions de propreté requises", op: "Manque de finition", pair: "Finition / reprises", pairTitle: "Opération de finition et reprises", ar: "نقص في الإنهاء" },
-      "Manque de finition autour des bacs": { action: "Nettoyage et finition autour des bacs requis", op: "Manque de finition autour des bacs", pair: "Finition / reprises", pairTitle: "Opération de finition autour des bacs", ar: "نقص في الإنهاء حول الحاويات" },
+      "Manque de finition": { action: "Reprises et finitions de propreté requises", op: "Manque de finition", pair: "Finition", pairTitle: "Opération de finition et reprises", ar: "نقص في الإنهاء" },
+      "Manque de finition autour des bacs": { action: "Nettoyage et finition autour des bacs requis", op: "Manque de finition autour des bacs", pair: "Finition", pairTitle: "Opération de finition autour des bacs", ar: "نقص في الإنهاء حول الحاويات" },
       "Manque de lavage des bacs": { action: "Lavage et décapage des bacs requis", op: "Manque de lavage des bacs", pair: "Lavage", pairTitle: "Opération de délavage", ar: "نقص في غسل الحاويات" },
       "Manque de passage de balayeuse mécanique": { action: "Passage de balayeuse mécanique requis", op: "Manque de passage de balayeuse mécanique", pair: "Balayage mécanique", pairTitle: "Opération de balayage mécanique", ar: "عدم مرور الكناسة الميكانيكية" },
-      "Manque de passage de cribleuse": { action: "Passage de cribleuse requis", op: "Manque de passage de cribleuse", pair: "Plages & sable", pairTitle: "Opération de criblage", ar: "عدم مرور الغربالة" },
+      "Manque de passage de cribleuse": { action: "Passage de cribleuse requis", op: "Manque de passage de cribleuse", pair: "Finition", pairTitle: "Opération de criblage", ar: "عدم مرور الغربالة" },
       "Manque de piquetage": { action: "Piquetage et marquage requis", op: "Manque de piquetage", pair: "Piquetage", pairTitle: "Opération de piquetage", ar: "نقص في البيكتاج" },
       "Présence de déchets divers": { action: "Collecte et évacuation des déchets divers requises", op: "Présence de déchets divers", pair: "Déchets divers", pairTitle: "Opération d'évacuation des déchets divers", ar: "وجود نفايات متنوعة" },
       "Présence de déchets verts": { action: "Ramassage et évacuation des déchets verts requis", op: "Présence de déchets verts", pair: "Déchets verts", pairTitle: "Opération d'évacuation des déchets verts", ar: "وجود نفايات خضراء" },
-      "Présence de sacs de gravats": { action: "Évacuation des sacs de gravats requise", op: "Présence de sacs de gravats", pair: "Gravats", pairTitle: "Opération d'évacuation des gravats", ar: "وجود أكياس الردوم" },
+      "Présence de sacs de gravats": { action: "Évacuation des sacs de gravats requise", op: "Présence de sacs de gravats", pair: "Gravats", pairTitle: "Opération d'évacuation des gravats", ar: "النفايات الهامدة" },
       "Traitement au chlore des emplacements des bacs à ordures": { action: "Désinfection et traitement au chlore des emplacements requis", op: "Traitement au chlore des emplacements des bacs à ordures", pair: "Désinfection bacs", pairTitle: "Opération de traitement au chlore et désinfection", ar: "المعالجة بالكلور لأماكن الحاويات" },
     };
 
@@ -709,11 +689,11 @@
       if (/lavage/i.test(lower)) return "عملية الغسل والتنظيف بالماء";
       if (/d[ée]sherbage/i.test(lower)) return "إزالة الأعشاب الضارة";
       if (/balayage/i.test(lower)) return "عملية الكنس";
-      if (/gravats?/i.test(lower)) return "مخلفات الهدم والردوم";
-      if (/d[ée]chets?\s*verts?/i.test(lower)) return "نفايات خضراء";
-      if (/d[ée]chets?\s*divers?/i.test(lower)) return "نفايات متنوعة";
+      if (/gravats?/i.test(lower)) return "النفايات الهامدة";
+      if (/d[ée]chets?\s*verts?/i.test(lower)) return "النفايات الخضراء";
+      if (/d[ée]chets?\s*divers?/i.test(lower)) return "النفايات المتنوعة";
       if (/bacs?\s*d[ée]grad/i.test(lower)) return "حاويات متدهورة";
-      if (/d[ée]bordement/i.test(lower)) return "فيضان حاويات الأزبال";
+      if (/d[ée]bordement/i.test(lower)) return "امتلاء الحاويات وتجاوز طاقتها الاستيعابية";
       if (/finition|reprises?/i.test(lower)) return "أشغال الإنهاء والاستدراك";
       return "ملاحظات متفرقة";
     }
@@ -923,8 +903,22 @@
     const toast = (msg) => { const el = $("toast"); el.textContent = msg; el.style.display = "block"; clearTimeout(toast._t); toast._t = setTimeout(() => { el.style.display = "none"; }, 2200); };
     function blobToDataUrl(blob) { return new Promise((resolve, reject) => { const r = new FileReader(); r.onload = () => resolve(r.result); r.onerror = reject; r.readAsDataURL(blob); }); }
     function persistPrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify({ badge: state.badge, tpl: "classic", topic: "", stage: state.stage, service: state.service, actionFr: "", address: state.address, coords: state.coords, autoSave: state.autoSave })); }
-    function getReportCfg() { return JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || { summaryPage: true, title: "Rapport de contrôle — SOS Casablanca", preparedBy: "", legend: "", columns: DEFAULT_COLUMNS.map((c) => ({ ...c })) }; }
+    function getReportCfg() {
+      const raw = JSON.parse(localStorage.getItem(REPORT_CFG_KEY) || "null") || {};
+      const cols = Array.isArray(raw.columns) && raw.columns.length ? raw.columns : DEFAULT_COLUMNS.map((c) => ({ ...c }));
+      return { summaryPage: raw.summaryPage !== false, title: raw.title || "Rapport de contrôle — SOS Casablanca", preparedBy: raw.preparedBy || "", legend: raw.legend || "", columns: cols };
+    }
     function saveReportCfg(cfg) { localStorage.setItem(REPORT_CFG_KEY, JSON.stringify(cfg)); }
+    function getCellValue(r, key) {
+      if (key === "date") return formatYmd(r.timestamp);
+      if (key === "time") return formatHms(r.timestamp);
+      if (key === "address") return r.address || "—";
+      if (key === "coords") return formatCoordsExact(r);
+      if (key === "topic") return r.topic || "—";
+      if (key === "actionFr") return r.actionFr || "—";
+      if (key === "extras") return r.extras || "—";
+      return r.customFields?.[key] || "—";
+    }
 
     function loadWordNoteParts() {
       try {
@@ -933,11 +927,10 @@
         if (s.header && $("wordNoteHeader")) $("wordNoteHeader").innerHTML = s.header;
         if (s.title && $("wordNoteTitle")) $("wordNoteTitle").textContent = s.title;
         if (s.meta && $("wordNoteMeta")) $("wordNoteMeta").textContent = s.meta;
-        if (s.footer && $("wordNoteFooter")) $("wordNoteFooter").textContent = s.footer;
       } catch {}
     }
-    function saveWordNoteParts() { localStorage.setItem(NOTE_PARTS_KEY, JSON.stringify({ header: $("wordNoteHeader")?.innerHTML || "", title: $("wordNoteTitle")?.textContent || "", meta: $("wordNoteMeta")?.textContent || "", footer: $("wordNoteFooter")?.textContent || "" })); }
-    function textToDocHtml(txt = "") { return String(txt).split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px 0;text-align:justify;">${p.replace(/\n/g, "<br/>")}</p>`).join(""); }
+    function saveWordNoteParts() { localStorage.setItem(NOTE_PARTS_KEY, JSON.stringify({ header: $("wordNoteHeader")?.innerHTML || "", title: $("wordNoteTitle")?.textContent || "", meta: $("wordNoteMeta")?.textContent || "" })); }
+    function textToDocHtml(txt = "") { return String(txt).split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px 0;text-align:justify;text-indent:1.8em;">${p.replace(/\n/g, "<br/>")}</p>`).join(""); }
     function saveWordDocState() { saveWordNoteParts(); if ($("wordNoteEditor")) localStorage.setItem(NOTE_DOC_HTML_KEY, $("wordNoteEditor").innerHTML); }
 
     function openDB() { return new Promise((resolve, reject) => { const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = (e) => { const db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true }); }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
@@ -1085,11 +1078,10 @@
       return valid.length === 1 ? fmt(valid[0]) : `${fmt(valid[0])} → ${fmt(valid[valid.length - 1])}`;
     }
 
-    /* تحليل شامل للتقريرين بجوج مع تعريب كامل لجميع المصطلحات الفرنسية */
     function buildSmartAdminNote(items = [], { badge = "DESC", manualOverride = "" } = {}) {
       if (manualOverride && manualOverride.trim()) return manualOverride.trim();
       const topicMap = new Map();
-      let avantCount = 0, apresCount = 0;
+      let avantCount = 0, apresCount = 0, hasTerrainVague = false, hasJcb = false;
       (items || []).forEach((r) => {
         const st = normalizeStage(r.stage || r.pairStage);
         if (st === "Avant") avantCount++;
@@ -1099,14 +1091,22 @@
           const arT = translateToArabic(rawT);
           topicMap.set(arT, (topicMap.get(arT) || 0) + 1);
         }
+        const blob = `${r.address || ""} ${r.topic || ""} ${r.extras || ""}`;
+        if (/terrain\s*vague/i.test(blob)) hasTerrainVague = true;
+        if (/\bjcb\b/i.test(blob)) hasJcb = true;
       });
       const topicsSummary = topicMap.size
         ? `، همّت أساساً: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")}`
         : "";
       const stageNote = (avantCount || apresCount)
-        ? `وقد جرى توثيق ${avantCount} حالة قبل التدخل و${apresCount} حالة بعد التدخل.`
+        ? ` وقد جرى توثيق ${avantCount} حالة قبل التدخل و${apresCount} حالة بعد التدخل.`
         : "";
-      return `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض بعمالة مقاطعات عين السبع الحي المحمدي، قامت مصالح قسم البيئة والمصالح المفوضة بزيارات ميدانية مكثفة لتفقد حالة النظافة العامة.\n\nوخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات${topicsSummary}، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${badge}) للتدخل الفوري ومعالجة النقائص الموثقة. ${stageNote}\n\nهذا، ويواصل القسم تكثيف دوريات المراقبة واليقظة الميدانية لضمان الالتزام التام لشركة التدبير المفوض بدفتر التحملات.`;
+      const terrainNote = hasTerrainVague
+        ? ` كما شملت المعاينات وضعية قطع أرضية عارية (terrain vague)${hasJcb ? " تستدعي برمجة تدخل آلي عبر جرافة (JCB)" : ""}.`
+        : "";
+      const count = (items || []).length;
+      const period = formatReportDateRange(items);
+      return `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض بعمالة مقاطعات عين السبع الحي المحمدي، قامت مصالح قسم البيئة والمصالح المفوضة بزيارات ميدانية مكثفة لتفقد حالة النظافة العامة خلال الفترة الممتدة من ${period}، وقد أسفرت هذه الجولات عن توثيق (${count}) صورة ميدانية.\n\nوخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات${topicsSummary}، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${badge}) للتدخل الفوري ومعالجة النقائص الموثقة.${stageNote}${terrainNote}\n\nهذا، ويواصل القسم تكثيف دوريات المراقبة واليقظة الميدانية لضمان الالتزام التام لشركة التدبير المفوض بدفتر التحملات.`;
     }
     function resolveNoteState(items) { const ov = getPdfOverrides(); ov.note = ov.note || { text: "", manual: false }; const autoText = buildSmartAdminNote(items, { badge: state.badge }); return { text: (ov.note.manual && ov.note.text) ? ov.note.text : autoText, ov }; }
 
@@ -1221,7 +1221,7 @@
       $("reviewAddressInput").value = addr;
       const stamped = await stampPhoto(frameImg, capturedAt, "", "", addr, coords);
       state.lastStampedBlob = stamped;
-      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl: frameImg.src, kind: "photo", badge: state.badge, topic: chosenTopic, stage: normalizeStage(state.stage), service: state.service, actionFr: TOPIC_TO_ACTION[chosenTopic] ?? "", address: addr, coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, origLat: liveGeoCache.lat, origLon: liveGeoCache.lon, origCoords: coords, extras: "", photoBlob: stamped };
+      state.pendingCapture = { timestamp: capturedAt.getTime(), rawDataUrl: frameImg.src, kind: "photo", badge: state.badge, topic: chosenTopic, stage: normalizeStage(state.stage), service: state.service, actionFr: TOPIC_TO_ACTION[chosenTopic] ?? "", address: addr, coords, lat: liveGeoCache.lat, lon: liveGeoCache.lon, origLat: liveGeoCache.lat, origLon: liveGeoCache.lon, origCoords: coords, extras: "", customFields: {}, photoBlob: stamped };
       if (reviewObjectUrl) URL.revokeObjectURL(reviewObjectUrl);
       reviewObjectUrl = URL.createObjectURL(stamped);
       $("reviewPhotoImg").src = reviewObjectUrl; $("drawerReviewPhoto").classList.add("open");
@@ -1256,7 +1256,6 @@
       return "#" + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, "0")).join("");
     }
 
-    /* حفظ النص والموضع والتنسيق ديال كل عنصر حر */
     function persistInlineEditsFromDom() {
       const container = $("pdfPagesContainer");
       if (!container) return;
@@ -1272,8 +1271,7 @@
           const cs = getComputedStyle(el);
           return {
             text: el.textContent.trim(),
-            x,
-            y,
+            x, y,
             fontSize: parseFloat(el.style.fontSize) || parseFloat(cs.fontSize) || 16,
             color: rgbToHex(el.style.color || cs.color),
             bold: cs.fontWeight === "700" || Number(cs.fontWeight) >= 700,
@@ -1290,19 +1288,9 @@
         saveReportCfg(cfg);
       }
 
-      container.querySelectorAll("[data-edit-title-key]").forEach((el) => {
-        const k = el.dataset.editTitleKey;
-        if (k) cur.customTitles[k] = el.textContent.trim();
-      });
-      container.querySelectorAll("[data-edit-addr-id]").forEach((el) => {
-        const id = el.dataset.editAddrId;
-        if (id) cur.customAddrs[id] = el.textContent.trim();
-      });
-      container.querySelectorAll("[data-edit-stage-id]").forEach((el) => {
-        const id = el.dataset.editStageId;
-        const val = normalizeStage(el.textContent.trim());
-        if (id && val) cur.customStages[id] = val;
-      });
+      container.querySelectorAll("[data-edit-title-key]").forEach((el) => { const k = el.dataset.editTitleKey; if (k) cur.customTitles[k] = el.textContent.trim(); });
+      container.querySelectorAll("[data-edit-addr-id]").forEach((el) => { const id = el.dataset.editAddrId; if (id) cur.customAddrs[id] = el.textContent.trim(); });
+      container.querySelectorAll("[data-edit-stage-id]").forEach((el) => { const id = el.dataset.editStageId; const val = normalizeStage(el.textContent.trim()); if (id && val) cur.customStages[id] = val; });
 
       savePdfOverrides(cur);
     }
@@ -1339,20 +1327,14 @@
           if (!dragging) return;
           const nx = Math.round(baseX + (e.clientX - startX));
           const ny = Math.round(baseY + (e.clientY - startY));
-          el.dataset.x = String(nx);
-          el.dataset.y = String(ny);
+          el.dataset.x = String(nx); el.dataset.y = String(ny);
           el.style.transform = `translate(${nx}px, ${ny}px)`;
         });
-        el.addEventListener("pointerup", () => {
-          if (!dragging) return;
-          dragging = false;
-          persistInlineEditsFromDom();
-        });
+        el.addEventListener("pointerup", () => { if (!dragging) return; dragging = false; persistInlineEditsFromDom(); });
       });
 
       root.querySelectorAll("[contenteditable='true']").forEach((el) => {
-        if (el.dataset.boundSave) return;
-        el.dataset.boundSave = "1";
+        if (el.dataset.boundSave) return; el.dataset.boundSave = "1";
         el.addEventListener("blur", () => persistInlineEditsFromDom());
       });
     }
@@ -1362,7 +1344,7 @@
       const imgUrl = URL.createObjectURL(file), imgEl = new Image(); imgEl.src = imgUrl; await imgEl.decode();
       const capturedAt = new Date(), stamped = await stampPhoto(imgEl, capturedAt, "", "", state.address, state.coords); URL.revokeObjectURL(imgUrl);
       const finalTopic = activePairTopic || state.topic || (pdfModel === "pairs" ? "Désherbage" : "Manque de finition"), finalStage = activePairStage || (pdfModel === "pairs" ? "Avant" : "");
-      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairTopic: finalTopic, pairStage: finalStage, mirrorToPairs: Boolean(finalStage), service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", photoBlob: stamped });
+      await dbAdd({ timestamp: capturedAt.getTime(), slotOrder: activeEmptySlot || capturedAt.getTime(), kind: "photo", badge: state.badge, topic: finalTopic, stage: finalStage, pairTopic: finalTopic, pairStage: finalStage, mirrorToPairs: Boolean(finalStage), service: state.service, actionFr: TOPIC_TO_ACTION[finalTopic] ?? "", address: state.address, coords: state.coords, extras: "Galerie", customFields: {}, photoBlob: stamped });
       activeEmptySlot = null; activePairStage = ""; activePairTopic = ""; await refreshCount(); if ($("drawerPdfReport").classList.contains("open")) await renderPdfReport();
     });
 
@@ -1384,13 +1366,37 @@
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       const byTopic = new Map(); chosen.forEach((r) => { const t = r.topic || "Sans catégorie"; byTopic.set(t, (byTopic.get(t) || 0) + 1); });
       const comRows = [...buildCommuneSummary(chosen).entries()].filter(([k, v]) => k !== "Non précisée" || v.total > 0).map(([k, v]) => `<tr><td>${k}</td><td>${v.total}</td><td>${v.avant}</td><td>${v.apres}</td></tr>`).join("");
-      $("reportSummaryView").innerHTML = `<div class="report-banner">${cfg.title || "Rapport de contrôle"}</div><table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table><div style="font-weight:800;font-size:13px;margin:10px 0 4px;color:var(--green);">Sommaire par commune</div><table class="summary-table"><thead><tr><th>Commune</th><th>Total</th><th>Avant</th><th>Après</th></tr></thead><tbody>${comRows || "<tr><td colspan='4'>—</td></tr>"}</tbody></table>`;
+      $("reportSummaryView").innerHTML = `<div class="summary-header-fr">${DEFAULT_HEADER_FR}</div><div class="report-banner">${cfg.title || "Rapport de contrôle"}</div><table class="summary-table"><thead><tr><th>Catégorie</th><th>Photos</th></tr></thead><tbody>${[...byTopic.entries()].map(([k, v]) => `<tr><td>${k}</td><td>${v}</td></tr>`).join("") || "<tr><td colspan='2'>Aucune photo</td></tr>"}</tbody></table><div style="font-weight:800;font-size:13px;margin:10px 0 4px;color:var(--green);">Sommaire par commune</div><table class="summary-table"><thead><tr><th>Commune</th><th>Total</th><th>Avant</th><th>Après</th></tr></thead><tbody>${comRows || "<tr><td colspan='4'>—</td></tr>"}</tbody></table>`;
+      const visibleCols = (cfg.columns || DEFAULT_COLUMNS).filter((c) => c.enabled);
       const ce = excelEditMode ? 'contenteditable="true"' : "";
-      const rowsHtml = await Promise.all(chosen.map(async (r) => `<tr><td><img src="${await blobToDataUrl(r.photoBlob)}" alt="Photo" /></td><td ${ce}>${formatYmd(r.timestamp)}</td><td ${ce}>${formatHms(r.timestamp)}</td><td ${ce}>${r.address || "—"}</td><td ${ce}>${formatCoordsExact(r)}</td><td ${ce}>${r.topic || "—"}</td><td ${ce}>${r.actionFr || "—"}</td><td ${ce}>${r.extras || "—"}</td></tr>`));
-      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table" id="excelPreviewTable" style="min-width:860px;"><thead><tr><th>Photo</th><th>Date</th><th>Heure</th><th>Emplacement</th><th>Coordonnée (X, Y)</th><th>Catégorie</th><th>Action</th><th>Tags</th></tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
+      const rowsHtml = await Promise.all(chosen.map(async (r) => {
+        const tds = await Promise.all(visibleCols.map(async (c) => {
+          if (c.key === "photo") return `<td><img src="${await blobToDataUrl(r.photoBlob)}" alt="Photo" /></td>`;
+          return `<td ${ce}>${getCellValue(r, c.key)}</td>`;
+        }));
+        return `<tr>${tds.join("")}</tr>`;
+      }));
+      const minW = Math.max(360, visibleCols.length * 115);
+      $("reportPhotosView").innerHTML = `<div class="excel-table-wrap"><table class="excel-table" id="excelPreviewTable" style="min-width:${minW}px;"><thead><tr>${visibleCols.map((c) => `<th>${c.label}</th>`).join("")}</tr></thead><tbody>${rowsHtml.join("")}</tbody></table></div>`;
       $("reportSummaryView").style.display = state.reportTab === "summary" ? "block" : "none";
       $("reportPhotosView").style.display = state.reportTab === "photos" ? "block" : "none";
       $("btnSwitchReportTab").textContent = state.reportTab === "summary" ? "Photos" : "Résumé";
+    }
+
+    let draftColumns = [];
+    function renderColumnsManagerList() {
+      const box = $("columnsManagerList"); if (!box) return;
+      box.innerHTML = draftColumns.map((col, idx) => `
+        <div class="col-manager-row">
+          <label><input type="checkbox" data-col-idx="${idx}" ${col.enabled ? "checked" : ""} /> <span>${col.label}</span></label>
+          ${col.custom ? `<button type="button" class="icon-btn" data-del-col="${idx}" style="color:#b91c1c;border-color:#fca5a5;">×</button>` : ""}
+        </div>`).join("");
+      box.querySelectorAll("input[type='checkbox'][data-col-idx]").forEach((ch) => {
+        ch.addEventListener("change", () => { draftColumns[Number(ch.dataset.colIdx)].enabled = ch.checked; });
+      });
+      box.querySelectorAll("button[data-del-col]").forEach((btn) => {
+        btn.addEventListener("click", () => { draftColumns.splice(Number(btn.dataset.delCol), 1); renderColumnsManagerList(); });
+      });
     }
 
     function buildPairSections(items, ov = null) {
@@ -1460,9 +1466,7 @@
 
       const cover = document.createElement("section");
       cover.className = `pdf-page pdf-page--cover garde-photo-cover ${isLandscape ? "is-landscape" : ""}`;
-      cover.innerHTML = `
-        <div class="garde-bg-frame ${activeDef.cls}"></div>
-        <div class="garde-editable-layer">${customBlocksHtml}</div>`;
+      cover.innerHTML = `<div class="garde-bg-frame ${activeDef.cls}"></div><div class="garde-editable-layer">${customBlocksHtml}</div>`;
       container.appendChild(cover);
 
       if (isLandscape) {
@@ -1522,20 +1526,23 @@
     }
 
     async function exportExcelWithImages() {
+      const cfg = getReportCfg();
+      const visibleCols = (cfg.columns || DEFAULT_COLUMNS).filter((c) => c.enabled);
       const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all;
       if (!chosen.length || typeof ExcelJS === "undefined") return toast("لا توجد صور أو ExcelJS غير متوفر");
       const wb = new ExcelJS.Workbook(), ws = wb.addWorksheet("Rapport_Environnement");
-      ws.columns = [
-        { header: "Photo", width: 24 }, { header: "Date", width: 13 }, { header: "Heure", width: 11 },
-        { header: "Emplacement", width: 30 }, { header: "Coordonnée (X, Y)", width: 28 },
-        { header: "Catégorie", width: 22 }, { header: "Action", width: 32 }, { header: "Tags", width: 18 },
-      ];
+      ws.columns = visibleCols.map((c) => ({ header: c.label, width: c.key === "photo" ? 24 : 20 }));
+      const photoColIdx = visibleCols.findIndex((c) => c.key === "photo");
       for (let i = 0; i < chosen.length; i++) {
-        const r = chosen[i], row = ws.addRow(["", formatYmd(r.timestamp), formatHms(r.timestamp), r.address || "", formatCoordsExact(r), r.topic || "", r.actionFr || "", r.extras || ""]);
+        const r = chosen[i];
+        const rowVals = visibleCols.map((c) => c.key === "photo" ? "" : getCellValue(r, c.key));
+        const row = ws.addRow(rowVals);
         row.height = 100;
-        const imageId = wb.addImage({ buffer: await r.photoBlob.arrayBuffer(), extension: "jpeg" });
-        ws.addImage(imageId, { tl: { col: 0.08, row: i + 1 + 0.08 }, ext: { width: 150, height: 118 } });
+        if (photoColIdx >= 0) {
+          const imageId = wb.addImage({ buffer: await r.photoBlob.arrayBuffer(), extension: "jpeg" });
+          ws.addImage(imageId, { tl: { col: photoColIdx + 0.08, row: i + 1 + 0.08 }, ext: { width: 150, height: 118 } });
+        }
       }
       downloadBlob(new Blob([await wb.xlsx.writeBuffer()], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }), `Rapport_DESC_${formatYmd(Date.now())}.xlsx`);
       toast("تم تحميل Excel");
@@ -1566,7 +1573,11 @@
     $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
     $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
     $("btnToggleExcelEdit").addEventListener("click", async () => { excelEditMode = !excelEditMode; state.reportTab = "photos"; await renderReportDrawer(); });
-    $("btnAddExcelRow").addEventListener("click", () => { const tb = document.querySelector("#excelPreviewTable tbody"); if (tb) tb.insertAdjacentHTML("beforeend", "<tr><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td></tr>"); });
+    $("btnAddExcelRow").addEventListener("click", () => {
+      const visibleCols = (getReportCfg().columns || DEFAULT_COLUMNS).filter((c) => c.enabled);
+      const tb = document.querySelector("#excelPreviewTable tbody");
+      if (tb) tb.insertAdjacentHTML("beforeend", `<tr>${visibleCols.map(() => "<td contenteditable='true'>—</td>").join("")}</tr>`);
+    });
     $("btnPrintSummaryOnly").addEventListener("click", async () => {
       state.reportTab = "summary";
       await renderReportDrawer();
@@ -1584,9 +1595,38 @@
       requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500); }));
     });
 
-    $("btnOpenEditReport").addEventListener("click", () => { const cfg = getReportCfg(); $("cfgSummaryPage").checked = !!cfg.summaryPage; $("cfgTitle").value = cfg.title || ""; $("cfgPreparedBy").value = cfg.preparedBy || ""; $("cfgLegend").value = cfg.legend || ""; $("drawerEditReport").classList.add("open"); });
+    $("btnOpenEditReport").addEventListener("click", () => {
+      const cfg = getReportCfg();
+      draftColumns = cfg.columns.map((c) => ({ ...c }));
+      renderColumnsManagerList();
+      $("cfgSummaryPage").checked = !!cfg.summaryPage;
+      $("cfgTitle").value = cfg.title || "";
+      $("cfgPreparedBy").value = cfg.preparedBy || "";
+      $("cfgLegend").value = cfg.legend || "";
+      $("drawerEditReport").classList.add("open");
+    });
+    $("btnAddCustomColumn")?.addEventListener("click", () => {
+      const inp = $("inpNewColumnName");
+      const label = (inp?.value || "").trim();
+      if (!label) return toast("أدخل اسم العمود");
+      const key = `custom_${label.toLowerCase().replace(/[^a-z0-9]+/gi, "_")}_${Date.now().toString().slice(-4)}`;
+      draftColumns.push({ key, label, enabled: true, custom: true });
+      inp.value = "";
+      renderColumnsManagerList();
+    });
     $("closeDrawerEditReport").addEventListener("click", () => $("drawerEditReport").classList.remove("open"));
-    $("btnSaveReportConfig").addEventListener("click", async () => { const cfg = getReportCfg(); cfg.summaryPage = $("cfgSummaryPage").checked; cfg.title = $("cfgTitle").value.trim(); cfg.preparedBy = $("cfgPreparedBy").value.trim(); cfg.legend = $("cfgLegend").value.trim(); saveReportCfg(cfg); $("drawerEditReport").classList.remove("open"); await renderReportDrawer(); });
+    $("btnSaveReportConfig").addEventListener("click", async () => {
+      const cfg = getReportCfg();
+      cfg.columns = draftColumns.length ? draftColumns : DEFAULT_COLUMNS.map((c) => ({ ...c }));
+      cfg.summaryPage = $("cfgSummaryPage").checked;
+      cfg.title = $("cfgTitle").value.trim();
+      cfg.preparedBy = $("cfgPreparedBy").value.trim();
+      cfg.legend = $("cfgLegend").value.trim();
+      saveReportCfg(cfg);
+      $("drawerEditReport").classList.remove("open");
+      await renderReportDrawer();
+      toast("تم حفظ الأعمدة");
+    });
 
     $("selPdfModel").addEventListener("change", async (e) => { pdfModel = e.target.value === "pairs" ? "pairs" : "constats"; await renderPdfReport(); });
     $("selCoverModel").addEventListener("change", async (e) => {
@@ -1597,7 +1637,7 @@
     });
 
     $("closeDrawerNoteWord").addEventListener("click", () => $("drawerNoteWord").classList.remove("open"));
-    ["wordNoteHeader", "wordNoteTitle", "wordNoteMeta", "wordNoteFooter"].forEach((id) => $(id)?.addEventListener("input", saveWordNoteParts));
+    ["wordNoteHeader", "wordNoteTitle", "wordNoteMeta"].forEach((id) => $(id)?.addEventListener("input", saveWordNoteParts));
     document.querySelectorAll("#drawerNoteWord [data-cmd]").forEach((btn) => btn.addEventListener("click", () => { document.execCommand(btn.dataset.cmd, false, null); saveWordDocState(); }));
     $("wordNoteEditor")?.addEventListener("input", async () => { saveWordDocState(); const cur = getPdfOverrides(); cur.note = { text: $("wordNoteEditor").innerText.trim(), manual: true }; savePdfOverrides(cur); });
     $("btnNoteUndo")?.addEventListener("click", () => document.execCommand("undo", false, null));
@@ -1605,8 +1645,8 @@
     $("btnNoteDragMode")?.addEventListener("click", () => { noteDragEnabled = !noteDragEnabled; $("btnNoteDragMode").classList.toggle("pill-dark", noteDragEnabled); $("wordNoteSheet")?.querySelectorAll(".note-block").forEach((b) => { b.classList.toggle("drag-ready", noteDragEnabled); b.contentEditable = noteDragEnabled ? "false" : "true"; }); });
     $("btnNoteFontMinus")?.addEventListener("click", () => { if (activeNoteBlock) activeNoteBlock.style.fontSize = `${Math.max(10, (parseFloat(getComputedStyle(activeNoteBlock).fontSize) || 14) - 1)}px`; });
     $("btnNoteFontPlus")?.addEventListener("click", () => { if (activeNoteBlock) activeNoteBlock.style.fontSize = `${Math.min(32, (parseFloat(getComputedStyle(activeNoteBlock).fontSize) || 14) + 1)}px`; });
-    $("btnNoteAddText")?.addEventListener("click", () => { const p = document.createElement("div"); p.className = "note-block"; p.contentEditable = "true"; p.textContent = "فقرة جديدة..."; $("wordNoteSheet")?.insertBefore(p, $("wordNoteFooter")); bindNoteBlocks(); });
-    $("btnNoteAddTable")?.addEventListener("click", () => { const tbl = document.createElement("table"); tbl.className = "note-block"; tbl.style.cssText = "width:100%;border-collapse:collapse;"; tbl.innerHTML = "<tr><td contenteditable='true' style='border:1px solid #14532d;padding:6px;'>البيان</td><td contenteditable='true' style='border:1px solid #14532d;padding:6px;'>العدد</td></tr>"; $("wordNoteSheet")?.insertBefore(tbl, $("wordNoteFooter")); bindNoteBlocks(); });
+    $("btnNoteAddText")?.addEventListener("click", () => { const p = document.createElement("p"); p.className = "note-block"; p.contentEditable = "true"; p.style.textIndent = "1.8em"; p.textContent = "فقرة جديدة..."; $("wordNoteSheet")?.appendChild(p); bindNoteBlocks(); });
+    $("btnNoteAddTable")?.addEventListener("click", () => { const tbl = document.createElement("table"); tbl.className = "note-block"; tbl.style.cssText = "width:100%;border-collapse:collapse;"; tbl.innerHTML = "<tr><td contenteditable='true' style='border:1px solid #14532d;padding:6px;'>البيان</td><td contenteditable='true' style='border:1px solid #14532d;padding:6px;'>العدد</td></tr>"; $("wordNoteSheet")?.appendChild(tbl); bindNoteBlocks(); });
     $("btnNoteDelBlock")?.addEventListener("click", () => { if (activeNoteBlock && activeNoteBlock.id !== "wordNoteEditor") { activeNoteBlock.remove(); activeNoteBlock = null; } });
     $("btnSyncWordNote").addEventListener("click", async () => { const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob); const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; const t = buildSmartAdminNote(chosen, { badge: state.badge }); localStorage.removeItem(NOTE_DOC_HTML_KEY); $("wordNoteEditor").innerHTML = textToDocHtml(t); toast("تم التحديث بالعربية"); });
     $("btnCopyWordNote").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("wordNoteEditor").innerText); toast("تم النسخ"); } catch {} });
@@ -1616,9 +1656,8 @@
         const title = $("wordNoteTitle")?.textContent || "مذكرة إخبارية";
         const meta = $("wordNoteMeta")?.textContent || "";
         const body = $("wordNoteEditor")?.innerHTML || "";
-        const footer = $("wordNoteFooter")?.innerHTML || "";
         if (!body.trim()) return toast("المذكرة فارغة");
-        const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar"><head><meta charset="utf-8"/><style>@page{size:A4;margin:18mm 20mm;}body{font-family:Arial,Tahoma,sans-serif;direction:rtl;color:#0f172a;line-height:2.05;}.hdr{text-align:center;font-weight:bold;font-size:12.5pt;line-height:1.6;}.ttl{text-align:center;font-size:20pt;font-weight:bold;margin:16px 0 6px;}.meta{text-align:center;font-size:11pt;color:#334155;margin-bottom:14px;}.body{font-size:14pt;text-align:justify;line-height:2.1;}.ftr{text-align:left;font-weight:bold;font-size:12.5pt;margin-top:42px;}</style></head><body><div class="hdr">${header}</div><div class="ttl">${title}</div><div class="meta">${meta}</div><div class="body">${body}</div><div class="ftr">${footer}</div></body></html>`;
+        const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar"><head><meta charset="utf-8"/><style>@page{size:A4;margin:18mm 20mm;}body{font-family:Arial,Tahoma,sans-serif;direction:rtl;color:#0f172a;line-height:2.05;}.hdr-wrap{width:100%;text-align:left;}.hdr{display:inline-block;text-align:center;font-weight:bold;font-size:12.5pt;line-height:1.6;}.ttl{text-align:center;font-size:20pt;font-weight:bold;margin:16px 0 6px;}.meta{text-align:center;font-size:11pt;color:#334155;margin-bottom:14px;}.body p{font-size:14pt;text-align:justify;line-height:2.1;text-indent:1.8em;margin:0 0 12px 0;}</style></head><body><div class="hdr-wrap"><div class="hdr">${header}</div></div><div class="ttl">${title}</div><div class="meta">${meta}</div><div class="body">${body}</div></body></html>`;
         downloadBlob(new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" }), `Mudakkira_${formatYmd(Date.now())}.doc`);
         toast("تم تحميل ملف Word");
       } catch {
@@ -1627,7 +1666,6 @@
     });
     $("btnPrintWordNote").addEventListener("click", () => { const pb = $("wordNotePrintBody"), ed = $("wordNoteEditor"); if (pb && ed) pb.innerHTML = ed.innerHTML || ""; document.body.classList.remove("print-excel-landscape", "print-summary-only", "print-pairs-landscape"); document.body.classList.add("print-note-only"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); })); });
 
-    /* أزرار شريط التحرير المبسّط (نص حر فقط) */
     $("btnAddFreeText")?.addEventListener("click", async () => {
       const cur = getPdfOverrides();
       const blocks = Array.isArray(cur.cover.customBlocks) ? [...cur.cover.customBlocks] : [];
@@ -1638,41 +1676,13 @@
       const last = $("pdfPagesContainer")?.querySelector("[data-studio-target^='customBlock-']:last-of-type");
       if (last) { activeStudioEl = last; last.classList.add("is-selected"); }
     });
-    $("btnTextDragMode")?.addEventListener("click", async () => {
-      textDragEnabled = !textDragEnabled;
-      $("btnTextDragMode")?.classList.toggle("is-active", textDragEnabled);
-      await renderPdfReport();
-    });
-    $("btnTextBold")?.addEventListener("click", () => {
-      if (!activeStudioEl) return toast("اختر نصاً أولاً");
-      activeStudioEl.style.fontWeight = (getComputedStyle(activeStudioEl).fontWeight === "700" || Number(getComputedStyle(activeStudioEl).fontWeight) >= 700) ? "400" : "700";
-      persistInlineEditsFromDom();
-    });
-    $("btnTextItalic")?.addEventListener("click", () => {
-      if (!activeStudioEl) return toast("اختر نصاً أولاً");
-      activeStudioEl.style.fontStyle = getComputedStyle(activeStudioEl).fontStyle === "italic" ? "normal" : "italic";
-      persistInlineEditsFromDom();
-    });
-    $("btnTextUnderline")?.addEventListener("click", () => {
-      if (!activeStudioEl) return toast("اختر نصاً أولاً");
-      activeStudioEl.style.textDecoration = getComputedStyle(activeStudioEl).textDecoration.includes("underline") ? "none" : "underline";
-      persistInlineEditsFromDom();
-    });
-    $("btnTextMinus")?.addEventListener("click", () => {
-      if (!activeStudioEl) return toast("اختر نصاً أولاً");
-      activeStudioEl.style.fontSize = `${Math.max(10, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 16) - 2)}px`;
-      persistInlineEditsFromDom();
-    });
-    $("btnTextPlus")?.addEventListener("click", () => {
-      if (!activeStudioEl) return toast("اختر نصاً أولاً");
-      activeStudioEl.style.fontSize = `${Math.min(48, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 16) + 2)}px`;
-      persistInlineEditsFromDom();
-    });
-    $("inpTextColor")?.addEventListener("input", (e) => {
-      if (!activeStudioEl) return;
-      activeStudioEl.style.color = e.target.value;
-      persistInlineEditsFromDom();
-    });
+    $("btnTextDragMode")?.addEventListener("click", async () => { textDragEnabled = !textDragEnabled; $("btnTextDragMode")?.classList.toggle("is-active", textDragEnabled); await renderPdfReport(); });
+    $("btnTextBold")?.addEventListener("click", () => { if (!activeStudioEl) return toast("اختر نصاً أولاً"); activeStudioEl.style.fontWeight = (getComputedStyle(activeStudioEl).fontWeight === "700" || Number(getComputedStyle(activeStudioEl).fontWeight) >= 700) ? "400" : "700"; persistInlineEditsFromDom(); });
+    $("btnTextItalic")?.addEventListener("click", () => { if (!activeStudioEl) return toast("اختر نصاً أولاً"); activeStudioEl.style.fontStyle = getComputedStyle(activeStudioEl).fontStyle === "italic" ? "normal" : "italic"; persistInlineEditsFromDom(); });
+    $("btnTextUnderline")?.addEventListener("click", () => { if (!activeStudioEl) return toast("اختر نصاً أولاً"); activeStudioEl.style.textDecoration = getComputedStyle(activeStudioEl).textDecoration.includes("underline") ? "none" : "underline"; persistInlineEditsFromDom(); });
+    $("btnTextMinus")?.addEventListener("click", () => { if (!activeStudioEl) return toast("اختر نصاً أولاً"); activeStudioEl.style.fontSize = `${Math.max(10, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 16) - 2)}px`; persistInlineEditsFromDom(); });
+    $("btnTextPlus")?.addEventListener("click", () => { if (!activeStudioEl) return toast("اختر نصاً أولاً"); activeStudioEl.style.fontSize = `${Math.min(48, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 16) + 2)}px`; persistInlineEditsFromDom(); });
+    $("inpTextColor")?.addEventListener("input", (e) => { if (!activeStudioEl) return; activeStudioEl.style.color = e.target.value; persistInlineEditsFromDom(); });
     $("btnTextDelete")?.addEventListener("click", async () => {
       if (!activeStudioEl) return toast("اختر نصاً أولاً");
       const target = activeStudioEl.dataset.studioTarget || "";
@@ -1682,20 +1692,12 @@
         const blocks = [...(cur.cover.customBlocks || [])];
         blocks.splice(idx, 1);
         cur.cover = { ...cur.cover, customBlocks: blocks };
-        savePdfOverrides(cur);
-        activeStudioEl = null;
-        await renderPdfReport();
-      } else {
-        activeStudioEl.textContent = "";
-      }
+        savePdfOverrides(cur); activeStudioEl = null; await renderPdfReport();
+      } else { activeStudioEl.textContent = ""; }
     });
 
     $("btnTogglePdfEdit").addEventListener("click", async () => {
-      if (pdfEditMode) {
-        persistInlineEditsFromDom();
-        textDragEnabled = false;
-        $("btnTextDragMode")?.classList.remove("is-active");
-      }
+      if (pdfEditMode) { persistInlineEditsFromDom(); textDragEnabled = false; $("btnTextDragMode")?.classList.remove("is-active"); }
       pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer"; $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
     });
     $("closeDrawerPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); pdfEditMode = false; textDragEnabled = false; $("btnTextDragMode")?.classList.remove("is-active"); $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
