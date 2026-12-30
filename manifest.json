@@ -1,7 +1,7 @@
 {
   "name": "DESC — Caméra & Rapport Terrain",
   "short_name": "DESC",
-  "description": "Caméra terrain, rapports PDF, Excel & notes administratives — Division de l'Environnement",
+  "description": "Application de capture terrain géolocalisée, rapports PDF, Excel et note administrative.",
   "start_url": "./index.html?v=192",
   "scope": "./",
   "display": "standalone",
@@ -13,7 +13,7 @@
   "icons": [
     {
       "src": "./garde-p1.png?v=192",
-      "sizes": "192x192",
+      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
@@ -21,7 +21,7 @@
       "src": "./garde-p2.png?v=192",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "maskable"
     }
   ]
 }
