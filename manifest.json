@@ -1,22 +1,27 @@
 {
   "name": "DESC — Caméra & Rapport Terrain",
-  "short_name": "DESC Terrain",
+  "short_name": "DESC",
+  "description": "Caméra terrain, rapports PDF, Excel & notes administratives — Division de l'Environnement",
   "start_url": "./index.html?v=192",
   "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f1f5f9",
   "theme_color": "#14532d",
-  "orientation": "portrait",
+  "lang": "fr",
+  "dir": "ltr",
   "icons": [
     {
       "src": "./garde-p1.png?v=192",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "src": "./garde-p1.png?v=192",
+      "src": "./garde-p2.png?v=192",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any maskable"
     }
   ]
 }
