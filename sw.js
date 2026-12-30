@@ -1,5 +1,5 @@
-const CACHE_NAME = "desc-env-v192";
-const ASSETS = [
+const CACHE_NAME = "desc-cam-v192";
+const CORE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json?v=192",
@@ -13,9 +13,8 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
+      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
       .then(() => self.skipWaiting())
-      .catch(() => self.skipWaiting())
   );
 });
 
@@ -39,48 +38,42 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
 
-  // عدم تخزين طلبات الخرائط أو المواقع
+  // لا نتدخل في طلبات الخرائط أو الـ GPS أو واجهات برمجة خارجية
   if (
-    url.hostname.includes("nominatim") ||
-    url.hostname.includes("overpass")
+    url.origin !== self.location.origin &&
+    !url.hostname.includes("jsdelivr.net")
   ) {
     return;
   }
 
-  // Network First لصفحة index.html باش التحديثات تبان مباشرة
-  const isHtmlRequest =
-    req.mode === "navigate" || url.pathname.endsWith("/index.html");
-
-  if (isHtmlRequest) {
+  // لصفحة التطبيق الرئيسية: شبكة أولاً ثم كاش (باش التحديثات تبان بسرعة)
+  if (req.mode === "navigate" || url.pathname.endsWith("/index.html")) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          if (res && res.status === 200) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("./index.html", copy));
-          }
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
           return res;
         })
-        .catch(() =>
-          caches.match(req).then((cached) => cached || caches.match("./index.html"))
-        )
+        .catch(() => caches.match(req).then((r) => r || caches.match("./index.html")))
     );
     return;
   }
 
-  // Cache First لباقي الملفات والصور المحلية
+  // للباقي: كاش أولاً ثم شبكة مع تخزين نسخة محلية
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(req).then((res) => {
-        if (res && res.status === 200 && res.type === "basic") {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-        }
-        return res;
-      });
+      return fetch(req)
+        .then((res) => {
+          if (res && res.status === 200 && res.type !== "opaque") {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => cached);
     })
   );
 });
