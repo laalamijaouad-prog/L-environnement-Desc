@@ -93,67 +93,36 @@
     .excel-cover-meta td { padding: 9px 12px; border: 1px solid #bbf7d0; }
     .excel-cover-meta td:first-child { width: 34%; background: #f0fdf4; color: #14532d; font-weight: 800; }
 
-    .word-sheet { direction: rtl; text-align: right; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; padding: 14mm 16mm; width: 100%; max-width: 210mm; min-height: 265mm; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box; position: relative; overflow: hidden; }
-    .word-sheet-header { font-size: 11px; line-height: 1.5; color: #334155; font-weight: 600; text-align: center; padding-bottom: 6px; }
-    .word-sheet-title { text-align: center; font-size: 19px; font-weight: 800; color: #0f172a; margin: 8px 0 2px; }
-    #wordNoteMeta { font-size: 11.5px; color: #475569; font-weight: 600; text-align: center; }
-    .note-block { position: relative; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; border: 1px dashed rgba(20, 83, 45, 0.25); border-radius: 6px; padding: 6px 8px; background: #fff; }
+    /* قالب المذكرة الإخبارية الموحد */
+    .word-sheet {
+      direction: rtl; text-align: right; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px;
+      padding: 18mm 20mm; width: 100%; max-width: 210mm; min-height: 277mm; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 14px; box-sizing: border-box; position: relative; overflow: hidden;
+    }
+    .word-sheet-header { font-size: 12.5px; line-height: 1.65; color: #0f172a; font-weight: 700; text-align: center; padding-bottom: 4px; }
+    .word-sheet-title { text-align: center; font-size: 22px; font-weight: 900; color: #0f172a; margin: 14px 0 4px; }
+    #wordNoteMeta { font-size: 12px; color: #334155; font-weight: 700; text-align: center; margin-bottom: 8px; }
+    .note-block { position: relative; max-width: 100%; box-sizing: border-box; overflow-wrap: anywhere; border: 1px dashed rgba(20, 83, 45, 0.22); border-radius: 6px; padding: 6px 8px; background: #fff; }
     .note-block.is-selected { outline: 2px solid var(--blue); }
     .note-block.drag-ready { cursor: grab; background: #f0fdf4; touch-action: none; }
     .note-block.drag-ready:active { cursor: grabbing; }
-    .word-doc-body { flex: 1; min-height: 300px; font-size: 14px; line-height: 2.05; color: #0f172a; white-space: pre-line; border: 1px solid #e2e8f0 !important; border-radius: 8px; padding: 12px 14px; background: #ffffff; }
+    .word-doc-body { flex: 1; min-height: 300px; font-size: 15px; line-height: 2.15; color: #0f172a; text-align: justify; white-space: pre-line; border: 1px solid #e2e8f0 !important; border-radius: 8px; padding: 14px 16px; background: #ffffff; }
     #wordNotePrintBody { display: none; }
+    #wordNoteFooter { margin-top: auto; text-align: left; font-size: 13.5px; font-weight: 800; color: #0f172a; padding-top: 24px; }
 
     /* شريط تحرير مبسّط: أداة نص حرة واحدة فقط */
     .studio-bar { display: none; gap: 6px; flex-wrap: wrap; align-items: center; background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
     .studio-bar.open { display: flex; }
     .studio-color { width: 34px; height: 34px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: #fff; cursor: pointer; }
 
-    /* خانات قابلة للتحريك فوق خطي Du و au في صورة الغلاف */
-    .garde-inline-dates {
-      position: absolute;
-      left: 11%;
-      right: 11%;
-      bottom: 13.5%;
-      z-index: 4;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      pointer-events: auto;
-      touch-action: none;
-    }
-    .garde-inline-dates.is-dragging { cursor: grabbing; outline: 2px dashed var(--blue); border-radius: 8px; }
-    .garde-date-slot {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-weight: 900;
-      font-size: 13px;
-      color: #0f3d21;
-    }
-    .garde-date-input {
-      width: 102px !important;
-      padding: 2px 6px !important;
-      font-size: 12.5px !important;
-      font-weight: 800 !important;
-      color: #0f172a !important;
-      background: rgba(255, 255, 255, 0.85) !important;
-      border: 0 !important;
-      border-bottom: 2px solid #14532d !important;
-      border-radius: 4px !important;
-      text-align: center;
-    }
-
     @media (max-width: 420px) {
       #drawerPdfReport .icon-btn { padding: 0 8px; font-size: 11px; }
       #selPdfModel, #selCoverModel { max-width: 155px !important; font-size: 11px !important; }
-      .garde-date-input { width: 84px !important; font-size: 11px !important; }
     }
 
     @page { size: A4 portrait; margin: 5mm; }
     @page landscape { size: A4 landscape; margin: 5mm; }
-    @page noteA4 { size: A4 portrait; margin: 10mm; }
+    @page noteA4 { size: A4 portrait; margin: 12mm; }
 
     .pdf-page { width: 100%; max-width: 100%; height: 282mm; max-height: 282mm; margin: 0 auto 8px; background: #fff; color: #0f172a; border: 2px solid var(--green); border-radius: 10px; padding: 5px 7px; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; overflow: hidden; break-inside: avoid; page-break-inside: avoid; box-sizing: border-box; }
     .pdf-page-body { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 4px; }
@@ -227,7 +196,6 @@
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; color-adjust: exact !important; }
       .studio-bar, .no-print { display: none !important; }
-      .garde-date-input { background: transparent !important; border: 0 !important; }
       .garde-extra-block { border: 0 !important; }
       [contenteditable="true"] { outline: none !important; }
       html, body { width: 100% !important; height: auto !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; background: #ffffff !important; }
@@ -240,14 +208,26 @@
       .pdf-card--empty .pdf-empty-frame, .pdf-card--empty .pdf-plus-icon, .pdf-card--empty .pdf-empty-slot-label, .pdf-card--empty * { display: none !important; }
       .pdf-card--empty { border: 1.5px dashed var(--green-line) !important; background: #ffffff !important; box-shadow: none !important; }
 
+      /* طباعة المذكرة الإخبارية بنفس التنسيق الرسمي */
       body.print-note-only { page: noteA4; }
       body.print-note-only > :not(#drawerNoteWord) { display: none !important; }
       body.print-note-only #drawerNoteWord { position: static !important; display: block !important; background: #ffffff !important; }
       body.print-note-only #drawerNoteWord .sheet { position: static !important; max-height: none !important; overflow: visible !important; border-radius: 0 !important; box-shadow: none !important; padding: 0 !important; }
-      body.print-note-only .word-sheet { width: 100% !important; max-width: 100% !important; min-height: 270mm !important; border: none !important; border-radius: 0 !important; padding: 10mm 14mm !important; gap: 10px !important; background: #ffffff !important; }
+      body.print-note-only .word-sheet { width: 100% !important; max-width: 100% !important; min-height: 270mm !important; border: none !important; border-radius: 0 !important; padding: 14mm 18mm !important; gap: 14px !important; background: #ffffff !important; }
       body.print-note-only .note-block, body.print-note-only .word-sheet-header, body.print-note-only .word-sheet-title, body.print-note-only #wordNoteMeta, body.print-note-only #wordNoteFooter, body.print-note-only .word-doc-body { border: none !important; outline: none !important; background: transparent !important; transform: none !important; padding: 0 !important; }
+      body.print-note-only .word-sheet-header { font-size: 12.5px !important; line-height: 1.65 !important; text-align: center !important; }
+      body.print-note-only .word-sheet-title { font-size: 22px !important; font-weight: 900 !important; text-align: center !important; margin: 12px 0 4px !important; }
+      body.print-note-only #wordNoteMeta { font-size: 12px !important; text-align: center !important; margin-bottom: 10px !important; }
       body.print-note-only #wordNoteEditor { display: none !important; }
-      body.print-note-only #wordNotePrintBody { display: block !important; font-size: 14px !important; line-height: 2.05 !important; color: #0f172a !important; text-align: justify !important; direction: rtl !important; margin-top: 6px !important; }
+      body.print-note-only #wordNotePrintBody { display: block !important; font-size: 15px !important; line-height: 2.15 !important; color: #0f172a !important; text-align: justify !important; direction: rtl !important; margin-top: 8px !important; }
+      body.print-note-only #wordNoteFooter { margin-top: auto !important; text-align: left !important; font-size: 13.5px !important; font-weight: 800 !important; padding-top: 28px !important; }
+
+      /* طباعة صفحة Résumé فقط */
+      body.print-summary-only > :not(#drawerReport) { display: none !important; }
+      body.print-summary-only #drawerReport { position: static !important; display: block !important; background: #fff !important; }
+      body.print-summary-only #drawerReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 8mm 10mm !important; box-shadow: none !important; }
+      body.print-summary-only #reportSummaryView { display: block !important; width: 100% !important; }
+      body.print-summary-only #reportPhotosView, body.print-summary-only #excelPrintCover { display: none !important; }
 
       body.print-excel-landscape { page: landscape; }
       body.print-excel-landscape > :not(#drawerReport) { display: none !important; }
@@ -272,17 +252,17 @@
       body.print-pairs-landscape .pdf-page:last-child { break-after: auto; page-break-after: auto; }
       body.print-pairs-landscape .pair-slot-media img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
 
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) > :not(#drawerPdfReport) { display: none !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:not(.garde-photo-cover) { width: 100% !important; height: 282mm !important; margin: 0 !important; padding: 4mm !important; break-after: page; page-break-after: always; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 282mm !important; max-height: 282mm !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; break-after: page; page-break-after: always; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-grid-10 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(5, minmax(0, 1fr)) !important; gap: calc(4px * var(--frame-scale)) !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-card { height: 100% !important; min-height: 0 !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame { background: #ffffff !important; padding: 0 !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
-      body:not(.print-excel-landscape):not(.print-note-only):not(.print-pairs-landscape) .pdf-info-card { flex: 0 0 18px !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) > :not(#drawerPdfReport) { display: none !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) #drawerPdfReport { position: static !important; display: block !important; width: 100% !important; background: #fff !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) #drawerPdfReport .sheet { position: static !important; max-width: 100% !important; max-height: none !important; overflow: visible !important; padding: 0 !important; box-shadow: none !important; display: block !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) .pdf-page:not(.garde-photo-cover) { width: 100% !important; height: 282mm !important; margin: 0 !important; padding: 4mm !important; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) .pdf-page:last-child { break-after: auto; page-break-after: auto; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) .pdf-page--cover.garde-photo-cover { width: 100% !important; height: 282mm !important; max-height: 282mm !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; break-after: page; page-break-after: always; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) .pdf-grid-10 { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: repeat(5, minmax(0, 1fr)) !important; gap: calc(4px * var(--frame-scale)) !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) .pdf-card { height: 100% !important; min-height: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) .pdf-photo-frame { background: #ffffff !important; padding: 0 !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) .pdf-photo-frame img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center !important; }
+      body:not(.print-excel-landscape):not(.print-note-only):not(.print-summary-only):not(.print-pairs-landscape) .pdf-info-card { flex: 0 0 18px !important; }
     }
 
     .toast { position: fixed; top: 68px; left: 50%; transform: translateX(-50%); z-index: 40; background: rgba(15,23,42,.92); color: #fff; padding: 7px 15px; border-radius: 999px; font-size: 12px; font-weight: 600; display: none; }
@@ -506,7 +486,7 @@
       <div class="no-print" style="display:flex;gap:6px;flex-wrap:wrap;">
         <button class="icon-btn" id="btnToggleExcelEdit" type="button">✎ Éditer Tableau</button>
         <button class="icon-btn" id="btnAddExcelRow" type="button">+ Ligne</button>
-        <button class="icon-btn" id="btnOpenWordFromExcel" type="button">مذكرة (Word)</button>
+        <button class="icon-btn" id="btnPrintSummaryOnly" type="button">Imprimer Résumé</button>
       </div>
       <div id="excelPrintCover" class="excel-print-cover"></div>
       <div id="reportSummaryView"></div>
@@ -615,7 +595,7 @@
         <div class="note-block" id="wordNoteMeta" data-note-block="meta" contenteditable="true" spellcheck="false"></div>
         <div class="note-block word-doc-body" id="wordNoteEditor" data-note-block="body" contenteditable="true" spellcheck="false"></div>
         <div id="wordNotePrintBody" aria-hidden="true"></div>
-        <div class="note-block" id="wordNoteFooter" data-note-block="footer" contenteditable="true" spellcheck="false" style="margin-top:auto;text-align:left;font-size:12px;font-weight:700;">
+        <div class="note-block" id="wordNoteFooter" data-note-block="footer" contenteditable="true" spellcheck="false">
           رئيس قسم البيئة والمصالح المفوضة
         </div>
       </div>
@@ -650,8 +630,42 @@
     const TOPIC_TO_OPERATION_FR = {};
     const TOPIC_TO_PAIR_TITLE_FR = {};
     const TOPIC_ROUTE_MAP = {};
-    const TOPIC_TO_AR = {};
     const CONSTAT_TO_PAIR_TOPIC = {};
+
+    /* قاموس تعريب شامل للمصطلحات الفرنسية في Constats و Avant ➔ Après */
+    const TOPIC_TO_AR = {
+      "Désherbage": "إزالة الأعشاب الضارة",
+      "Balayage": "عملية الكنس",
+      "Balayage mécanique": "الكنس الميكانيكي",
+      "Déchets verts": "النفايات الخضراء",
+      "Déchets divers": "النفايات المتنوعة",
+      "Gravats": "مخلفات الهدم والردوم",
+      "Corbeilles": "سلات المهملات",
+      "Lavage": "عملية الغسل والتنظيف بالماء",
+      "Besoin de lavage": "الحاجة إلى الغسل والتنظيف بالماء",
+      "Peinture bacs": "طلاء حاويات الأزبال",
+      "Rénovation bacs": "تجديد وإصلاح الحاويات",
+      "Désinfection bacs": "تعقيم الحاويات بالكلور",
+      "Abords mosquées": "تنظيف محيط المساجد",
+      "Plages & sable": "تنظيف الشواطئ وإزالة الرمال",
+      "Piquetage": "عملية البيكتاج",
+      "Finition / reprises": "أشغال الإنهاء والاستدراك",
+      "Reprises de nettoyage": "عمليات استدراك النظافة",
+      "Nettoyage trottoirs": "تنظيف الأرصفة",
+      "Résorption dépôt sauvage": "إزالة المطرح العشوائي",
+      "Résorption point noir": "معالجة النقطة السوداء",
+      "Collecte / débordement bacs": "جمع وتفريغ الحاويات",
+      "Débordement des bacs": "فيضان حاويات الأزبال",
+      "Remplacement bacs": "استبدال الحاويات المتدهورة",
+      "Évacuation encombrants": "إجلاء النفايات الضخمة",
+      "Traitement odeurs / lixiviat": "معالجة الروائح والعصارة",
+      "Effacement tags / affichages": "إزالة الكتابات والملصقات الجدارية",
+      "Curage caniveaux": "تنظيف قنوات تصريف المياه",
+      "Assèchement eaux stagnantes": "تجفيف المياه الراكدة",
+      "Remise en état — Ravages / Tahou": "إعادة التهيئة والنظافة",
+      "Remise en état — Chantier": "تنظيف محيط الورش",
+      "Sans catégorie": "ملاحظات متفرقة",
+    };
 
     const CONSTATS_OFFICIELS_18 = {
       "Absence de balayage": { action: "Balayage requis sur le tronçon constaté", op: "Absence de balayage", pair: "Balayage", pairTitle: "Opération de balayage", ar: "غياب الكنس" },
@@ -684,6 +698,26 @@
       CONSTAT_TO_PAIR_TOPIC[k] = v.pair;
     }
 
+    function translateToArabic(raw = "") {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (TOPIC_TO_AR[s]) return TOPIC_TO_AR[s];
+      const lower = s.toLowerCase();
+      for (const [k, v] of Object.entries(TOPIC_TO_AR)) {
+        if (k.toLowerCase() === lower) return v;
+      }
+      if (/lavage/i.test(lower)) return "عملية الغسل والتنظيف بالماء";
+      if (/d[ée]sherbage/i.test(lower)) return "إزالة الأعشاب الضارة";
+      if (/balayage/i.test(lower)) return "عملية الكنس";
+      if (/gravats?/i.test(lower)) return "مخلفات الهدم والردوم";
+      if (/d[ée]chets?\s*verts?/i.test(lower)) return "نفايات خضراء";
+      if (/d[ée]chets?\s*divers?/i.test(lower)) return "نفايات متنوعة";
+      if (/bacs?\s*d[ée]grad/i.test(lower)) return "حاويات متدهورة";
+      if (/d[ée]bordement/i.test(lower)) return "فيضان حاويات الأزبال";
+      if (/finition|reprises?/i.test(lower)) return "أشغال الإنهاء والاستدراك";
+      return "ملاحظات متفرقة";
+    }
+
     function constatToOperationTitle(constat = "") {
       const clean = (constat || "").trim();
       if (!clean) return "";
@@ -698,13 +732,6 @@
       const s = String(stage || "").trim();
       if (s === "Avant" || s === "Après") return s;
       return "";
-    }
-
-    function formatSlashDateInput(raw = "") {
-      const digits = String(raw || "").replace(/\D/g, "").slice(0, 8);
-      if (digits.length <= 2) return digits;
-      if (digits.length <= 4) return `${digits.slice(0, 2)}/${digits.slice(2)}`;
-      return `${digits.slice(0, 2)}/${digits.slice(2, 4)}/${digits.slice(4)}`;
     }
 
     function detectLetterboxBounds(ctx, w, h) {
@@ -827,8 +854,22 @@
 
     let camStream = null, geoWatchId = null, lastMapFetchKey = "";
     let liveGeoCache = { lat: null, lon: null, accuracy: null, address: state.address, coords: state.coords };
-    let pdfEditMode = false, textDragEnabled = false, datesDragEnabled = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
+    let pdfEditMode = false, textDragEnabled = false, activeEmptySlot = null, activePairStage = "", activePairTopic = "";
     let pdfModel = "constats", reviewObjectUrl = "";
+
+    function normalizeCustomBlock(b) {
+      if (typeof b === "string") return { text: b, x: 0, y: 0, fontSize: 16, color: "#0f172a", bold: false, italic: false, underline: false };
+      return {
+        text: typeof b?.text === "string" ? b.text : "نص جديد...",
+        x: Number.isFinite(Number(b?.x)) ? Number(b.x) : 0,
+        y: Number.isFinite(Number(b?.y)) ? Number(b.y) : 0,
+        fontSize: Number.isFinite(Number(b?.fontSize)) ? Number(b.fontSize) : 16,
+        color: typeof b?.color === "string" ? b.color : "#0f172a",
+        bold: Boolean(b?.bold),
+        italic: Boolean(b?.italic),
+        underline: Boolean(b?.underline),
+      };
+    }
 
     function getPdfOverrides() {
       const raw = JSON.parse(localStorage.getItem(PDF_OVERRIDES_KEY) || "null") || {};
@@ -837,13 +878,9 @@
         cover: {
           portraitModel: sanitizePortraitCover(raw?.cover?.portraitModel),
           landscapeModel: sanitizeLandscapeCover(raw?.cover?.landscapeModel),
-          dateDuText: typeof raw?.cover?.dateDuText === "string" ? raw.cover.dateDuText : "",
-          dateAuText: typeof raw?.cover?.dateAuText === "string" ? raw.cover.dateAuText : "",
-          datesX: Number.isFinite(Number(raw?.cover?.datesX)) ? Number(raw.cover.datesX) : 0,
-          datesY: Number.isFinite(Number(raw?.cover?.datesY)) ? Number(raw.cover.datesY) : 0,
           bgScale: Number.isFinite(Number(raw?.cover?.bgScale)) ? Math.min(1.4, Math.max(0.75, Number(raw.cover.bgScale))) : 1,
           bgOffsetY: Number.isFinite(Number(raw?.cover?.bgOffsetY)) ? Number(raw.cover.bgOffsetY) : 0,
-          customBlocks: Array.isArray(raw?.cover?.customBlocks) ? raw.cover.customBlocks : [],
+          customBlocks: Array.isArray(raw?.cover?.customBlocks) ? raw.cover.customBlocks.map(normalizeCustomBlock) : [],
         },
         footer: typeof raw?.footer === "string" ? raw.footer : "",
         note: raw?.note || { text: "", manual: false },
@@ -858,13 +895,9 @@
         cover: {
           portraitModel: sanitizePortraitCover(ov?.cover?.portraitModel),
           landscapeModel: sanitizeLandscapeCover(ov?.cover?.landscapeModel),
-          dateDuText: typeof ov?.cover?.dateDuText === "string" ? ov.cover.dateDuText : "",
-          dateAuText: typeof ov?.cover?.dateAuText === "string" ? ov.cover.dateAuText : "",
-          datesX: Number.isFinite(Number(ov?.cover?.datesX)) ? Number(ov.cover.datesX) : 0,
-          datesY: Number.isFinite(Number(ov?.cover?.datesY)) ? Number(ov.cover.datesY) : 0,
           bgScale: Number.isFinite(Number(ov?.cover?.bgScale)) ? Math.min(1.4, Math.max(0.75, Number(ov.cover.bgScale))) : 1,
           bgOffsetY: Number.isFinite(Number(ov?.cover?.bgOffsetY)) ? Number(ov.cover.bgOffsetY) : 0,
-          customBlocks: Array.isArray(ov?.cover?.customBlocks) ? ov.cover.customBlocks : [],
+          customBlocks: Array.isArray(ov?.cover?.customBlocks) ? ov.cover.customBlocks.map(normalizeCustomBlock) : [],
         },
         footer: typeof ov?.footer === "string" ? ov.footer : "",
         note: ov?.note || { text: "", manual: false },
@@ -904,7 +937,7 @@
       } catch {}
     }
     function saveWordNoteParts() { localStorage.setItem(NOTE_PARTS_KEY, JSON.stringify({ header: $("wordNoteHeader")?.innerHTML || "", title: $("wordNoteTitle")?.textContent || "", meta: $("wordNoteMeta")?.textContent || "", footer: $("wordNoteFooter")?.textContent || "" })); }
-    function textToDocHtml(txt = "") { return String(txt).split(/\n{2,}/).map((p) => `<p style="margin:0 0 10px 0;">${p.replace(/\n/g, "<br/>")}</p>`).join(""); }
+    function textToDocHtml(txt = "") { return String(txt).split(/\n{2,}/).map((p) => `<p style="margin:0 0 12px 0;text-align:justify;">${p.replace(/\n/g, "<br/>")}</p>`).join(""); }
     function saveWordDocState() { saveWordNoteParts(); if ($("wordNoteEditor")) localStorage.setItem(NOTE_DOC_HTML_KEY, $("wordNoteEditor").innerHTML); }
 
     function openDB() { return new Promise((resolve, reject) => { const req = indexedDB.open(DB_NAME, DB_VERSION); req.onupgradeneeded = (e) => { const db = e.target.result; if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME, { keyPath: "id", autoIncrement: true }); }; req.onsuccess = () => resolve(req.result); req.onerror = () => reject(req.error); }); }
@@ -1052,12 +1085,28 @@
       return valid.length === 1 ? fmt(valid[0]) : `${fmt(valid[0])} → ${fmt(valid[valid.length - 1])}`;
     }
 
+    /* تحليل شامل للتقريرين بجوج مع تعريب كامل لجميع المصطلحات الفرنسية */
     function buildSmartAdminNote(items = [], { badge = "DESC", manualOverride = "" } = {}) {
       if (manualOverride && manualOverride.trim()) return manualOverride.trim();
       const topicMap = new Map();
-      (items || []).forEach((r) => { const t = TOPIC_TO_AR[(r.topic || "").trim()] || (r.topic || "").trim(); if (t) topicMap.set(t, (topicMap.get(t) || 0) + 1); });
-      const topicsSummary = topicMap.size ? `، همّت أساساً: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")}` : "";
-      return `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض بعمالة مقاطعات عين السبع الحي المحمدي، قامت مصالح قسم البيئة والمصالح المفوضة بزيارات ميدانية مكثفة${topicsSummary}، وتم إشعار الشركة المفوض لها (${badge}) للتدخل الفوري ومعالجة النقائص الموثقة.`;
+      let avantCount = 0, apresCount = 0;
+      (items || []).forEach((r) => {
+        const st = normalizeStage(r.stage || r.pairStage);
+        if (st === "Avant") avantCount++;
+        if (st === "Après") apresCount++;
+        const rawT = (r.topic || r.pairTopic || "").trim();
+        if (rawT) {
+          const arT = translateToArabic(rawT);
+          topicMap.set(arT, (topicMap.get(arT) || 0) + 1);
+        }
+      });
+      const topicsSummary = topicMap.size
+        ? `، همّت أساساً: ${[...topicMap.entries()].map(([k, v]) => `${k} (${v})`).join("، ")}`
+        : "";
+      const stageNote = (avantCount || apresCount)
+        ? `وقد جرى توثيق ${avantCount} حالة قبل التدخل و${apresCount} حالة بعد التدخل.`
+        : "";
+      return `في إطار تتبع ومراقبة جودة الخدمات بقطاع التدبير المفوض بعمالة مقاطعات عين السبع الحي المحمدي، قامت مصالح قسم البيئة والمصالح المفوضة بزيارات ميدانية مكثفة لتفقد حالة النظافة العامة.\n\nوخلال هذه الزيارات، أسفرت المعاينات عن رصد بعض الاختلالات${topicsSummary}، حيث تم توثيقها والتواصل مع الشركة المفوض لها (${badge}) للتدخل الفوري ومعالجة النقائص الموثقة. ${stageNote}\n\nهذا، ويواصل القسم تكثيف دوريات المراقبة واليقظة الميدانية لضمان الالتزام التام لشركة التدبير المفوض بدفتر التحملات.`;
     }
     function resolveNoteState(items) { const ov = getPdfOverrides(); ov.note = ov.note || { text: "", manual: false }; const autoText = buildSmartAdminNote(items, { badge: state.badge }); return { text: (ov.note.manual && ov.note.text) ? ov.note.text : autoText, ov }; }
 
@@ -1123,7 +1172,15 @@
       return new Promise((res) => canvas.toBlob((b) => res(b), "image/jpeg", 0.94));
     }
 
-    function downloadBlob(blob, filename) { const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); }
+    function downloadBlob(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1500);
+    }
     function closeReviewModal() {
       $("drawerReviewPhoto").classList.remove("open");
       if (reviewObjectUrl) { URL.revokeObjectURL(reviewObjectUrl); reviewObjectUrl = ""; }
@@ -1199,6 +1256,7 @@
       return "#" + [m[1], m[2], m[3]].map((n) => Number(n).toString(16).padStart(2, "0")).join("");
     }
 
+    /* حفظ النص والموضع والتنسيق ديال كل عنصر حر */
     function persistInlineEditsFromDom() {
       const container = $("pdfPagesContainer");
       if (!container) return;
@@ -1207,7 +1265,22 @@
       const blockEls = [...container.querySelectorAll("[data-studio-target^='customBlock-']")];
       cur.cover = {
         ...cur.cover,
-        customBlocks: blockEls.map((el) => el.textContent.trim()),
+        customBlocks: blockEls.map((el) => {
+          const m = (el.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
+          const x = m ? Number(m[1]) : (Number(el.dataset.x) || 0);
+          const y = m ? Number(m[2]) : (Number(el.dataset.y) || 0);
+          const cs = getComputedStyle(el);
+          return {
+            text: el.textContent.trim(),
+            x,
+            y,
+            fontSize: parseFloat(el.style.fontSize) || parseFloat(cs.fontSize) || 16,
+            color: rgbToHex(el.style.color || cs.color),
+            bold: cs.fontWeight === "700" || Number(cs.fontWeight) >= 700,
+            italic: cs.fontStyle === "italic",
+            underline: (el.style.textDecoration || cs.textDecoration).includes("underline"),
+          };
+        }),
       };
 
       const footerEl = container.querySelector(".pdf-footer span:last-child");
@@ -1257,42 +1330,25 @@
           activeStudioEl = el;
           el.setPointerCapture(e.pointerId);
           const m = (el.style.transform || "").match(/translate\(([-\d.]+)px,\s*([-\d.]+)px\)/);
-          baseX = m ? Number(m[1]) : 0; baseY = m ? Number(m[2]) : 0;
+          baseX = m ? Number(m[1]) : (Number(el.dataset.x) || 0);
+          baseY = m ? Number(m[2]) : (Number(el.dataset.y) || 0);
           startX = e.clientX; startY = e.clientY;
           e.preventDefault();
         });
         el.addEventListener("pointermove", (e) => {
           if (!dragging) return;
-          el.style.transform = `translate(${Math.round(baseX + (e.clientX - startX))}px, ${Math.round(baseY + (e.clientY - startY))}px)`;
+          const nx = Math.round(baseX + (e.clientX - startX));
+          const ny = Math.round(baseY + (e.clientY - startY));
+          el.dataset.x = String(nx);
+          el.dataset.y = String(ny);
+          el.style.transform = `translate(${nx}px, ${ny}px)`;
         });
-        el.addEventListener("pointerup", () => { dragging = false; });
+        el.addEventListener("pointerup", () => {
+          if (!dragging) return;
+          dragging = false;
+          persistInlineEditsFromDom();
+        });
       });
-
-      const datesBox = root.querySelector("#gardeInlineDates");
-      if (datesBox) {
-        let dragging = false, startX = 0, startY = 0, baseX = Number(datesBox.dataset.dx || 0), baseY = Number(datesBox.dataset.dy || 0);
-        datesBox.addEventListener("pointerdown", (e) => {
-          if (!datesDragEnabled) return;
-          dragging = true; datesBox.classList.add("is-dragging"); datesBox.setPointerCapture(e.pointerId);
-          baseX = Number(datesBox.dataset.dx || 0); baseY = Number(datesBox.dataset.dy || 0);
-          startX = e.clientX; startY = e.clientY; e.preventDefault();
-        });
-        datesBox.addEventListener("pointermove", (e) => {
-          if (!dragging) return;
-          const dx = Math.round(baseX + (e.clientX - startX)), dy = Math.round(baseY + (e.clientY - startY));
-          datesBox.dataset.dx = String(dx); datesBox.dataset.dy = String(dy);
-          datesBox.style.transform = `translate(${dx}px, ${dy}px)`;
-        });
-        const endDrag = () => {
-          if (!dragging) return;
-          dragging = false; datesBox.classList.remove("is-dragging");
-          const cur = getPdfOverrides();
-          cur.cover = { ...cur.cover, datesX: Number(datesBox.dataset.dx || 0), datesY: Number(datesBox.dataset.dy || 0) };
-          savePdfOverrides(cur);
-        };
-        datesBox.addEventListener("pointerup", endDrag);
-        datesBox.addEventListener("pointercancel", endDrag);
-      }
 
       root.querySelectorAll("[contenteditable='true']").forEach((el) => {
         if (el.dataset.boundSave) return;
@@ -1396,33 +1452,18 @@
 
       const isLandscape = pdfModel === "pairs";
       const activeDef = isLandscape ? COVER_LANDSCAPE[coverLandscapeModel] : COVER_PORTRAIT[coverPortraitModel];
-      const customBlocksHtml = (ov.cover.customBlocks || []).map((txt, idx) => `<div class="garde-extra-block ${textDragEnabled ? "drag-ready" : ""}" data-studio-target="customBlock-${idx}" ${ce}>${txt}</div>`).join("");
-      const dx = Number(ov.cover.datesX || 0), dy = Number(ov.cover.datesY || 0);
+      const customBlocksHtml = (ov.cover.customBlocks || []).map((raw, idx) => {
+        const b = normalizeCustomBlock(raw);
+        const styleStr = `transform:translate(${b.x}px, ${b.y}px);font-size:${b.fontSize}px;color:${b.color};font-weight:${b.bold ? "700" : "400"};font-style:${b.italic ? "italic" : "normal"};text-decoration:${b.underline ? "underline" : "none"};`;
+        return `<div class="garde-extra-block ${textDragEnabled ? "drag-ready" : ""}" data-studio-target="customBlock-${idx}" data-x="${b.x}" data-y="${b.y}" style="${styleStr}" ${ce}>${b.text}</div>`;
+      }).join("");
 
       const cover = document.createElement("section");
       cover.className = `pdf-page pdf-page--cover garde-photo-cover ${isLandscape ? "is-landscape" : ""}`;
       cover.innerHTML = `
         <div class="garde-bg-frame ${activeDef.cls}"></div>
-        <div class="garde-editable-layer">${customBlocksHtml}</div>
-        <div id="gardeInlineDates" class="garde-inline-dates" data-dx="${dx}" data-dy="${dy}" style="transform:translate(${dx}px,${dy}px);">
-          <span class="garde-date-slot">Du <input id="gardeDateDu" class="garde-date-input" type="text" inputmode="text" autocomplete="off" placeholder="JJ/MM/AAAA" value="${ov.cover.dateDuText || ""}" /></span>
-          <span class="garde-date-slot">au <input id="gardeDateAu" class="garde-date-input" type="text" inputmode="text" autocomplete="off" placeholder="JJ/MM/AAAA" value="${ov.cover.dateAuText || ""}" /></span>
-        </div>`;
+        <div class="garde-editable-layer">${customBlocksHtml}</div>`;
       container.appendChild(cover);
-
-      const bindDateInput = (id, key) => {
-        const inp = $(id);
-        if (!inp) return;
-        inp.addEventListener("input", (e) => {
-          const val = formatSlashDateInput(e.target.value);
-          e.target.value = val;
-          const cur = getPdfOverrides();
-          cur.cover = { ...cur.cover, [key]: val };
-          savePdfOverrides(cur);
-        });
-      };
-      bindDateInput("gardeDateDu", "dateDuText");
-      bindDateInput("gardeDateAu", "dateAuText");
 
       if (isLandscape) {
         const sections = buildPairSections(pairItems, ov);
@@ -1524,16 +1565,22 @@
 
     $("closeDrawerReport").addEventListener("click", () => $("drawerReport").classList.remove("open"));
     $("btnSwitchReportTab").addEventListener("click", async () => { state.reportTab = state.reportTab === "summary" ? "photos" : "summary"; await renderReportDrawer(); });
-    $("btnOpenWordFromExcel").addEventListener("click", openWordNoteDrawer);
     $("btnToggleExcelEdit").addEventListener("click", async () => { excelEditMode = !excelEditMode; state.reportTab = "photos"; await renderReportDrawer(); });
     $("btnAddExcelRow").addEventListener("click", () => { const tb = document.querySelector("#excelPreviewTable tbody"); if (tb) tb.insertAdjacentHTML("beforeend", "<tr><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td><td contenteditable='true'>—</td></tr>"); });
+    $("btnPrintSummaryOnly").addEventListener("click", async () => {
+      state.reportTab = "summary";
+      await renderReportDrawer();
+      document.body.classList.remove("print-excel-landscape", "print-note-only", "print-pairs-landscape");
+      document.body.classList.add("print-summary-only");
+      requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-summary-only"), 500); }));
+    });
     $("btnOpenPdfFromReport").addEventListener("click", async () => { await renderPdfReport(); $("drawerPdfReport").classList.add("open"); });
     $("btnShareReportExcel").addEventListener("click", exportExcelWithImages);
     $("btnPrintReportLandscape").addEventListener("click", async () => {
       const cfg = getReportCfg(), all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob).sort((a, b) => b.timestamp - a.timestamp);
       renderExcelPrintCover(state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all, cfg);
       state.reportTab = "photos"; await renderReportDrawer();
-      document.body.classList.remove("print-note-only", "print-pairs-landscape"); document.body.classList.add("print-excel-landscape");
+      document.body.classList.remove("print-note-only", "print-summary-only", "print-pairs-landscape"); document.body.classList.add("print-excel-landscape");
       requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-excel-landscape"), 500); }));
     });
 
@@ -1561,16 +1608,30 @@
     $("btnNoteAddText")?.addEventListener("click", () => { const p = document.createElement("div"); p.className = "note-block"; p.contentEditable = "true"; p.textContent = "فقرة جديدة..."; $("wordNoteSheet")?.insertBefore(p, $("wordNoteFooter")); bindNoteBlocks(); });
     $("btnNoteAddTable")?.addEventListener("click", () => { const tbl = document.createElement("table"); tbl.className = "note-block"; tbl.style.cssText = "width:100%;border-collapse:collapse;"; tbl.innerHTML = "<tr><td contenteditable='true' style='border:1px solid #14532d;padding:6px;'>البيان</td><td contenteditable='true' style='border:1px solid #14532d;padding:6px;'>العدد</td></tr>"; $("wordNoteSheet")?.insertBefore(tbl, $("wordNoteFooter")); bindNoteBlocks(); });
     $("btnNoteDelBlock")?.addEventListener("click", () => { if (activeNoteBlock && activeNoteBlock.id !== "wordNoteEditor") { activeNoteBlock.remove(); activeNoteBlock = null; } });
-    $("btnSyncWordNote").addEventListener("click", async () => { const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob); const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; const t = buildSmartAdminNote(chosen, { badge: state.badge }); localStorage.removeItem(NOTE_DOC_HTML_KEY); $("wordNoteEditor").innerHTML = textToDocHtml(t); toast("تم التحديث"); });
+    $("btnSyncWordNote").addEventListener("click", async () => { const all = (await dbAll()).filter((r) => r.kind === "photo" && r.photoBlob); const chosen = state.selectedIds.size ? all.filter((r) => state.selectedIds.has(r.id)) : all; const t = buildSmartAdminNote(chosen, { badge: state.badge }); localStorage.removeItem(NOTE_DOC_HTML_KEY); $("wordNoteEditor").innerHTML = textToDocHtml(t); toast("تم التحديث بالعربية"); });
     $("btnCopyWordNote").addEventListener("click", async () => { try { await navigator.clipboard.writeText($("wordNoteEditor").innerText); toast("تم النسخ"); } catch {} });
-    $("btnDownloadWordDoc")?.addEventListener("click", () => { const html = `<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"/></head><body><div>${$("wordNoteHeader")?.innerHTML || ""}</div><h2>${$("wordNoteTitle")?.innerHTML || ""}</h2><div>${$("wordNoteMeta")?.innerHTML || ""}</div><div>${$("wordNoteEditor")?.innerHTML || ""}</div><div>${$("wordNoteFooter")?.innerHTML || ""}</div></body></html>`; downloadBlob(new Blob(["\ufeff", html], { type: "application/msword;charset=utf-8" }), `Mudakkira_${formatYmd(Date.now())}.doc`); });
-    $("btnPrintWordNote").addEventListener("click", () => { const pb = $("wordNotePrintBody"), ed = $("wordNoteEditor"); if (pb && ed) pb.innerHTML = ed.innerHTML || ""; document.body.classList.remove("print-excel-landscape", "print-pairs-landscape"); document.body.classList.add("print-note-only"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); })); });
+    $("btnDownloadWordDoc")?.addEventListener("click", () => {
+      try {
+        const header = $("wordNoteHeader")?.innerHTML || "";
+        const title = $("wordNoteTitle")?.textContent || "مذكرة إخبارية";
+        const meta = $("wordNoteMeta")?.textContent || "";
+        const body = $("wordNoteEditor")?.innerHTML || "";
+        const footer = $("wordNoteFooter")?.innerHTML || "";
+        if (!body.trim()) return toast("المذكرة فارغة");
+        const docHtml = `<!DOCTYPE html><html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40" dir="rtl" lang="ar"><head><meta charset="utf-8"/><style>@page{size:A4;margin:18mm 20mm;}body{font-family:Arial,Tahoma,sans-serif;direction:rtl;color:#0f172a;line-height:2.05;}.hdr{text-align:center;font-weight:bold;font-size:12.5pt;line-height:1.6;}.ttl{text-align:center;font-size:20pt;font-weight:bold;margin:16px 0 6px;}.meta{text-align:center;font-size:11pt;color:#334155;margin-bottom:14px;}.body{font-size:14pt;text-align:justify;line-height:2.1;}.ftr{text-align:left;font-weight:bold;font-size:12.5pt;margin-top:42px;}</style></head><body><div class="hdr">${header}</div><div class="ttl">${title}</div><div class="meta">${meta}</div><div class="body">${body}</div><div class="ftr">${footer}</div></body></html>`;
+        downloadBlob(new Blob(["\ufeff", docHtml], { type: "application/msword;charset=utf-8" }), `Mudakkira_${formatYmd(Date.now())}.doc`);
+        toast("تم تحميل ملف Word");
+      } catch {
+        toast("تعذر تحميل ملف Word");
+      }
+    });
+    $("btnPrintWordNote").addEventListener("click", () => { const pb = $("wordNotePrintBody"), ed = $("wordNoteEditor"); if (pb && ed) pb.innerHTML = ed.innerHTML || ""; document.body.classList.remove("print-excel-landscape", "print-summary-only", "print-pairs-landscape"); document.body.classList.add("print-note-only"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-note-only"), 500); })); });
 
     /* أزرار شريط التحرير المبسّط (نص حر فقط) */
     $("btnAddFreeText")?.addEventListener("click", async () => {
       const cur = getPdfOverrides();
       const blocks = Array.isArray(cur.cover.customBlocks) ? [...cur.cover.customBlocks] : [];
-      blocks.push("نص جديد...");
+      blocks.push({ text: "نص جديد...", x: 0, y: 0, fontSize: 16, color: "#0f172a", bold: false, italic: false, underline: false });
       cur.cover = { ...cur.cover, customBlocks: blocks };
       savePdfOverrides(cur);
       await renderPdfReport();
@@ -1585,26 +1646,32 @@
     $("btnTextBold")?.addEventListener("click", () => {
       if (!activeStudioEl) return toast("اختر نصاً أولاً");
       activeStudioEl.style.fontWeight = (getComputedStyle(activeStudioEl).fontWeight === "700" || Number(getComputedStyle(activeStudioEl).fontWeight) >= 700) ? "400" : "700";
+      persistInlineEditsFromDom();
     });
     $("btnTextItalic")?.addEventListener("click", () => {
       if (!activeStudioEl) return toast("اختر نصاً أولاً");
       activeStudioEl.style.fontStyle = getComputedStyle(activeStudioEl).fontStyle === "italic" ? "normal" : "italic";
+      persistInlineEditsFromDom();
     });
     $("btnTextUnderline")?.addEventListener("click", () => {
       if (!activeStudioEl) return toast("اختر نصاً أولاً");
       activeStudioEl.style.textDecoration = getComputedStyle(activeStudioEl).textDecoration.includes("underline") ? "none" : "underline";
+      persistInlineEditsFromDom();
     });
     $("btnTextMinus")?.addEventListener("click", () => {
       if (!activeStudioEl) return toast("اختر نصاً أولاً");
       activeStudioEl.style.fontSize = `${Math.max(10, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 16) - 2)}px`;
+      persistInlineEditsFromDom();
     });
     $("btnTextPlus")?.addEventListener("click", () => {
       if (!activeStudioEl) return toast("اختر نصاً أولاً");
       activeStudioEl.style.fontSize = `${Math.min(48, (parseFloat(getComputedStyle(activeStudioEl).fontSize) || 16) + 2)}px`;
+      persistInlineEditsFromDom();
     });
     $("inpTextColor")?.addEventListener("input", (e) => {
       if (!activeStudioEl) return;
       activeStudioEl.style.color = e.target.value;
+      persistInlineEditsFromDom();
     });
     $("btnTextDelete")?.addEventListener("click", async () => {
       if (!activeStudioEl) return toast("اختر نصاً أولاً");
@@ -1632,7 +1699,7 @@
       pdfEditMode = !pdfEditMode; $("btnTogglePdfEdit").textContent = pdfEditMode ? "✓ Terminer" : "✎ Éditer"; $("coverStyleBar").classList.toggle("open", pdfEditMode); await renderPdfReport();
     });
     $("closeDrawerPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); pdfEditMode = false; textDragEnabled = false; $("btnTextDragMode")?.classList.remove("is-active"); $("btnTogglePdfEdit").textContent = "✎ Éditer"; $("coverStyleBar").classList.remove("open"); $("drawerPdfReport").classList.remove("open"); });
-    $("btnPrintPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); document.body.classList.remove("print-excel-landscape", "print-note-only"); document.body.classList.toggle("print-pairs-landscape", pdfModel === "pairs"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-pairs-landscape"), 500); })); });
+    $("btnPrintPdf").addEventListener("click", () => { if (pdfEditMode) persistInlineEditsFromDom(); document.body.classList.remove("print-excel-landscape", "print-summary-only", "print-note-only"); document.body.classList.toggle("print-pairs-landscape", pdfModel === "pairs"); requestAnimationFrame(() => requestAnimationFrame(() => { window.print(); setTimeout(() => document.body.classList.remove("print-pairs-landscape"), 500); })); });
     $("btnRefreshGpsExact").addEventListener("click", () => refreshExactGpsNow(true));
     $("btnDownloadLast").addEventListener("click", () => { if (!state.lastStampedBlob) return toast("ما كاينة حتى صورة"); downloadBlob(state.lastStampedBlob, `DESC_${Date.now()}.jpg`); });
     $("btnApercu").addEventListener("click", async () => { await renderExportDrawer(); $("drawerExport").classList.add("open"); });
